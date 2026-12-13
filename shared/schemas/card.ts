@@ -43,13 +43,13 @@ export const SetCodeSchema = z
   .string()
   .regex(/^([A-Z]+-\d{2}|P|TR)$/, 'expected a set code like OP-01, P or TR')
 
-/** Event code (data/events.json): a championship season ("CS-2024", "CS-25-26-S1") or a
+/** Event code (data/events.json): a championship season ("CS-2024", "CS-25-26") or a
  *  tournament series ("TP", "AT-1"). */
 export const EventCodeSchema = z
   .string()
   .regex(
     /^[A-Z]+(-[A-Z0-9]+)*$/,
-    'expected an event code like CS-2024, CS-25-26-S1 or TP',
+    'expected an event code like CS-2024, CS-25-26 or TP',
   )
 
 /** Print id: "OP01-001", "OP01-001_p1", "OP17-DON01_p1". */
@@ -249,7 +249,7 @@ export const SetUpdateSchema = z.strictObject({ name: SetNameSchema })
 
 /** An event as the API returns it: GET /api/events and /api/events/:code. */
 export interface EventResponse {
-  /** "CS-2024", "CS-25-26-S1". */
+  /** "CS-2024", "CS-25-26". */
   code: string
   /** As the official sets are named: "Championship -25-26 Season 1-". */
   name: string

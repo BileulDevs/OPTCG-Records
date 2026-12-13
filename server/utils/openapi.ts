@@ -176,7 +176,7 @@ const EVENT_PARAM = {
   name: 'code',
   in: 'path',
   required: true,
-  description: 'Event code, such as CS-2024, CS-25-26-S1 or SP.',
+  description: 'Event code, such as CS-2024, CS-25-26 or SP.',
   schema: { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
 }
 

@@ -6,7 +6,7 @@
     "artists": ["K Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649731_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649731",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "EB01-003_r2",
@@ -15,7 +15,7 @@
     "artists": ["K Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649737_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649737",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "EB01-003_r3",
@@ -24,7 +24,7 @@
     "artists": ["K Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649741_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649741",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "EB01-003_p6",
@@ -33,7 +33,7 @@
     "artists": ["K Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/658339_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/658339",
-    "events": ["CS-25-26-S1"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "EB01-003_r4",
@@ -103,7 +103,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["eiji kaneda"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619206_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619206"
+    "sourceUrl": "https://www.tcgplayer.com/product/619206",
+    "events": ["CS-25-26"]
   },
   {
     "id": "EB02-006_r1",
@@ -3460,7 +3461,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641221_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641221"
+    "sourceUrl": "https://www.tcgplayer.com/product/641221",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP04-097_r1",
@@ -3675,7 +3677,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["Tanaka Kenichi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619203_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619203"
+    "sourceUrl": "https://www.tcgplayer.com/product/619203",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP05-009_r1",
@@ -5080,7 +5083,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["Minato Sashima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619205_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619205"
+    "sourceUrl": "https://www.tcgplayer.com/product/619205",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP06-063_r2",
@@ -5728,7 +5732,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641222_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641222"
+    "sourceUrl": "https://www.tcgplayer.com/product/641222",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP07-041_r1",
@@ -5771,7 +5776,7 @@
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649733_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649733",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP07-047_r2",
@@ -5780,7 +5785,7 @@
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649739_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649739",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP07-047_r3",
@@ -5789,7 +5794,7 @@
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649744_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649744",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP07-047_p6",
@@ -5806,7 +5811,7 @@
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/658341_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/658341",
-    "events": ["CS-25-26-S1"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP07-048_r1",
@@ -5822,7 +5827,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["Morechand"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619208_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619208"
+    "sourceUrl": "https://www.tcgplayer.com/product/619208",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP07-049_r1",
@@ -6018,7 +6024,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641223_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641223"
+    "sourceUrl": "https://www.tcgplayer.com/product/641223",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP07-078_r1",
@@ -6232,7 +6239,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["UGUME"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619209_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619209"
+    "sourceUrl": "https://www.tcgplayer.com/product/619209",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP07-102_r1",
@@ -7228,7 +7236,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["Moopic"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619211_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619211"
+    "sourceUrl": "https://www.tcgplayer.com/product/619211",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP09-012_r2",
@@ -7409,7 +7418,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["Yuu Shinotsuki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619212_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619212"
+    "sourceUrl": "https://www.tcgplayer.com/product/619212",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP09-035_r2",
@@ -7428,7 +7438,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": ["eiji kaneda"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641225_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641225"
+    "sourceUrl": "https://www.tcgplayer.com/product/641225",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP09-036_r1",
@@ -7884,7 +7895,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["ASAKI KURODA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619213_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619213"
+    "sourceUrl": "https://www.tcgplayer.com/product/619213",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP09-089_r2",
@@ -8167,7 +8179,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": ["Yuu Shimotsuki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641228_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641228"
+    "sourceUrl": "https://www.tcgplayer.com/product/641228",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-012_r1",
@@ -8231,7 +8244,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641232_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641232"
+    "sourceUrl": "https://www.tcgplayer.com/product/641232",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-021_r1",
@@ -8272,7 +8286,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641234_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641234"
+    "sourceUrl": "https://www.tcgplayer.com/product/641234",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-026_r1",
@@ -8476,7 +8491,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": ["COGA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641236_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641236"
+    "sourceUrl": "https://www.tcgplayer.com/product/641236",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-057_p1",
@@ -8516,7 +8532,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": ["nuisuke"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641237_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641237"
+    "sourceUrl": "https://www.tcgplayer.com/product/641237",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-066_r1",
@@ -8580,7 +8597,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["SHIE NANAHARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619214_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619214"
+    "sourceUrl": "https://www.tcgplayer.com/product/619214",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-076_r2",
@@ -8774,7 +8792,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619215_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619215"
+    "sourceUrl": "https://www.tcgplayer.com/product/619215",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-106_r2",
@@ -8806,7 +8825,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": ["ASAKI KURODA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641239_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641239"
+    "sourceUrl": "https://www.tcgplayer.com/product/641239",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-110_r1",
@@ -8854,7 +8874,8 @@
     "obtainedFrom": ["Judge Pack Vol. 6"],
     "artists": ["Studio Vigor Co. Ltd."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/641240_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/641240"
+    "sourceUrl": "https://www.tcgplayer.com/product/641240",
+    "events": ["CS-25-26"]
   },
   {
     "id": "OP10-113_p1",
@@ -14567,7 +14588,7 @@
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649730_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649730",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "P-085_r4",
@@ -14576,7 +14597,7 @@
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649736_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649736",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "P-085_r5",
@@ -14585,7 +14606,7 @@
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649740_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649740",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "P-085_p4",
@@ -14594,7 +14615,7 @@
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/658338_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/658338",
-    "events": ["CS-25-26-S1"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "P-088_r3",
@@ -14621,7 +14642,7 @@
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649732_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649732",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "P-089_r2",
@@ -14630,7 +14651,7 @@
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649738_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649738",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "P-089_r3",
@@ -14639,7 +14660,7 @@
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649742_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/649742",
-    "events": ["CS-25-26-S2"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "P-089_p3",
@@ -14648,7 +14669,7 @@
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/658340_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/658340",
-    "events": ["CS-25-26-S1"]
+    "events": ["CS-25-26"]
   },
   {
     "id": "P-090_r2",
@@ -16376,7 +16397,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619204_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619204"
+    "sourceUrl": "https://www.tcgplayer.com/product/619204",
+    "events": ["CS-25-26"]
   },
   {
     "id": "ST12-003_p1",
@@ -16562,7 +16584,8 @@
     "obtainedFrom": ["Judge Pack Vol. 5"],
     "artists": ["shosuke"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619210_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619210"
+    "sourceUrl": "https://www.tcgplayer.com/product/619210",
+    "events": ["CS-25-26"]
   },
   {
     "id": "ST17-004_p2",
@@ -17055,5 +17078,41 @@
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/12.png",
     "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
     "events": ["CS-2024"]
+  },
+  {
+    "id": "OP04-092_r1",
+    "specialRarities": [],
+    "obtainedFrom": ["Judge Pack Vol. 6"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol6/01.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/offline_regional_season2.php",
+    "events": ["CS-25-26"]
+  },
+  {
+    "id": "OP09-061_p4",
+    "specialRarities": ["TROPHY"],
+    "obtainedFrom": ["CS 25-26 World Final 3rd Place Trophy Card"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs25-26_world_finals/third_place_trophy_card.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/world-final.php",
+    "events": ["CS-25-26"]
+  },
+  {
+    "id": "OP09-061_p5",
+    "specialRarities": ["TROPHY"],
+    "obtainedFrom": ["CS 25-26 World Final 2nd Place Trophy Card"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs25-26_world_finals/second_place_trophy_card.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/world-final.php",
+    "events": ["CS-25-26"]
+  },
+  {
+    "id": "OP09-061_p6",
+    "specialRarities": ["TROPHY"],
+    "obtainedFrom": ["CS 25-26 World Final Winner Trophy Card"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs25-26_world_finals/first_place_trophy_card.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/world-final.php",
+    "events": ["CS-25-26"]
   }
 ]

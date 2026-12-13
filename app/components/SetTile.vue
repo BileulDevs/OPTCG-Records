@@ -68,8 +68,8 @@ defineProps<{
       <span
         class="display transition-colors group-hover:text-yolk"
         :class="
-          // A championship code (CS-25-26-S1) is twice as long as OP-01: one line, smaller.
-          // A code or years on one line; a long one (CS-25-26-S1) smaller. A name may wrap.
+          // A championship code (CS-25-26) is twice as long as OP-01: one line, smaller.
+          // A code or years on one line; a long one (CS-25-26) smaller. A name may wrap.
           heading && heading.length > 9
             ? 'text-xl leading-tight sm:text-2xl'
             : (heading ?? set.code).length > 7

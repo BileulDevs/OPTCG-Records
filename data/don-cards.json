@@ -1904,14 +1904,18 @@
     "trigger": null,
     "effectText": "Your Turn +1000",
     "block": null,
-    "imageUrl": null,
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/don_05.png",
     "set": "P",
     "obtainedFrom": [
-      "Promotion card"
+      "Promotion card",
+      "Championship 25-26 Regionals – Black Gold DON!!"
     ],
     "sourceUrl": null,
     "source": "MANUAL",
-    "language": "EN"
+    "language": "EN",
+    "events": [
+      "CS-25-26"
+    ]
   },
   {
     "code": "P-DON08",
@@ -8965,6 +8969,42 @@
     "language": "EN",
     "events": [
       "CS-2024"
+    ]
+  },
+  {
+    "code": "P-DON81",
+    "artVariant": null,
+    "name": "DON!! (Luffy - Championship 25-26 World Final)",
+    "type": "DON",
+    "rarity": "PROMO",
+    "colors": [],
+    "cost": null,
+    "life": null,
+    "power": null,
+    "counter": null,
+    "attribute": [],
+    "traits": [],
+    "keywords": [],
+    "effects": [
+      {
+        "timing": "passive",
+        "turn": "yours",
+        "text": "+1000"
+      }
+    ],
+    "trigger": null,
+    "effectText": "Your Turn +1000",
+    "block": null,
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs25-26_world_finals/don_card.png",
+    "set": "P",
+    "obtainedFrom": [
+      "CS 25-26 World Final"
+    ],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/world-final.php",
+    "source": "MANUAL",
+    "language": "EN",
+    "events": [
+      "CS-25-26"
     ]
   }
 ]

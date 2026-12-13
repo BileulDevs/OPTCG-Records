@@ -196,20 +196,67 @@
     ]
   },
   {
-    "code": "CS-25-26-S1",
-    "name": "Championship -25-26 Season 1-",
+    "code": "CS-25-26",
+    "name": "Championship -25-26-",
     "image": {
       "url": "https://en.onepiece-cardgame.com/images/events/2025/championship/offline_regional_season1/img_mv.png",
       "crop": "987:600:106:78"
-    }
-  },
-  {
-    "code": "CS-25-26-S2",
-    "name": "Championship -25-26 Season 2-",
-    "image": {
-      "url": "https://en.onepiece-cardgame.com/images/events/2025/championship/offline_regional_season2/img_mv.png",
-      "crop": "987:600:106:78"
-    }
+    },
+    "packs": [
+      {
+        "name": "Season 1",
+        "from": [
+          "CS 25-26 Celebration Pack",
+          "Offline Regional Participation Pack 2025 Vol.1",
+          "Offline Regional Finalist Card Set 25-26 Season 1",
+          "Offline Regional Champion Card Set 25-26 Season 1",
+          "Online Regional Participation Pack 25-26 Season 1",
+          "Online Regional Finalist Card Set 25-26 Season 1",
+          "Online Regional Champion Card Set 25-26 Season 1",
+          "CS 25-26 Regionals Textured Chase Promo",
+          "CS 25-26 Event Pack",
+          "CS 25-26 Event Pack Finalist Ver.",
+          "CS 25-26 Top Player Pack",
+          "CS 25-26 Finalist Card Set 1",
+          "Regionals Season 1",
+          "Regional 25-26 Season1",
+          "Event Pack Vol.6",
+          "Championship 25-26 Finals Season 1",
+          "Judge Pack Vol. 5",
+          "Championship 25-26 Regionals – Black Gold DON!!",
+          "Championship 25-26 Regionals Season 1"
+        ]
+      },
+      {
+        "name": "Season 2",
+        "from": [
+          "Offline Regional Participation Pack 2025 Vol.2",
+          "Offline Regional Finalist Card Set 2025 Vol.2",
+          "Offline Regional Champion Card Set 2025 Vol.2",
+          "Online Regional Participation Pack 2025 Vol.2",
+          "Online Regional Finalist Card Set 2025 Vol.2",
+          "Online Regional Champion Card Set 2025 Vol.2",
+          "CS 25-26 Top Player Pack 2",
+          "CS 25-26 Finalist Card Set 2",
+          "CS 25-26 Winner Card Set 2",
+          "Championship 25-26 Offline Regionals Season 2",
+          "Event Pack vol.7",
+          "Judge Pack Vol. 6",
+          "Regionals Season 1",
+          "Championship 25-26 Regionals – Black Gold DON!!",
+          "Championship 25-26 Regionals Season 2"
+        ]
+      },
+      {
+        "name": "World Final",
+        "from": [
+          "CS 25-26 World Final",
+          "CS 25-26 World Final 3rd Place Trophy Card",
+          "CS 25-26 World Final 2nd Place Trophy Card",
+          "CS 25-26 World Final Winner Trophy Card"
+        ]
+      }
+    ]
   },
   {
     "code": "CS-26-27-S1",

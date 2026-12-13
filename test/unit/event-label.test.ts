@@ -13,6 +13,12 @@ describe('eventLabel', () => {
       season: 1,
       championship: true,
     })
+    // A championship over two years with a tab per season: one event, no season.
+    expect(eventLabel('CS-25-26', 'Championship -25-26-')).toEqual({
+      title: '2025-2026',
+      season: null,
+      championship: true,
+    })
   })
 
   it('names a tournament series by its name', () => {

@@ -1058,5 +1058,29 @@
     "releasedAt": "2025-03-13",
     "obtainedFrom": ["CS 2024 World Final"],
     "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/world-final.php"
+  },
+  {
+    "slug": "cs2526-regional-sanji",
+    "name": "Championship 25-26 Regional Sleeve -Sanji-",
+    "character": "Sanji",
+    "releasedAt": "2025-02-23",
+    "obtainedFrom": ["Championship 25-26 Regionals Season 1"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/offline_regional_season1.php"
+  },
+  {
+    "slug": "cs2526-regional-boa-hancock",
+    "name": "Championship 25-26 Regional Sleeve -Boa Hancock-",
+    "character": "Boa Hancock",
+    "releasedAt": "2025-07-27",
+    "obtainedFrom": ["Championship 25-26 Regionals Season 2"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/offline_regional_season2.php"
+  },
+  {
+    "slug": "cs2526-world-final",
+    "name": "Championship 25-26 World Final Sleeve",
+    "character": "Monkey.D.Luffy",
+    "releasedAt": "2026-03-15",
+    "obtainedFrom": ["CS 25-26 World Final"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/world-final.php"
   }
 ]
