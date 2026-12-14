@@ -85,10 +85,15 @@ const checkboxGroups = computed(() => [
         label: t('filters.rarityCards'),
         values: RARITIES.filter((r) => r !== 'L'),
       },
-      { label: t('filters.raritySpecial'), values: SPECIAL_RARITIES },
+      {
+        label: t('filters.raritySpecial'),
+        // Like the type: trophy cards are found by their set (TR).
+        values: SPECIAL_RARITIES.filter((rarity) => rarity !== 'TROPHY'),
+      },
       { label: 'DON!!', values: DON_RARITIES },
     ],
-    labels: SPECIAL_RARITY_LABELS,
+    // TR spelled out here only: cards keep the short label.
+    labels: { ...SPECIAL_RARITY_LABELS, TR: 'Treasure Rare' },
   },
   {
     name: 'attribute',
