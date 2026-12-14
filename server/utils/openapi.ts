@@ -95,7 +95,7 @@ const CARD_FILTERS = [
   query(
     'includeReleased',
     { type: 'boolean', default: false },
-    'With set: also the prints of other card numbers that came out in those sets, such as the alternate arts and reprints of a premium or extra booster (OP17-109_p1 in EB-05).',
+    'With set: what came out in those sets instead of their card numbers: the prints of other card numbers released in them (OP17-109_p1 in EB-05), without those of their numbers released in another set. On /api/sets/{code}/cards: every print of the set numbers plus those released in it.',
   ),
   listQuery(
     'event',

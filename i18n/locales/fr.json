@@ -182,6 +182,8 @@
     "traits": "Traits",
     "artist": "Illustrateur | Illustrateurs",
     "availableIn": "Disponible dans",
+    "allLanguages": "Toutes",
+    "printLanguages": "Langues des versions",
     "versions": "Versions de la carte",
     "specs": {
       "version": "Version",

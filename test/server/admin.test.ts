@@ -362,8 +362,9 @@ describe('DON!! cards', () => {
     const page = await (await fetch('/cards/OP01-DON01')).text()
     expect(page).toContain('DON!!')
     expect(page).toContain('Version')
-    // The Japanese print shows the language badge of the card tiles.
-    expect(page).toContain('px-1 text-yolk">JP</span>')
+    // The versions show the page's language first; the Japanese print is a language away.
+    expect(page).toContain('aria-pressed="true">EN <span')
+    expect(page).toContain('aria-pressed="false">JP <span')
     expect(page).toContain('src="/images/don/en/OP01-DON01"')
   })
 
