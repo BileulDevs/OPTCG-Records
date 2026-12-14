@@ -9,11 +9,15 @@ const label = computed(() =>
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-1" :title="label">
+  <span
+    v-if="colors.length"
+    class="inline-flex items-center gap-1"
+    :title="label"
+  >
     <span
       v-for="color in colors"
       :key="color"
-      class="size-2 rounded-full ring-1 ring-white/15"
+      class="ml-px size-2 shrink-0 rounded-full ring-1 ring-white/15 ring-inset"
       :class="COLOR_CLASSES[color]"
       aria-hidden="true"
     />
