@@ -40,6 +40,10 @@ data/*
 !data/events.json
 !data/extra-cards.json
 !data/trophy-cards.json
+# Set visuals are few and small (about 4 MB): kept in git, unlike the card images.
+!data/images/
+data/images/*
+!data/images/sets/
 
 # Local Claude Code app config
 .claude/

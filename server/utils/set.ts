@@ -16,6 +16,7 @@ export const SET_SELECT = {
 const SET_IMAGE_CARDS: Record<string, string> = {
   P: 'P-033',
   TR: 'TR-001',
+  WT100: 'WTL-001',
 }
 
 /**
@@ -27,9 +28,11 @@ function setImage(code: string): string | null {
   const config = useRuntimeConfig()
   const card = SET_IMAGE_CARDS[code]
   if (card) {
-    return existsSync(join(resolve(config.imagesDir), imageFile(card, 'EN')))
-      ? `/images/cards/en/${card}.webp`
-      : null
+    // The English image, else the Japanese one (WTL-001 came out in Japan only).
+    const lang = (['EN', 'JP'] as const).find((l) =>
+      existsSync(join(resolve(config.imagesDir), imageFile(card, l))),
+    )
+    return lang ? `/images/cards/${lang.toLowerCase()}/${card}.webp` : null
   }
   return existsSync(join(resolve(config.setImagesDir), `${code}.webp`))
     ? `/images/sets/${code}.webp`

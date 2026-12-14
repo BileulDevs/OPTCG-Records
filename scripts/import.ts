@@ -23,11 +23,11 @@ import { EVENTS_FILE, type EventInput, readEvents } from './events.ts'
 const ROOT = join(import.meta.dirname, '..')
 const REPORTS_DIR = join(ROOT, 'data', 'reports')
 const SET_TIMEOUT_MS = 60_000
-/** Names of the sets the official series list lacks (EB-06 until the list publishes it). */
+/** Names of the sets the official series list lacks (EB-06 until the list publishes it); full names give the kind shown on the sets page. */
 const OWN_SET_NAMES: Record<string, string> = {
   TR: 'Trophy Cards',
   WT100: 'ONE PIECE WORLD TOP 100',
-  'EB-06': 'EAST BLUE',
+  'EB-06': 'EXTRA BOOSTER -EAST BLUE- [EB-06]',
 }
 
 /** Where importCards reads its input: data/ for the real import, test/fixtures/ in tests. */
