@@ -17114,5 +17114,1657 @@
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs25-26_world_finals/first_place_trophy_card.png",
     "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/world-final.php",
     "events": ["CS-25-26"]
+  },
+  {
+    "id": "EB01-006_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Lets Get Started Campaign"],
+    "language": "JP"
+  },
+  {
+    "id": "EB01-007_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "EB01-043_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "EB01-046_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Lets Get Started Campaign"],
+    "language": "JP"
+  },
+  {
+    "id": "EB02-001_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Standard Battle Pack Vol.18"],
+    "language": "JP"
+  },
+  {
+    "id": "EB02-002_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "EB02-002_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025 Finals"],
+    "language": "CN"
+  },
+  {
+    "id": "EB02-003_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "EB02-006_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "EB02-006_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection 6 Assort Vol.1"]
+  },
+  {
+    "id": "EB02-017_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "EB02-019_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "EB02-035_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "EB02-054_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "EB03-001_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Mini-Tin Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "EB03-001_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Mini-Tin Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "EB03-013_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "EB03-024_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "EB03-027_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "EB03-040_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "EB03-052_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection 6 Assort Vol.2"]
+  },
+  {
+    "id": "EB03-053_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "EB04-001_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "EB04-011_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.10"],
+    "language": "JP"
+  },
+  {
+    "id": "EB04-022_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "EB04-029_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "EB04-030_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "EB04-032_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection 6 Assort Vol.2"]
+  },
+  {
+    "id": "EB04-058_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "EB04-058_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "EB05-050_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "EB05-050_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Standard Battle Pack Vol.18"],
+    "language": "JP"
+  },
+  {
+    "id": "OP01-001_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Legafig"],
+    "language": "JP"
+  },
+  {
+    "id": "OP01-013_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["1st Anniversary Special Gift Box April 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP01-016_p11",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP01-016_p12",
+    "specialRarities": [],
+    "obtainedFrom": ["1st Anniversary Special Gift Box April 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP01-016_p13",
+    "specialRarities": [],
+    "obtainedFrom": ["1st Anniversary Special Gift Box April 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP01-017_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["1st Anniversary Special Gift Box April 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP01-025_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["1st Anniversary Special Gift Box April 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP01-039_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP01-046_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["OP-01"]
+  },
+  {
+    "id": "OP01-055_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP01-068_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["OP-01"]
+  },
+  {
+    "id": "OP01-077_p8",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP02-005_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP02-029_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP02-068_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP02-105_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP02-106_p9",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP03-008_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP03-044_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Standard Battle Pack Vol.6"],
+    "language": "JP"
+  },
+  {
+    "id": "OP03-044_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP03-048_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP03-055_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.2"]
+  },
+  {
+    "id": "OP03-070_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP03-072_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP03-088_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Misc Pack 2"],
+    "language": "CN"
+  },
+  {
+    "id": "OP03-097_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP03-109_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["Misc Pack 2"],
+    "language": "CN"
+  },
+  {
+    "id": "OP04-016_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP04-044_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP04-077_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP04-095_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.2"]
+  },
+  {
+    "id": "OP04-096_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "OP05-036_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.6"],
+    "language": "JP"
+  },
+  {
+    "id": "OP05-041_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP05-042_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Welcome Pack Vol.1"]
+  },
+  {
+    "id": "OP05-086_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP05-093_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "OP05-098_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.1"],
+    "language": "JP"
+  },
+  {
+    "id": "OP05-114_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "OP05-114_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.2"]
+  },
+  {
+    "id": "OP06-021_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.1"],
+    "language": "JP"
+  },
+  {
+    "id": "OP06-022_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Legafig"],
+    "language": "JP"
+  },
+  {
+    "id": "OP06-038_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.2"]
+  },
+  {
+    "id": "OP06-047_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP06-086_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["2nd Anniversary"],
+    "language": "CN"
+  },
+  {
+    "id": "OP07-015_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP07-019_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Legafig"],
+    "language": "JP"
+  },
+  {
+    "id": "OP07-045_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["2nd Anniversary"],
+    "language": "CN"
+  },
+  {
+    "id": "OP07-053_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP07-097_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP07-107_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP07-109_p10",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP08-001_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.1"],
+    "language": "JP"
+  },
+  {
+    "id": "OP08-002_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP08-043_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Pack 1er Anniversaire Fr"],
+    "language": "FR"
+  },
+  {
+    "id": "OP08-105_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP08-105_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP08-105_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "OP08-106_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.3"],
+    "language": "JP"
+  },
+  {
+    "id": "OP09-033_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025 Finals"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-034_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "OP09-068_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-068_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025 Finals"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-102_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.10"],
+    "language": "JP"
+  },
+  {
+    "id": "OP09-107_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-107_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["3rd Anniversary Set Chinese"],
+    "language": "CN"
+  },
+  {
+    "id": "OP10-001_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP10-003_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.1"],
+    "language": "JP"
+  },
+  {
+    "id": "OP10-004_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Judge"],
+    "language": "JP"
+  },
+  {
+    "id": "OP10-042_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.1"],
+    "language": "JP"
+  },
+  {
+    "id": "OP10-045_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP10-056_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP10-076_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP11-022_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP11-022_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Mini-Tin Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "OP11-022_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Mini-Tin Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "OP11-049_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP11-049_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025 Finals"],
+    "language": "CN"
+  },
+  {
+    "id": "OP11-054_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP11-058_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.8"],
+    "language": "JP"
+  },
+  {
+    "id": "OP11-065_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.8"],
+    "language": "JP"
+  },
+  {
+    "id": "OP11-071_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.3"],
+    "language": "JP"
+  },
+  {
+    "id": "OP11-084_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP11-096_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.8"],
+    "language": "JP"
+  },
+  {
+    "id": "OP11-107_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "OP12-022_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP12-028_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP12-031_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP12-036_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.8"],
+    "language": "JP"
+  },
+  {
+    "id": "OP12-037_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Beginners Deck Party 2026 (Winner)"]
+  },
+  {
+    "id": "OP12-063_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP12-071_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP12-081_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP12-106_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP12-106_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP13-001_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["French promotion"],
+    "language": "FR"
+  },
+  {
+    "id": "OP13-027_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection 6 Assort Vol.2"]
+  },
+  {
+    "id": "OP13-031_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP13-071_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.9"],
+    "language": "JP"
+  },
+  {
+    "id": "OP13-096_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "OP13-099_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP14-004_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "OP14-010_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.10"],
+    "language": "JP"
+  },
+  {
+    "id": "OP14-020_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "OP14-083_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "OP14-087_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP14-111_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP14-112_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP14-118_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "OP14-119_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "OP15-001_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "OP15-002_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP15-020_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection 6 Assort Vol.2"]
+  },
+  {
+    "id": "OP15-023_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP15-039_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP15-039_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Mini-Tin Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "OP15-039_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Mini-Tin Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "OP15-040_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP15-067_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP15-068_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack 2027 Vol.1 (Participation)"]
+  },
+  {
+    "id": "OP15-068_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack 2027 Vol.1 (Winner)"]
+  },
+  {
+    "id": "OP15-074_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "OP15-076_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP15-109_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP15-118_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "OP16-003_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "OP16-010_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack 2027 Vol.1 (Participation)"]
+  },
+  {
+    "id": "OP16-010_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack 2027 Vol.1 (Winner)"]
+  },
+  {
+    "id": "OP16-011_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP16-022_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "OP16-024_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack 2027 Vol.1 (Participation)"]
+  },
+  {
+    "id": "OP16-024_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack 2027 Vol.1 (Winner)"]
+  },
+  {
+    "id": "OP16-027_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP16-034_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP16-041_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "OP16-045_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Standard Battle Pack Vol.18"],
+    "language": "JP"
+  },
+  {
+    "id": "OP16-054_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP16-079_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "OP16-079_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "OP16-081_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.10"],
+    "language": "JP"
+  },
+  {
+    "id": "OP16-085_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP16-091_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP16-092_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack 2027 Vol.1 (Participation)"]
+  },
+  {
+    "id": "OP16-092_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack 2027 Vol.1 (Winner)"]
+  },
+  {
+    "id": "OP16-095_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection 6 Assort Vol.2"]
+  },
+  {
+    "id": "OP16-096_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP16-097_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "OP16-110_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"]
+  },
+  {
+    "id": "OP17-015_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP17-016_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"],
+    "language": "JP"
+  },
+  {
+    "id": "OP17-027_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "OP17-044_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "OP17-048_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP17-054_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP17-058_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "OP17-090_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Standard Battle Pack Vol.18"],
+    "language": "JP"
+  },
+  {
+    "id": "OP17-093_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP17-093_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "OP17-103_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.7"],
+    "language": "JP"
+  },
+  {
+    "id": "OP18-079_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "OP18-119_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-001_p8",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "P-028_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-042_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "P-069_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "P-073_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-074_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-075_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-093_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-093_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "P-097_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "P-099_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "P-108_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Mini-Tin Vol.3"]
+  },
+  {
+    "id": "P-108_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Mini-Tin Vol.3"]
+  },
+  {
+    "id": "P-110_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "P-110_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "P-111_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-111_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-112_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-113_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-152_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-153_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-154_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-155_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "PRB02-005_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "ST01-006_p12",
+    "specialRarities": [],
+    "obtainedFrom": ["1st Anniversary Special Gift Box April 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "ST01-007_p8",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "ST01-011_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "ST01-013_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "ST02-004_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.2"]
+  },
+  {
+    "id": "ST02-007_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "ST02-008_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST03-013_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection Best Selection Vol.2"]
+  },
+  {
+    "id": "ST04-011_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST06-008_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotional Card Set 2026"],
+    "language": "JP"
+  },
+  {
+    "id": "ST07-008_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST10-004_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST10-006_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["1st Anniversary Special Gift Box April 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "ST10-013_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "ST10-013_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "ST16-001_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "ST16-001_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "ST16-004_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["4th Anniversary Set Japanese"]
+  },
+  {
+    "id": "ST20-004_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST21-001_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Base Shop Limited Card Collection Vol.1"],
+    "language": "JP"
+  },
+  {
+    "id": "ST21-014_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST21-017_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Beginners Deck Party 2026 (Winner)"]
+  },
+  {
+    "id": "ST22-015_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Card Collection 6 Assort Vol.2"]
+  },
+  {
+    "id": "ST23-001_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "ST29-001_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST29-008_p3",
+    "specialRarities": [],
+    "obtainedFrom": ["Super Premium Collection Vol.1"],
+    "language": "JP"
+  },
+  {
+    "id": "ST29-009_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.4"],
+    "language": "JP"
+  },
+  {
+    "id": "ST30-012_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST31-003_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Pack 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "ST32-001_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.5"],
+    "language": "JP"
+  },
+  {
+    "id": "ST32-003_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["English promotion"]
+  },
+  {
+    "id": "ST32-005_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Pack 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "ST33-002_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Pack 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "ST34-003_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Pack 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "ST34-004_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "ST35-003_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Pack 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "ST36-004_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Pack 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "P-066_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "P-066_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Ex Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-080_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-123_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-124_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-125_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-126_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-127_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-128_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-129_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-130_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-131_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-132_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-133_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-136_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-137_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-138_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-139_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-140_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-141_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-142_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-143_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-144_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-145_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-146_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-147_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-148_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-149_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Card Set 2026 Vol.2"],
+    "language": "JP"
+  },
+  {
+    "id": "P-151_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "ST37-001_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["ST-37"]
+  },
+  {
+    "id": "ST37-011_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["ST-37"]
   }
 ]
