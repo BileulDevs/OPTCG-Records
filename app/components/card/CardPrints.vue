@@ -17,9 +17,8 @@ const prints = computed(() => {
       key: `${p.id}-${lang}`,
       lang,
       id: p.id,
-      // What tells the prints apart: the version, and the language when shown.
+      // What tells the prints apart: the version, and the language under "All".
       rarity: rarityLabel(p),
-      language: languages.length > 1 || showsLanguage(p) ? lang : null,
       image: cardImageUrl({ id: p.id, type: c.type, language: lang }),
       to: {
         path: `/cards/${c.code}`,
@@ -47,10 +46,11 @@ const pickedLanguage = computed(() =>
     ? shownLanguage.value
     : null,
 )
+/** One language, or all of them grouped by language (English first), each in print order. */
 const shown = computed(() =>
-  pickedLanguage.value
-    ? prints.value.filter((p) => p.lang === pickedLanguage.value)
-    : prints.value,
+  (pickedLanguage.value ? [pickedLanguage.value] : languages.value).flatMap(
+    (lang) => prints.value.filter((p) => p.lang === lang),
+  ),
 )
 </script>
 
@@ -123,9 +123,9 @@ const shown = computed(() =>
             <!-- The same badge as on the card tiles, under "All" only: a language
                  picked already says it. -->
             <span
-              v-if="print.language && !pickedLanguage"
+              v-if="!pickedLanguage"
               class="rounded-sm bg-yolk/15 px-1 text-yolk"
-              >{{ print.language }}</span
+              >{{ print.lang }}</span
             >
           </span>
         </NuxtLink>
