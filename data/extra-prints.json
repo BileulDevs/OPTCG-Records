@@ -8333,7 +8333,7 @@
   {
     "id": "OP10-032_p3",
     "specialRarities": [],
-    "obtainedFrom": ["Winner Card Set Vol.1"],
+    "obtainedFrom": ["CS 26-27 Winner Card Set Vol. 1"],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710270_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/710270",
@@ -8342,7 +8342,7 @@
   {
     "id": "OP10-032_p4",
     "specialRarities": [],
-    "obtainedFrom": ["Finalist Card Set Vol.1"],
+    "obtainedFrom": ["CS 26-27 Finalist Card Set Vol. 1"],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710271_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/710271",
@@ -8977,7 +8977,7 @@
   {
     "id": "OP11-012_p2",
     "specialRarities": [],
-    "obtainedFrom": ["CS 26-27 Winner Card Set Vol.1"],
+    "obtainedFrom": ["CS 26-27 Winner Card Set Vol. 1"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710265_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/710265",
@@ -10912,7 +10912,7 @@
   {
     "id": "OP13-067_p2",
     "specialRarities": [],
-    "obtainedFrom": ["CS 26-27 Winner Card Set Vol.1"],
+    "obtainedFrom": ["CS 26-27 Winner Card Set Vol. 1"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710273_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/710273",
@@ -11062,7 +11062,7 @@
   {
     "id": "OP13-087_p2",
     "specialRarities": [],
-    "obtainedFrom": ["Winner Card Set Vol. 1"],
+    "obtainedFrom": ["CS 26-27 Winner Card Set Vol. 1"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710266_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/710266",
@@ -11071,7 +11071,7 @@
   {
     "id": "OP13-087_p3",
     "specialRarities": [],
-    "obtainedFrom": ["Finalist Card Set Vol. 1"],
+    "obtainedFrom": ["CS 26-27 Finalist Card Set Vol. 1"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710267_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/710267",
@@ -12154,7 +12154,7 @@
   {
     "id": "OP14-120_p2",
     "specialRarities": [],
-    "obtainedFrom": ["CS26-27 Regionals Season 1"],
+    "obtainedFrom": ["CS 26-27 Regionals Season 1"],
     "artists": ["Akanegumo"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/683981_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/683981",
@@ -18804,5 +18804,40 @@
     "specialRarities": [],
     "id": "P-0000_p1",
     "obtainedFrom": ["Sealed Battle 2023 Vol.1"]
+  },
+  {
+    "id": "OP14-069_p99",
+    "obtainedFrom": ["CS 26-27 Champion Trophy Card"],
+    "artists": ["Morechand"],
+    "specialRarities": [],
+    "events": ["CS-26-27-S1"]
+  },
+  {
+    "id": "OP11-012_p99",
+    "obtainedFrom": ["CS 26-27 Finalist Card Set Vol. 1"],
+    "artists": ["Katsuo Tadano"],
+    "specialRarities": [],
+    "events": ["CS-26-27-S1"]
+  },
+  {
+    "id": "OP13-067_p99",
+    "obtainedFrom": ["CS 26-27 Finalist Card Set Vol. 1"],
+    "artists": ["tasaka"],
+    "specialRarities": [],
+    "events": ["CS-26-27-S1"]
+  },
+  {
+    "id": "OP12-093_p99",
+    "obtainedFrom": ["CS 26-27 Celebration Pack"],
+    "artists": ["Katsuo Tadano"],
+    "specialRarities": [],
+    "events": ["CS-26-27-S1"]
+  },
+  {
+    "id": "P-101_p99",
+    "obtainedFrom": ["CS 26-27 Celebration Pack"],
+    "artists": ["COGA"],
+    "specialRarities": [],
+    "events": ["CS-26-27-S1"]
   }
 ]

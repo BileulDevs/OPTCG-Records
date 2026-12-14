@@ -266,7 +266,62 @@
     "image": {
       "url": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/03/23/FtWY3ceQ6aPwvCS6/img_mv.webp",
       "crop": "987:600:106:78"
-    }
+    },
+    "packs": [
+      {
+        "name": "Celebration Pack",
+        "image": "CS-26-27-CELEBRATION-PACK",
+        "from": [
+          "CS 26-27 Celebration Pack",
+          "CS 26-27 Celebration Pack – Serial Numbered"
+        ]
+      },
+      {
+        "name": "Event Pack",
+        "image": "CS-26-27-EVENT-PACK",
+        "from": ["CS 26-27 Event Pack"]
+      },
+      {
+        "name": "Event Pack Finalist Ver.",
+        "image": "CS-26-27-EVENT-PACK-FINALIST",
+        "from": ["CS 26-27 Event Pack Finalist Ver."]
+      },
+      {
+        "name": "Top Player Pack Vol.1",
+        "image": "CS-26-27-TOP-PLAYER-PACK-1",
+        "from": ["CS 26-27 Top Player Pack Vol. 1"]
+      },
+      {
+        "name": "Finalist Card Set Vol.1",
+        "from": ["CS 26-27 Finalist Card Set Vol. 1"]
+      },
+      {
+        "name": "Winner Card Set Vol.1",
+        "from": ["CS 26-27 Winner Card Set Vol. 1"]
+      },
+      {
+        "name": "Trophy Cards",
+        "from": [
+          "CS 26-27 Champion Trophy Card",
+          "CS 26-27 2nd Place Trophy Card",
+          "CS 26-27 3rd Place Trophy Card"
+        ]
+      },
+      {
+        "name": "Regionals",
+        "from": [
+          "Regional Participation Pack 2026 Vol.1",
+          "Regionals Finalist Card Set 26-27",
+          "Regionals Champion Card Set 26-27",
+          "CS 26-27 Regionals Season 1",
+          "CS 26-27 Regionals Serial Number"
+        ]
+      },
+      {
+        "name": "Event Pack Vol.8",
+        "from": ["Event Pack Vol. 8"]
+      }
+    ]
   },
   {
     "code": "CS-26-27-S2",
