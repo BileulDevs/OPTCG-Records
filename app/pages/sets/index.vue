@@ -7,6 +7,7 @@ const [{ data: sets, error }, { data: events }] = await Promise.all([
 ])
 
 const { t, te } = useI18n()
+const setName = useSetName()
 const { number } = useFormat()
 
 /** Product families, by the prefix of the set code; unknown prefixes go last. */
@@ -38,7 +39,7 @@ const families = computed(() => {
         : list
       ).map((s) => ({
         ...s,
-        ...splitSetName(s.name),
+        ...setName(s),
         heading: undefined,
         to: undefined,
       })),

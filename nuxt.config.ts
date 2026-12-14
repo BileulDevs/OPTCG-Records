@@ -41,8 +41,8 @@ const SECURITY_HEADERS = {
 export default defineNuxtConfig({
   // @nuxt/fonts self-hosts the families named in the CSS (no request to Google at runtime).
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxtjs/i18n'],
-  // Interface text in i18n/locales/<code>.json; card data stays in English (its own
-  // `language` field). URLs carry no locale: the first visit follows the browser, then the
+  // Interface text and set names in i18n/locales/<code>.json; card data stays in English
+  // (its own `language` field). URLs carry no locale: the first visit follows the browser, then the
   // choice is kept in a cookie. Add a language: a file in i18n/locales and an entry here.
   i18n: {
     strategy: 'no_prefix',

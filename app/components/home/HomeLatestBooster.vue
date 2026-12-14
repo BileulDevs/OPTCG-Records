@@ -9,9 +9,8 @@ import type { CardItem, SetResponse } from '#shared/schemas/card'
 const props = defineProps<{ set: SetResponse; cards: CardItem[] }>()
 const { t } = useI18n()
 
-const title = computed(
-  () => splitSetName(props.set.name).title ?? props.set.code,
-)
+const setName = useSetName()
+const title = computed(() => setName(props.set).title ?? props.set.code)
 
 const railElement = useTemplateRef<HTMLElement>('track')
 const rail = useDragScroll(railElement)

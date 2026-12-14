@@ -15,9 +15,12 @@ const setCodes = computed(() => new Set(sets.value?.map((s) => s.code)))
  * the event the print belongs to ("Offline Regional 2023 – Winner" → CS-2023): a print is in
  * one event at most.
  */
+const setName = useSetName()
 const products = computed(() =>
   props.card.obtainedFrom.map((text) => {
-    const { code, title } = productSet(text)
+    const { code, title: productTitle } = productSet(text)
+    // The set's name in the visitor's language when it has one, else the card list's text.
+    const title = setName({ code, name: null }).title ?? productTitle
     return code && setCodes.value.has(code)
       ? { text, code, title, event: null }
       : { text, code: null, title, event: props.card.events[0] ?? null }

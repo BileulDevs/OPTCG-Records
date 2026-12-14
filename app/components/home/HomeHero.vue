@@ -22,10 +22,11 @@ const stats = computed(() => [
   { label: t('home.hero.stats.latest'), value: props.latest?.code ?? '…' },
 ])
 
+const setName = useSetName()
 const tickerSets = computed(() =>
   (props.sets ?? []).map((s) => ({
     code: s.code,
-    title: splitSetName(s.name).title ?? '',
+    title: setName(s).title ?? '',
   })),
 )
 

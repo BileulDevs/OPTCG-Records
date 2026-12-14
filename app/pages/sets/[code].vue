@@ -15,7 +15,10 @@ const { t } = useI18n()
 const { number, date } = useFormat()
 useNotFoundError(error, t('error.setNotFound'))
 
-const name = computed(() => splitSetName(set.value?.name ?? null))
+const setName = useSetName()
+const name = computed(() =>
+  setName({ code: set.value?.code ?? null, name: set.value?.name ?? null }),
+)
 
 const releaseDate = computed(() =>
   set.value?.releasedAt ? date(set.value.releasedAt) : null,

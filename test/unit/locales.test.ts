@@ -16,8 +16,14 @@ function entries(node: Messages, prefix = ''): [string, string][] {
   )
 }
 
+// Set names and kinds are data, not interface text: a language names only the sets it
+// translates, and the others keep their English product name.
+const OWN_DATA = /^set(Names|Kinds)\./
+
 const read = (file: string) =>
-  entries(JSON.parse(readFileSync(new URL(file, dir), 'utf8')) as Messages)
+  entries(
+    JSON.parse(readFileSync(new URL(file, dir), 'utf8')) as Messages,
+  ).filter(([key]) => !OWN_DATA.test(key))
 
 describe('interface translations', () => {
   const reference = read('en.json').map(([key]) => key)
