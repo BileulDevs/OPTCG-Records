@@ -9,7 +9,8 @@ const { data: products, error } = await useFetch<ProductResponse[]>(
   () => `/api/sets/${encodeURIComponent(props.set.code)}/products`,
 )
 
-const name = computed(() => splitSetName(props.set.name))
+const setName = useSetName()
+const name = computed(() => setName(props.set))
 
 const { t } = useI18n()
 usePageSeo(() => ({

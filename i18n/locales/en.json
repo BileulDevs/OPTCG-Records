@@ -112,7 +112,7 @@
     "timing": "Effect",
     "keyword": "Keyword",
     "variants": "Variants",
-    "baseOnly": "Base prints only",
+    "baseOnly": "Hide alternate arts",
     "cost": "Cost",
     "costMin": "Minimum cost",
     "costMax": "Maximum cost",
@@ -142,7 +142,7 @@
     "reset": "Reset",
     "active": {
       "search": "“{value}”",
-      "baseOnly": "Base prints",
+      "baseOnly": "No alt arts",
       "includeReleased": "All cards released in the set",
       "trait": "Trait: {value}",
       "artist": "Illustrator: {value}",

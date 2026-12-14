@@ -24,7 +24,8 @@ const props = defineProps<{
 const emit = defineEmits<{ applied: [] }>()
 const { t, te } = useI18n()
 
-const setTitle = (set: SetResponse) => splitSetName(set.name).title
+const setName = useSetName()
+const setTitle = (set: SetResponse) => setName(set).title
 
 /** Order of the set families in the set select; P (promos) and TR (trophies) last. */
 const SET_FAMILIES = ['OP', 'EB', 'PRB', 'WT100', 'ST', 'P', 'TR']
