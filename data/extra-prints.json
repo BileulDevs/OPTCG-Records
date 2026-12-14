@@ -18766,5 +18766,43 @@
     "id": "ST37-011_p1",
     "specialRarities": [],
     "obtainedFrom": ["ST-37"]
+  },
+  {
+    "specialRarities": [],
+    "id": "P-158_p1",
+    "obtainedFrom": ["Chinese 4th Anniversary"],
+    "language": "CN"
+  },
+  {
+    "specialRarities": [],
+    "id": "P-161_p1",
+    "obtainedFrom": ["Release Event winner"]
+  },
+  {
+    "specialRarities": [],
+    "id": "P-000_p1",
+    "obtainedFrom": ["3rd Anniversary Event (participation)"]
+  },
+  {
+    "specialRarities": [],
+    "id": "P-000_p2",
+    "obtainedFrom": ["2nd Anniversary"],
+    "language": "FR"
+  },
+  {
+    "specialRarities": [],
+    "id": "P-000_p3",
+    "obtainedFrom": ["4th Anniversary"]
+  },
+  {
+    "specialRarities": [],
+    "id": "P-000_p4",
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "specialRarities": [],
+    "id": "P-0000_p1",
+    "obtainedFrom": ["Sealed Battle 2023 Vol.1"]
   }
 ]
