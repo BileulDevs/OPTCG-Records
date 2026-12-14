@@ -56,15 +56,7 @@ export const RARITIES = ['L', 'C', 'UC', 'R', 'SR', 'SEC', 'P'] as const
  * the print's rarity (normalize moves them here); MANGA is set by hand in corrections.json.
  * A print can have several (OP05-119_p7 is SP and Manga). In the filters they are an AND.
  */
-// shortcut: TESTING marks the prints of data/extra-prints.json while they are reviewed; remove it
-// (here, in the labels and in scripts/foreign-prints.ts) once the review is done.
-export const SPECIAL_RARITIES = [
-  'SP',
-  'TR',
-  'MANGA',
-  'TROPHY',
-  'TESTING',
-] as const
+export const SPECIAL_RARITIES = ['SP', 'TR', 'MANGA', 'TROPHY'] as const
 /** How the site shows a special rarity. */
 export const SPECIAL_RARITY_LABELS: Record<
   (typeof SPECIAL_RARITIES)[number],
@@ -74,7 +66,6 @@ export const SPECIAL_RARITY_LABELS: Record<
   TR: 'TR',
   MANGA: 'Manga',
   TROPHY: 'Trophy',
-  TESTING: 'TESTING',
 }
 /**
  * Rarities of Leader cards: picking one in the filters makes several colors an AND for the

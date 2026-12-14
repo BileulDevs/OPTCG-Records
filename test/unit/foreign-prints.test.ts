@@ -116,7 +116,6 @@ describe('extraPrints', () => {
       {
         ...base,
         artVariant: 'r1',
-        specialRarities: ['TESTING'],
         language: 'EN',
         artists: ['Tanaka Kenichi'],
         obtainedFrom: ['Judge Pack Vol. 3'],

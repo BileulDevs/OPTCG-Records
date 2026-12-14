@@ -2,7 +2,7 @@
 
 Généré le 8 décembre 2026, branche `feat/missing-prints`. Les impressions ajoutées sont dans [`data/extra-prints.json`](../data/extra-prints.json) ; le format est décrit dans [card-data.md](card-data.md#impressions-hors-liste).
 
-Le temps de la relecture, elles portent toutes la rareté spéciale `TESTING` : le filtre de rareté « TESTING » du catalogue (`/cards?rarity=TESTING`) les liste toutes. Elle est à retirer une fois la relecture finie (`shared/card-values.ts` et `scripts/foreign-prints.ts`).
+Le temps de la relecture, elles portaient toutes la rareté spéciale `TESTING`, retirée le 14 décembre 2026 : elles sont depuis des impressions comme les autres.
 
 ## Résumé
 

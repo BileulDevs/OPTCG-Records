@@ -37,7 +37,7 @@ describe('extraCards', () => {
         { timing: 'onKO', text: 'Set up to 2 of your DON!! cards as active.' },
       ],
       artists: [],
-      specialRarities: ['TESTING'],
+      specialRarities: [],
       language: 'EN',
       source: 'MANUAL',
     })
