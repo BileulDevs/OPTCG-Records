@@ -173,6 +173,9 @@ const { data: artistOptions } = useFetch<string[]>('/api/artists', {
   default: () => [],
 })
 
+// Traits are shown in the visitor's language but filtered by their English name.
+const traitName = useTraitName()
+
 // Traits picked so far, one hidden "trait" input each: a card must have them all. The
 // field itself has no name, so what is being typed is not a filter yet.
 const traits = ref<string[]>([])
@@ -395,10 +398,10 @@ async function pickArtist() {
           <button
             type="button"
             class="chip border-yolk bg-yolk/10 text-yolk"
-            :aria-label="$t('filters.removeTrait', { value: trait })"
+            :aria-label="$t('filters.removeTrait', { value: traitName(trait) })"
             @click="setTraits(traits.filter((t) => t !== trait))"
           >
-            {{ trait }} <span aria-hidden="true">×</span>
+            {{ traitName(trait) }} <span aria-hidden="true">×</span>
           </button>
         </li>
       </ul>
@@ -408,6 +411,7 @@ async function pickArtist() {
         v-model="traitDraft"
         :options="traitOptions"
         :exclude="traits"
+        :label="traitName"
         :placeholder="$t('filters.traitPlaceholder')"
         free-text
         @pick="addTrait"
