@@ -41,10 +41,15 @@ const shownLanguage = ref<string | null>(props.language)
 const languages = computed(() =>
   LANGUAGES.filter((lang) => prints.value.some((p) => p.lang === lang)),
 )
-const shown = computed(() =>
-  shownLanguage.value &&
+/** The language the list is narrowed to; null when it shows them all. */
+const pickedLanguage = computed(() =>
   languages.value.includes(shownLanguage.value as Language)
-    ? prints.value.filter((p) => p.lang === shownLanguage.value)
+    ? shownLanguage.value
+    : null,
+)
+const shown = computed(() =>
+  pickedLanguage.value
+    ? prints.value.filter((p) => p.lang === pickedLanguage.value)
     : prints.value,
 )
 </script>
@@ -115,9 +120,10 @@ const shown = computed(() =>
             class="flex items-center gap-1.5 font-mono text-[0.6875rem] text-faint"
           >
             {{ print.rarity }}
-            <!-- The same badge as on the card tiles. -->
+            <!-- The same badge as on the card tiles, under "All" only: a language
+                 picked already says it. -->
             <span
-              v-if="print.language"
+              v-if="print.language && !pickedLanguage"
               class="rounded-sm bg-yolk/15 px-1 text-yolk"
               >{{ print.language }}</span
             >
