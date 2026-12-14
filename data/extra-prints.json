@@ -18833,5 +18833,443 @@
     "artists": ["COGA"],
     "specialRarities": [],
     "events": ["CS-26-27-S1"]
+  },
+  {
+    "id": "OP03-089_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["PRB-01"],
+    "language": "FR"
+  },
+  {
+    "id": "OP03-079_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["PRB-01"],
+    "language": "FR"
+  },
+  {
+    "id": "OP03-003_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["PRB-01"],
+    "language": "FR"
+  },
+  {
+    "id": "OP03-110_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["PRB-01"],
+    "language": "FR"
+  },
+  {
+    "id": "OP06-066_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["PRB-01"],
+    "language": "FR"
+  },
+  {
+    "id": "P-029_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["PRB-01"],
+    "language": "FR"
+  },
+  {
+    "id": "ST03-005_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["PRB-01"],
+    "language": "FR"
+  },
+  {
+    "id": "OP01-004_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2022"],
+    "language": "CN"
+  },
+  {
+    "id": "OP03-013_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2"],
+    "language": "CN"
+  },
+  {
+    "id": "OP01-006_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2"],
+    "language": "CN"
+  },
+  {
+    "id": "OP06-092_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP06-025_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP05-102_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP05-086_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP01-077_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "ST10-010_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2023"],
+    "language": "CN"
+  },
+  {
+    "id": "ST10-006_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2023"],
+    "language": "CN"
+  },
+  {
+    "id": "OP03-102_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2023"],
+    "language": "CN"
+  },
+  {
+    "id": "OP14-120_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "OP14-119_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "EB02-006_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "ST17-003_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST01-012_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025"],
+    "language": "CN"
+  },
+  {
+    "id": "OP10-033_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP09-076_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-027_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-013_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-009_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP07-066_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP07-053_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2025"],
+    "language": "CN"
+  },
+  {
+    "id": "OP07-064_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024"],
+    "language": "CN"
+  },
+  {
+    "id": "OP08-074_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Dash Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "OP03-081_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Dash Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "P-105_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2026"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-106_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Misc Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "OP07-021_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Misc Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "OP02-018_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Misc Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "ST10-006_p91",
+    "specialRarities": [],
+    "obtainedFrom": ["Misc"],
+    "language": "CN"
+  },
+  {
+    "id": "OP05-004_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Misc Pack 2"],
+    "language": "CN"
+  },
+  {
+    "id": "OP05-062_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Chinese promotion"],
+    "language": "CN"
+  },
+  {
+    "id": "ST12-003_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP03-102_p91",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "OP08-020_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "OP01-114_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Promo Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "ST06-012_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Treasure Cup"],
+    "language": "CN"
+  },
+  {
+    "id": "ST01-013_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Treasure Cup"],
+    "language": "CN"
+  },
+  {
+    "id": "OP12-020_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Treasure Cup"],
+    "language": "CN"
+  },
+  {
+    "id": "EB01-006_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Treasure Cup"],
+    "language": "CN"
+  },
+  {
+    "id": "ST06-006_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "ST01-015_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP09-069_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "OP09-002_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Tournament Pack"],
+    "language": "CN"
+  },
+  {
+    "id": "OP07-113_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "EB02-006_p91",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP04-092_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP03-089_p91",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP02-098_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP05-037_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP04-112_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP13-119_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP13-118_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "OP13-040_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "P-089_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "EB01-043_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "ST17-004_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Premium Booster Storage Box Set"],
+    "language": "JP"
+  },
+  {
+    "id": "P-069_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.7"],
+    "language": "JP"
+  },
+  {
+    "id": "OP06-063_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Promotion Pack Vol.7"],
+    "language": "JP"
+  },
+  {
+    "id": "ST01-011_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST01-004_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST04-008_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST03-014_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST03-008_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
+  },
+  {
+    "id": "ST21-015_p90",
+    "specialRarities": [],
+    "obtainedFrom": ["Japanese promotion"],
+    "language": "JP"
   }
 ]
