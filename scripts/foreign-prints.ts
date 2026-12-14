@@ -124,20 +124,11 @@ export function extraPrints(
   raw: unknown,
   bySet: Map<string, CardInput[]>,
 ): ForeignPrintsResult {
-  const result = buildPrints(
+  return buildPrints(
     raw,
     [...bySet.values()].flat(),
     ExtraPrintSchema,
     EXTRA_ID,
     'extra-prints.json',
   )
-  // shortcut: TESTING (shared/card-values.ts) lets the catalog list these prints while they are
-  // reviewed; remove it once the review is done.
-  return {
-    ...result,
-    cards: result.cards.map((card) => ({
-      ...card,
-      specialRarities: [...card.specialRarities, 'TESTING'],
-    })),
-  }
 }

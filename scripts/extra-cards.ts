@@ -76,8 +76,7 @@ export function extraCards(raw: unknown, known: Set<string>): ExtraCardsResult {
       artVariant: null,
       keywords,
       effects,
-      // shortcut: TESTING as for data/extra-prints.json, while they are reviewed.
-      specialRarities: ['TESTING'],
+      specialRarities: [],
       source: 'MANUAL',
     })
   })
