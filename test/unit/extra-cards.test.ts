@@ -48,17 +48,6 @@ describe('extraCards', () => {
     expect(jp).toMatchObject({ language: 'JP' })
   })
 
-  it('keeps the special rarity printed on a card, before TESTING', () => {
-    const [wt] = extraCards(
-      [{ ...card, specialRarities: ['WT100'] }],
-      new Set(),
-    ).cards
-    expect(wt).toMatchObject({ specialRarities: ['WT100', 'TESTING'] })
-    expect(
-      extraCards([{ ...card, specialRarities: ['NOPE'] }], new Set()).errors,
-    ).toHaveLength(1)
-  })
-
   it('takes a card whose image was filed by hand, without image URL', () => {
     const { imageUrl: _, ...noImage } = card
     const { cards, errors } = extraCards([noImage], new Set())

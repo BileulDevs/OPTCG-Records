@@ -63,7 +63,6 @@ export const SPECIAL_RARITIES = [
   'TR',
   'MANGA',
   'TROPHY',
-  'WT100',
   'TESTING',
 ] as const
 /** How the site shows a special rarity. */
@@ -75,7 +74,6 @@ export const SPECIAL_RARITY_LABELS: Record<
   TR: 'TR',
   MANGA: 'Manga',
   TROPHY: 'Trophy',
-  WT100: 'WT100',
   TESTING: 'TESTING',
 }
 /**

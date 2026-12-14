@@ -10,7 +10,7 @@ const { t, te } = useI18n()
 const { number } = useFormat()
 
 /** Product families, by the prefix of the set code; unknown prefixes go last. */
-const FAMILIES = ['OP', 'EB', 'PRB', 'ST', 'P']
+const FAMILIES = ['OP', 'EB', 'PRB', 'WT100', 'ST', 'P']
 
 const families = computed(() => {
   // The trophy cards (set TR) sit with the promos.

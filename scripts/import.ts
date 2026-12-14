@@ -23,6 +23,12 @@ import { EVENTS_FILE, type EventInput, readEvents } from './events.ts'
 const ROOT = join(import.meta.dirname, '..')
 const REPORTS_DIR = join(ROOT, 'data', 'reports')
 const SET_TIMEOUT_MS = 60_000
+/** Names of the sets the official series list lacks (EB-06 until the list publishes it). */
+const OWN_SET_NAMES: Record<string, string> = {
+  TR: 'Trophy Cards',
+  WT100: 'ONE PIECE WORLD TOP 100',
+  'EB-06': 'EAST BLUE',
+}
 
 /** Where importCards reads its input: data/ for the real import, test/fixtures/ in tests. */
 export interface ImportPaths {
@@ -188,9 +194,8 @@ export async function importCards(
     // One transaction per set: a set is imported entirely or not at all.
     const counts = await prisma.$transaction(
       async (tx) => {
-        // The trophy cards (data/trophy-cards.json) are no series of the list.
-        const name =
-          names.get(setCode) ?? (setCode === 'TR' ? 'Trophy Cards' : null)
+        // The trophy cards and the ONE PIECE WORLD TOP 100 Leaders are no series of the list.
+        const name = names.get(setCode) ?? OWN_SET_NAMES[setCode] ?? null
         const releasedAt = releases.get(setCode) ?? null
         const set = await tx.cardSet.upsert({
           where: { code: setCode },

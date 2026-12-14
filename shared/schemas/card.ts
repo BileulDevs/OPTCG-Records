@@ -42,7 +42,10 @@ export const CardCodeSchema = z
 
 export const SetCodeSchema = z
   .string()
-  .regex(/^([A-Z]+-\d{2}|P|TR)$/, 'expected a set code like OP-01, P or TR')
+  .regex(
+    /^([A-Z]+-\d{2}|P|TR|WT100)$/,
+    'expected a set code like OP-01, P, TR or WT100',
+  )
 
 /** Event code (data/events.json): a championship season ("CS-2024", "CS-25-26") or a
  *  tournament series ("TP", "AT-1"). */

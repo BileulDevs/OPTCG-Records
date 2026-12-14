@@ -88,7 +88,8 @@
       "onYourOpponentsAttack": "On Your Opponent's Attack",
       "onBlock": "On Block",
       "trigger": "Trigger"
-    }
+    },
+    "unknown": "Unknown"
   },
   "search": {
     "label": "Search for a card",
@@ -152,6 +153,15 @@
       "remove": "(remove this filter)",
       "clearAll": "Clear all",
       "event": "Event: {value}"
+    },
+    "setFamilies": {
+      "OP": "Boosters",
+      "EB": "Extra Boosters",
+      "PRB": "Premium Boosters",
+      "WT100": "ONE PIECE WORLD TOP 100",
+      "ST": "Starter Decks",
+      "P": "Promos",
+      "TR": "Trophy cards"
     }
   },
   "results": {
@@ -169,9 +179,6 @@
     "imageUnavailable": "Image unavailable",
     "colors": "Colors",
     "effect": "Effect",
-    "donNoEffect": "DON!! card: no effect of its own.",
-    "trophyNoEffect": "Trophy card: no effect.",
-    "vanilla": "No effect (vanilla card).",
     "traits": "Traits",
     "artist": "Illustrator | Illustrators",
     "availableIn": "Available in",
@@ -265,6 +272,7 @@
       "OP": "Boosters",
       "EB": "Extra Boosters",
       "PRB": "Premium Boosters",
+      "WT100": "ONE PIECE WORLD TOP 100",
       "ST": "Starter Decks",
       "P": "Promos & trophies",
       "CS": "Championships & tournaments"

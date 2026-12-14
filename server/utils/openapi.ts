@@ -89,7 +89,7 @@ const CARD_FILTERS = [
   ),
   listQuery(
     'set',
-    { type: 'string', pattern: '^([A-Z]+-\\d{2}|P|TR)$' },
+    { type: 'string', pattern: '^([A-Z]+-\\d{2}|P|TR|WT100)$' },
     'Set codes: the set of the card number (OP17-109_p1 is in OP-17).',
   ),
   query(
@@ -169,7 +169,7 @@ const SET_PARAM = {
   in: 'path',
   required: true,
   description: 'Set code, such as OP-01, ST-11 or P.',
-  schema: { type: 'string', pattern: '^([A-Z]+-\\d{2}|P|TR)$' },
+  schema: { type: 'string', pattern: '^([A-Z]+-\\d{2}|P|TR|WT100)$' },
 }
 
 const EVENT_PARAM = {

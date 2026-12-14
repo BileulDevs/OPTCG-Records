@@ -22,9 +22,29 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ applied: [] }>()
-const { t } = useI18n()
+const { t, te } = useI18n()
 
 const setTitle = (set: SetResponse) => splitSetName(set.name).title
+
+/** Order of the set families in the set select; P (promos) and TR (trophies) last. */
+const SET_FAMILIES = ['OP', 'EB', 'PRB', 'WT100', 'ST', 'P', 'TR']
+const familyOf = (code: string) => code.split('-')[0]!
+/** The sets in sections, as on the sets page: boosters, extra boosters, premium boosters… */
+const setGroups = computed(() =>
+  [...Map.groupBy(props.sets ?? [], (s) => familyOf(s.code))]
+    .sort(
+      ([a], [b]) =>
+        (SET_FAMILIES.indexOf(a) + 1 || SET_FAMILIES.length + 1) -
+        (SET_FAMILIES.indexOf(b) + 1 || SET_FAMILIES.length + 1),
+    )
+    .map(([family, sets]) => ({
+      family,
+      label: te(`filters.setFamilies.${family}`)
+        ? t(`filters.setFamilies.${family}`)
+        : family,
+      sets,
+    })),
+)
 
 // Colors, types, attributes, effect tags and keywords read in the interface language (the
 // URL keeps the English values); rarities stay as printed.
@@ -49,7 +69,8 @@ const checkboxGroups = computed(() => [
   {
     name: 'type',
     label: t('filters.type'),
-    values: CARD_TYPES,
+    // Trophy cards are found by their set (TR), not by a type to tick.
+    values: CARD_TYPES.filter((type) => type !== 'Trophy'),
     labels: translated('type', CARD_TYPES),
   },
   {
@@ -228,13 +249,22 @@ async function pickArtist() {
           class="field"
         >
           <option value="">{{ $t('filters.allSets') }}</option>
-          <option v-for="set in sets ?? []" :key="set.code" :value="set.code">
-            {{ set.code }}{{ setTitle(set) ? ` · ${setTitle(set)}` : '' }}
-          </option>
+          <optgroup
+            v-for="group in setGroups"
+            :key="group.family"
+            :label="group.label"
+          >
+            <option v-for="set in group.sets" :key="set.code" :value="set.code">
+              {{ set.code }}{{ setTitle(set) ? ` · ${setTitle(set)}` : '' }}
+            </option>
+          </optgroup>
         </select>
         <!-- A set alone is the set of the card number: this adds the alternate arts and
              reprints of other numbers that came out in it. -->
-        <label v-if="queryValue(query, 'set')" class="chip mt-3">
+        <label
+          v-if="queryValue(query, 'set')"
+          class="chip mt-3 flex w-full rounded-lg py-2 text-sm"
+        >
           <input
             type="checkbox"
             name="includeReleased"
@@ -245,6 +275,21 @@ async function pickArtist() {
           {{ $t('filters.includeReleased') }}
         </label>
       </div>
+      <fieldset>
+        <legend class="eyebrow mb-2 block">
+          {{ $t('filters.variants') }}
+        </legend>
+        <label class="chip flex w-full rounded-lg py-2 text-sm">
+          <input
+            type="checkbox"
+            name="variant"
+            value="none"
+            :checked="queryValue(query, 'variant') === 'none'"
+            class="sr-only"
+          />
+          {{ $t('filters.baseOnly') }}
+        </label>
+      </fieldset>
     </div>
 
     <fieldset v-for="group in checkboxGroups" :key="group.name" class="py-6">
@@ -286,24 +331,6 @@ async function pickArtist() {
             class="-ml-1 size-4 rounded-full"
           />
           {{ labelOf(group, value) }}
-        </label>
-      </div>
-    </fieldset>
-
-    <fieldset class="py-6">
-      <legend class="eyebrow float-left mb-3 w-full">
-        {{ $t('filters.variants') }}
-      </legend>
-      <div class="clear-both">
-        <label class="chip">
-          <input
-            type="checkbox"
-            name="variant"
-            value="none"
-            :checked="queryValue(query, 'variant') === 'none'"
-            class="sr-only"
-          />
-          {{ $t('filters.baseOnly') }}
         </label>
       </div>
     </fieldset>
