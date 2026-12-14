@@ -96,9 +96,15 @@ usePageSeo(() => ({
 <template>
   <div>
     <div v-if="found" class="shell pt-8 sm:pt-12">
-      <BreadcrumbTrail
-        :items="[{ label: $t('nav.sets'), to: '/sets' }, { label: fullLabel }]"
-      />
+      <div class="flex items-center gap-4">
+        <BackLink />
+        <BreadcrumbTrail
+          :items="[
+            { label: $t('nav.sets'), to: '/sets' },
+            { label: fullLabel },
+          ]"
+        />
+      </div>
 
       <header
         class="relative isolate mt-8 grid gap-8 overflow-hidden border-b border-line pb-10 lg:grid-cols-12 lg:items-end"

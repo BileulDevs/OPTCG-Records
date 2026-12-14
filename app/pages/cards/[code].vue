@@ -56,12 +56,6 @@ const breadcrumbs = computed(() =>
     : [],
 )
 
-// Back to the page the visitor came from (the banlist, a filtered list…), with its scroll
-// position; only when it is on this site (plugins/previous-page.client.ts). On a direct
-// visit the breadcrumb is the way out.
-const router = useRouter()
-const canGoBack = useState('has-previous-page', () => false)
-
 /** A glow behind the card, drawn from its own colors (yolk for a colorless DON!!). */
 const glow = computed(() => {
   const colors = card.value?.colors.map((c) => COLOR_VALUES[c]) ?? []
@@ -100,20 +94,7 @@ usePageSeo(() => {
 
       <div class="shell pt-8 sm:pt-12">
         <div class="flex items-center gap-4">
-          <button
-            v-if="canGoBack"
-            type="button"
-            class="group flex cursor-pointer items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-yolk"
-            @click="router.back()"
-          >
-            <span
-              class="transition-transform group-hover:-translate-x-0.5"
-              aria-hidden="true"
-              >←</span
-            >
-            {{ $t('card.back') }}
-          </button>
-          <span v-if="canGoBack" class="h-3 w-px bg-line" aria-hidden="true" />
+          <BackLink />
           <BreadcrumbTrail :items="breadcrumbs" />
         </div>
 

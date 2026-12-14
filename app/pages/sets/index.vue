@@ -10,12 +10,13 @@ const { t, te } = useI18n()
 const { number } = useFormat()
 
 /** Product families, by the prefix of the set code; unknown prefixes go last. */
-const FAMILIES = ['OP', 'EB', 'PRB', 'WT100', 'ST', 'P']
+const FAMILIES = ['OP', 'EB', 'PRB', 'P', 'ST']
+/** The "Others" family (prefix P): promos, then the WORLD TOP 100 Leader, then trophies. */
+const OTHERS = ['P', 'WT100', 'TR']
 
 const families = computed(() => {
-  // The trophy cards (set TR) sit with the promos.
   const byPrefix = Map.groupBy(sets.value ?? [], (s) =>
-    s.code === 'TR' ? 'P' : s.code.split('-')[0]!,
+    OTHERS.includes(s.code) ? 'P' : s.code.split('-')[0]!,
   )
   const order = FAMILIES
   const setFamilies = [...byPrefix]
@@ -30,7 +31,12 @@ const families = computed(() => {
         ? t(`sets.families.${prefix}`)
         : prefix,
       cards: list.reduce((n, s) => n + s.cardCount, 0),
-      sets: list.map((s) => ({
+      sets: (prefix === 'P'
+        ? list.toSorted(
+            (a, b) => OTHERS.indexOf(a.code) - OTHERS.indexOf(b.code),
+          )
+        : list
+      ).map((s) => ({
         ...s,
         ...splitSetName(s.name),
         heading: undefined,
@@ -80,6 +86,17 @@ const { active, select } = useScrollSpy(
   140,
 )
 
+/** A smooth scroll to a family, for this bar only; instant when motion is reduced. */
+function jump(id: string) {
+  select(id)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+  // The hash, without a jump; vue-router's entry state is kept.
+  history.replaceState(history.state, '', `#${id}`)
+}
+
 usePageSeo(() => ({
   title: t('sets.title'),
   description: t('sets.seo.description'),
@@ -119,7 +136,7 @@ usePageSeo(() => ({
             :aria-current="
               active === `family-${family.prefix}` ? 'location' : undefined
             "
-            @click="select(`family-${family.prefix}`)"
+            @click.prevent="jump(`family-${family.prefix}`)"
           >
             {{ family.label }}
             <span class="text-faint">{{ family.sets.length }}</span>
