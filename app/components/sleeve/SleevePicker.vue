@@ -46,8 +46,9 @@ watch(search, () =>
   router.replace({ query: { ...route.query, sleevePage: undefined } }),
 )
 
+// A new sleeve shows its character: the card picked for the last one goes.
 function choose(slug: string) {
-  router.replace({ query: { ...route.query, sleeve: slug } })
+  router.replace({ query: { ...route.query, sleeve: slug, card: undefined } })
 }
 </script>
 
