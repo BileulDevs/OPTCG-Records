@@ -42,9 +42,12 @@ const tabs = computed(() =>
 <template>
   <div>
     <div v-if="set" class="shell pt-8 sm:pt-12">
-      <BreadcrumbTrail
-        :items="[{ label: $t('nav.sets'), to: '/sets' }, { label: set.code }]"
-      />
+      <div class="flex items-center gap-4">
+        <BackLink />
+        <BreadcrumbTrail
+          :items="[{ label: $t('nav.sets'), to: '/sets' }, { label: set.code }]"
+        />
+      </div>
 
       <header
         class="relative mt-8 grid gap-8 overflow-hidden border-b border-line pb-10 lg:grid-cols-12 lg:items-end"
