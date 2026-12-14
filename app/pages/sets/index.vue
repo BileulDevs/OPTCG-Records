@@ -10,12 +10,13 @@ const { t, te } = useI18n()
 const { number } = useFormat()
 
 /** Product families, by the prefix of the set code; unknown prefixes go last. */
-const FAMILIES = ['OP', 'EB', 'PRB', 'WT100', 'ST', 'P']
+const FAMILIES = ['OP', 'EB', 'PRB', 'P', 'ST']
+/** The "Others" family (prefix P): promos, then the WORLD TOP 100 Leader, then trophies. */
+const OTHERS = ['P', 'WT100', 'TR']
 
 const families = computed(() => {
-  // The trophy cards (set TR) sit with the promos.
   const byPrefix = Map.groupBy(sets.value ?? [], (s) =>
-    s.code === 'TR' ? 'P' : s.code.split('-')[0]!,
+    OTHERS.includes(s.code) ? 'P' : s.code.split('-')[0]!,
   )
   const order = FAMILIES
   const setFamilies = [...byPrefix]
@@ -30,7 +31,12 @@ const families = computed(() => {
         ? t(`sets.families.${prefix}`)
         : prefix,
       cards: list.reduce((n, s) => n + s.cardCount, 0),
-      sets: list.map((s) => ({
+      sets: (prefix === 'P'
+        ? list.toSorted(
+            (a, b) => OTHERS.indexOf(a.code) - OTHERS.indexOf(b.code),
+          )
+        : list
+      ).map((s) => ({
         ...s,
         ...splitSetName(s.name),
         heading: undefined,
