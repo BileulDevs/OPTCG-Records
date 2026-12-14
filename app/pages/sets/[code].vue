@@ -106,8 +106,10 @@ const tabs = computed(() =>
       >
         <ul class="flex gap-8 font-mono text-xs">
           <li v-for="tab in tabs" :key="tab.to">
+            <!-- replace: switching tabs adds no history entry, so "back" leaves the set. -->
             <NuxtLink
               :to="tab.to"
+              replace
               class="-mb-px flex items-center gap-2 border-b-2 border-transparent py-4 text-muted transition-colors hover:text-shell"
               exact-active-class="!border-yolk !text-shell"
             >
