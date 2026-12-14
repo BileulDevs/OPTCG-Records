@@ -16,7 +16,7 @@ const nameParts = computed(() =>
 <template>
   <header class="@container">
     <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span class="text-yolk">{{ card.id }}</span>
+      <span class="text-yolk">{{ card.code }}</span>
       <span>{{ cardValueLabel($t, 'type', card.type) }}</span>
       <span>{{ rarityLabel(card) }}</span>
       <span v-if="showsLanguage(card)">{{ card.language }}</span>
