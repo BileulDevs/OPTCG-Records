@@ -489,14 +489,6 @@
     "Ultra deck": "Ultra deck"
   },
   "setNames": {
-    "OP-01": "Romance Dawn",
-    "OP-02": "Guerre au sommet",
-    "OP-03": "Les Piliers de la force",
-    "OP-04": "Royaumes d’intrigues",
-    "OP-05": "L’Éveil d’une nouvelle ère",
-    "OP-06": "Les Ailes du capitaine",
-    "OP-07": "500 ans dans le futur",
-    "OP-08": "Deux Légendes",
     "OP-09": "Les Nouveaux Empereurs",
     "OP-10": "Sang royal",
     "OP-11": "Des poings vifs comme l’éclair",
@@ -509,15 +501,6 @@
     "OP-17": "Les Guerriers les plus puissants au monde",
     "OP-18": "La Domination de Dieu",
     "OP-19": "Allô le monde, vous m’entendez ?",
-    "ST-01": "L’Équipage du Chapeau de paille",
-    "ST-02": "La Pire Génération",
-    "ST-03": "Les Sept Grands Corsaires",
-    "ST-04": "L’Équipage aux Cent Bêtes",
-    "ST-06": "Justice absolue",
-    "ST-07": "L’Équipage de Big Mom",
-    "ST-10": "Les Trois Capitaines",
-    "ST-12": "Zoro et Sanji",
-    "ST-13": "Les Trois Frères",
     "ST-15": "ROUGE Edward Newgate",
     "ST-16": "VERT Uta",
     "ST-17": "BLEU Don Quijote Doflamingo",
@@ -540,8 +523,6 @@
     "ST-34": "VIOLET Charlotte Katakuri",
     "ST-35": "ROUGE/NOIR Sabo",
     "ST-36": "JAUNE Eustass « Captain » Kidd",
-    "ST-37": "Les Pirates et la Princesse du désert",
-    "P": "Cartes promo",
-    "TR": "Cartes trophées"
+    "ST-37": "Les Pirates et la Princesse du désert"
   }
 }
