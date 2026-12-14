@@ -86,6 +86,17 @@ const { active, select } = useScrollSpy(
   140,
 )
 
+/** A smooth scroll to a family, for this bar only; instant when motion is reduced. */
+function jump(id: string) {
+  select(id)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+  // The hash, without a jump; vue-router's entry state is kept.
+  history.replaceState(history.state, '', `#${id}`)
+}
+
 usePageSeo(() => ({
   title: t('sets.title'),
   description: t('sets.seo.description'),
@@ -125,7 +136,7 @@ usePageSeo(() => ({
             :aria-current="
               active === `family-${family.prefix}` ? 'location' : undefined
             "
-            @click="select(`family-${family.prefix}`)"
+            @click.prevent="jump(`family-${family.prefix}`)"
           >
             {{ family.label }}
             <span class="text-faint">{{ family.sets.length }}</span>
