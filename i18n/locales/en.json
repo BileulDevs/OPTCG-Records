@@ -182,6 +182,8 @@
     "traits": "Traits",
     "artist": "Illustrator | Illustrators",
     "availableIn": "Available in",
+    "allLanguages": "All",
+    "printLanguages": "Print languages",
     "versions": "Versions of this card",
     "specs": {
       "version": "Version",

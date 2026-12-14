@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CardResponse } from '#shared/schemas/card'
+import { LANGUAGES, type Language } from '#shared/card-values'
 
 /** language: that of the image shown on the page. */
 const props = defineProps<{ card: CardResponse; language: string }>()
@@ -14,6 +15,7 @@ const prints = computed(() => {
     const languages = p.imageLanguages.length ? p.imageLanguages : [p.language]
     return languages.map((lang) => ({
       key: `${p.id}-${lang}`,
+      lang,
       id: p.id,
       // What tells the prints apart: the version, and the language when shown.
       rarity: rarityLabel(p),
@@ -30,6 +32,21 @@ const prints = computed(() => {
     }))
   })
 })
+
+/**
+ * Language shown in the list, starting with that of the image on the page: a card has a
+ * version per language, the list would repeat each art. null shows them all.
+ */
+const shownLanguage = ref<string | null>(props.language)
+const languages = computed(() =>
+  LANGUAGES.filter((lang) => prints.value.some((p) => p.lang === lang)),
+)
+const shown = computed(() =>
+  shownLanguage.value &&
+  languages.value.includes(shownLanguage.value as Language)
+    ? prints.value.filter((p) => p.lang === shownLanguage.value)
+    : prints.value,
+)
 </script>
 
 <template>
@@ -39,13 +56,38 @@ const prints = computed(() => {
         {{ $t('card.versions') }}
       </h2>
       <p class="font-mono text-xs text-muted">
-        {{ $t('common.versionCount', { count: prints.length }, prints.length) }}
+        {{ $t('common.versionCount', { count: shown.length }, shown.length) }}
       </p>
+    </div>
+    <div
+      v-if="languages.length > 1"
+      class="mt-5 flex flex-wrap gap-2"
+      role="group"
+      :aria-label="$t('card.printLanguages')"
+    >
+      <button
+        v-for="lang in [null, ...languages]"
+        :key="lang ?? 'all'"
+        type="button"
+        class="rounded-full border px-3 py-1 font-mono text-xs transition-colors"
+        :class="
+          shownLanguage === lang
+            ? 'border-yolk bg-yolk/15 text-yolk'
+            : 'border-line text-muted hover:text-shell'
+        "
+        :aria-pressed="shownLanguage === lang"
+        @click="shownLanguage = lang"
+      >
+        {{ lang ?? $t('card.allLanguages') }}
+        <span class="text-faint">{{
+          lang ? prints.filter((p) => p.lang === lang).length : prints.length
+        }}</span>
+      </button>
     </div>
     <ul
       class="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8"
     >
-      <li v-for="print in prints" :key="print.key">
+      <li v-for="print in shown" :key="print.key">
         <!-- replace: switching prints adds no history entry, so "Retour" leaves the card. -->
         <NuxtLink
           :to="print.to"
