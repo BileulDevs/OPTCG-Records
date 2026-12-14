@@ -149,14 +149,16 @@ describe('GET /api/cards filters and sort', () => {
 
   it.each([
     ['set=OP-02,ST-11', ['OP02-024', 'OP02-068', 'ST11-005']],
-    // set is the set of the card number; includeReleased adds the prints that came out in it.
+    // set is the set of the card number; includeReleased is what came out in it instead:
+    // OP01-006_r1 came out in PRB-01, so it leaves OP-01.
     ['set=PRB-01', []],
     ['set=PRB-01&includeReleased=true', ['OP01-006_r1']],
     ['set=EB-04&includeReleased=true', ['EB01-023_p1']],
     [
       'set=OP-01,EB-04&includeReleased=true&type=Character',
-      ['OP01-006', 'OP01-006_r1', 'OP01-037', 'EB01-023_p1'],
+      ['OP01-006', 'OP01-037', 'EB01-023_p1'],
     ],
+    ['set=OP-01&type=Character', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['set=PRB-01&includeReleased=false', []],
     ['type=Leader', ['OP01-001', 'OP01-001_p1']],
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],

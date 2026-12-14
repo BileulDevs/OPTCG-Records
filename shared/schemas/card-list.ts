@@ -60,7 +60,7 @@ export const CardListQuerySchema = PaginationSchema.extend({
   set: list(SetCodeSchema),
   /** Prints of one of these events ("CS-2024"): the prizes and packs of a championship. */
   event: list(EventCodeSchema),
-  /** true: set also matches the prints that came out in it (OP17-109_p1 in EB-05). */
+  /** true: set matches what came out in it (OP17-109_p1 in EB-05, not in OP-17). */
   includeReleased: z
     .enum(['true', 'false'])
     .transform((value) => value === 'true')
