@@ -38,8 +38,21 @@ describe('extraCards', () => {
       ],
       artists: [],
       specialRarities: ['TESTING'],
+      language: 'EN',
       source: 'MANUAL',
     })
+  })
+
+  it('takes the language of a card released only in Japan', () => {
+    const [jp] = extraCards([{ ...card, language: 'JP' }], new Set()).cards
+    expect(jp).toMatchObject({ language: 'JP' })
+  })
+
+  it('takes a card whose image was filed by hand, without image URL', () => {
+    const { imageUrl: _, ...noImage } = card
+    const { cards, errors } = extraCards([noImage], new Set())
+    expect(errors).toEqual([])
+    expect(cards[0]).toMatchObject({ imageUrl: null })
   })
 
   it('rejects a number of the list, a duplicate and an invalid entry', () => {

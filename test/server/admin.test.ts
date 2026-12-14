@@ -364,15 +364,21 @@ describe('DON!! cards', () => {
     expect(page).toContain('Version')
     // The Japanese print shows the language badge of the card tiles.
     expect(page).toContain('px-1 text-yolk">JP</span>')
-    expect(page).toContain('src="/images/don/OP01-DON01"')
+    expect(page).toContain('src="/images/don/en/OP01-DON01"')
   })
 
   it('have their images served as WebP', async () => {
-    const image = await fetch('/images/don/OP01-DON01')
+    const image = await fetch('/images/don/en/OP01-DON01')
     expect(image.status).toBe(200)
     expect(image.headers.get('content-type')).toBe('image/webp')
-    for (const id of ['OP01-DON02', 'OP01-001', '..%2Fpackage.json']) {
-      expect((await fetch(`/images/don/${id}`)).status, id).toBe(404)
+    for (const path of [
+      'en/OP01-DON02',
+      'en/OP01-001',
+      'jp/OP01-DON01',
+      'en/..%2Fpackage.json',
+      'OP01-DON01',
+    ]) {
+      expect((await fetch(`/images/don/${path}`)).status, path).toBe(404)
     }
   })
 

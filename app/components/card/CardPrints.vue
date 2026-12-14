@@ -11,7 +11,7 @@ const prints = computed(() => {
     // What tells the prints apart: the version, and the language when shown.
     rarity: rarityLabel(p),
     language: showsLanguage(p) ? p.language : null,
-    image: cardImageUrl({ id: p.id, type: c.type }),
+    image: cardImageUrl({ id: p.id, type: c.type, language: p.language }),
     to: {
       path: `/cards/${c.code}`,
       query: p.artVariant ? { variant: p.artVariant } : {},

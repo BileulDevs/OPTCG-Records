@@ -6,6 +6,7 @@
 // from the base print of its number, so a correction of the card applies to them too.
 import { z } from 'zod'
 import { cardId } from '../shared/card-data.ts'
+import { LANGUAGES } from '../shared/card-values.ts'
 import {
   type CardInput,
   CardIdSchema,
@@ -23,8 +24,10 @@ const PrintFields = {
   /** The rarity is the card's, from its base print. */
   specialRarities: z.array(z.enum(SPECIAL_RARITIES)),
   obtainedFrom: z.array(z.string().min(1)).min(1),
-  imageUrl: z.url(),
-  sourceUrl: z.url(),
+  // null for a print whose image was filed by hand (data/images/cards/<lang>/): never the
+  // base print's, which the images script would download under this print's name.
+  imageUrl: z.url().nullable().default(null),
+  sourceUrl: z.url().nullable().default(null),
   /** Events the print is a prize of (data/events.json); never those of its base print. */
   events: z.array(EventCodeSchema).default([]),
 }
@@ -38,6 +41,8 @@ const ExtraPrintSchema = z.object({
   ...PrintFields,
   id: CardIdSchema.regex(EXTRA_ID, 'expected an id like OP15-079_r1'),
   artists: z.array(z.string().min(1)).default([]),
+  /** Language of its image when it has no English one (a Japanese or Chinese promo). */
+  language: z.enum(LANGUAGES).default('EN'),
 })
 
 export interface ForeignPrintsResult {
@@ -91,7 +96,7 @@ function buildPrints(
           artists: [],
           ...fields,
           artVariant,
-          language: language || 'EN',
+          language: language || ('language' in fields ? fields.language : 'EN'),
           source: 'MANUAL',
         }),
       )

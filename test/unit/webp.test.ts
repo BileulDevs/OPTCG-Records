@@ -61,6 +61,16 @@ describe('webpTasks', () => {
     ])
   })
 
+  it('writes the WebP in the language and set folder of its source', () => {
+    expect(outputs(['en/OP01/OP01-001.jpg', 'fr/OP01/OP01-001.png'])).toEqual([
+      'en/OP01/OP01-001.jpg>en/OP01/OP01-001.webp',
+      'fr/OP01/OP01-001.png>fr/OP01/OP01-001.webp',
+    ])
+    expect(outputs(['en/OP01/OP01-001.png', 'en/OP01/OP01-001.webp'])).toEqual(
+      [],
+    )
+  })
+
   it('leaves out files that are not print images', () => {
     expect(outputs(['notes.txt', '../x.png', 'OP01-001.png.part'])).toEqual([])
   })

@@ -2,6 +2,7 @@
 // by hand in data/extra-cards.json from TCGplayer. npm run normalize adds them to the parsed
 // cards of their set, so they go through the same normalization and validation as the list.
 import { z } from 'zod'
+import { LANGUAGES } from '../shared/card-values.ts'
 import { EventCodeSchema, SetCodeSchema } from '../shared/schemas/card.ts'
 import { parseEffects } from './effects.ts'
 
@@ -27,8 +28,11 @@ const ExtraCardSchema = z.object({
   artists: z.array(z.string().min(1)).default([]),
   /** Events the card is a prize or a pack of (data/events.json). */
   events: z.array(EventCodeSchema).default([]),
-  imageUrl: z.url(),
+  /** null for a card whose image was filed by hand (data/images/cards/<lang>/). */
+  imageUrl: z.url().nullable().default(null),
   sourceUrl: z.url(),
+  /** Language of its only release, for a card out only in Japan or China. */
+  language: z.enum(LANGUAGES).default('EN'),
 })
 
 export type RawCard = Record<string, unknown>
@@ -74,7 +78,6 @@ export function extraCards(raw: unknown, known: Set<string>): ExtraCardsResult {
       effects,
       // shortcut: TESTING as for data/extra-prints.json, while they are reviewed.
       specialRarities: ['TESTING'],
-      language: 'EN',
       source: 'MANUAL',
     })
   })

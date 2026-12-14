@@ -2,7 +2,8 @@
 // Re-encoding strips the EXIF and ICC metadata and checks the file really is an image: a
 // file ffmpeg cannot decode fails the conversion.
 import { execFile } from 'node:child_process'
-import { rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, rename, rm, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import { promisify } from 'node:util'
 
 const run = promisify(execFile)
@@ -73,6 +74,7 @@ export async function toWebp(
   options: WebpOptions,
 ): Promise<void> {
   const part = `${output}.part`
+  await mkdir(dirname(output), { recursive: true })
   try {
     await run('ffmpeg', webpArgs(input, part, options))
     await rename(part, output)
@@ -89,6 +91,7 @@ export async function saveAsWebp(
   options: WebpOptions,
 ): Promise<void> {
   const source = `${output}.source`
+  await mkdir(dirname(output), { recursive: true })
   await writeFile(source, bytes)
   try {
     await toWebp(source, output, options)

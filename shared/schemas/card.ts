@@ -35,7 +35,7 @@ export const EffectSchema = z.strictObject({
 export const CardCodeSchema = z
   .string()
   .regex(
-    /^[A-Z]+\d*-(\d{3}|DON\d{2})$/,
+    /^[A-Z]+\d*-(\d{3}|DON\d{2,3})$/,
     'expected a card code like OP01-001, P-001 or OP17-DON01',
   )
 

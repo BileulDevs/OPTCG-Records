@@ -78,6 +78,14 @@ describe('validateDonCards', () => {
     ])
   })
 
+  it('numbers past 99 the promotion DON!! cards, of which there are more', () => {
+    const { cards, errors } = validateDonCards([
+      don({ code: 'P-DON100', set: 'P', rarity: 'PROMO' }),
+    ])
+    expect(errors).toEqual([])
+    expect(cards.map((c) => c.code)).toEqual(['P-DON100'])
+  })
+
   it('reports invalid entries, duplicates and other types', () => {
     const { cards, errors } = validateDonCards([
       don({ power: 1000 }),

@@ -52,7 +52,7 @@ The `data/` folder is not versioned, except for the files kept by hand (correcti
 npm run scrape -- --all       # official card list pages      → data/raw/scraped/
 npm run parse                 # one JSON file per set          → data/parsed/
 npm run normalize             # validation, corrections, illustrators → data/normalized/
-npm run images                # card images                    → data/images/cards/
+npm run images                # card images                    → data/images/cards/<lang>/<SET>/
 npm run convert-webp          # WebP of the images on disk (ffmpeg) → <id>.webp, 600 px
 npm run set-images            # product image of each set      → data/images/sets/
 npm run scrape-sleeves        # official sleeves and their art (ffmpeg) → data/sleeves.json

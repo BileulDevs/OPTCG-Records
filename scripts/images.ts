@@ -3,7 +3,7 @@
 //        npm run images -- OP-01 ST-11 (chosen sets)
 // The folder is NUXT_IMAGES_DIR (default data/images/cards), the one the site serves; DON!!
 // images go to NUXT_DON_IMAGES_DIR (default data/images/don), kept at their own size.
-// Each image is saved as <id>.webp, 600 px (needs ffmpeg, see scripts/webp.ts); the corners
+// Each image is saved as <lang>/<SET>/<id>.webp (imageFile), 600 px (needs ffmpeg, see scripts/webp.ts); the corners
 // TCGplayer fills with white (data/extra-prints.json) are made transparent. Images
 // already on disk are never requested again, so an interrupted run resumes where it
 // stopped; delete a file to fetch it again. sources.json, next to the images, keeps the URL each
@@ -14,7 +14,7 @@ import 'dotenv/config'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { PRINT_ID } from '../shared/card-values.ts'
+import { imageFile, PRINT_ID } from '../shared/card-values.ts'
 import type { CardInput } from '../shared/schemas/card.ts'
 import { cardId } from '../shared/card-data.ts'
 import { MIN_DELAY_MS, normalizeSetCode, USER_AGENT } from './scrape.ts'
@@ -35,6 +35,8 @@ export const IMAGE_ID = PRINT_ID
 export interface ImageTarget {
   id: string
   url: string
+  /** Where it goes in the images folder: "en/OP01/OP01-001.webp". */
+  file: string
 }
 
 /** Folder of the card images, shared with the server (runtimeConfig.imagesDir). */
@@ -58,7 +60,9 @@ export const SOURCES_FILE = 'sources.json'
  * from another URL than theirs (an image with no known URL is kept).
  */
 export function imageTargets(
-  cards: Pick<CardInput, 'code' | 'artVariant' | 'imageUrl' | 'set'>[],
+  cards: (Pick<CardInput, 'code' | 'artVariant' | 'imageUrl' | 'set'> & {
+    language?: string
+  })[],
   existing: Set<string>,
   sets: string[] = [],
   sources: ImageSources = {},
@@ -67,11 +71,11 @@ export function imageTargets(
     .filter((card) => sets.length === 0 || sets.includes(card.set))
     .flatMap((card) => {
       const id = cardId(card)
+      const file = imageFile(id, card.language ?? 'EN')
       const stale =
-        !existing.has(`${id}.webp`) ||
-        (id in sources && sources[id] !== card.imageUrl)
+        !existing.has(file) || (id in sources && sources[id] !== card.imageUrl)
       return card.imageUrl && IMAGE_ID.test(id) && stale
-        ? [{ id, url: card.imageUrl }]
+        ? [{ id, url: card.imageUrl, file }]
         : []
     })
 }
@@ -101,7 +105,7 @@ async function download(
   // Re-encoded as the WebP the site serves (scripts/webp.ts).
   await saveAsWebp(
     new Uint8Array(await response.arrayBuffer()),
-    join(dir, `${target.id}.webp`),
+    join(dir, target.file),
     options,
   )
 }
@@ -114,7 +118,12 @@ async function downloadInto(
   optionsFor: (url: string) => WebpOptions,
 ): Promise<string[]> {
   await mkdir(dir, { recursive: true })
-  const existing = new Set(existsSync(dir) ? await readdir(dir) : [])
+  // Paths below the folder, with "/" as imageFile writes them.
+  const existing = new Set(
+    (existsSync(dir) ? await readdir(dir, { recursive: true }) : []).map((f) =>
+      f.replaceAll('\\', '/'),
+    ),
+  )
   const sourcesFile = join(dir, SOURCES_FILE)
   const sources: ImageSources = existsSync(sourcesFile)
     ? JSON.parse(await readFile(sourcesFile, 'utf8'))

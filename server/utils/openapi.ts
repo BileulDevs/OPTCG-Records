@@ -613,7 +613,7 @@ export function openApiDocument(origin: string): Json {
             image: {
               type: ['string', 'null'],
               description:
-                'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/P-033.webp); null if there is none.',
+                'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/en/P-033.webp); null if there is none.',
             },
           },
           required: [

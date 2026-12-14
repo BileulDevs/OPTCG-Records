@@ -135,6 +135,21 @@ describe('extraPrints', () => {
     ).toEqual(['CS-2024'])
   })
 
+  it('takes a print filed by hand: no URL, never the base print one, and its language', () => {
+    const tagged = new Map([
+      ['OP-06', [{ ...base, imageUrl: 'https://example.com/OP06-118.png' }]],
+    ])
+    const [card] = extraPrints(
+      [extra({ imageUrl: undefined, sourceUrl: undefined, language: 'CN' })],
+      tagged,
+    ).cards
+    expect(card).toMatchObject({
+      imageUrl: null,
+      sourceUrl: null,
+      language: 'CN',
+    })
+  })
+
   it('rejects a language suffix and a print of the list', () => {
     const { cards, errors } = extraPrints(
       [extra({ id: 'OP06-118_p3-FR' }), extra({ id: 'OP06-118_p2' })],

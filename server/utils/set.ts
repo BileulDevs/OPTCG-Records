@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { z } from 'zod'
+import { imageFile } from '#shared/card-values'
 import { SetCodeSchema, type SetResponse } from '#shared/schemas/card'
 import type { H3Event } from 'h3'
 
@@ -26,8 +27,8 @@ function setImage(code: string): string | null {
   const config = useRuntimeConfig()
   const card = SET_IMAGE_CARDS[code]
   if (card) {
-    return existsSync(join(resolve(config.imagesDir), `${card}.webp`))
-      ? `/images/cards/${card}.webp`
+    return existsSync(join(resolve(config.imagesDir), imageFile(card, 'EN')))
+      ? `/images/cards/en/${card}.webp`
       : null
   }
   return existsSync(join(resolve(config.setImagesDir), `${code}.webp`))
