@@ -112,7 +112,7 @@
     "timing": "Effet",
     "keyword": "Mot-clé",
     "variants": "Variantes",
-    "baseOnly": "Cartes de base seulement",
+    "baseOnly": "Masquer les alternatives",
     "cost": "Coût",
     "costMin": "Coût minimum",
     "costMax": "Coût maximum",
@@ -142,7 +142,7 @@
     "reset": "Réinitialiser",
     "active": {
       "search": "« {value} »",
-      "baseOnly": "Cartes de base",
+      "baseOnly": "Sans alternatives",
       "includeReleased": "Toutes les cartes sorties dans le set",
       "trait": "Trait : {value}",
       "artist": "Illustrateur : {value}",
