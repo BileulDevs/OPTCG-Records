@@ -29,7 +29,13 @@ function normalize(angle: number): number {
  * stops at rest and wakes on the next interaction. Returns the stage's event handlers.
  */
 export function useCardSpin(
-  els: { stage: Element; card: Element; glare: Element; shadow: Element },
+  els: {
+    stage: Element
+    card: Element
+    glare: Element
+    glareBack: Element
+    shadow: Element
+  },
   showBack: () => boolean | undefined,
 ) {
   // Rotation (deg) and fling speed (deg/ms); x tilts forward and back, y turns sideways.
@@ -54,8 +60,9 @@ export function useCardSpin(
   function render() {
     const card = els.card.value
     const glare = els.glare.value
+    const glareBack = els.glareBack.value
     const shadow = els.shadow.value
-    if (!card || !glare || !shadow) return
+    if (!card || !glare || !glareBack || !shadow) return
     // Rounded: no "1e-15deg" residue in the style, which keeps a blurry 3D layer.
     card.style.transform = `rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${scale.toFixed(4)})`
     // Under the mouse, a point of light at the pointer; otherwise it follows the angle, as if
@@ -63,7 +70,9 @@ export function useCardSpin(
     const gx = hovering ? px * 100 : 50 + Math.sin((ry * Math.PI) / 180) * 60
     const gy = hovering ? py * 100 : 50 - Math.sin((rx * Math.PI) / 180) * 60
     const light = hovering ? 0.32 : 0.18
-    glare.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgb(255 255 255 / ${light}), transparent 55%)`
+    // The back is turned over with the card, so on screen it takes the same light.
+    glare.style.background =
+      glareBack.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgb(255 255 255 / ${light}), transparent 55%)`
     const facing = Math.abs(Math.cos((ry * Math.PI) / 180))
     const lift = Math.abs(Math.cos((rx * Math.PI) / 180))
     shadow.style.transform = `scaleX(${0.25 + 0.75 * facing}) scaleY(${0.6 + 0.4 * lift})`

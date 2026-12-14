@@ -21,6 +21,9 @@ const halfThickness = `${CARD_THICKNESS / 2}px`
 const glareDepth = computed(() =>
   props.sleeve ? `${SLEEVE_Z.glare}px` : `${CARD_THICKNESS / 2 + 0.5}px`,
 )
+const glareBackDepth = computed(() =>
+  props.sleeve ? `${-SLEEVE_Z.back + 0.5}px` : `${CARD_THICKNESS / 2 + 0.5}px`,
+)
 const slices = computed(() => cardEdgeSlices(Boolean(props.sleeve)))
 
 const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
@@ -29,6 +32,7 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
       stage: useTemplateRef('stage'),
       card: useTemplateRef('card'),
       glare: useTemplateRef('glare'),
+      glareBack: useTemplateRef('glareBack'),
       shadow: useTemplateRef('shadow'),
     },
     () => props.showBack,
@@ -127,6 +131,13 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
           :style="sleeve ? { inset: RIM_INSET } : undefined"
           aria-hidden="true"
         />
+        <!-- The same light on the back: the sleeve's art, or the card back. -->
+        <div
+          ref="glareBack"
+          class="glare-back pointer-events-none absolute inset-0 [backface-visibility:hidden]"
+          :class="!sleeve && 'card-corners'"
+          aria-hidden="true"
+        />
       </div>
     </div>
     <div
@@ -174,6 +185,10 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
 /* Plain blending: a mix-blend-mode here would flatten the 3D scene and hide the edge. */
 .glare {
   transform: translateZ(v-bind(glareDepth));
+}
+
+.glare-back {
+  transform: rotateY(180deg) translateZ(v-bind(glareBackDepth));
 }
 
 /* A faintly lit floor, so the shadow reads on a dark page. */
