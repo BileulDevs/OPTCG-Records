@@ -6,7 +6,11 @@
     "endDate": "2023-12-31",
     "location": "Tokyo",
     "packs": [
-      { "name": "Paramount War", "from": ["-PARAMOUNT WAR- [OP02]"] },
+      {
+        "name": "Paramount War",
+        "from": ["-PARAMOUNT WAR- [OP02]"],
+        "image": "CS-2023-PARAMOUNT-WAR"
+      },
       { "name": "Empty", "from": ["Nowhere"] }
     ],
     "image": {

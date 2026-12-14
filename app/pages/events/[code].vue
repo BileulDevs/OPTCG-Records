@@ -30,6 +30,10 @@ const [{ data: found, error }, { data: cards, error: cardsError, status }] =
   ])
 const { t } = useI18n()
 const { number, date } = useFormat()
+/** Visual of the pack shown, when it has one. */
+const packImage = computed(
+  () => found.value?.packs.find((p) => p.name === pack.value)?.image ?? null,
+)
 useNotFoundError(error, t('error.eventNotFound'))
 
 /** Badge of each state: ongoing stands out in yellow, upcoming in blue, ended in red. */
@@ -229,6 +233,14 @@ usePageSeo(() => ({
         </ul>
       </nav>
 
+      <img
+        v-if="packImage"
+        :src="packImage"
+        :alt="pack"
+        width="600"
+        height="1000"
+        class="mt-10 h-56 w-auto rounded-md border border-line"
+      />
       <CardResults
         :list="cards"
         :pending="status === 'pending'"

@@ -47,6 +47,8 @@ export const EventsSchema = z
           z.object({
             name: z.string().min(1),
             from: z.array(z.string().min(1)).min(1),
+            /** Its visual, data/images/events/<image>.webp; omitted while there is none. */
+            image: EventCodeSchema.optional(),
           }),
         )
         .refine(

@@ -15,10 +15,14 @@ const EVENT_SELECT = {
   _count: { select: { cards: true } },
 } as const
 
-/** A pack of an event (Event.packs): its tab name and the "obtainedFrom" of its cards. */
+/**
+ * A pack of an event (Event.packs): its tab name, the "obtainedFrom" of its cards and the
+ * name of its visual in data/images/events.
+ */
 export interface EventPack {
   name: string
   from: string[]
+  image?: string
 }
 
 /** The event's own packs and their prints, besides its response. */
@@ -30,11 +34,11 @@ export interface FoundEvent {
 const day = (date: Date | null): string | null =>
   date?.toISOString().slice(0, 10) ?? null
 
-/** Address of the poster of an event (npm run set-images), or null when not on disk. */
-function eventImage(code: string): string | null {
+/** Address of an image of data/images/events (an event poster, a pack), or null when not on disk. */
+function eventImage(name: string): string | null {
   const dir = resolve(useRuntimeConfig().eventImagesDir)
-  return existsSync(join(dir, `${code}.webp`))
-    ? `/images/events/${code}.webp`
+  return existsSync(join(dir, `${name}.webp`))
+    ? `/images/events/${name}.webp`
     : null
 }
 
@@ -78,6 +82,7 @@ async function toFoundEvent(row: {
       packs: packs.map((pack, i) => ({
         name: pack.name,
         cardCount: counts[i]!,
+        image: pack.image ? eventImage(pack.image) : null,
       })),
     },
   }

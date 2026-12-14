@@ -35,8 +35,13 @@ const CS_2023: EventResponse = {
   cardCount: 1,
   image: '/images/events/CS-2023.webp',
   packs: [
-    { name: 'Paramount War', cardCount: 1 },
-    { name: 'Empty', cardCount: 0 },
+    // A pack visual is given when its file is on disk.
+    {
+      name: 'Paramount War',
+      cardCount: 1,
+      image: '/images/events/CS-2023-PARAMOUNT-WAR.webp',
+    },
+    { name: 'Empty', cardCount: 0, image: null },
   ],
 }
 

@@ -301,11 +301,12 @@ async function main(): Promise<void> {
         new Set(corrected.flatMap((f) => f.cards.map((c) => String(c.code)))),
       )
     : { cards: [], errors: [] }
+  // A set the list does not have yet (EB-06 from its previews) gets its own file.
   for (const card of added.cards) {
-    const target = corrected.find((f) => f.file === `${String(card.set)}.json`)
+    const file = `${String(card.set)}.json`
+    const target = corrected.find((f) => f.file === file)
     if (target) target.cards.push(card)
-    else
-      added.errors.push(`${String(card.code)}: unknown set ${String(card.set)}`)
+    else corrected.push({ file, cards: [card] })
   }
   for (const error of added.errors) console.log(`invalid extra card  ${error}`)
   const split = splitSpecialRarities(corrected.flatMap((f) => f.cards))

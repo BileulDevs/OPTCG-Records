@@ -674,8 +674,13 @@ export function openApiDocument(origin: string): Json {
                 properties: {
                   name: { type: 'string' },
                   cardCount: { type: 'integer' },
+                  image: {
+                    type: ['string', 'null'],
+                    description:
+                      'Path of the pack visual, such as /images/events/CS-26-27-EVENT-PACK.webp; null if there is none.',
+                  },
                 },
-                required: ['name', 'cardCount'],
+                required: ['name', 'cardCount', 'image'],
               },
             },
           },

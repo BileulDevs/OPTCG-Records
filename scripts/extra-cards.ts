@@ -2,7 +2,7 @@
 // by hand in data/extra-cards.json from TCGplayer. npm run normalize adds them to the parsed
 // cards of their set, so they go through the same normalization and validation as the list.
 import { z } from 'zod'
-import { LANGUAGES } from '../shared/card-values.ts'
+import { LANGUAGES, SPECIAL_RARITIES } from '../shared/card-values.ts'
 import { EventCodeSchema, SetCodeSchema } from '../shared/schemas/card.ts'
 import { parseEffects } from './effects.ts'
 
@@ -31,6 +31,8 @@ const ExtraCardSchema = z.object({
   /** null for a card whose image was filed by hand (data/images/cards/<lang>/). */
   imageUrl: z.url().nullable().default(null),
   sourceUrl: z.url(),
+  /** Special rarities printed on it (WT100 for a ONE PIECE WORLD TOP 100 Leader). */
+  specialRarities: z.array(z.enum(SPECIAL_RARITIES)).default([]),
   /** Language of its only release, for a card out only in Japan or China. */
   language: z.enum(LANGUAGES).default('EN'),
 })
@@ -77,7 +79,7 @@ export function extraCards(raw: unknown, known: Set<string>): ExtraCardsResult {
       keywords,
       effects,
       // shortcut: TESTING as for data/extra-prints.json, while they are reviewed.
-      specialRarities: ['TESTING'],
+      specialRarities: [...card.specialRarities, 'TESTING'],
       source: 'MANUAL',
     })
   })
