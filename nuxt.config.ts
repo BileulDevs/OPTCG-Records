@@ -84,6 +84,8 @@ export default defineNuxtConfig({
     donImagesDir: 'data/images/don',
     // Product image of each set, from npm run set-images; NUXT_SET_IMAGES_DIR.
     setImagesDir: 'data/images/sets',
+    // Poster of each event (data/events.json), from npm run set-images; NUXT_EVENT_IMAGES_DIR.
+    eventImagesDir: 'data/images/events',
     // Images of the products, from npm run products; NUXT_PRODUCT_IMAGES_DIR.
     productImagesDir: 'data/images/products',
     // Sleeve art, put by hand (scripts/sleeves.ts); NUXT_SLEEVE_IMAGES_DIR.

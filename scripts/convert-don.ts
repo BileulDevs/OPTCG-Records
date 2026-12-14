@@ -12,6 +12,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import type { CardInput } from '../shared/schemas/card.ts'
+import { imageFile } from '../shared/card-values.ts'
 import { parseSeries } from './scrape.ts'
 import { setNames } from './import.ts'
 import { DON_WEBP, toWebp } from './webp.ts'
@@ -202,7 +203,7 @@ async function main(): Promise<void> {
     }
     const id = card.artVariant ? `${card.code}_${card.artVariant}` : card.code
     // Re-encoded as WebP at its own size, whatever the extraction's format (scripts/webp.ts).
-    await toWebp(from, join(IMAGES_DIR, `${id}.webp`), DON_WEBP)
+    await toWebp(from, join(IMAGES_DIR, imageFile(id, card.language)), DON_WEBP)
     images++
   }
   await writeFile(
@@ -219,7 +220,9 @@ async function main(): Promise<void> {
   )
   const skipped = raws.filter((r) => !r.image).map((r) => r.id)
   if (skipped.length) console.log(`left out, no image: ${skipped.join(', ')}`)
-  const left = (await readdir(IMAGES_DIR)).length
+  const left = (await readdir(IMAGES_DIR, { recursive: true })).filter((f) =>
+    f.endsWith('.webp'),
+  ).length
   if (left !== images)
     throw new Error(`${images} images copied, ${left} on disk`)
 }

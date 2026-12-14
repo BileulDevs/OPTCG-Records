@@ -7,10 +7,10 @@ export function rarityLabel(card: {
   rarity: string
   specialRarities: SpecialRarity[]
 }): string {
-  return [
-    card.rarity,
-    ...card.specialRarities.map((r) => SPECIAL_RARITY_LABELS[r]),
-  ].join(' / ')
+  // A trophy card is TROPHY in both: shown once, "Trophy".
+  return [...new Set([card.rarity, ...card.specialRarities])]
+    .map((r) => SPECIAL_RARITY_LABELS[r as SpecialRarity] ?? r)
+    .join(' / ')
 }
 
 /**

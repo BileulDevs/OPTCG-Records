@@ -12,6 +12,37 @@ const { data: card, error } = await useFetch<CardResponse>(
   () => `/api/cards/${encodeURIComponent(code.value)}`,
   { query: computed(() => (variant.value ? { variant: variant.value } : {})) },
 )
+/**
+ * The page of the card on an official Bandai site (English, French, Japanese, Chinese list).
+ * A variant taken from elsewhere (TCGplayer) links to the English list searched by its card
+ * number, which shows the card and its official prints; a card the list lacks gets no link.
+ */
+const officialSource = computed(() => {
+  const found = card.value
+  if (!found?.sourceUrl) return null
+  const host = new URL(found.sourceUrl).hostname
+  if (/(^|\.)onepiece-cardgame\.(com|cn)$/.test(host)) return found.sourceUrl
+  return found.artVariant
+    ? `https://en.onepiece-cardgame.com/cardlist/?freewords=${found.code}`
+    : null
+})
+
+/** Language of the image shown: ?lang=jp when the print has an image in it, else its own. */
+const imageLanguage = computed(() => {
+  const found = card.value
+  if (!found) return 'EN'
+  const asked = queryValue(route.query, 'lang')?.toUpperCase()
+  const own = found.prints.find((p) => p.id === found.id)
+  return asked && own?.imageLanguages.some((l) => l === asked)
+    ? asked
+    : found.language
+})
+const shownImage = computed(() =>
+  card.value
+    ? cardImageUrl({ ...card.value, language: imageLanguage.value })
+    : '',
+)
+
 const { t } = useI18n()
 useNotFoundError(error, t('error.cardNotFound'))
 
@@ -90,25 +121,19 @@ usePageSeo(() => {
           <div class="lg:col-span-6 2xl:col-span-5">
             <div class="mx-auto max-w-md lg:sticky lg:top-24 lg:max-w-none">
               <CardViewer3D
-                :key="card.id"
-                :src="cardImageUrl(card)"
+                :key="shownImage"
+                :src="shownImage"
                 :back="cardBackUrl(card.type)"
                 :alt="`${card.name} (${card.id})`"
               />
-              <p v-if="card.sourceUrl" class="mt-2 text-center">
+              <p v-if="officialSource" class="mt-2 text-center">
                 <a
-                  :href="card.sourceUrl"
+                  :href="officialSource"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="link text-xs text-muted"
                 >
-                  {{
-                    $t(
-                      card.sourceUrl.startsWith('https://www.tcgplayer.com/')
-                        ? 'card.tcgplayer'
-                        : 'card.officialList',
-                    )
-                  }}
+                  {{ $t('card.officialList') }}
                 </a>
               </p>
             </div>
@@ -128,7 +153,15 @@ usePageSeo(() => {
           </div>
         </div>
 
-        <CardPrints v-if="card.prints.length > 1" :card="card" class="mt-24" />
+        <CardPrints
+          v-if="
+            card.prints.length > 1 ||
+            (card.prints[0]?.imageLanguages.length ?? 0) > 1
+          "
+          :card="card"
+          :language="imageLanguage"
+          class="mt-24"
+        />
       </div>
     </article>
   </div>

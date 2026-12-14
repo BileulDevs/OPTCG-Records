@@ -78,6 +78,14 @@ describe('validateDonCards', () => {
     ])
   })
 
+  it('numbers past 99 the promotion DON!! cards, of which there are more', () => {
+    const { cards, errors } = validateDonCards([
+      don({ code: 'P-DON100', set: 'P', rarity: 'PROMO' }),
+    ])
+    expect(errors).toEqual([])
+    expect(cards.map((c) => c.code)).toEqual(['P-DON100'])
+  })
+
   it('reports invalid entries, duplicates and other types', () => {
     const { cards, errors } = validateDonCards([
       don({ power: 1000 }),
@@ -123,5 +131,46 @@ describe('addDonCards', () => {
       'OP17-DON02',
     ])
     expect(merged.get('OP-18')!.map((c) => c.code)).toEqual(['OP18-DON01'])
+  })
+})
+
+/** A trophy card as written in data/trophy-cards.json. */
+const trophy = (fields: Partial<CardInput> = {}) =>
+  don({
+    code: 'TR-001',
+    name: 'Flame-Flame Fruit',
+    type: 'Trophy',
+    rarity: 'TROPHY',
+    colors: ['Red'],
+    set: 'TR',
+    obtainedFrom: ['Flame-Flame Fruit Coliseum Champion Trophy Card'],
+    ...fields,
+  })
+
+describe('trophy cards', () => {
+  it('accepts a trophy card in the set TR, with no stat', () => {
+    const { cards, errors } = validateDonCards(
+      [trophy(), trophy({ artVariant: 'p1' })],
+      'Trophy',
+      'data/trophy-cards.json',
+    )
+    expect(errors).toEqual([])
+    expect(cards.map((c) => [c.code, c.artVariant])).toEqual([
+      ['TR-001', null],
+      ['TR-001', 'p1'],
+    ])
+  })
+
+  it('refuses stats on a trophy card, and another type in its file', () => {
+    expect(issues({ ...trophy({ power: 1000 }), source: 'MANUAL' })).toEqual([
+      'power',
+    ])
+    // Its rarity is TROPHY, a rarity no other card has.
+    expect(issues({ ...trophy({ rarity: 'P' }), source: 'MANUAL' })).toEqual([
+      'rarity',
+    ])
+    expect(
+      validateDonCards([don()], 'Trophy', 'data/trophy-cards.json').errors,
+    ).toEqual(['OP17-DON01: type must be Trophy in data/trophy-cards.json'])
   })
 })

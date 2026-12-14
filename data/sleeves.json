@@ -1016,5 +1016,71 @@
     "releasedAt": "2026-12-18",
     "obtainedFrom": ["OFFICIAL CARD SLEEVES 17"],
     "sourceUrl": "https://en.onepiece-cardgame.com/products/sleeve047.html"
+  },
+  {
+    "slug": "cs2023-world-final",
+    "name": "Championship 2023 World Final Sleeve",
+    "character": "Monkey.D.Luffy",
+    "releasedAt": "2024-03-03",
+    "obtainedFrom": ["CS 2023 World Final"],
+    "sourceUrl": "https://www.onepiece-cardgame.com/events/2023/officialevents/championship/world-final.php"
+  },
+  {
+    "slug": "cs2024-regional-luffy",
+    "name": "Championship 2024 Regional Sleeve – Monkey.D.Luffy",
+    "character": "Monkey.D.Luffy",
+    "releasedAt": "2024-04-13",
+    "obtainedFrom": ["Regional 2024 – Sleeve -Monkey D. Luffy-"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/online_regional_wave1.php"
+  },
+  {
+    "slug": "cs2024-regional-premium-luffy",
+    "name": "Championship 2024 Regional Sleeve Premium – Monkey.D.Luffy",
+    "character": "Monkey.D.Luffy",
+    "releasedAt": "2024-07-28",
+    "obtainedFrom": [
+      "Regional 2024 Wave 3 – OPCG Sleeve Premium -Monkey.D.Luffy-"
+    ],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/online_regional_wave3.php"
+  },
+  {
+    "slug": "cs2024-finals-bonney",
+    "name": "Championship 2024 Finals Sleeve – Jewelry Bonney",
+    "character": "Jewelry Bonney",
+    "releasedAt": "2024-09-07",
+    "obtainedFrom": ["Championship 2024 Finals – Sleeve -Bonney-"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php"
+  },
+  {
+    "slug": "cs2024-world-final",
+    "name": "Championship 2024 World Final Sleeve",
+    "character": "Monkey.D.Luffy",
+    "releasedAt": "2025-03-13",
+    "obtainedFrom": ["CS 2024 World Final"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/world-final.php"
+  },
+  {
+    "slug": "cs2526-regional-sanji",
+    "name": "Championship 25-26 Regional Sleeve -Sanji-",
+    "character": "Sanji",
+    "releasedAt": "2025-02-23",
+    "obtainedFrom": ["Championship 25-26 Regionals Season 1"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/offline_regional_season1.php"
+  },
+  {
+    "slug": "cs2526-regional-boa-hancock",
+    "name": "Championship 25-26 Regional Sleeve -Boa Hancock-",
+    "character": "Boa Hancock",
+    "releasedAt": "2025-07-27",
+    "obtainedFrom": ["Championship 25-26 Regionals Season 2"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/offline_regional_season2.php"
+  },
+  {
+    "slug": "cs2526-world-final",
+    "name": "Championship 25-26 World Final Sleeve",
+    "character": "Monkey.D.Luffy",
+    "releasedAt": "2026-03-15",
+    "obtainedFrom": ["CS 25-26 World Final"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2025/championship/world-final.php"
   }
 ]

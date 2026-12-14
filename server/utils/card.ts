@@ -8,9 +8,10 @@ import {
   SPECIAL_RARITIES,
 } from '#shared/schemas/card'
 
-/** Relation to load with a card: its set code, which the API returns instead of setId. */
+/** Relations to load with a card: its set and event codes, which the API returns as codes. */
 export const CARD_INCLUDE = {
   set: { select: { code: true } },
+  events: { select: { code: true }, orderBy: { code: 'asc' } },
 } satisfies Prisma.CardInclude
 
 type CardRow = Prisma.CardGetPayload<{ include: typeof CARD_INCLUDE }>
@@ -20,6 +21,7 @@ export function toCardItem(row: CardRow): CardItem {
   const {
     id,
     set,
+    events,
     setId: _setId,
     createdAt: _c,
     updatedAt: _u,
@@ -28,7 +30,14 @@ export function toCardItem(row: CardRow): CardItem {
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
-  return { id, ...CardInputSchema.parse({ ...fields, set: set.code }) }
+  return {
+    id,
+    ...CardInputSchema.parse({
+      ...fields,
+      set: set.code,
+      events: events.map((e) => e.code),
+    }),
+  }
 }
 
 /**
@@ -119,6 +128,7 @@ export async function cardWhere(
     attribute: query.attribute && { hasEvery: query.attribute },
     keywords: query.keyword && { hasSome: query.keyword },
     // Any of the illustrators asked for.
+    events: query.event && { some: { code: { in: query.event } } },
     artists: query.artist && {
       hasSome: (await canonicalGroups('artists', query.artist)).flat(),
     },
@@ -200,11 +210,16 @@ export function cardOrderBy(
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 
-/** One page of prints matching the list query: GET /api/cards and /api/sets/:code/cards. */
+/**
+ * One page of prints matching the list query: GET /api/cards and /api/sets/:code/cards;
+ * extra narrows it further (the pack of an event).
+ */
 export async function listCards(
   query: CardListQuery,
+  extra?: Prisma.CardWhereInput,
 ): Promise<CardListResponse> {
-  const where = await cardWhere(query)
+  const base = await cardWhere(query)
+  const where = extra ? { AND: [base, extra] } : base
   const [rows, total] = await prisma.$transaction([
     prisma.card.findMany({
       where,

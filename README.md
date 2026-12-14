@@ -52,7 +52,7 @@ The `data/` folder is not versioned, except for the files kept by hand (correcti
 npm run scrape -- --all       # official card list pages      → data/raw/scraped/
 npm run parse                 # one JSON file per set          → data/parsed/
 npm run normalize             # validation, corrections, illustrators → data/normalized/
-npm run images                # card images                    → data/images/cards/
+npm run images                # card images                    → data/images/cards/<lang>/<SET>/
 npm run convert-webp          # WebP of the images on disk (ffmpeg) → <id>.webp, 600 px
 npm run set-images            # product image of each set      → data/images/sets/
 npm run scrape-sleeves        # official sleeves and their art (ffmpeg) → data/sleeves.json
@@ -100,15 +100,15 @@ Each step and the data format are described in [docs/card-data.md](docs/card-dat
 
 Everything is set through environment variables (see [.env.example](.env.example)).
 
-| Variable                                                                                                             | Purpose                                                                                            |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                                                                                       | The site's PostgreSQL database                                                                     |
-| `TEST_DATABASE_URL`                                                                                                  | Database for the tests, emptied and reloaded on every run                                          |
-| `NUXT_PUBLIC_SITE_URL`                                                                                               | Public address (canonical URLs, link previews, sitemap); leave empty locally                       |
-| `NUXT_ADMIN_TOKEN`                                                                                                   | Token for the admin API (`/api/admin/*`); when empty, the admin API stays closed                   |
-| `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                 | Rate limiting (120 and 20 requests per 60 s by default)                                            |
-| `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                        | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                           |
-| `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume |
+| Variable                                                                                                                                      | Purpose                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                                                                                                | The site's PostgreSQL database                                                                     |
+| `TEST_DATABASE_URL`                                                                                                                           | Database for the tests, emptied and reloaded on every run                                          |
+| `NUXT_PUBLIC_SITE_URL`                                                                                                                        | Public address (canonical URLs, link previews, sitemap); leave empty locally                       |
+| `NUXT_ADMIN_TOKEN`                                                                                                                            | Token for the admin API (`/api/admin/*`); when empty, the admin API stays closed                   |
+| `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                                          | Rate limiting (120 and 20 requests per 60 s by default)                                            |
+| `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                                                 | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                           |
+| `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_EVENT_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume |
 
 In production, the server serves the built JS, CSS and `public/` files already compressed (gzip and brotli). Pages and API responses are not: put a reverse proxy that compresses them (Caddy `encode zstd gzip`, nginx `gzip on`) in front of it.
 

@@ -16,7 +16,9 @@ import {
   SPECIAL_RARITIES,
 } from '../shared/schemas/card.ts'
 import { addDonCards, validateDonCards } from './don-cards.ts'
+import { extraCards } from './extra-cards.ts'
 import { extraPrints, foreignPrints } from './foreign-prints.ts'
+import { readEvents } from './events.ts'
 import { renumberPrints } from './renumber.ts'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -25,8 +27,10 @@ const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
 const REJECTS_DIR = join(ROOT, 'data', 'rejects')
 const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 const DON_CARDS_FILE = join(ROOT, 'data', 'don-cards.json')
+const TROPHY_CARDS_FILE = join(ROOT, 'data', 'trophy-cards.json')
 const FOREIGN_PRINTS_FILE = join(ROOT, 'data', 'foreign-prints.json')
 const EXTRA_PRINTS_FILE = join(ROOT, 'data', 'extra-prints.json')
+const EXTRA_CARDS_FILE = join(ROOT, 'data', 'extra-cards.json')
 const ARTISTS_FILE = join(ROOT, 'data', 'artists.json')
 
 export interface Reject {
@@ -236,6 +240,18 @@ export function normalizeCards(cards: Raw[]): {
   return { valid, rejects }
 }
 
+/** One line per print tagged with an event code that data/events.json lacks. */
+export function unknownEvents(
+  cards: Pick<CardInput, 'code' | 'artVariant' | 'events'>[],
+  known: Set<string>,
+): string[] {
+  return cards.flatMap((card) =>
+    card.events
+      .filter((code) => !known.has(code))
+      .map((code) => `${cardId(card)}: unknown event ${code}`),
+  )
+}
+
 async function writeJson(
   dir: string,
   file: string,
@@ -278,6 +294,21 @@ async function main(): Promise<void> {
     for (const c of corrections) if (!unmatched.includes(c)) pending.delete(c)
     corrected.push({ file, cards })
   }
+  // Cards the list lacks altogether join the parsed cards of their set, before normalization.
+  const added = existsSync(EXTRA_CARDS_FILE)
+    ? extraCards(
+        JSON.parse(await readFile(EXTRA_CARDS_FILE, 'utf8')),
+        new Set(corrected.flatMap((f) => f.cards.map((c) => String(c.code)))),
+      )
+    : { cards: [], errors: [] }
+  // A set the list does not have yet (EB-06 from its previews) gets its own file.
+  for (const card of added.cards) {
+    const file = `${String(card.set)}.json`
+    const target = corrected.find((f) => f.file === file)
+    if (target) target.cards.push(card)
+    else corrected.push({ file, cards: [card] })
+  }
+  for (const error of added.errors) console.log(`invalid extra card  ${error}`)
   const split = splitSpecialRarities(corrected.flatMap((f) => f.cards))
   let offset = 0
   for (const { file, cards: fileCards } of corrected) {
@@ -307,6 +338,16 @@ async function main(): Promise<void> {
     : { cards: [], errors: [] }
   for (const error of don.errors) console.log(`invalid DON!!  ${error}`)
   validCount += don.cards.length
+  // Trophy cards too, in their own set TR.
+  const trophies = existsSync(TROPHY_CARDS_FILE)
+    ? validateDonCards(
+        JSON.parse(await readFile(TROPHY_CARDS_FILE, 'utf8')),
+        'Trophy',
+        'data/trophy-cards.json',
+      )
+    : { cards: [], errors: [] }
+  for (const error of trophies.errors) console.log(`invalid trophy  ${error}`)
+  validCount += trophies.cards.length
   // Prints of other languages, built on the base print of their number, join their set too.
   const foreign = existsSync(FOREIGN_PRINTS_FILE)
     ? foreignPrints(
@@ -324,7 +365,10 @@ async function main(): Promise<void> {
   for (const error of extra.errors) console.log(`invalid extra print  ${error}`)
   validCount += extra.cards.length
   const merged = addDonCards(
-    addDonCards(addDonCards(bySet, don.cards), foreign.cards),
+    addDonCards(
+      addDonCards(bySet, [...don.cards, ...trophies.cards]),
+      foreign.cards,
+    ),
     extra.cards,
   )
   const withArtists = new Map<string, CardInput[]>()
@@ -338,6 +382,11 @@ async function main(): Promise<void> {
     withArtists,
     new Set(extra.cards.map(cardId)),
   )
+  const eventErrors = unknownEvents(
+    [...renumbered.bySet.values()].flat(),
+    new Set((await readEvents()).map((e) => e.code)),
+  )
+  for (const error of eventErrors) console.log(`invalid event  ${error}`)
   for (const [set, cards] of renumbered.bySet) {
     await writeJson(NORMALIZED_DIR, `${set}.json`, cards)
   }
@@ -353,7 +402,9 @@ async function main(): Promise<void> {
     pending.size > 0 ||
     don.errors.length > 0 ||
     foreign.errors.length > 0 ||
+    added.errors.length > 0 ||
     extra.errors.length > 0 ||
+    eventErrors.length > 0 ||
     artistsUnmatched.length > 0
   ) {
     process.exitCode = 1

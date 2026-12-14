@@ -36,7 +36,8 @@
     "browseCards": "Parcourir les cartes",
     "home": "Accueil",
     "cardNotFound": "Carte introuvable",
-    "setNotFound": "Set introuvable"
+    "setNotFound": "Set introuvable",
+    "eventNotFound": "Événement introuvable"
   },
   "breadcrumb": "Fil d'Ariane",
   "pagination": {
@@ -58,7 +59,8 @@
       "Leader": "Leader",
       "Character": "Personnage",
       "Event": "Event",
-      "Stage": "Lieu"
+      "Stage": "Lieu",
+      "Trophy": "Trophée"
     },
     "attribute": {
       "Slash": "Tranche",
@@ -86,7 +88,8 @@
       "onYourOpponentsAttack": "Attaque adverse",
       "onBlock": "En bloquant",
       "trigger": "Déclenchement"
-    }
+    },
+    "unknown": "Inconnu"
   },
   "search": {
     "label": "Rechercher une carte",
@@ -104,6 +107,7 @@
     "type": "Type",
     "rarity": "Rareté",
     "rarityCards": "Cartes",
+    "raritySpecial": "Spéciales",
     "attribute": "Attribut",
     "timing": "Effet",
     "keyword": "Mot-clé",
@@ -147,7 +151,17 @@
       "powerMin": "Puissance ≥ {value}",
       "powerMax": "Puissance ≤ {value}",
       "remove": "(retirer ce filtre)",
-      "clearAll": "Tout effacer"
+      "clearAll": "Tout effacer",
+      "event": "Événement : {value}"
+    },
+    "setFamilies": {
+      "OP": "Boosters",
+      "EB": "Extra boosters",
+      "PRB": "Premium boosters",
+      "WT100": "ONE PIECE WORLD TOP 100",
+      "ST": "Starter decks",
+      "P": "Promos",
+      "TR": "Cartes trophées"
     }
   },
   "results": {
@@ -161,13 +175,10 @@
     "back": "Retour",
     "catalogue": "Catalogue",
     "officialList": "Voir la carte sur la liste officielle ↗",
-    "tcgplayer": "Voir la carte sur TCGplayer ↗",
     "viewerLabel": "{alt}. Faites glisser ou utilisez les flèches pour tourner la carte.",
     "imageUnavailable": "Image indisponible",
     "colors": "Couleurs",
     "effect": "Effet",
-    "donNoEffect": "Carte DON!! : pas d’effet propre.",
-    "vanilla": "Aucun effet (carte vanilla).",
     "traits": "Traits",
     "artist": "Illustrateur | Illustrateurs",
     "availableIn": "Disponible dans",
@@ -261,8 +272,10 @@
       "OP": "Boosters",
       "EB": "Extra boosters",
       "PRB": "Premium boosters",
+      "WT100": "ONE PIECE WORLD TOP 100",
       "ST": "Starter decks",
-      "P": "Cartes promo"
+      "P": "Promos & trophées",
+      "CS": "Championnats & tournois"
     },
     "productCount": "{count} produit | {count} produits",
     "unnamed": "Nom inconnu",
@@ -450,5 +463,22 @@
     "seo": {
       "description": "Punk-Records, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles."
     }
+  },
+  "event": {
+    "seo": {
+      "description": "{name} : {count} cartes, récompenses et packs de l’événement."
+    },
+    "dates": "Du {start} au {end}",
+    "state": {
+      "upcoming": "À venir",
+      "ongoing": "En cours",
+      "ended": "Terminé"
+    },
+    "season": "Saison {n}",
+    "tournament": "Tournoi",
+    "packsLabel": "Packs de l’événement",
+    "allPacks": "Tous",
+    "previousPacks": "Packs précédents",
+    "nextPacks": "Packs suivants"
   }
 }

@@ -10,12 +10,13 @@ import type { ImportReport } from '../../scripts/import-report'
 const fixture = (path: string): string =>
   fileURLToPath(new URL(`../fixtures/${path}`, import.meta.url))
 
-/** The test dataset: a dozen real prints over five sets (see docs/card-data.md). */
+/** The test dataset: a dozen real prints over five sets, one in an event (see docs/card-data.md). */
 export const FIXTURE_PATHS: ImportPaths = {
   normalizedDir: fixture('normalized'),
   rejectsDir: fixture('rejects'),
   correctionsFile: fixture('corrections.json'),
   releasesFile: fixture('set-releases.json'),
+  eventsFile: fixture('events.json'),
 }
 
 /** TEST_DATABASE_URL, checked so a test can never wipe the development database. */
@@ -39,7 +40,7 @@ export async function loadFixtures(
   prisma: PrismaClient,
 ): Promise<ImportReport> {
   await prisma.$executeRawUnsafe(
-    'TRUNCATE "Card", "CardSet" RESTART IDENTITY CASCADE',
+    'TRUNCATE "Card", "CardSet", "Event" RESTART IDENTITY CASCADE',
   )
   return importCards(prisma, FIXTURE_PATHS)
 }
@@ -56,6 +57,7 @@ export function serverEnv(
     NUXT_IMAGES_DIR: fixture('images'),
     NUXT_DON_IMAGES_DIR: fixture('images-don'),
     NUXT_SET_IMAGES_DIR: fixture('images-sets'),
+    NUXT_EVENT_IMAGES_DIR: fixture('images-events'),
     NUXT_PRODUCT_IMAGES_DIR: fixture('images-products'),
     NUXT_ADMIN_TOKEN: TEST_ADMIN_TOKEN,
     NUXT_RATE_LIMIT_MAX: '100000',

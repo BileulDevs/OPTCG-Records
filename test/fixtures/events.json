@@ -1,0 +1,20 @@
+[
+  {
+    "code": "CS-2023",
+    "name": "Championship -2023-",
+    "startDate": "2023-04-01",
+    "endDate": "2023-12-31",
+    "location": "Tokyo",
+    "packs": [
+      {
+        "name": "Paramount War",
+        "from": ["-PARAMOUNT WAR- [OP02]"],
+        "image": "CS-2023-PARAMOUNT-WAR"
+      },
+      { "name": "Empty", "from": ["Nowhere"] }
+    ],
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2023/championship/index/img_mv.png"
+    }
+  }
+]

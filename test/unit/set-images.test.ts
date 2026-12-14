@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { SetImagesSchema, setImageTargets } from '../../scripts/set-images'
+import {
+  eventImageTargets,
+  SetImagesSchema,
+  setImageTargets,
+} from '../../scripts/set-images'
 
 const read = (file: string) =>
   JSON.parse(
@@ -28,5 +32,19 @@ describe('set images', () => {
         new Set(['OP-01.webp']),
       ),
     ).toEqual([{ code: 'OP-02', url: 'https://a.test/2.webp' }])
+  })
+
+  it('downloads the event posters not on disk yet, with their crop, skipping events without one', () => {
+    const poster = { url: 'https://a.test/cs.png', crop: '10:10:0:0' }
+    expect(
+      eventImageTargets(
+        [
+          { code: 'CS-2023', image: poster },
+          { code: 'CS-2024', image: poster },
+          { code: 'TP' },
+        ],
+        new Set(['CS-2023.webp']),
+      ),
+    ).toEqual([{ code: 'CS-2024', ...poster }])
   })
 })

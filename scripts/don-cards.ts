@@ -1,6 +1,7 @@
-// DON!! cards, entered by hand in data/don-cards.json: the official card list lacks them.
-// npm run normalize validates them and adds them to the file of their set, so the import and
-// the API treat them like the other prints of that set.
+// DON!! cards and trophy cards, entered by hand in data/don-cards.json and
+// data/trophy-cards.json: the official card list lacks them. npm run normalize validates them
+// and adds them to the file of their set, so the import and the API treat them like the other
+// prints of that set.
 import type { CardInput } from '../shared/schemas/card.ts'
 import { CardInputSchema } from '../shared/schemas/card.ts'
 import { cardId } from '../shared/card-data.ts'
@@ -12,12 +13,17 @@ export interface DonCardsResult {
 }
 
 /**
- * Validate the entries of data/don-cards.json with the shared schema. They are already
- * clean (written by hand), so they skip normalizeCard; source defaults to MANUAL.
+ * Validate the entries of a file of cards entered by hand, all of one type, with the shared
+ * schema. They are already clean (written by hand), so they skip normalizeCard; source
+ * defaults to MANUAL.
  */
-export function validateDonCards(raw: unknown): DonCardsResult {
+export function validateDonCards(
+  raw: unknown,
+  type: 'DON' | 'Trophy' = 'DON',
+  file = 'data/don-cards.json',
+): DonCardsResult {
   if (!Array.isArray(raw)) {
-    return { cards: [], errors: ['data/don-cards.json must hold an array'] }
+    return { cards: [], errors: [`${file} must hold an array`] }
   }
   const cards: CardInput[] = []
   const errors: string[] = []
@@ -39,8 +45,8 @@ export function validateDonCards(raw: unknown): DonCardsResult {
     }
     const card = result.data
     const id = cardId(card)
-    if (card.type !== 'DON') {
-      errors.push(`${id}: type must be DON in data/don-cards.json`)
+    if (card.type !== type) {
+      errors.push(`${id}: type must be ${type} in ${file}`)
     } else if (seen.has(id)) {
       errors.push(`${id}: listed twice`)
     } else {

@@ -1,0 +1,474 @@
+[
+  {
+    "code": "CS-2023",
+    "name": "Championship -2023-",
+    "image": {
+      "url": "https://www.onepiece-cardgame.com/images/events/2023/officialevents/championship/world-final/img_mv.png",
+      "crop": "997:588:96:79"
+    },
+    "packs": [
+      {
+        "name": "Online Regional",
+        "from": [
+          "Online Regional 2023 – Participant",
+          "Included in Online Regional Participation Pack Vol.1",
+          "Online Regional 2023 – Finalist",
+          "Online Regional 2023 – Winner",
+          "Championship 2023",
+          "Championship 2023 – Serial Number",
+          "Included in Event Pack Vol.1",
+          "Included in Event Pack Vol.2",
+          "Championship 2023 – Gold DON!!",
+          "DON!! Card Pack Vol.1",
+          "Judge Pack Vol. 1",
+          "Judge Pack Vol. 2"
+        ]
+      },
+      {
+        "name": "Offline Regional",
+        "from": [
+          "Offline Regional 2023 – Participant",
+          "Offline Regional 2023 – Finalist",
+          "Offline Regional 2023 – Winner",
+          "Championship 2023",
+          "Championship 2023 – Serial Number",
+          "Included in Event Pack Vol.1",
+          "Included in Event Pack Vol.2",
+          "Championship 2023 – Gold DON!!",
+          "DON!! Card Pack Vol.2",
+          "Judge Pack Vol. 1",
+          "Judge Pack Vol. 2",
+          "Treasure Cup"
+        ]
+      },
+      {
+        "name": "Store Championship",
+        "from": [
+          "Store Championship 2023 Participation Pack Vol.1",
+          "Store Championship Participation Pack Vol. 2",
+          "Bentham – Store Championship Participation Pack Vol. 2",
+          "Store Championship Trophy Card",
+          "Store Championship Vol. 2 Winner"
+        ]
+      },
+      {
+        "name": "Finals",
+        "from": [
+          "Included in Event Pack Vol.2",
+          "CS 2023 Event Pack",
+          "CS 2023 Celebration Pack",
+          "CS 2023 Top Players Pack",
+          "CS 2023 Top Players Pack – Finalist",
+          "CS 2023 Top Players Pack – Winner",
+          "CS 2023 Trophy Card – 3rd Place",
+          "CS 2023 Trophy Card – 2nd Place",
+          "CS 2023 Trophy Card – Winner",
+          "CS 2023 Event Pack – Finalist"
+        ]
+      },
+      {
+        "name": "World Final",
+        "from": [
+          "CS 2023 World Final",
+          "CS 2023 World Final Trophy Card – 3rd Place",
+          "CS 2023 World Final Trophy Card – 2nd Place",
+          "CS 2023 World Final Trophy Card – Winner"
+        ]
+      },
+      {
+        "name": "Trophy Cards",
+        "from": [
+          "CS 2023 Trophy Card – 3rd Place",
+          "CS 2023 Trophy Card – 2nd Place",
+          "CS 2023 Trophy Card – Winner",
+          "CS 2023 World Final Trophy Card – 3rd Place",
+          "CS 2023 World Final Trophy Card – 2nd Place",
+          "CS 2023 World Final Trophy Card – Winner"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CS-2024",
+    "name": "Championship -2024-",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2024/championship/index/img_mv.png",
+      "crop": "997:707:96:85"
+    },
+    "packs": [
+      {
+        "name": "Online Regional",
+        "from": [
+          "Online Regional 2024 – Participant",
+          "Online Regional 2024 – Finalist",
+          "Online Regional 2024 – Winner",
+          "Online Regional 2024 Vol. 2 – Participant",
+          "Online Regional 2024 Vol. 2 – Finalist",
+          "Online Regional 2024 Vol. 2 – Winner",
+          "Online Regional 2024 Vol. 3",
+          "Online Regional 2024 Vol. 3 – Finalist",
+          "Online Regional 2024 Vol. 3 – Winner",
+          "Daz.Bonez – Online Regional 2024 Vol. 3",
+          "Daz.Bonez – Online Regional 2024 Vol. 3 – Finalist",
+          "Daz.Bonez – Online Regional 2024 Vol. 3 – Winner",
+          "October Championship 2024 Online Regional",
+          "Event Pack Vol.3",
+          "Event Pack Vol. 4",
+          "Event Pack Vol.5",
+          "Judge Pack Vol. 2",
+          "Judge Pack Vol. 3",
+          "Judge Pack Vol. 4",
+          "Regional 2024 wave1",
+          "Regional 2024 wave2",
+          "Regionals Wave 3",
+          "Regional 2024 – DON!! Card -Gear 5-",
+          "Championship 2023 – Serial Number"
+        ]
+      },
+      {
+        "name": "Offline Regional",
+        "from": [
+          "Offline Regional Participation Pack 2024 Vol. 1",
+          "Offline Regional 2024 – Participant",
+          "Online Regional 2024 – Finalist",
+          "Offline Regional 2024 – Winner",
+          "Offline Regional Participation Pack 2024 Vol. 2",
+          "Offline Regional 2024 Vol. 2 – Participant",
+          "Online Regional 2024 Vol. 2 – Finalist",
+          "Offline Regional 2024 Vol. 2 – Winner",
+          "Offline Regional Participation Pack 2024 Vol. 3",
+          "Offline Regional Finalist Card Set 2024 Vol. 3",
+          "Offline Regional 2024 Vol. 3 – Finalist",
+          "Offline Regional 2024 Vol. 3 – Winner",
+          "Daz.Bonez – Offline Regional 2024 Vol. 3 – Finalist",
+          "Daz.Bonez – Offline Regional 2024 Vol. 3 – Winner",
+          "Event Pack Vol.3",
+          "Event Pack Vol. 4",
+          "Event Pack Vol.5",
+          "Judge Pack Vol. 2",
+          "Judge Pack Vol. 3",
+          "Judge Pack Vol. 4",
+          "Regional 2024 wave1",
+          "Regional 2024 wave2",
+          "Regionals Wave 3",
+          "Regional 2024 – DON!! Card -Gear 5-",
+          "Championship 2023 – Serial Number"
+        ]
+      },
+      {
+        "name": "Finals",
+        "from": [
+          "CS 2024 Participation",
+          "CS 2024 Event Pack",
+          "CS 2024 Event Pack Finalist",
+          "CS 2024 Celebration Pack",
+          "Championship 2024 Top Player Pack",
+          "Championship 2024 Top Player Pack Vol. 2",
+          "Championship 2024 Finalist Card Set",
+          "Championship 2024 Finalist Card Set Vol. 2",
+          "Championship 2024 Winner Card Set",
+          "Championship 2024 Winner Card Set Vol. 2",
+          "Championship 2024 Finals 3rd Place",
+          "Championship 2024 Finals 2nd Place",
+          "Championship 2024 Finals Winner"
+        ]
+      },
+      {
+        "name": "World Final",
+        "from": [
+          "CS 2024 World Final",
+          "Championship 2024 World Final 3rd Place",
+          "Championship 2024 World Final 2nd Place",
+          "Championship 2024 World Final 1st Place"
+        ]
+      },
+      {
+        "name": "Trophy Cards",
+        "from": [
+          "Championship 2024 Finals 3rd Place",
+          "Championship 2024 Finals 2nd Place",
+          "Championship 2024 Finals Winner",
+          "Championship 2024 World Final 3rd Place",
+          "Championship 2024 World Final 2nd Place",
+          "Championship 2024 World Final 1st Place"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CS-25-26",
+    "name": "Championship -25-26-",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2025/championship/offline_regional_season1/img_mv.png",
+      "crop": "987:600:106:78"
+    },
+    "packs": [
+      {
+        "name": "Season 1",
+        "from": [
+          "CS 25-26 Celebration Pack",
+          "Offline Regional Participation Pack 2025 Vol.1",
+          "Offline Regional Finalist Card Set 25-26 Season 1",
+          "Offline Regional Champion Card Set 25-26 Season 1",
+          "Online Regional Participation Pack 25-26 Season 1",
+          "Online Regional Finalist Card Set 25-26 Season 1",
+          "Online Regional Champion Card Set 25-26 Season 1",
+          "CS 25-26 Regionals Textured Chase Promo",
+          "CS 25-26 Event Pack",
+          "CS 25-26 Event Pack Finalist Ver.",
+          "CS 25-26 Top Player Pack",
+          "CS 25-26 Finalist Card Set 1",
+          "Regionals Season 1",
+          "Regional 25-26 Season1",
+          "Event Pack Vol.6",
+          "Championship 25-26 Finals Season 1",
+          "Judge Pack Vol. 5",
+          "Championship 25-26 Regionals – Black Gold DON!!",
+          "Championship 25-26 Regionals Season 1"
+        ]
+      },
+      {
+        "name": "Season 2",
+        "from": [
+          "Offline Regional Participation Pack 2025 Vol.2",
+          "Offline Regional Finalist Card Set 2025 Vol.2",
+          "Offline Regional Champion Card Set 2025 Vol.2",
+          "Online Regional Participation Pack 2025 Vol.2",
+          "Online Regional Finalist Card Set 2025 Vol.2",
+          "Online Regional Champion Card Set 2025 Vol.2",
+          "CS 25-26 Top Player Pack 2",
+          "CS 25-26 Finalist Card Set 2",
+          "CS 25-26 Winner Card Set 2",
+          "Championship 25-26 Offline Regionals Season 2",
+          "Event Pack vol.7",
+          "Judge Pack Vol. 6",
+          "Regionals Season 1",
+          "Championship 25-26 Regionals – Black Gold DON!!",
+          "Championship 25-26 Regionals Season 2"
+        ]
+      },
+      {
+        "name": "World Final",
+        "from": [
+          "CS 25-26 World Final",
+          "CS 25-26 World Final 3rd Place Trophy Card",
+          "CS 25-26 World Final 2nd Place Trophy Card",
+          "CS 25-26 World Final Winner Trophy Card"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CS-26-27-S1",
+    "name": "Championship -26-27 Season 1-",
+    "startDate": "2026-03-21",
+    "endDate": "2026-09-19",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/03/23/FtWY3ceQ6aPwvCS6/img_mv.webp",
+      "crop": "987:600:106:78"
+    },
+    "packs": [
+      {
+        "name": "Celebration Pack",
+        "image": "CS-26-27-CELEBRATION-PACK",
+        "from": [
+          "CS 26-27 Celebration Pack",
+          "CS 26-27 Celebration Pack – Serial Numbered"
+        ]
+      },
+      {
+        "name": "Event Pack",
+        "image": "CS-26-27-EVENT-PACK",
+        "from": ["CS 26-27 Event Pack"]
+      },
+      {
+        "name": "Event Pack Finalist Ver.",
+        "image": "CS-26-27-EVENT-PACK-FINALIST",
+        "from": ["CS 26-27 Event Pack Finalist Ver."]
+      },
+      {
+        "name": "Top Player Pack Vol.1",
+        "image": "CS-26-27-TOP-PLAYER-PACK-1",
+        "from": ["CS 26-27 Top Player Pack Vol. 1"]
+      },
+      {
+        "name": "Finalist Card Set Vol.1",
+        "from": ["CS 26-27 Finalist Card Set Vol. 1"]
+      },
+      {
+        "name": "Winner Card Set Vol.1",
+        "from": ["CS 26-27 Winner Card Set Vol. 1"]
+      },
+      {
+        "name": "Trophy Cards",
+        "from": [
+          "CS 26-27 Champion Trophy Card",
+          "CS 26-27 2nd Place Trophy Card",
+          "CS 26-27 3rd Place Trophy Card"
+        ]
+      },
+      {
+        "name": "Regionals",
+        "from": [
+          "Regional Participation Pack 2026 Vol.1",
+          "Regionals Finalist Card Set 26-27",
+          "Regionals Champion Card Set 26-27",
+          "CS 26-27 Regionals Season 1",
+          "CS 26-27 Regionals Serial Number"
+        ]
+      },
+      {
+        "name": "Event Pack Vol.8",
+        "from": ["Event Pack Vol. 8"]
+      }
+    ]
+  },
+  {
+    "code": "CS-26-27-S2",
+    "name": "Championship -26-27 Season 2-",
+    "startDate": "2026-08-01",
+    "endDate": "2027-01-31",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/08/25/UuLZljW9rVPgbHFH/img_mv_en.webp",
+      "crop": "988:600:106:78"
+    }
+  },
+  {
+    "code": "AT-1",
+    "name": "1st Anniversary Tournament",
+    "startDate": "2023-12-08",
+    "endDate": "2023-12-29",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2023/1st_anniversary_tournament/img_mv.png?1",
+      "crop": "1018:630:107:48"
+    }
+  },
+  {
+    "code": "AT-2",
+    "name": "2nd Anniversary Tournament",
+    "startDate": "2024-12-06",
+    "endDate": "2024-12-27",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2024/2nd_anniversary_tournament/img_mv.png",
+      "crop": "987:600:106:78"
+    }
+  },
+  {
+    "code": "AT-3",
+    "name": "3rd Anniversary Tournament",
+    "startDate": "2025-10-31",
+    "endDate": "2025-11-20",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2025/store_tournament_op13/img_mv.png",
+      "crop": "987:600:106:78"
+    }
+  },
+  {
+    "code": "FFC",
+    "name": "Flame-Flame Fruit Coliseum",
+    "startDate": "2026-09-04",
+    "endDate": "2027-01-31",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/06/16/QtH3QjxgYIOSEMGb/img_mv_Flame-FlameFruitColiseum.webp",
+      "crop": "987:600:106:78"
+    }
+  },
+  {
+    "code": "TC",
+    "name": "Treasure Cups"
+  },
+  {
+    "code": "SP",
+    "name": "Store Prizes",
+    "packs": [
+      {
+        "name": "Tournament Pack Vol.1",
+        "from": ["Tournament Pack Vol.1"]
+      },
+      {
+        "name": "Tournament Pack Vol.2",
+        "from": ["Tournament Pack Vol.2", "Tournament Pack Vol. 2 – Winner"]
+      },
+      {
+        "name": "Tournament Pack Vol.3",
+        "from": ["Tournament Pack Vol.3", "Tournament Pack Vol. 3 – Winner"]
+      },
+      {
+        "name": "Store Championship 2023 Participation Pack Vol.1",
+        "from": ["Store Championship 2023 Participation Pack Vol.1"]
+      },
+      {
+        "name": "Tournament Pack Vol.4",
+        "from": ["Tournament Pack Vol.4"]
+      },
+      {
+        "name": "Store Championship Participation Pack Vol. 2",
+        "from": [
+          "Store Championship Participation Pack Vol. 2",
+          "Bentham – Store Championship Participation Pack Vol. 2",
+          "Store Championship Vol. 2 Winner"
+        ]
+      },
+      {
+        "name": "Store Championship Trophy Card",
+        "from": ["Store Championship Trophy Card"]
+      },
+      {
+        "name": "Tournament Pack Vol.5",
+        "from": ["Tournament Pack Vol.5"]
+      },
+      {
+        "name": "Tournament Pack Vol.6",
+        "from": ["Tournament Pack Vol.6"]
+      },
+      {
+        "name": "Tournament Pack Vol.7",
+        "from": ["Tournament Pack Vol.7"]
+      },
+      {
+        "name": "Tournament Pack 2024 Oct.-Dec.",
+        "from": ["Tournament Pack 2024 Oct.-Dec."]
+      },
+      {
+        "name": "Tournament Pack 2025 Vol. 1",
+        "from": ["Tournament Pack 2025 Vol. 1"]
+      },
+      {
+        "name": "Tournament Kit 2025 Vol.2",
+        "from": ["Tournament Kit 2025 Vol.2"]
+      },
+      {
+        "name": "Tournament Pack 2025 Vol. 3",
+        "from": ["Tournament Pack 2025 Vol. 3"]
+      },
+      {
+        "name": "Tournament Pack 2025 Vol. 4",
+        "from": ["Tournament Pack 2025 Vol. 4"]
+      },
+      {
+        "name": "Store Tournament 2025 Vol. 4",
+        "from": ["Store Tournament 2025 Vol. 4"]
+      },
+      {
+        "name": "Tournament Pack 2026 Vol. 1",
+        "from": ["Tournament Pack 2026 Vol. 1"]
+      },
+      {
+        "name": "Tournament Pack 2026 Vol. 2",
+        "from": ["Tournament Pack 2026 Vol. 2"]
+      },
+      {
+        "name": "Tournament Pack 2026 Vol. 3",
+        "from": [
+          "Tournament Pack 2026 Vol. 3",
+          "Mikita – Tournament Pack 2026 Vol. 3",
+          "Mikita – Winner Pack 2026 Vol. 3"
+        ]
+      },
+      {
+        "name": "Tournament Pack 2026 Vol. 4",
+        "from": ["Tournament Pack 2026 Vol. 4"]
+      }
+    ]
+  }
+]

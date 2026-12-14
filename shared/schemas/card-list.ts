@@ -7,6 +7,7 @@ import {
   type CardItem,
   COLORS,
   DON_RARITIES,
+  EventCodeSchema,
   KEYWORDS,
   RARITIES,
   SPECIAL_RARITIES,
@@ -57,6 +58,8 @@ export const CardListQuerySchema = PaginationSchema.extend({
     .optional(),
   /** Sets of the card number ("OP17-109_p1" is in OP-17). */
   set: list(SetCodeSchema),
+  /** Prints of one of these events ("CS-2024"): the prizes and packs of a championship. */
+  event: list(EventCodeSchema),
   /** true: set also matches the prints that came out in it (OP17-109_p1 in EB-05). */
   includeReleased: z
     .enum(['true', 'false'])

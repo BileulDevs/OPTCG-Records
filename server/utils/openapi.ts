@@ -17,6 +17,7 @@ import {
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
 import { RESTRICTION_KINDS } from '#shared/schemas/banlist'
 import { PRODUCT_KINDS } from '#shared/schemas/product'
+import { EVENT_STATES } from '#shared/event-state'
 import { API_ERROR_CODES } from '#shared/schemas/error'
 
 type Json = Record<string, unknown>
@@ -88,13 +89,18 @@ const CARD_FILTERS = [
   ),
   listQuery(
     'set',
-    { type: 'string', pattern: '^([A-Z]+-\\d{2}|P)$' },
+    { type: 'string', pattern: '^([A-Z]+-\\d{2}|P|TR|WT100)$' },
     'Set codes: the set of the card number (OP17-109_p1 is in OP-17).',
   ),
   query(
     'includeReleased',
     { type: 'boolean', default: false },
     'With set: also the prints of other card numbers that came out in those sets, such as the alternate arts and reprints of a premium or extra booster (OP17-109_p1 in EB-05).',
+  ),
+  listQuery(
+    'event',
+    { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
+    'Event codes: the prizes and packs of a championship season (CS-2024) or a tournament series (SP). Known events: GET /api/events.',
   ),
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
@@ -156,14 +162,22 @@ const CODE_PARAM = {
   in: 'path',
   required: true,
   description: 'Card number, such as OP01-001 or P-001.',
-  schema: { type: 'string', pattern: '^[A-Z]+\\d*-\\d{3}$' },
+  schema: { type: 'string', pattern: '^[A-Z]+\\d*-\\d{3,4}$' },
 }
 const SET_PARAM = {
   name: 'code',
   in: 'path',
   required: true,
   description: 'Set code, such as OP-01, ST-11 or P.',
-  schema: { type: 'string', pattern: '^([A-Z]+-\\d{2}|P)$' },
+  schema: { type: 'string', pattern: '^([A-Z]+-\\d{2}|P|TR|WT100)$' },
+}
+
+const EVENT_PARAM = {
+  name: 'code',
+  in: 'path',
+  required: true,
+  description: 'Event code, such as CS-2024, CS-25-26 or SP.',
+  schema: { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
 }
 
 const SLEEVE_PARAM = {
@@ -221,6 +235,11 @@ export function openApiDocument(origin: string): Json {
       { name: 'Traits', description: 'Traits printed on the cards.' },
       { name: 'Artists', description: 'Illustrators of the cards.' },
       { name: 'Sets', description: 'Sets and the prints of a set.' },
+      {
+        name: 'Events',
+        description:
+          'Championship seasons, tournament series and their prints.',
+      },
       { name: 'Banlist', description: 'Banned cards and banned pairs.' },
       { name: 'Sleeves', description: 'Card sleeves.' },
       {
@@ -339,6 +358,65 @@ export function openApiDocument(origin: string): Json {
             ...ERRORS,
           },
           ...curl(origin, '/api/sets/OP-08/products'),
+        },
+      },
+      '/api/events': {
+        get: {
+          tags: ['Events'],
+          summary: 'List events',
+          operationId: 'listEvents',
+          responses: {
+            '200': {
+              description: 'Every event, by code.',
+              ...json({ type: 'array', items: ref('Event') }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/events'),
+        },
+      },
+      '/api/events/{code}': {
+        get: {
+          tags: ['Events'],
+          summary: 'Get an event',
+          operationId: 'getEvent',
+          parameters: [EVENT_PARAM],
+          responses: {
+            '200': { description: 'The event.', ...json(ref('Event')) },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/events/CS-2024'),
+        },
+      },
+      '/api/events/{code}/cards': {
+        get: {
+          tags: ['Events'],
+          summary: 'List the prints of an event',
+          operationId: 'listEventCards',
+          description:
+            'Same filters, search, sort and pagination as /api/cards; an event parameter is ignored.',
+          parameters: [
+            EVENT_PARAM,
+            ...PAGINATION,
+            ...CARD_FILTERS.filter((p) => p.name !== 'event'),
+            {
+              name: 'pack',
+              in: 'query',
+              description:
+                'Only the prints of this pack of the event (a name from its packs); 400 for a pack it does not have.',
+              schema: { type: 'string' },
+            },
+          ],
+          responses: {
+            '200': {
+              description: 'One page of prints.',
+              ...json(ref('CardList')),
+            },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/events/CS-2024/cards'),
         },
       },
       '/api/sleeves': {
@@ -535,7 +613,7 @@ export function openApiDocument(origin: string): Json {
             image: {
               type: ['string', 'null'],
               description:
-                'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/P-033.webp); null if there is none.',
+                'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/en/P-033.webp); null if there is none.',
             },
           },
           required: [
@@ -546,6 +624,76 @@ export function openApiDocument(origin: string): Json {
             'productCount',
             'releasedAt',
             'image',
+          ],
+        },
+        Event: {
+          type: 'object',
+          properties: {
+            code: { type: 'string' },
+            name: {
+              type: 'string',
+              description:
+                'As the official sets are named: "Championship -25-26 Season 1-".',
+            },
+            startDate: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'First day; null while unknown.',
+            },
+            endDate: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'Last day, included; null while unknown.',
+            },
+            state: {
+              enum: [...EVENT_STATES, null],
+              description:
+                'Computed from the dates on the day of the request; null while a date is unknown.',
+            },
+            location: {
+              type: ['string', 'null'],
+              description:
+                'Where it takes place; null for a season played in many places.',
+            },
+            cardCount: {
+              type: 'integer',
+              description:
+                'Prints that are prizes or packs of the event, variants included.',
+            },
+            image: {
+              type: ['string', 'null'],
+              description:
+                'Path of the official poster, such as /images/events/CS-2024.webp; null if there is none.',
+            },
+            packs: {
+              type: 'array',
+              description:
+                'Its packs, shown as tabs, with their prints (filter: ?pack=<name> on its cards); empty for an event shown as one list.',
+              items: {
+                type: 'object',
+                properties: {
+                  name: { type: 'string' },
+                  cardCount: { type: 'integer' },
+                  image: {
+                    type: ['string', 'null'],
+                    description:
+                      'Path of the pack visual, such as /images/events/CS-26-27-EVENT-PACK.webp; null if there is none.',
+                  },
+                },
+                required: ['name', 'cardCount', 'image'],
+              },
+            },
+          },
+          required: [
+            'code',
+            'name',
+            'startDate',
+            'endDate',
+            'state',
+            'location',
+            'cardCount',
+            'image',
+            'packs',
           ],
         },
         Product: {

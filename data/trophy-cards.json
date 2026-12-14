@@ -1,0 +1,58 @@
+[
+  {
+    "code": "TR-001",
+    "artVariant": null,
+    "name": "Flame-Flame Fruit",
+    "type": "Trophy",
+    "rarity": "TROPHY",
+    "colors": ["Red"],
+    "cost": null,
+    "life": null,
+    "power": null,
+    "counter": null,
+    "attribute": [],
+    "traits": [],
+    "keywords": [],
+    "effects": [],
+    "trigger": null,
+    "effectText": null,
+    "block": null,
+    "set": "TR",
+    "artists": ["Studio Vigor Co.,Ltd"],
+    "obtainedFrom": [
+      "Flame-Flame Fruit Coliseum Champion Trophy Card -Latin America-"
+    ],
+    "events": ["FFC"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/flameflame_Coliseum.html",
+    "imageUrl": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/10/19/2no9hg41VsVnM82s/ENG_forLatinAmerica_meramera_torophy_dummy_sample.webp",
+    "specialRarities": ["TROPHY"]
+  },
+  {
+    "code": "TR-001",
+    "artVariant": "p1",
+    "name": "Flame-Flame Fruit",
+    "type": "Trophy",
+    "rarity": "TROPHY",
+    "colors": ["Red"],
+    "cost": null,
+    "life": null,
+    "power": null,
+    "counter": null,
+    "attribute": [],
+    "traits": [],
+    "keywords": [],
+    "effects": [],
+    "trigger": null,
+    "effectText": null,
+    "block": null,
+    "set": "TR",
+    "artists": ["Studio Vigor Co.,Ltd"],
+    "obtainedFrom": [
+      "Flame-Flame Fruit Coliseum Champion Trophy Card -Oceania-"
+    ],
+    "events": ["FFC"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/flameflame_Coliseum.html",
+    "imageUrl": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/10/19/NRGAEFGs0AY40Ftw/ENG_forOceania_meramera_torophy_dummy_sample.webp",
+    "specialRarities": ["TROPHY"]
+  }
+]

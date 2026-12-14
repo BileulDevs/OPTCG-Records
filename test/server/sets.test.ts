@@ -66,7 +66,7 @@ describe('GET /api/sets', () => {
         releasedCount: 1,
         productCount: 0,
         releasedAt: null,
-        image: '/images/cards/P-033.webp',
+        image: '/images/cards/en/P-033.webp',
       },
       {
         code: 'ST-11',
@@ -184,7 +184,7 @@ describe('pages /sets and /sets/:code', () => {
       'Boosters',
       'Extra Boosters',
       'Starter Decks',
-      'Promo Cards',
+      'Promos &amp; trophies',
     ]
     const positions = families.map((f) => html.indexOf(`>${f}`))
     expect(positions.every((p) => p > 0)).toBe(true)
@@ -247,7 +247,7 @@ describe('SEO', () => {
     )
     expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001_p1)')
     expect(meta(page, 'og:image')).toMatch(
-      /^http:\/\/[^"]+\/images\/cards\/OP01-001_p1\.webp$/,
+      /^http:\/\/[^"]+\/images\/cards\/en\/OP01-001_p1\.webp$/,
     )
     // The default image's size must not be claimed for the card image.
     expect(meta(page, 'og:image:width')).toBeUndefined()

@@ -36,7 +36,8 @@
     "browseCards": "Browse cards",
     "home": "Home",
     "cardNotFound": "Card not found",
-    "setNotFound": "Set not found"
+    "setNotFound": "Set not found",
+    "eventNotFound": "Event not found"
   },
   "breadcrumb": "Breadcrumb",
   "pagination": {
@@ -58,7 +59,8 @@
       "Leader": "Leader",
       "Character": "Character",
       "Event": "Event",
-      "Stage": "Stage"
+      "Stage": "Stage",
+      "Trophy": "Trophy"
     },
     "attribute": {
       "Slash": "Slash",
@@ -86,7 +88,8 @@
       "onYourOpponentsAttack": "On Your Opponent's Attack",
       "onBlock": "On Block",
       "trigger": "Trigger"
-    }
+    },
+    "unknown": "Unknown"
   },
   "search": {
     "label": "Search for a card",
@@ -104,6 +107,7 @@
     "type": "Type",
     "rarity": "Rarity",
     "rarityCards": "Cards",
+    "raritySpecial": "Special",
     "attribute": "Attribute",
     "timing": "Effect",
     "keyword": "Keyword",
@@ -147,7 +151,17 @@
       "powerMin": "Power ≥ {value}",
       "powerMax": "Power ≤ {value}",
       "remove": "(remove this filter)",
-      "clearAll": "Clear all"
+      "clearAll": "Clear all",
+      "event": "Event: {value}"
+    },
+    "setFamilies": {
+      "OP": "Boosters",
+      "EB": "Extra Boosters",
+      "PRB": "Premium Boosters",
+      "WT100": "ONE PIECE WORLD TOP 100",
+      "ST": "Starter Decks",
+      "P": "Promos",
+      "TR": "Trophy cards"
     }
   },
   "results": {
@@ -161,13 +175,10 @@
     "back": "Back",
     "catalogue": "Catalog",
     "officialList": "View this card on the official card list ↗",
-    "tcgplayer": "View this card on TCGplayer ↗",
     "viewerLabel": "{alt}. Drag or use the arrow keys to turn the card.",
     "imageUnavailable": "Image unavailable",
     "colors": "Colors",
     "effect": "Effect",
-    "donNoEffect": "DON!! card: no effect of its own.",
-    "vanilla": "No effect (vanilla card).",
     "traits": "Traits",
     "artist": "Illustrator | Illustrators",
     "availableIn": "Available in",
@@ -261,8 +272,10 @@
       "OP": "Boosters",
       "EB": "Extra Boosters",
       "PRB": "Premium Boosters",
+      "WT100": "ONE PIECE WORLD TOP 100",
       "ST": "Starter Decks",
-      "P": "Promo Cards"
+      "P": "Promos & trophies",
+      "CS": "Championships & tournaments"
     },
     "productCount": "{count} product | {count} products",
     "unnamed": "Unknown name",
@@ -450,5 +463,22 @@
     "seo": {
       "description": "Punk-Records, a fan project not affiliated with Bandai: rights, API terms of use and personal data."
     }
+  },
+  "event": {
+    "seo": {
+      "description": "{name}: {count} cards, the prizes and packs of the event."
+    },
+    "dates": "From {start} to {end}",
+    "state": {
+      "upcoming": "Upcoming",
+      "ongoing": "Ongoing",
+      "ended": "Ended"
+    },
+    "season": "Season {n}",
+    "tournament": "Tournament",
+    "packsLabel": "Packs of the event",
+    "allPacks": "All",
+    "previousPacks": "Previous packs",
+    "nextPacks": "Next packs"
   }
 }

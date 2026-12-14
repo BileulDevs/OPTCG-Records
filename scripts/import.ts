@@ -18,10 +18,17 @@ import {
   type ImportReport,
 } from './import-report.ts'
 import { parseSeries, type Series } from './scrape.ts'
+import { EVENTS_FILE, type EventInput, readEvents } from './events.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const REPORTS_DIR = join(ROOT, 'data', 'reports')
 const SET_TIMEOUT_MS = 60_000
+/** Names of the sets the official series list lacks (EB-06 until the list publishes it); full names give the kind shown on the sets page. */
+const OWN_SET_NAMES: Record<string, string> = {
+  TR: 'Trophy Cards',
+  WT100: 'ONE PIECE WORLD TOP 100',
+  'EB-06': 'EXTRA BOOSTER -EAST BLUE- [EB-06]',
+}
 
 /** Where importCards reads its input: data/ for the real import, test/fixtures/ in tests. */
 export interface ImportPaths {
@@ -32,6 +39,8 @@ export interface ImportPaths {
   seriesIndex?: string
   /** English release date of each set (data/set-releases.json); optional. */
   releasesFile?: string
+  /** The events the cards are tagged with (data/events.json); optional. */
+  eventsFile?: string
 }
 
 const DATA_PATHS: ImportPaths = {
@@ -40,6 +49,7 @@ const DATA_PATHS: ImportPaths = {
   correctionsFile: join(ROOT, 'data', 'corrections.json'),
   seriesIndex: join(ROOT, 'data', 'raw', 'scraped', 'index.html'),
   releasesFile: join(ROOT, 'data', 'set-releases.json'),
+  eventsFile: EVENTS_FILE,
 }
 
 /** data/set-releases.json: set code → English release date, read from the official site. */
@@ -93,6 +103,56 @@ export function setNames(series: Series[]): Map<string, string> {
   return names
 }
 
+/**
+ * Write the events of the file, then link each to the prints tagged with its code: the links
+ * follow the files, so a tag removed there is removed here. An event no longer in the file is
+ * kept with its links, as no import deletes; a tag of an event the file lacks is an error.
+ */
+export async function linkEvents(
+  prisma: PrismaClient,
+  events: EventInput[],
+  tagged: Map<string, string[]>,
+): Promise<void> {
+  const known = new Set(events.map((e) => e.code))
+  const unknown = [...new Set([...tagged.values()].flat())].filter(
+    (code) => !known.has(code),
+  )
+  if (unknown.length > 0) {
+    throw new Error(
+      `Unknown events ${unknown.join(', ')}: add them to data/events.json`,
+    )
+  }
+  await prisma.$transaction(
+    async (tx) => {
+      for (const {
+        code,
+        name,
+        startDate,
+        endDate,
+        location,
+        packs,
+      } of events) {
+        const fields = {
+          name,
+          startDate: startDate ? new Date(startDate) : null,
+          endDate: endDate ? new Date(endDate) : null,
+          location: location ?? null,
+          packs: packs ?? [],
+        }
+        const ids = [...tagged]
+          .filter(([, codes]) => codes.includes(code))
+          .map(([id]) => ({ id }))
+        await tx.event.upsert({
+          where: { code },
+          create: { code, ...fields, cards: { connect: ids } },
+          update: { ...fields, cards: { set: ids } },
+        })
+      }
+    },
+    { timeout: SET_TIMEOUT_MS },
+  )
+}
+
 /** Import every normalized set into the database, then report on what it now holds. */
 export async function importCards(
   prisma: PrismaClient,
@@ -119,6 +179,8 @@ export async function importCards(
     unchanged: 0,
     keepManual: 0,
   }
+  /** Event codes of each print, by id, linked once every card is in. */
+  const tagged = new Map<string, string[]>()
   for (const file of files) {
     // Never write without the schema, even for files the normalization produced.
     const cards = z
@@ -127,11 +189,13 @@ export async function importCards(
         JSON.parse(await readFile(join(paths.normalizedDir, file), 'utf8')),
       )
     const setCode = file.replace(/\.json$/, '')
+    for (const card of cards) tagged.set(cardId(card), card.events)
 
     // One transaction per set: a set is imported entirely or not at all.
     const counts = await prisma.$transaction(
       async (tx) => {
-        const name = names.get(setCode) ?? null
+        // The trophy cards and the ONE PIECE WORLD TOP 100 Leaders are no series of the list.
+        const name = names.get(setCode) ?? OWN_SET_NAMES[setCode] ?? null
         const releasedAt = releases.get(setCode) ?? null
         const set = await tx.cardSet.upsert({
           where: { code: setCode },
@@ -176,6 +240,9 @@ export async function importCards(
       )
     }
   }
+
+  const events = paths.eventsFile ? await readEvents(paths.eventsFile) : []
+  await linkEvents(prisma, events, tagged)
 
   // Report on what the database now holds, MANUAL edits included.
   const reasons = new Map(

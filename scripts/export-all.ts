@@ -27,6 +27,7 @@ export function imageFolders(
     cards: dir(env.NUXT_IMAGES_DIR, 'cards'),
     don: dir(env.NUXT_DON_IMAGES_DIR, 'don'),
     sets: dir(env.NUXT_SET_IMAGES_DIR, 'sets'),
+    events: dir(env.NUXT_EVENT_IMAGES_DIR, 'events'),
     products: dir(env.NUXT_PRODUCT_IMAGES_DIR, 'products'),
     sleeves: dir(env.NUXT_SLEEVE_IMAGES_DIR, 'sleeves'),
   }

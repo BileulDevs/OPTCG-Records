@@ -1,9 +1,10 @@
 // Database row of a card, shared by the import script and the admin API.
 import type { CardInput } from './schemas/card.ts'
+import { LANGUAGES } from './card-values.ts'
 import { releasedIn } from './released-in.ts'
 import { searchKey } from './search.ts'
 
-export type CardData = Omit<CardInput, 'set'> & {
+export type CardData = Omit<CardInput, 'set' | 'events'> & {
   id: string
   setId: number
   searchName: string
@@ -20,12 +21,35 @@ export function cardId(card: Pick<CardInput, 'code' | 'artVariant'>): string {
  * key and the other sets it came out in (sorted, as the migration backfill writes them).
  */
 export function toCardData(card: CardInput, setId: number): CardData {
-  const { set: _set, ...fields } = card
+  // The events are a relation, linked once every card is in (scripts/import.ts).
+  const { set: _set, events: _events, ...fields } = card
   return {
     id: cardId(card),
     ...fields,
     setId,
     searchName: searchKey(card.name),
-    releasedIn: releasedIn(card.obtainedFrom, card.set).sort(),
+    releasedIn: releasedIn(
+      card.obtainedFrom,
+      card.set,
+      card.specialRarities,
+    ).sort(),
   }
+}
+
+/**
+ * Order of the prints of one number: grouped by language (English first, then the order of
+ * LANGUAGES), the base print first, then the variants in their natural order (p2 before p10).
+ */
+// A plain string language, as the database gives it.
+type PrintOrder = { artVariant: string | null; language: string }
+
+export function comparePrints(a: PrintOrder, b: PrintOrder): number {
+  const rank = (language: string) =>
+    (LANGUAGES as readonly string[]).indexOf(language)
+  return (
+    rank(a.language) - rank(b.language) ||
+    (a.artVariant ?? '').localeCompare(b.artVariant ?? '', 'en', {
+      numeric: true,
+    })
+  )
 }

@@ -22,9 +22,29 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ applied: [] }>()
-const { t } = useI18n()
+const { t, te } = useI18n()
 
 const setTitle = (set: SetResponse) => splitSetName(set.name).title
+
+/** Order of the set families in the set select; P (promos) and TR (trophies) last. */
+const SET_FAMILIES = ['OP', 'EB', 'PRB', 'WT100', 'ST', 'P', 'TR']
+const familyOf = (code: string) => code.split('-')[0]!
+/** The sets in sections, as on the sets page: boosters, extra boosters, premium boosters… */
+const setGroups = computed(() =>
+  [...Map.groupBy(props.sets ?? [], (s) => familyOf(s.code))]
+    .sort(
+      ([a], [b]) =>
+        (SET_FAMILIES.indexOf(a) + 1 || SET_FAMILIES.length + 1) -
+        (SET_FAMILIES.indexOf(b) + 1 || SET_FAMILIES.length + 1),
+    )
+    .map(([family, sets]) => ({
+      family,
+      label: te(`filters.setFamilies.${family}`)
+        ? t(`filters.setFamilies.${family}`)
+        : family,
+      sets,
+    })),
+)
 
 // Colors, types, attributes, effect tags and keywords read in the interface language (the
 // URL keeps the English values); rarities stay as printed.
@@ -49,20 +69,22 @@ const checkboxGroups = computed(() => [
   {
     name: 'type',
     label: t('filters.type'),
-    values: CARD_TYPES,
+    // Trophy cards are found by their set (TR), not by a type to tick.
+    values: CARD_TYPES.filter((type) => type !== 'Trophy'),
     labels: translated('type', CARD_TYPES),
   },
   {
     name: 'rarity',
     label: t('filters.rarity'),
-    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards. SP, TR and MANGA are
-    // on top of the rarity (SR / SP), offered with them: the API makes them an AND. L is left out: the Leader type gives the same
-    // cards, plus the promo Leaders (P).
+    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards. The special rarities
+    // (SP, TR, Manga…) come on top of the rarity (SR / SP): the API makes them an AND. L is
+    // left out: the Leader type gives the same cards, plus the promo Leaders (P).
     subgroups: [
       {
         label: t('filters.rarityCards'),
-        values: [...RARITIES.filter((r) => r !== 'L'), ...SPECIAL_RARITIES],
+        values: RARITIES.filter((r) => r !== 'L'),
       },
+      { label: t('filters.raritySpecial'), values: SPECIAL_RARITIES },
       { label: 'DON!!', values: DON_RARITIES },
     ],
     labels: SPECIAL_RARITY_LABELS,
@@ -113,6 +135,7 @@ const router = useRouter()
 
 // A filter change starts again from page 1; sort and order keep their defaults out of the URL.
 function apply(event?: Event) {
+  clearTimeout(searchTimer)
   if (!form.value) return
   const query = formQuery(form.value)
   // Picking a set also lists the prints released in it (alternate arts, reprints of other
@@ -174,6 +197,15 @@ watch(
   (value) => (artist.value = value),
   { immediate: true },
 )
+// Typing in the name field searches by itself once the visitor pauses.
+const SEARCH_DELAY_MS = 600
+let searchTimer: ReturnType<typeof setTimeout> | undefined
+function searchSoon() {
+  clearTimeout(searchTimer)
+  searchTimer = setTimeout(apply, SEARCH_DELAY_MS)
+}
+onBeforeUnmount(() => clearTimeout(searchTimer))
+
 async function pickArtist() {
   await nextTick()
   apply()
@@ -203,6 +235,7 @@ async function pickArtist() {
           placeholder="Luffy, OP01-006…"
           :value="queryValue(query, 'q')"
           class="field"
+          @input="searchSoon"
         />
       </div>
       <div>
@@ -216,13 +249,22 @@ async function pickArtist() {
           class="field"
         >
           <option value="">{{ $t('filters.allSets') }}</option>
-          <option v-for="set in sets ?? []" :key="set.code" :value="set.code">
-            {{ set.code }}{{ setTitle(set) ? ` · ${setTitle(set)}` : '' }}
-          </option>
+          <optgroup
+            v-for="group in setGroups"
+            :key="group.family"
+            :label="group.label"
+          >
+            <option v-for="set in group.sets" :key="set.code" :value="set.code">
+              {{ set.code }}{{ setTitle(set) ? ` · ${setTitle(set)}` : '' }}
+            </option>
+          </optgroup>
         </select>
         <!-- A set alone is the set of the card number: this adds the alternate arts and
              reprints of other numbers that came out in it. -->
-        <label v-if="queryValue(query, 'set')" class="chip mt-3">
+        <label
+          v-if="queryValue(query, 'set')"
+          class="chip mt-3 flex w-full rounded-lg py-2 text-sm"
+        >
           <input
             type="checkbox"
             name="includeReleased"
@@ -233,6 +275,21 @@ async function pickArtist() {
           {{ $t('filters.includeReleased') }}
         </label>
       </div>
+      <fieldset>
+        <legend class="eyebrow mb-2 block">
+          {{ $t('filters.variants') }}
+        </legend>
+        <label class="chip flex w-full rounded-lg py-2 text-sm">
+          <input
+            type="checkbox"
+            name="variant"
+            value="none"
+            :checked="queryValue(query, 'variant') === 'none'"
+            class="sr-only"
+          />
+          {{ $t('filters.baseOnly') }}
+        </label>
+      </fieldset>
     </div>
 
     <fieldset v-for="group in checkboxGroups" :key="group.name" class="py-6">
@@ -278,24 +335,6 @@ async function pickArtist() {
       </div>
     </fieldset>
 
-    <fieldset class="py-6">
-      <legend class="eyebrow float-left mb-3 w-full">
-        {{ $t('filters.variants') }}
-      </legend>
-      <div class="clear-both">
-        <label class="chip">
-          <input
-            type="checkbox"
-            name="variant"
-            value="none"
-            :checked="queryValue(query, 'variant') === 'none'"
-            class="sr-only"
-          />
-          {{ $t('filters.baseOnly') }}
-        </label>
-      </div>
-    </fieldset>
-
     <fieldset v-for="range in ranges" :key="range.field" class="py-6">
       <legend class="eyebrow float-left mb-3 w-full">
         {{ $t(`filters.${range.field}`) }}
@@ -330,6 +369,15 @@ async function pickArtist() {
         />
       </div>
     </fieldset>
+
+    <!-- No field for the event (an event page link sets it): kept as the form is applied. -->
+    <input
+      v-for="code in queryValues(query, 'event')"
+      :key="code"
+      type="hidden"
+      name="event"
+      :value="code"
+    />
 
     <div class="py-6">
       <label for="filter-trait" class="eyebrow mb-2 block">{{

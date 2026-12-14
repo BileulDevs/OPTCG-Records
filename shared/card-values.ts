@@ -1,13 +1,18 @@
 // Closed lists of card values, without Zod so pages can import them cheaply.
 // They come from the official card list (scraped 2026-11-28); extend them when a new set
 // brings a new value.
-/** "DON" is a DON!! card: entered by hand (data/don-cards.json), no stats and no effect. */
+/**
+ * "DON" is a DON!! card: entered by hand (data/don-cards.json), no stats and no effect.
+ * "Trophy" is a trophy card given to a tournament winner: entered by hand
+ * (data/trophy-cards.json) in its own set TR, numbered apart from the promos.
+ */
 export const CARD_TYPES = [
   'Leader',
   'Character',
   'Event',
   'Stage',
   'DON',
+  'Trophy',
 ] as const
 
 /**
@@ -15,7 +20,8 @@ export const CARD_TYPES = [
  * optional variant suffix ("_p1", "_r1"), with the language of a print the English list
  * lacks ("_p2-FR", see data/foreign-prints.json). Also the file name of a card image.
  */
-export const PRINT_ID = /^[A-Z]+\d*-(\d{3}|DON\d{2})(_[pr]\d+(-(FR|JP|CN))?)?$/
+export const PRINT_ID =
+  /^[A-Z]+\d*-(\d{3,4}|DON\d{2,3})(_[pr]\d+(-(FR|JP|CN))?)?$/
 
 /** Versions of a DON!! card, used as its rarity; extend the list for a new version. */
 export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
@@ -25,6 +31,15 @@ export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
  * or Chinese DON!!, the prints of data/foreign-prints.json).
  */
 export const LANGUAGES = ['EN', 'FR', 'JP', 'CN'] as const
+export type Language = (typeof LANGUAGES)[number]
+
+/**
+ * Path of a print image under its images folder, by language then set number:
+ * "en/OP01/OP01-001_p1.webp", "fr/OP06/OP06-118_p1-FR.webp", "jp/OP01/OP01-DON01_p1.webp".
+ */
+export function imageFile(id: string, language: string): string {
+  return `${language.toLowerCase()}/${id.slice(0, id.indexOf('-'))}/${id}.webp`
+}
 
 export const COLORS = [
   'Red',
@@ -43,12 +58,24 @@ export const RARITIES = ['L', 'C', 'UC', 'R', 'SR', 'SEC', 'P'] as const
  */
 // shortcut: TESTING marks the prints of data/extra-prints.json while they are reviewed; remove it
 // (here, in the labels and in scripts/foreign-prints.ts) once the review is done.
-export const SPECIAL_RARITIES = ['SP', 'TR', 'MANGA', 'TESTING'] as const
+export const SPECIAL_RARITIES = [
+  'SP',
+  'TR',
+  'MANGA',
+  'TROPHY',
+  'TESTING',
+] as const
 /** How the site shows a special rarity. */
 export const SPECIAL_RARITY_LABELS: Record<
   (typeof SPECIAL_RARITIES)[number],
   string
-> = { SP: 'SP', TR: 'TR', MANGA: 'Manga', TESTING: 'TESTING' }
+> = {
+  SP: 'SP',
+  TR: 'TR',
+  MANGA: 'Manga',
+  TROPHY: 'Trophy',
+  TESTING: 'TESTING',
+}
 /**
  * Rarities of Leader cards: picking one in the filters makes several colors an AND for the
  * Leaders (the only cards with more than one color). Add a new Leader rarity here.

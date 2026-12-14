@@ -18,6 +18,7 @@ const NOT_FILTERS = new Set(['page', 'limit', 'sort', 'order'])
 const LABELLED = new Set([
   'trait',
   'artist',
+  'event',
   'costMin',
   'costMax',
   'powerMin',

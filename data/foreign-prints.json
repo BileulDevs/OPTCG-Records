@@ -180,5 +180,29 @@
     "obtainedFrom": ["BOOSTER PACK -WINGS OF THE CAPTAIN- [OP-06]"],
     "imageUrl": "https://source.windoent.com/OnePiecePc/Picture/1705891765204ST03-013TR.png",
     "sourceUrl": "https://www.onepiece-cardgame.cn/cardlist"
+  },
+  {
+    "id": "OP05-119_p1-JP",
+    "specialRarities": ["TROPHY"],
+    "obtainedFrom": ["CS 2023 World Final Trophy Card – 3rd Place"],
+    "imageUrl": "https://www.onepiece-cardgame.com/images/prize/OP05-119_bronze.png",
+    "sourceUrl": "https://www.onepiece-cardgame.com/events/2023/officialevents/championship/world-final.php",
+    "events": ["CS-2023"]
+  },
+  {
+    "id": "OP05-119_p2-JP",
+    "specialRarities": ["TROPHY"],
+    "obtainedFrom": ["CS 2023 World Final Trophy Card – 2nd Place"],
+    "imageUrl": "https://www.onepiece-cardgame.com/images/prize/OP05-119_silver.png",
+    "sourceUrl": "https://www.onepiece-cardgame.com/events/2023/officialevents/championship/world-final.php",
+    "events": ["CS-2023"]
+  },
+  {
+    "id": "OP05-119_p3-JP",
+    "specialRarities": ["TROPHY"],
+    "obtainedFrom": ["CS 2023 World Final Trophy Card – Winner"],
+    "imageUrl": "https://www.onepiece-cardgame.com/images/prize/OP05-119_gold.png",
+    "sourceUrl": "https://www.onepiece-cardgame.com/events/2023/officialevents/championship/world-final.php",
+    "events": ["CS-2023"]
   }
 ]

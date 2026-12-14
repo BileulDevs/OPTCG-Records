@@ -28,4 +28,17 @@ describe('releasedIn', () => {
       ),
     ).toEqual(['EB-05'])
   })
+
+  it('puts a trophy card in the trophy set TR, unless it is its own set', () => {
+    expect(
+      releasedIn(['CS 2023 Trophy Card – Winner'], 'ST-04', ['TROPHY']),
+    ).toEqual(['TR'])
+    expect(
+      releasedIn(['Flame-Flame Fruit Coliseum'], 'TR', ['TROPHY']),
+    ).toEqual([])
+  })
+
+  it('leaves out of TR a prize named trophy card without the TROPHY rarity', () => {
+    expect(releasedIn(['Store Championship Trophy Card'], 'P')).toEqual([])
+  })
 })

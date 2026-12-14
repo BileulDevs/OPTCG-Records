@@ -580,5 +580,1505 @@
       "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
+  },
+  {
+    "code": "EB01-003",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "EB01-003",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "EB01-003",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "EB01-014",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "EB01-015",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "EB01-043",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "EB01-043",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "EB01-043",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "EB01-043",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "EB01-043",
+    "artVariant": "p5",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "EB01-043",
+    "artVariant": "p6",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP01-015",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP01-052",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "OP01-101",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "OP02-035",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "OP02-063",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP02-098",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "OP02-106",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "OP03-089",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP03-102",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP03-112",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP03-112",
+    "artVariant": "p6",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP03-114",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP03-116",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP03-123",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP04-010",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP04-092",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP05-036",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP05-067",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP05-067",
+    "artVariant": "p5",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP05-067",
+    "artVariant": "p6",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP05-086",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP05-091",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP06-047",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP06-063",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP06-063",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP06-063",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP06-076",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP06-101",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP06-101",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP06-101",
+    "artVariant": "p5",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP06-110",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP07-021",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-021",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-021",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-021",
+    "artVariant": "p5",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-021",
+    "artVariant": "p6",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-021",
+    "artVariant": "p7",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-047",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP07-047",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP07-047",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP07-053",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-066",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-066",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-080",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-091",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "OP07-100",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-109",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-109",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP07-119",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP08-110",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-004",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-009",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-011",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-013",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-043",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-043",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-043",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-050",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-065",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-076",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-089",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-089",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-089",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP09-106",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-106",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-106",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-106",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-106",
+    "artVariant": "p5",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP09-106",
+    "artVariant": "p6",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP10-033",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP10-033",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP10-092",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP10-092",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "OP10-107",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP10-107",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "OP10-107",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-001",
+    "artVariant": "p5",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "P-003",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "P-027",
+    "artVariant": null,
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "P-028",
+    "artVariant": null,
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "P-029",
+    "artVariant": null,
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "P-030",
+    "artVariant": null,
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "P-031",
+    "artVariant": null,
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "P-032",
+    "artVariant": null,
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "P-033",
+    "artVariant": null,
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "P-034",
+    "artVariant": null,
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "P-041",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "P-042",
+    "artVariant": null,
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "P-046",
+    "artVariant": null,
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "P-065",
+    "artVariant": null,
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "P-065",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-065",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-069",
+    "artVariant": null,
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "P-069",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-069",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-069",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-069",
+    "artVariant": "p5",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-069",
+    "artVariant": "p6",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-070",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-070",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-070",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-077",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-077",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-077",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-078",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-078",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-078",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-078",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-078",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-078",
+    "artVariant": "p5",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-079",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-079",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-079",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-083",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-083",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-083",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "P-085",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-085",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-085",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-088",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-089",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-089",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-089",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-090",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-091",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-092",
+    "artVariant": null,
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 2."
+  },
+  {
+    "code": "P-097",
+    "artVariant": null,
+    "fields": { "events": ["CS-26-27-S1"] },
+    "reason": "Championship print: event CS-26-27-S1."
+  },
+  {
+    "code": "P-098",
+    "artVariant": null,
+    "fields": { "events": ["CS-26-27-S1"] },
+    "reason": "Championship print: event CS-26-27-S1."
+  },
+  {
+    "code": "P-099",
+    "artVariant": null,
+    "fields": { "events": ["CS-26-27-S1"] },
+    "reason": "Championship print: event CS-26-27-S1."
+  },
+  {
+    "code": "P-100",
+    "artVariant": null,
+    "fields": { "events": ["CS-26-27-S1"] },
+    "reason": "Championship print: event CS-26-27-S1."
+  },
+  {
+    "code": "ST01-004",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "ST01-015",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "ST02-008",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "ST03-008",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "ST03-008",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "ST03-014",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "ST04-008",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "ST07-008",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2023"] },
+    "reason": "Championship print: event CS-2023."
+  },
+  {
+    "code": "ST10-006",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "ST10-010",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "ST10-013",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-2024"] },
+    "reason": "Championship print: event CS-2024."
+  },
+  {
+    "code": "ST15-005",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "ST15-005",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "ST17-003",
+    "artVariant": "p1",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "ST17-003",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "ST21-015",
+    "artVariant": "p2",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "ST21-015",
+    "artVariant": "p3",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "ST21-015",
+    "artVariant": "p4",
+    "fields": { "events": ["CS-25-26"] },
+    "reason": "Championship print: event CS-25-26, season 1."
+  },
+  {
+    "code": "EB01-006",
+    "artVariant": "p3",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "EB01-012",
+    "artVariant": "p3",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "EB01-015",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "EB01-048",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "EB02-019",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "EB02-055",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP01-021",
+    "artVariant": "p2",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP01-033",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP01-035",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP01-041",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP01-070",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP03-033",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP03-044",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP03-088",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP03-112",
+    "artVariant": "p3",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP03-116",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP04-010",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP04-092",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP05-037",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP05-106",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP06-051",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP06-069",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP06-093",
+    "artVariant": "p3",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP06-093",
+    "artVariant": "p4",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP07-053",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP07-100",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP08-062",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP08-067",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP08-084",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP08-110",
+    "artVariant": "p2",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP09-002",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP09-011",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP09-069",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP09-108",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP10-005",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP11-004",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP11-010",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP11-119",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP12-015",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP12-020",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP12-028",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP12-031",
+    "artVariant": "p2",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "OP12-062",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP12-093",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "OP12-112",
+    "artVariant": "p2",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-006",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-007",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-008",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-009",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-010",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-017",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-019",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-101",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-101",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-102",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-102",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-103",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-103",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-104",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-104",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-105",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-105",
+    "artVariant": "p2",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-106",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-106",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-107",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-117",
+    "artVariant": null,
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "P-152",
+    "artVariant": null,
+    "fields": { "events": ["FFC"] },
+    "reason": "Tournament print: event FFC."
+  },
+  {
+    "code": "P-153",
+    "artVariant": null,
+    "fields": { "events": ["FFC"] },
+    "reason": "Tournament print: event FFC."
+  },
+  {
+    "code": "P-154",
+    "artVariant": null,
+    "fields": { "events": ["FFC"] },
+    "reason": "Tournament print: event FFC."
+  },
+  {
+    "code": "ST01-007",
+    "artVariant": "p2",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST01-011",
+    "artVariant": "p2",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST01-012",
+    "artVariant": "p4",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST02-007",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST02-013",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST03-003",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST03-005",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST03-007",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST04-003",
+    "artVariant": "p2",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST04-010",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST04-011",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST06-006",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST10-008",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST12-008",
+    "artVariant": "p1",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "ST18-003",
+    "artVariant": "p1",
+    "fields": { "events": ["TC"] },
+    "reason": "Tournament print: event TC."
+  },
+  {
+    "code": "ST19-002",
+    "artVariant": "p1",
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
+  },
+  {
+    "code": "ST01-012",
+    "artVariant": "p5",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "ST01-012",
+    "artVariant": "p6",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "OP07-053",
+    "artVariant": "p3",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "OP07-053",
+    "artVariant": "p4",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "OP09-027",
+    "artVariant": "p2",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "OP09-027",
+    "artVariant": "p3",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
   }
 ]

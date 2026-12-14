@@ -1,5 +1,5 @@
 // Encode the images already on disk as WebP (see scripts/webp.ts): card images at 600 px,
-// DON!! at their own size, as <id>.webp next to the source. The PNG and JPEG sources stay:
+// DON!! at their own size, as <id>.webp next to the source, in every language and set folder. The PNG and JPEG sources stay:
 // delete them once the site is checked. Safe to run again: an image whose WebP exists is
 // skipped, so an interrupted run resumes where it stopped.
 // Usage: npm run convert-webp
@@ -11,8 +11,8 @@ import { PRINT_ID } from '../shared/card-values.ts'
 import { imagesDir } from './images.ts'
 import { CARD_WEBP, DON_WEBP, toWebp, type WebpOptions } from './webp.ts'
 
-/** A source image: "<print id>.png", ".jpg" or ".jpeg". */
-const SOURCE_FILE = /^(.+)\.(png|jpe?g)$/
+/** A source image: "<print id>.png", ".jpg" or ".jpeg", maybe below folders ("en/OP01/…"). */
+const SOURCE_FILE = /^((?:.+\/)?)([^/]+)\.(png|jpe?g)$/
 /** Upper bound of one encoded image, for the free space check (600 px cards: ~120 KB). */
 const BYTES_PER_IMAGE = 200 * 1024
 
@@ -30,12 +30,12 @@ export function webpTasks(files: string[]): WebpTask[] {
   const existing = new Set(files)
   const tasks = new Map<string, WebpTask>()
   for (const file of files) {
-    const id = SOURCE_FILE.exec(file)?.[1]
-    const output = `${id}.webp`
+    const [, folder, id] = SOURCE_FILE.exec(file) ?? []
+    const output = `${folder}${id}.webp`
     if (!id || !PRINT_ID.test(id) || existing.has(output)) continue
     // A print with both: the PNG (lossless) is the better source.
-    if (!tasks.has(id) || file.endsWith('.png')) {
-      tasks.set(id, { input: file, output })
+    if (!tasks.has(output) || file.endsWith('.png')) {
+      tasks.set(output, { input: file, output })
     }
   }
   return [...tasks.values()]
@@ -58,12 +58,12 @@ async function convertFolder(
   dir: string,
   options: WebpOptions,
 ): Promise<number> {
-  const files = await readdir(dir).catch(() => null)
+  const files = await readdir(dir, { recursive: true }).catch(() => null)
   if (!files) {
     console.log(`${dir}: missing, skipped`)
     return 0
   }
-  const tasks = webpTasks(files)
+  const tasks = webpTasks(files.map((f) => f.replaceAll('\\', '/')))
   const { bavail, bsize } = await statfs(dir)
   if (bavail * bsize < tasks.length * BYTES_PER_IMAGE) {
     throw new Error(`${dir}: not enough free space for ${tasks.length} images`)

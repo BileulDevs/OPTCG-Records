@@ -2,7 +2,8 @@
 // Re-encoding strips the EXIF and ICC metadata and checks the file really is an image: a
 // file ffmpeg cannot decode fails the conversion.
 import { execFile } from 'node:child_process'
-import { rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, rename, rm, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import { promisify } from 'node:util'
 
 const run = promisify(execFile)
@@ -14,6 +15,8 @@ export interface WebpOptions {
   quality: number
   /** Make the square corners transparent, as on the official images (TCGplayer fills them). */
   roundCorners?: boolean
+  /** ffmpeg crop "w:h:x:y", applied first (the frame around the event posters). */
+  crop?: string
 }
 
 /** Card images: one 600 px size, for the grids, the card page and the 3D viewer. */
@@ -38,18 +41,23 @@ const ROUND_CORNERS =
 export function webpArgs(
   input: string,
   output: string,
-  { width, quality, roundCorners }: WebpOptions,
+  { width, quality, roundCorners, crop }: WebpOptions,
 ): string[] {
   return [
     ...['-v', 'error', '-y', '-i', input],
-    ...filters(width, roundCorners),
+    ...filters(width, roundCorners, crop),
     ...['-map_metadata', '-1', '-c:v', 'libwebp', '-quality', String(quality)],
     ...['-f', 'webp', output],
   ]
 }
 
-function filters(width?: number, roundCorners?: boolean): string[] {
+function filters(
+  width?: number,
+  roundCorners?: boolean,
+  crop?: string,
+): string[] {
   const chain = [
+    ...(crop ? [`crop=${crop}`] : []),
     ...(width ? [`scale=w='min(${width},iw)':h=-1`] : []),
     ...(roundCorners ? [ROUND_CORNERS] : []),
   ]
@@ -66,6 +74,7 @@ export async function toWebp(
   options: WebpOptions,
 ): Promise<void> {
   const part = `${output}.part`
+  await mkdir(dirname(output), { recursive: true })
   try {
     await run('ffmpeg', webpArgs(input, part, options))
     await rename(part, output)
@@ -82,6 +91,7 @@ export async function saveAsWebp(
   options: WebpOptions,
 ): Promise<void> {
   const source = `${output}.source`
+  await mkdir(dirname(output), { recursive: true })
   await writeFile(source, bytes)
   try {
     await toWebp(source, output, options)

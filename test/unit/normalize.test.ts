@@ -11,6 +11,7 @@ import {
   normalizeCards,
   splitSpecialRarities,
   titleCase,
+  unknownEvents,
 } from '../../scripts/normalize'
 
 // A real card (OP01-001) in the format produced by scripts/parse.ts.
@@ -158,6 +159,7 @@ describe('normalizeCards', () => {
         source: 'SCRAPED',
         language: 'EN',
         artists: [],
+        events: [],
         specialRarities: [],
       },
     ])
@@ -269,5 +271,17 @@ describe('artists', () => {
     expect(ArtistsSchema.safeParse({ 'OP01-001': [] }).success).toBe(false)
     expect(ArtistsSchema.safeParse({ 'OP01-001': [' '] }).success).toBe(false)
     expect(ArtistsSchema.safeParse({ 'op01 001': ['A'] }).success).toBe(false)
+  })
+})
+
+describe('unknownEvents', () => {
+  it('reports the event codes not in data/events.json, by print', () => {
+    const cards = [
+      { code: 'OP01-001', artVariant: null, events: ['CS-2023'] },
+      { code: 'OP01-001', artVariant: 'p1', events: ['CS-2023', 'CS-1999'] },
+    ]
+    expect(unknownEvents(cards, new Set(['CS-2023']))).toEqual([
+      'OP01-001_p1: unknown event CS-1999',
+    ])
   })
 })

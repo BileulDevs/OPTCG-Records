@@ -1,24 +1,34 @@
 <script setup lang="ts">
 import type { CardResponse } from '#shared/schemas/card'
 
-const props = defineProps<{ card: CardResponse }>()
+/** language: that of the image shown on the page. */
+const props = defineProps<{ card: CardResponse; language: string }>()
 
-/** Every print of the card number as a thumbnail link, the one shown marked as current. */
+/**
+ * Every print of the card number, once per language it has an image in, as a thumbnail
+ * link; the one shown marked as current.
+ */
 const prints = computed(() => {
   const c = props.card
-  return c.prints.map((p) => ({
-    id: p.id,
-    // What tells the prints apart: the version, and the language when shown.
-    detail: showsLanguage(p)
-      ? `${rarityLabel(p)} · ${p.language}`
-      : rarityLabel(p),
-    image: cardImageUrl({ id: p.id, type: c.type }),
-    to: {
-      path: `/cards/${c.code}`,
-      query: p.artVariant ? { variant: p.artVariant } : {},
-    },
-    current: p.artVariant === c.artVariant,
-  }))
+  return c.prints.flatMap((p) => {
+    const languages = p.imageLanguages.length ? p.imageLanguages : [p.language]
+    return languages.map((lang) => ({
+      key: `${p.id}-${lang}`,
+      id: p.id,
+      // What tells the prints apart: the version, and the language when shown.
+      rarity: rarityLabel(p),
+      language: languages.length > 1 || showsLanguage(p) ? lang : null,
+      image: cardImageUrl({ id: p.id, type: c.type, language: lang }),
+      to: {
+        path: `/cards/${c.code}`,
+        query: {
+          ...(p.artVariant ? { variant: p.artVariant } : {}),
+          ...(lang === p.language ? {} : { lang: lang.toLowerCase() }),
+        },
+      },
+      current: p.artVariant === c.artVariant && lang === props.language,
+    }))
+  })
 })
 </script>
 
@@ -35,9 +45,11 @@ const prints = computed(() => {
     <ul
       class="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8"
     >
-      <li v-for="print in prints" :key="print.id">
+      <li v-for="print in prints" :key="print.key">
+        <!-- replace: switching prints adds no history entry, so "Retour" leaves the card. -->
         <NuxtLink
           :to="print.to"
+          replace
           class="group block"
           :aria-current="print.current ? 'page' : undefined"
         >
@@ -57,8 +69,16 @@ const prints = computed(() => {
           >
             {{ print.id }}
           </span>
-          <span class="block font-mono text-[0.6875rem] text-faint">
-            {{ print.detail }}
+          <span
+            class="flex items-center gap-1.5 font-mono text-[0.6875rem] text-faint"
+          >
+            {{ print.rarity }}
+            <!-- The same badge as on the card tiles. -->
+            <span
+              v-if="print.language"
+              class="rounded-sm bg-yolk/15 px-1 text-yolk"
+              >{{ print.language }}</span
+            >
           </span>
         </NuxtLink>
       </li>

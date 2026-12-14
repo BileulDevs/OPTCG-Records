@@ -63,6 +63,7 @@ describe('route groups', () => {
       'Traits',
       'Artists',
       'Sets',
+      'Events',
       'Banlist',
       'Sleeves',
       'Service',

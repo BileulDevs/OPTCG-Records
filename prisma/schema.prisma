@@ -17,6 +17,7 @@ enum CardType {
   Event
   Stage
   DON
+  Trophy
 }
 
 enum Color {
@@ -95,6 +96,9 @@ model Card {
   language        String     @default("EN")
   set             CardSet    @relation(fields: [setId], references: [id])
   setId           Int
+  /// Events the print is a prize or a pack of (a championship season), tagged in the data
+  /// files. Filtered with ?event=.
+  events          Event[]
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
 
@@ -104,6 +108,27 @@ model Card {
   @@index([name])
   @@index([rarity])
   @@index([specialRarities], type: Gin)
+}
+
+/// An event whose prizes and packs are cards: a championship season (CS-2024, CS-25-26-S1).
+/// Named in data/events.json; its cards carry its code in the data files (npm run import).
+model Event {
+  id        Int       @id @default(autoincrement())
+  code      String    @unique
+  /// As the official sets are named: "Championship -25-26 Season 1-".
+  name      String
+  /// First and last day, both included; null while unknown. Its state (upcoming, ongoing,
+  /// ended) is not stored: the API computes it from them (shared/event-state.ts).
+  startDate DateTime? @db.Date
+  endDate   DateTime? @db.Date
+  /// Where it takes place; null for a season played in many places.
+  location  String?
+  /// Its packs, shown as tabs: [{ name, from }], from the "obtainedFrom" values of their
+  /// cards; empty for an event shown as one list.
+  packs     Json      @default("[]")
+  cards     Card[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 enum RestrictionKind {

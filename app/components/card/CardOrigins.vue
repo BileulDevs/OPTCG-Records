@@ -10,13 +10,17 @@ const { data: sets } = await useFetch<SetResponse[]>('/api/sets', {
 })
 const setCodes = computed(() => new Set(sets.value?.map((s) => s.code)))
 
-/** Products the card comes from, linked to their set when the name carries its code. */
+/**
+ * Products the card comes from, linked to their set when the name carries its code, else to
+ * the event the print belongs to ("Offline Regional 2023 – Winner" → CS-2023): a print is in
+ * one event at most.
+ */
 const products = computed(() =>
   props.card.obtainedFrom.map((text) => {
     const { code, title } = productSet(text)
     return code && setCodes.value.has(code)
-      ? { text, code, title }
-      : { text, code: null, title }
+      ? { text, code, title, event: null }
+      : { text, code: null, title, event: props.card.events[0] ?? null }
   }),
 )
 </script>
@@ -56,6 +60,12 @@ const products = computed(() =>
             :to="`/sets/${product.code}`"
             class="link"
             >{{ product.title }} ({{ product.code }})</NuxtLink
+          >
+          <NuxtLink
+            v-else-if="product.event"
+            :to="`/events/${product.event}`"
+            class="link"
+            >{{ product.text }}</NuxtLink
           >
           <template v-else>{{ product.text }}</template>
         </li>
