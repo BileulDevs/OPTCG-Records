@@ -1,11 +1,12 @@
 <script setup lang="ts">
 // The sleeve on show and the card in it, chosen in the two pickers. The URL holds the
 // choice (?sleeve=…&card=OP01-001_p1), so a sleeved card can be shared.
-import type { CardResponse } from '#shared/schemas/card'
+import type { CardItem, CardResponse } from '#shared/schemas/card'
+import type { CardListResponse } from '#shared/schemas/card-list'
 import type { SleeveResponse } from '#shared/schemas/sleeve'
 
-/** Card shown when the URL names none. */
-const DEFAULT_CARD = 'OP01-001'
+/** Card shown when the URL names none and the sleeve has no character card: the silver Luffy. */
+const DEFAULT_CARD = 'OP05-119_p5'
 
 const route = useRoute()
 
@@ -20,8 +21,57 @@ const sleeve = computed(
     null,
 )
 
+/** Rarity filters from the highest print to the lowest (special rarities first). */
+const PRINT_TIERS = ['MANGA', 'TR', 'SP', 'SEC', 'SR', 'L', 'R', 'UC', 'C', 'P']
+/** Base rarities, lowest first: the rank of a print within its tier. */
+const RARITY_RANK = ['P', 'C', 'UC', 'R', 'L', 'SR', 'SEC']
+const variantNumber = (c: CardItem) => Number(c.artVariant?.slice(1) ?? 0)
+function higherPrint(a: CardItem, b: CardItem): CardItem {
+  const rank = (c: CardItem) => [
+    RARITY_RANK.indexOf(c.rarity),
+    c.language === 'EN' ? 1 : 0,
+    variantNumber(c),
+  ]
+  const [ra, rb] = [rank(a), rank(b)]
+  const i = ra.findIndex((v, k) => v !== rb[k])
+  return i >= 0 && rb[i]! > ra[i]! ? b : a
+}
+
+// With no card in the URL, the sleeve's character ("Red ver. Monkey.D.Luffy ②"
+// → Monkey.D.Luffy, "Luffy & Ace" → Luffy). Fruits and patterns find none: the default stays.
+const character = computed(() =>
+  queryValue(route.query, 'card')
+    ? ''
+    : (sleeve.value?.character ?? '')
+        .replace(/^.*\bver\.\s*/i, '')
+        .split('&')[0]!
+        .replace(/[②-⑳]/g, '')
+        .trim(),
+)
+// Its highest print: the first tier that has one, from Manga down to common; within a tier
+// the highest rarity, then English, then the latest variant. One request per tier tried.
+const { data: characterCard } = await useAsyncData(
+  'sleeve-character-card',
+  async () => {
+    if (!character.value) return null
+    for (const rarity of PRINT_TIERS) {
+      const { data } = await $fetch<CardListResponse>('/api/cards', {
+        query: { q: character.value, rarity, limit: 100 },
+      })
+      const prints = data.filter(
+        (c) => c.type !== 'Trophy' && c.name.startsWith(character.value),
+      )
+      if (prints.length) return prints.reduce(higherPrint).id
+    }
+    return null
+  },
+  { watch: [character] },
+)
+
 // A print id is "<code>" or "<code>_<variant>".
-const cardId = computed(() => queryValue(route.query, 'card') || DEFAULT_CARD)
+const cardId = computed(
+  () => queryValue(route.query, 'card') || characterCard.value || DEFAULT_CARD,
+)
 const { data: card } = await useFetch<CardResponse>(
   () => `/api/cards/${encodeURIComponent(cardId.value.split('_')[0]!)}`,
   {
