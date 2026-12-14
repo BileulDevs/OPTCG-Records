@@ -16,6 +16,7 @@ const setCodes = computed(() => new Set(sets.value?.map((s) => s.code)))
  * one event at most.
  */
 const setName = useSetName()
+const traitName = useTraitName()
 const products = computed(() =>
   props.card.obtainedFrom.map((text) => {
     const { code, title: productTitle } = productSet(text)
@@ -35,7 +36,7 @@ const products = computed(() =>
       <ul class="mt-4 flex flex-wrap gap-1.5">
         <li v-for="trait in card.traits" :key="trait">
           <NuxtLink :to="{ path: '/cards', query: { trait } }" class="chip">
-            {{ trait }}
+            {{ traitName(trait) }}
           </NuxtLink>
         </li>
       </ul>
