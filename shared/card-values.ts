@@ -21,7 +21,7 @@ export const CARD_TYPES = [
  * lacks ("_p2-FR", see data/foreign-prints.json). Also the file name of a card image.
  */
 export const PRINT_ID =
-  /^[A-Z]+\d*-(\d{3}|DON\d{2,3})(_[pr]\d+(-(FR|JP|CN))?)?$/
+  /^[A-Z]+\d*-(\d{3,4}|DON\d{2,3})(_[pr]\d+(-(FR|JP|CN))?)?$/
 
 /** Versions of a DON!! card, used as its rarity; extend the list for a new version. */
 export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
@@ -31,6 +31,7 @@ export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
  * or Chinese DON!!, the prints of data/foreign-prints.json).
  */
 export const LANGUAGES = ['EN', 'FR', 'JP', 'CN'] as const
+export type Language = (typeof LANGUAGES)[number]
 
 /**
  * Path of a print image under its images folder, by language then set number:

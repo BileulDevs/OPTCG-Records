@@ -162,7 +162,7 @@ const CODE_PARAM = {
   in: 'path',
   required: true,
   description: 'Card number, such as OP01-001 or P-001.',
-  schema: { type: 'string', pattern: '^[A-Z]+\\d*-\\d{3}$' },
+  schema: { type: 'string', pattern: '^[A-Z]+\\d*-\\d{3,4}$' },
 }
 const SET_PARAM = {
   name: 'code',

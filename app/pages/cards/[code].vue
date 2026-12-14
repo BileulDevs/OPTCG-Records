@@ -27,6 +27,22 @@ const officialSource = computed(() => {
     : null
 })
 
+/** Language of the image shown: ?lang=jp when the print has an image in it, else its own. */
+const imageLanguage = computed(() => {
+  const found = card.value
+  if (!found) return 'EN'
+  const asked = queryValue(route.query, 'lang')?.toUpperCase()
+  const own = found.prints.find((p) => p.id === found.id)
+  return asked && own?.imageLanguages.some((l) => l === asked)
+    ? asked
+    : found.language
+})
+const shownImage = computed(() =>
+  card.value
+    ? cardImageUrl({ ...card.value, language: imageLanguage.value })
+    : '',
+)
+
 const { t } = useI18n()
 useNotFoundError(error, t('error.cardNotFound'))
 
@@ -105,8 +121,8 @@ usePageSeo(() => {
           <div class="lg:col-span-6 2xl:col-span-5">
             <div class="mx-auto max-w-md lg:sticky lg:top-24 lg:max-w-none">
               <CardViewer3D
-                :key="card.id"
-                :src="cardImageUrl(card)"
+                :key="shownImage"
+                :src="shownImage"
                 :back="cardBackUrl(card.type)"
                 :alt="`${card.name} (${card.id})`"
               />
@@ -137,7 +153,15 @@ usePageSeo(() => {
           </div>
         </div>
 
-        <CardPrints v-if="card.prints.length > 1" :card="card" class="mt-24" />
+        <CardPrints
+          v-if="
+            card.prints.length > 1 ||
+            (card.prints[0]?.imageLanguages.length ?? 0) > 1
+          "
+          :card="card"
+          :language="imageLanguage"
+          class="mt-24"
+        />
       </div>
     </article>
   </div>

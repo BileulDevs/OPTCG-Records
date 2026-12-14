@@ -10,6 +10,7 @@ import {
   DON_RARITIES,
   KEYWORDS,
   LANGUAGES,
+  type Language,
   PRINT_ID,
   RARITIES,
   SOURCES,
@@ -35,7 +36,7 @@ export const EffectSchema = z.strictObject({
 export const CardCodeSchema = z
   .string()
   .regex(
-    /^[A-Z]+\d*-(\d{3}|DON\d{2,3})$/,
+    /^[A-Z]+\d*-(\d{3,4}|DON\d{2,3})$/,
     'expected a card code like OP01-001, P-001 or OP17-DON01',
   )
 
@@ -228,11 +229,14 @@ export type CardItem = CardInput & {
 export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
-  /** Every print of this card number, base first, with what tells them apart. */
-  prints: Pick<
+  /**
+   * Every print of this card number, base first, with what tells them apart and the
+   * languages it has an image in (data/images/cards/<lang>/).
+   */
+  prints: (Pick<
     CardItem,
     'id' | 'artVariant' | 'rarity' | 'specialRarities' | 'language'
-  >[]
+  > & { imageLanguages: Language[] })[]
 }
 
 /** Product name of a set, as written by an admin; null if unknown. */

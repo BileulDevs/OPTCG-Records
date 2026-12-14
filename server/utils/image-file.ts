@@ -1,8 +1,13 @@
-import { createReadStream } from 'node:fs'
+import { createReadStream, existsSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import type { H3Event } from 'h3'
-import { imageFile, LANGUAGES, PRINT_ID } from '#shared/card-values'
+import {
+  imageFile,
+  LANGUAGES,
+  PRINT_ID,
+  type Language,
+} from '#shared/card-values'
 
 /** Card images change only with a new extraction: a month in browser caches. */
 const MAX_AGE_SECONDS = 30 * 24 * 3600
@@ -75,6 +80,13 @@ export async function servePrintImage(
   )
   if (!sent) throw imageNotFound()
   return sent
+}
+
+/** Languages print `id` has an image in, filed in `dir` as imageFile names it. */
+export function imageLanguages(dir: string, id: string): Language[] {
+  return LANGUAGES.filter((lang) =>
+    existsSync(join(resolve(dir), imageFile(id, lang))),
+  )
 }
 
 /** Name of a product or sleeve image: "dp01", "sleeve-15-enel". */

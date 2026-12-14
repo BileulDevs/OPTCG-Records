@@ -35,6 +35,7 @@ describe('GET /api/cards/:code', () => {
       rarity: 'R',
       specialRarities: specials,
       language: 'EN',
+      imageLanguages: [],
     })
     expect(card.prints).toEqual([
       print('EB01-023', null, []),
@@ -43,6 +44,14 @@ describe('GET /api/cards/:code', () => {
     ])
     expect(card).not.toHaveProperty('setId')
     expect(card).not.toHaveProperty('createdAt')
+  })
+
+  it('lists the languages each print has an image in', async () => {
+    const card = await $fetch<CardResponse>('/api/cards/OP01-001')
+    expect(card.prints[0]).toMatchObject({
+      id: 'OP01-001',
+      imageLanguages: ['EN', 'JP'],
+    })
   })
 
   it('returns a variant with ?variant=', async () => {
@@ -469,6 +478,14 @@ describe('page /cards/:code', () => {
     expect(html).toContain('OP01-001_p1')
     expect(html).toMatch(/aria-current="page"[^>]*>s*OP01-001_p1/)
     expect(html).toContain('DON!! x1')
+  })
+
+  it('shows the image of another language with ?lang=, one thumbnail per language', async () => {
+    const html = await $fetch<string>('/cards/OP01-001?lang=jp', {
+      responseType: 'text',
+    })
+    expect(html).toContain('/images/cards/jp/OP01-001.webp')
+    expect(html).toContain('href="/cards/OP01-001?lang=jp"')
   })
 
   it('answers the 404 page for an unknown card, variant or code', async () => {

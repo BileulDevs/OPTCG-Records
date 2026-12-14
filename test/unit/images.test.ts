@@ -7,7 +7,7 @@ import {
   webpOptionsFor,
 } from '../../scripts/images'
 import { CARD_WEBP, TCG_CARD_WEBP } from '../../scripts/webp'
-import { imageFile } from '../../shared/card-values'
+import { imageFile, PRINT_ID } from '../../shared/card-values'
 
 const card = (code: string, artVariant: string | null, set: string) => ({
   code,
@@ -120,5 +120,10 @@ describe('imageFile', () => {
       'cn/PRB02/PRB02-012_p1-CN.webp',
     )
     expect(imageFile('OP01-DON01_p1', 'JP')).toBe('jp/OP01/OP01-DON01_p1.webp')
+  })
+
+  it('knows the four-digit number of an event Leader without official number', () => {
+    expect(PRINT_ID.test('P-0000_p1')).toBe(true)
+    expect(imageFile('P-0000_p1', 'EN')).toBe('en/P/P-0000_p1.webp')
   })
 })
