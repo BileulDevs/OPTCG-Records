@@ -67,13 +67,21 @@ describe('productSet', () => {
 })
 
 describe('latestBooster', () => {
-  const set = (code: string) => ({ code, name: null, cardCount: 1 })
+  const set = (code: string, cardCount = 1) => ({
+    code,
+    name: null,
+    cardCount,
+  })
 
   it('picks the highest OP number, ignoring other families', () => {
     expect(
       latestBooster([set('OP-09'), set('OP-18'), set('ST-36'), set('OP-02')])
         ?.code,
     ).toBe('OP-18')
+  })
+
+  it('skips an announced booster that has no card yet', () => {
+    expect(latestBooster([set('OP-18'), set('OP-19', 0)])?.code).toBe('OP-18')
   })
 
   it('is null without a main booster', () => {

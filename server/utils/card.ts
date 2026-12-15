@@ -1,5 +1,6 @@
 import type { Prisma } from '../generated/prisma/client.ts'
 import type { CardListQuery, CardListResponse } from '#shared/schemas/card-list'
+import { idPrefix } from '#shared/search'
 import {
   type CardItem,
   CardInputSchema,
@@ -7,9 +8,10 @@ import {
   SPECIAL_RARITIES,
 } from '#shared/schemas/card'
 
-/** Relation to load with a card: its set code, which the API returns instead of setId. */
+/** Relations to load with a card: its set and event codes, which the API returns as codes. */
 export const CARD_INCLUDE = {
   set: { select: { code: true } },
+  events: { select: { code: true }, orderBy: { code: 'asc' } },
 } satisfies Prisma.CardInclude
 
 type CardRow = Prisma.CardGetPayload<{ include: typeof CARD_INCLUDE }>
@@ -19,6 +21,7 @@ export function toCardItem(row: CardRow): CardItem {
   const {
     id,
     set,
+    events,
     setId: _setId,
     createdAt: _c,
     updatedAt: _u,
@@ -27,7 +30,14 @@ export function toCardItem(row: CardRow): CardItem {
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
-  return { ...CardInputSchema.parse({ ...fields, set: set.code }), id }
+  return {
+    id,
+    ...CardInputSchema.parse({
+      ...fields,
+      set: set.code,
+      events: events.map((e) => e.code),
+    }),
+  }
 }
 
 /**
@@ -51,14 +61,14 @@ export async function cardWhere(
 ): Promise<Prisma.CardWhereInput> {
   const range = (min?: number, max?: number) =>
     min === undefined && max === undefined ? undefined : { gte: min, lte: max }
-  // A set alone is the set of the card number; with includeReleased, also the prints that
-  // came out in it (releasedIn).
+  // A set alone is the set of the card number; with includeReleased, what came out in it:
+  // its numbers not released in another set, plus the prints of other numbers released in it.
   const set =
     query.set &&
     (query.includeReleased
       ? {
           OR: [
-            { set: { code: { in: query.set } } },
+            { set: { code: { in: query.set } }, releasedIn: { isEmpty: true } },
             { releasedIn: { hasSome: query.set } },
           ],
         }
@@ -86,6 +96,14 @@ export async function cardWhere(
       ],
     }
   const rarity = query.rarity && rarityWhere(query.rarity)
+  // The name, or the start of the id when the search looks like one ("OP01-006", "op01").
+  const prefix = query.q && idPrefix(query.q)
+  const search = query.q && {
+    OR: [
+      { searchName: { contains: query.q } },
+      ...(prefix ? [{ id: { startsWith: prefix } }] : []),
+    ],
+  }
   // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
   // trait containing "wano" and one containing "straw hat".
   const traits = query.trait
@@ -95,10 +113,14 @@ export async function cardWhere(
     : []
   return {
     // Each alternative (set, timing, one trait) is its own condition: they combine with AND.
-    AND: [set, timing, rarity, leaderColors || undefined, ...traits].filter(
-      (c) => c !== undefined,
-    ),
-    searchName: query.q && { contains: query.q },
+    AND: [
+      set,
+      timing,
+      rarity,
+      search || undefined,
+      leaderColors || undefined,
+      ...traits,
+    ].filter((c) => c !== undefined),
     type: query.type && { in: query.type },
     // Any of the colors, unless the Leader rule above applies.
     colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,
@@ -106,6 +128,7 @@ export async function cardWhere(
     attribute: query.attribute && { hasEvery: query.attribute },
     keywords: query.keyword && { hasSome: query.keyword },
     // Any of the illustrators asked for.
+    events: query.event && { some: { code: { in: query.event } } },
     artists: query.artist && {
       hasSome: (await canonicalGroups('artists', query.artist)).flat(),
     },
@@ -187,11 +210,16 @@ export function cardOrderBy(
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 
-/** One page of prints matching the list query: GET /api/cards and /api/sets/:code/cards. */
+/**
+ * One page of prints matching the list query: GET /api/cards and /api/sets/:code/cards;
+ * extra narrows it further (the pack of an event).
+ */
 export async function listCards(
   query: CardListQuery,
+  extra?: Prisma.CardWhereInput,
 ): Promise<CardListResponse> {
-  const where = await cardWhere(query)
+  const base = await cardWhere(query)
+  const where = extra ? { AND: [base, extra] } : base
   const [rows, total] = await prisma.$transaction([
     prisma.card.findMany({
       where,

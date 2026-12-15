@@ -10,13 +10,21 @@ const { data: sets } = await useFetch<SetResponse[]>('/api/sets', {
 })
 const setCodes = computed(() => new Set(sets.value?.map((s) => s.code)))
 
-/** Products the card comes from, linked to their set when the name carries its code. */
+/**
+ * Products the card comes from, linked to their set when the name carries its code, else to
+ * the event the print belongs to ("Offline Regional 2023 – Winner" → CS-2023): a print is in
+ * one event at most.
+ */
+const setName = useSetName()
+const traitName = useTraitName()
 const products = computed(() =>
   props.card.obtainedFrom.map((text) => {
-    const { code, title } = productSet(text)
+    const { code, title: productTitle } = productSet(text)
+    // The set's name in the visitor's language when it has one, else the card list's text.
+    const title = setName({ code, name: null }).title ?? productTitle
     return code && setCodes.value.has(code)
-      ? { text, code, title }
-      : { text, code: null, title }
+      ? { text, code, title, event: null }
+      : { text, code: null, title, event: props.card.events[0] ?? null }
   }),
 )
 </script>
@@ -28,7 +36,7 @@ const products = computed(() =>
       <ul class="mt-4 flex flex-wrap gap-1.5">
         <li v-for="trait in card.traits" :key="trait">
           <NuxtLink :to="{ path: '/cards', query: { trait } }" class="chip">
-            {{ trait }}
+            {{ traitName(trait) }}
           </NuxtLink>
         </li>
       </ul>
@@ -56,6 +64,12 @@ const products = computed(() =>
             :to="`/sets/${product.code}`"
             class="link"
             >{{ product.title }} ({{ product.code }})</NuxtLink
+          >
+          <NuxtLink
+            v-else-if="product.event"
+            :to="`/events/${product.event}`"
+            class="link"
+            >{{ product.text }}</NuxtLink
           >
           <template v-else>{{ product.text }}</template>
         </li>

@@ -22,7 +22,8 @@ const {
   },
 )
 
-const name = computed(() => splitSetName(props.set.name))
+const setName = useSetName()
+const name = computed(() => setName(props.set))
 
 const { t } = useI18n()
 usePageSeo(() => ({

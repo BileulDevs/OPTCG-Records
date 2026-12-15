@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { type CardInput, CardInputSchema } from '../../shared/schemas/card'
 
-// Real cards from the official card list, as produced by scripts/parse.ts.
+// Real cards from the official card list.
 const leader: CardInput = {
   code: 'OP01-001',
   artVariant: null,
@@ -65,6 +65,7 @@ describe('CardInputSchema: valid cards', () => {
       ...leader,
       language: 'EN',
       artists: [],
+      events: [],
       specialRarities: [],
     })
   })

@@ -7,6 +7,7 @@ import {
   type CardItem,
   COLORS,
   DON_RARITIES,
+  EventCodeSchema,
   KEYWORDS,
   RARITIES,
   SPECIAL_RARITIES,
@@ -47,7 +48,8 @@ const list = <T extends z.ZodType>(item: T, { commas = true } = {}) =>
 const bound = z.coerce.number().int().min(0).optional()
 
 export const CardListQuerySchema = PaginationSchema.extend({
-  /** Search in the name, ignoring case, accents and punctuation. */
+  /** Search in the name, ignoring case, accents and punctuation, or the start of the id
+   *  ("OP01-006", "op01"). */
   q: z
     .string()
     .max(100)
@@ -56,7 +58,9 @@ export const CardListQuerySchema = PaginationSchema.extend({
     .optional(),
   /** Sets of the card number ("OP17-109_p1" is in OP-17). */
   set: list(SetCodeSchema),
-  /** true: set also matches the prints that came out in it (OP17-109_p1 in EB-05). */
+  /** Prints of one of these events ("CS-2024"): the prizes and packs of a championship. */
+  event: list(EventCodeSchema),
+  /** true: set matches what came out in it (OP17-109_p1 in EB-05, not in OP-17). */
   includeReleased: z
     .enum(['true', 'false'])
     .transform((value) => value === 'true')

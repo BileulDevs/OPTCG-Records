@@ -35,6 +35,7 @@ describe('GET /api/cards/:code', () => {
       rarity: 'R',
       specialRarities: specials,
       language: 'EN',
+      imageLanguages: [],
     })
     expect(card.prints).toEqual([
       print('EB01-023', null, []),
@@ -43,6 +44,14 @@ describe('GET /api/cards/:code', () => {
     ])
     expect(card).not.toHaveProperty('setId')
     expect(card).not.toHaveProperty('createdAt')
+  })
+
+  it('lists the languages each print has an image in', async () => {
+    const card = await $fetch<CardResponse>('/api/cards/OP01-001')
+    expect(card.prints[0]).toMatchObject({
+      id: 'OP01-001',
+      imageLanguages: ['EN', 'JP'],
+    })
   })
 
   it('returns a variant with ?variant=', async () => {
@@ -140,14 +149,16 @@ describe('GET /api/cards filters and sort', () => {
 
   it.each([
     ['set=OP-02,ST-11', ['OP02-024', 'OP02-068', 'ST11-005']],
-    // set is the set of the card number; includeReleased adds the prints that came out in it.
+    // set is the set of the card number; includeReleased is what came out in it instead:
+    // OP01-006_r1 came out in PRB-01, so it leaves OP-01.
     ['set=PRB-01', []],
     ['set=PRB-01&includeReleased=true', ['OP01-006_r1']],
     ['set=EB-04&includeReleased=true', ['EB01-023_p1']],
     [
       'set=OP-01,EB-04&includeReleased=true&type=Character',
-      ['OP01-006', 'OP01-006_r1', 'OP01-037', 'EB01-023_p1'],
+      ['OP01-006', 'OP01-037', 'EB01-023_p1'],
     ],
+    ['set=OP-01&type=Character', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['set=PRB-01&includeReleased=false', []],
     ['type=Leader', ['OP01-001', 'OP01-001_p1']],
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
@@ -217,6 +228,9 @@ describe('GET /api/cards filters and sort', () => {
     ['q=gum gum', ['OP02-068']],
     ['q=im invincible', ['ST11-005']],
     ['q=a&type=Character&variant=none', ['OP01-006', 'OP01-037', 'EB01-023']],
+    ['q=OP01-00', ['OP01-001', 'OP01-001_p1', 'OP01-006', 'OP01-006_r1']],
+    ['q=op01-006_r1', ['OP01-006_r1']],
+    ['q=p-001', ['P-001']],
     [
       'costMin=3&costMax=4',
       ['ST11-005', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2'],
@@ -291,7 +305,7 @@ describe('GET /api/cards filters and sort', () => {
 
 describe('manga prints', () => {
   it('filters them with rarity=MANGA, keeping their rarity', async () => {
-    // OP01-001_p1 as if it had manga art (data/corrections.json sets the mark).
+    // OP01-001_p1 as if it had manga art (the mark is a field of the card).
     await prisma.card.update({
       where: { id: 'OP01-001_p1' },
       data: { specialRarities: ['MANGA'] },
@@ -468,6 +482,14 @@ describe('page /cards/:code', () => {
     expect(html).toContain('DON!! x1')
   })
 
+  it('shows the image of another language with ?lang=, one thumbnail per language', async () => {
+    const html = await $fetch<string>('/cards/OP01-001?lang=jp', {
+      responseType: 'text',
+    })
+    expect(html).toContain('/images/cards/jp/OP01-001.webp')
+    expect(html).toContain('href="/cards/OP01-001?lang=jp"')
+  })
+
   it('answers the 404 page for an unknown card, variant or code', async () => {
     for (const path of [
       '/cards/OP01-999',
@@ -483,7 +505,7 @@ describe('page /cards/:code', () => {
 
 describe('card images', () => {
   it('serves the WebP with a long cache', async () => {
-    const response = await fetch('/images/cards/OP01-001.webp')
+    const response = await fetch('/images/cards/en/OP01-001.webp')
     expect(response.status).toBe(200)
     expect(response.headers.get('content-type')).toBe('image/webp')
     expect(response.headers.get('cache-control')).toBe(
@@ -491,14 +513,19 @@ describe('card images', () => {
     )
   })
 
-  it('answers 404 for a missing image or a name outside the id format', async () => {
-    for (const file of [
-      'OP01-006.webp',
-      'OP01-001.png',
-      '..%2F..%2Fpackage.json',
-      'op01-001.webp',
+  it('answers 404 for a missing image, another language or a name outside the id format', async () => {
+    for (const path of [
+      'en/OP01-006.webp',
+      'en/OP01-001.png',
+      'en/..%2F..%2Fpackage.json',
+      'en/op01-001.webp',
+      'fr/OP01-001.webp',
+      'EN/OP01-001.webp',
+      'xx/OP01-001.webp',
+      '..%2Fen/OP01-001.webp',
+      'OP01-001.webp',
     ]) {
-      expect((await fetch(`/images/cards/${file}`)).status, file).toBe(404)
+      expect((await fetch(`/images/cards/${path}`)).status, path).toBe(404)
     }
   })
 
@@ -507,14 +534,14 @@ describe('card images', () => {
       responseType: 'text',
     })
     const tileImage = list.match(
-      /<img[^>]*src="\/images\/cards\/OP01-001_p1\.webp"[^>]*>/,
+      /<img[^>]*src="\/images\/cards\/en\/OP01-001_p1\.webp"[^>]*>/,
     )?.[0]
     // Tile images are decorative: the name and number follow as text.
     expect(tileImage).toContain('alt=""')
     const page = await $fetch<string>('/cards/OP01-001', {
       responseType: 'text',
     })
-    expect(page).toMatch(/<img[^>]*src="\/images\/cards\/OP01-001\.webp"/)
+    expect(page).toMatch(/<img[^>]*src="\/images\/cards\/en\/OP01-001\.webp"/)
   })
 })
 

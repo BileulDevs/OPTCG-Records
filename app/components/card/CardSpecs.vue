@@ -8,12 +8,15 @@ const dash = (value: number | string | null) => value ?? '—'
 
 /**
  * The stats printed on the card, the game ones first in large numerals. A Leader shows
- * its life where other cards show their cost; a DON!! card has no stat, only its version.
+ * its life where other cards show their cost; a DON!! card has no stat, only its version,
+ * and a trophy card only its rarity.
  */
 const specs = computed(() => {
   const c = props.card
   if (c.type === 'DON')
     return [{ label: t('card.specs.version'), value: c.rarity, big: true }]
+  if (c.type === 'Trophy')
+    return [{ label: t('card.specs.rarity'), value: rarityLabel(c), big: true }]
   return [
     c.type === 'Leader'
       ? { label: t('card.specs.life'), value: dash(c.life), big: true }
@@ -38,14 +41,21 @@ const specs = computed(() => {
     { label: t('card.specs.rarity'), value: rarityLabel(c), big: false },
   ]
 })
+
+/** A DON!! or trophy card has a single spec: its box fits the word, never cut. */
+const single = computed(() => specs.value.length === 1)
 </script>
 
 <template>
-  <dl class="grid grid-cols-2 border-t border-l border-line sm:grid-cols-3">
+  <dl
+    class="grid border-t border-l border-line"
+    :class="single ? 'w-fit grid-cols-1' : 'grid-cols-2 sm:grid-cols-3'"
+  >
     <div
       v-for="spec in specs"
       :key="spec.label"
-      class="@container border-r border-b border-line p-5"
+      class="border-r border-b border-line p-5"
+      :class="{ '@container': !single }"
     >
       <dt class="eyebrow">{{ spec.label }}</dt>
       <!-- With an icon, the text wraps instead of being cut: "Strike / Wisdom" needs the
@@ -68,9 +78,11 @@ const specs = computed(() => {
         v-else
         class="mt-2 tabular-nums"
         :class="
-          spec.big
-            ? 'display truncate text-[clamp(1.25rem,24cqi,2.25rem)]'
-            : 'text-lg font-medium'
+          single
+            ? 'display text-4xl whitespace-nowrap'
+            : spec.big
+              ? 'display truncate text-[clamp(1.25rem,24cqi,2.25rem)]'
+              : 'text-lg font-medium'
         "
         :title="String(spec.value)"
       >

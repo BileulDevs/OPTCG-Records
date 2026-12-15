@@ -41,8 +41,8 @@ const SECURITY_HEADERS = {
 export default defineNuxtConfig({
   // @nuxt/fonts self-hosts the families named in the CSS (no request to Google at runtime).
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxtjs/i18n'],
-  // Interface text in i18n/locales/<code>.json; card data stays in English (its own
-  // `language` field). URLs carry no locale: the first visit follows the browser, then the
+  // Interface text and set names in i18n/locales/<code>.json; card data stays in English
+  // (its own `language` field). URLs carry no locale: the first visit follows the browser, then the
   // choice is kept in a cookie. Add a language: a file in i18n/locales and an entry here.
   i18n: {
     strategy: 'no_prefix',
@@ -77,16 +77,18 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Token of the admin API (NUXT_ADMIN_TOKEN), server-only; empty keeps /api/admin closed.
     adminToken: '',
-    // Folder of the card images (npm run images), relative to the working directory.
+    // Folder of the card images, relative to the working directory.
     // Override with NUXT_IMAGES_DIR; on a server, a persistent volume.
     imagesDir: 'data/images/cards',
-    // DON!! images written by scripts/convert-don.ts (not in git); NUXT_DON_IMAGES_DIR.
+    // DON!! images (not in git); NUXT_DON_IMAGES_DIR.
     donImagesDir: 'data/images/don',
-    // Product image of each set, from npm run set-images; NUXT_SET_IMAGES_DIR.
+    // Product image of each set; NUXT_SET_IMAGES_DIR.
     setImagesDir: 'data/images/sets',
-    // Images of the products, from npm run products; NUXT_PRODUCT_IMAGES_DIR.
+    // Poster of each event; NUXT_EVENT_IMAGES_DIR.
+    eventImagesDir: 'data/images/events',
+    // Images of the products; NUXT_PRODUCT_IMAGES_DIR.
     productImagesDir: 'data/images/products',
-    // Sleeve art, put by hand (scripts/sleeves.ts); NUXT_SLEEVE_IMAGES_DIR.
+    // Sleeve art, put by hand; NUXT_SLEEVE_IMAGES_DIR.
     sleeveImagesDir: 'data/images/sleeves',
     public: {
       // Public address for canonical URLs, link previews and the sitemap, e.g.

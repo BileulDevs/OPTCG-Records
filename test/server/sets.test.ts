@@ -16,7 +16,17 @@ await setup({
 })
 
 const prisma = createTestClient()
-beforeAll(() => loadFixtures(prisma))
+const clearApiCache = () =>
+  fetch('/api/admin/cache', {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
+  })
+beforeAll(async () => {
+  await loadFixtures(prisma)
+  // The server already answered the home page on start, caching /api/sets from the
+  // database as the last run left it (OP01-006_r1 in ST-11, set below).
+  await clearApiCache()
+})
 afterAll(() => prisma.$disconnect())
 
 describe('GET /api/sets', () => {
@@ -56,7 +66,7 @@ describe('GET /api/sets', () => {
         releasedCount: 1,
         productCount: 0,
         releasedAt: null,
-        image: '/images/cards/P-033.webp',
+        image: '/images/cards/en/P-033.webp',
       },
       {
         code: 'ST-11',
@@ -78,10 +88,7 @@ describe('prints released in another set', () => {
       where: { id: 'OP01-006_r1' },
       data: { releasedIn: ['PRB-01', 'ST-11'] },
     })
-    await fetch('/api/admin/cache', {
-      method: 'DELETE',
-      headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
-    })
+    await clearApiCache()
     expect(await $fetch<SetResponse>('/api/sets/ST-11')).toMatchObject({
       cardCount: 1,
       releasedCount: 2,
@@ -173,12 +180,7 @@ describe('pages /sets and /sets/:code', () => {
 
   it('lists the sets by product family, each linking to its page', async () => {
     const html = await page('/sets')
-    const families = [
-      'Boosters',
-      'Extra Boosters',
-      'Starter Decks',
-      'Promo Cards',
-    ]
+    const families = ['Boosters', 'Extra Boosters', 'Others', 'Starter Decks']
     const positions = families.map((f) => html.indexOf(`>${f}`))
     expect(positions.every((p) => p > 0)).toBe(true)
     expect(positions).toEqual([...positions].sort((a, b) => a - b))
@@ -240,7 +242,7 @@ describe('SEO', () => {
     )
     expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001_p1)')
     expect(meta(page, 'og:image')).toMatch(
-      /^http:\/\/[^"]+\/images\/cards\/OP01-001_p1\.webp$/,
+      /^http:\/\/[^"]+\/images\/cards\/en\/OP01-001_p1\.webp$/,
     )
     // The default image's size must not be claimed for the card image.
     expect(meta(page, 'og:image:width')).toBeUndefined()

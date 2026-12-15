@@ -2,6 +2,7 @@
 // database and by the admin API routes. The closed lists of values are in
 // shared/card-values.ts.
 import { z } from 'zod'
+import type { EventState } from '../event-state.ts'
 import {
   ATTRIBUTES,
   CARD_TYPES,
@@ -9,6 +10,7 @@ import {
   DON_RARITIES,
   KEYWORDS,
   LANGUAGES,
+  type Language,
   PRINT_ID,
   RARITIES,
   SOURCES,
@@ -34,13 +36,25 @@ export const EffectSchema = z.strictObject({
 export const CardCodeSchema = z
   .string()
   .regex(
-    /^[A-Z]+\d*-(\d{3}|DON\d{2})$/,
+    /^[A-Z]+\d*-(\d{3,4}|DON\d{2,3})$/,
     'expected a card code like OP01-001, P-001 or OP17-DON01',
   )
 
 export const SetCodeSchema = z
   .string()
-  .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P')
+  .regex(
+    /^([A-Z]+-\d{2}|P|TR|WT100)$/,
+    'expected a set code like OP-01, P, TR or WT100',
+  )
+
+/** Event code: a championship season ("CS-2024", "CS-25-26") or a
+ *  tournament series ("SP", "AT"). */
+export const EventCodeSchema = z
+  .string()
+  .regex(
+    /^[A-Z]+(-[A-Z0-9]+)*$/,
+    'expected an event code like CS-2024, CS-25-26 or TP',
+  )
 
 /** Print id: "OP01-001", "OP01-001_p1", "OP17-DON01_p1". */
 export const CardIdSchema = z
@@ -54,6 +68,16 @@ export const CardIdSchema = z
 export const ArtVariantSchema = z
   .string()
   .regex(/^[pr]\d+(-(FR|JP|CN))?$/, 'expected a variant like p1, r1 or p2-FR')
+
+/** What a card has only to be played: null on a DON!! or a trophy card. */
+const STAT_FIELDS = [
+  'cost',
+  'life',
+  'power',
+  'counter',
+  'trigger',
+  'block',
+] as const
 
 /**
  * A DON!! card: a DON-numbered code, a DON!! version as rarity, its printed text
@@ -82,14 +106,7 @@ function donRules(
   if (!(DON_RARITIES as readonly string[]).includes(card.rarity)) {
     issue('rarity', `a DON!! card has a version: ${DON_RARITIES.join(', ')}`)
   }
-  for (const field of [
-    'cost',
-    'life',
-    'power',
-    'counter',
-    'trigger',
-    'block',
-  ] as const) {
+  for (const field of STAT_FIELDS) {
     if (card[field] !== null) issue(field, `a DON!! card has no ${field}`)
   }
   for (const field of [
@@ -105,13 +122,16 @@ function donRules(
 
 export const CardInputSchema = z
   .strictObject({
+    // In this order in the API and the data files: which print, the card, its text, the
+    // print itself, where the data comes from.
     code: CardCodeSchema,
     /** null for the base print. */
     artVariant: ArtVariantSchema.nullable(),
+    set: SetCodeSchema,
+    /** Language printed on the card; EN when omitted (the official list is English). */
+    language: z.enum(LANGUAGES).default('EN'),
     name: text,
     type: z.enum(CARD_TYPES),
-    /** Rarity of the card (an SP print of an SR card is an SR), or the version of a DON!! card. */
-    rarity: z.enum([...RARITIES, ...DON_RARITIES]),
     /** At least one, except for a DON!! card, which has none. */
     colors: z.array(z.enum(COLORS)),
     cost: amount,
@@ -120,17 +140,15 @@ export const CardInputSchema = z
     counter: amount,
     attribute: z.array(z.enum(ATTRIBUTES)),
     traits: z.array(text),
-    keywords: z.array(z.enum(KEYWORDS)),
-    effects: z.array(EffectSchema),
-    trigger: text.nullable(),
     effectText: text.nullable(),
-    /** Block icon as printed: "1"…"9", or "X". */
-    block: z
-      .string()
-      .regex(/^([1-9]|X)$/)
-      .nullable(),
-    /** Illustrators credited on the print, in printed order; empty until known. */
-    artists: z.array(text).default([]),
+    effects: z.array(EffectSchema),
+    keywords: z.array(z.enum(KEYWORDS)),
+    trigger: text.nullable(),
+    /**
+     * Rarity of the card (an SP print of an SR card is an SR), the version of a DON!! card, or
+     * TROPHY for a trophy card (type Trophy), which has no other.
+     */
+    rarity: z.enum([...RARITIES, ...DON_RARITIES, 'TROPHY']),
     /** SP, TR, MANGA on top of the card's rarity (SR / SP), in SPECIAL_RARITIES order. */
     specialRarities: z
       .array(z.enum(SPECIAL_RARITIES))
@@ -144,14 +162,20 @@ export const CardInputSchema = z
           ),
         `no duplicates, in the order ${SPECIAL_RARITIES.join(', ')}`,
       ),
-    imageUrl: z.url({ protocol: /^https$/ }).nullable(),
-    set: SetCodeSchema,
+    /** Block icon as printed: "1"…"9", or "X". */
+    block: z
+      .string()
+      .regex(/^([1-9]|X)$/)
+      .nullable(),
+    /** Illustrators credited on the print, in printed order; empty until known. */
+    artists: z.array(text).default([]),
     obtainedFrom: z.array(text),
+    /** Events the print is a prize or a pack of, by code; most have none. */
+    events: z.array(EventCodeSchema).default([]),
+    source: z.enum(SOURCES),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
-    source: z.enum(SOURCES),
-    /** Language printed on the card; EN when omitted (the official list is English). */
-    language: z.enum(LANGUAGES).default('EN'),
+    imageUrl: z.url({ protocol: /^https$/ }).nullable(),
   })
   .superRefine((card, ctx) => {
     const issue = (path: string, message: string) =>
@@ -161,8 +185,16 @@ export const CardInputSchema = z
       donRules(card, issue)
       return
     }
+    // A trophy card is not played: no rarity but TROPHY, no stat, no trigger, no block.
+    if (card.type === 'Trophy') {
+      if (card.rarity !== 'TROPHY') issue('rarity', 'a trophy card is TROPHY')
+      for (const field of STAT_FIELDS) {
+        if (card[field] !== null) issue(field, `a trophy card has no ${field}`)
+      }
+      return
+    }
     if (!(RARITIES as readonly string[]).includes(card.rarity)) {
-      issue('rarity', `${card.rarity} is a DON!! version, not a card rarity`)
+      issue('rarity', `${card.rarity} is not a card rarity`)
     }
     if (card.colors.length === 0) issue('colors', 'a card has a color')
     if (card.type === 'Leader') {
@@ -200,11 +232,14 @@ export type CardItem = CardInput & {
 export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
-  /** Every print of this card number, base first, with what tells them apart. */
-  prints: Pick<
+  /**
+   * Every print of this card number, base first, with what tells them apart and the
+   * languages it has an image in (data/images/cards/<lang>/).
+   */
+  prints: (Pick<
     CardItem,
     'id' | 'artVariant' | 'rarity' | 'specialRarities' | 'language'
-  >[]
+  > & { imageLanguages: Language[] })[]
 }
 
 /** Product name of a set, as written by an admin; null if unknown. */
@@ -218,6 +253,37 @@ export const SetInputSchema = z.strictObject({
 
 /** Body of PUT /api/admin/sets/:code: the code is the set's identity and stays. */
 export const SetUpdateSchema = z.strictObject({ name: SetNameSchema })
+
+/** An event as the API returns it: GET /api/events and /api/events/:code. */
+export interface EventResponse {
+  /** "CS-2024", "CS-25-26". */
+  code: string
+  /** As the official sets are named: "Championship -25-26 Season 1-". */
+  name: string
+  /** First and last day, "2026-08-01", both included; null while unknown. */
+  startDate: string | null
+  endDate: string | null
+  /** Computed from the dates on the day of the request; null while a date is unknown. */
+  state: EventState | null
+  /** Where it takes place; null for a season played in many places. */
+  location: string | null
+  /** Prints that are prizes or packs of the event, variants included. */
+  cardCount: number
+  /** Official poster, "/images/events/CS-2024.webp"; null if not downloaded. */
+  image: string | null
+  /**
+   * Its packs, shown as tabs on its page, with their prints; empty when shown as one list.
+   * A stage of the event (a season, an anniversary) has its own dates and state; null otherwise.
+   */
+  packs: {
+    name: string
+    cardCount: number
+    image: string | null
+    startDate: string | null
+    endDate: string | null
+    state: EventState | null
+  }[]
+}
 
 /** A set as the API returns it: GET /api/sets and /api/sets/:code. */
 export interface SetResponse {

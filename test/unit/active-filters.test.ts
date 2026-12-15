@@ -40,6 +40,14 @@ describe('activeFilters', () => {
     ])
   })
 
+  it('names a trait in the interface language but keeps its English value', () => {
+    const [chip] = activeFilters({ trait: 'Straw Hat Crew' }, t, (trait) =>
+      trait === 'Straw Hat Crew' ? 'Équipage de Chapeau de paille' : trait,
+    )
+    expect(chip!.label).toContain('Équipage de Chapeau de paille')
+    expect(chip!.key).toBe('trait=Straw Hat Crew')
+  })
+
   it('removes only its own value and resets the page', () => {
     const [red] = activeFilters(
       {

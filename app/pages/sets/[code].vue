@@ -15,7 +15,10 @@ const { t } = useI18n()
 const { number, date } = useFormat()
 useNotFoundError(error, t('error.setNotFound'))
 
-const name = computed(() => splitSetName(set.value?.name ?? null))
+const setName = useSetName()
+const name = computed(() =>
+  setName({ code: set.value?.code ?? null, name: set.value?.name ?? null }),
+)
 
 const releaseDate = computed(() =>
   set.value?.releasedAt ? date(set.value.releasedAt) : null,
@@ -42,9 +45,12 @@ const tabs = computed(() =>
 <template>
   <div>
     <div v-if="set" class="shell pt-8 sm:pt-12">
-      <BreadcrumbTrail
-        :items="[{ label: $t('nav.sets'), to: '/sets' }, { label: set.code }]"
-      />
+      <div class="flex items-center gap-4">
+        <BackLink />
+        <BreadcrumbTrail
+          :items="[{ label: $t('nav.sets'), to: '/sets' }, { label: set.code }]"
+        />
+      </div>
 
       <header
         class="relative mt-8 grid gap-8 overflow-hidden border-b border-line pb-10 lg:grid-cols-12 lg:items-end"
@@ -100,8 +106,10 @@ const tabs = computed(() =>
       >
         <ul class="flex gap-8 font-mono text-xs">
           <li v-for="tab in tabs" :key="tab.to">
+            <!-- replace: switching tabs adds no history entry, so "back" leaves the set. -->
             <NuxtLink
               :to="tab.to"
+              replace
               class="-mb-px flex items-center gap-2 border-b-2 border-transparent py-4 text-muted transition-colors hover:text-shell"
               exact-active-class="!border-yolk !text-shell"
             >

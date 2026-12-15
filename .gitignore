@@ -23,19 +23,14 @@ logs
 .env.*
 !.env.example
 
-# Raw/scraped data (kept out of git)
+# Local data: exports, images (kept out of git)
 data/*
 !data/.gitkeep
-!data/corrections.json
-!data/artists.json
-!data/don-cards.json
-!data/set-releases.json
-!data/set-images.json
-!data/foreign-prints.json
-!data/sleeve-art.json
-!data/banlist.json
-!data/products.json
-!data/sleeves.json
+# Set visuals and event posters are few and small (about 5 MB): kept in git, unlike the card images.
+!data/images/
+data/images/*
+!data/images/sets/
+!data/images/events/
 
 # Local Claude Code app config
 .claude/

@@ -3,7 +3,6 @@ import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { SetResponse } from '../../shared/schemas/card'
 import type { ProductResponse } from '../../shared/schemas/product'
-import { loadProducts } from '../../scripts/products'
 import {
   createTestClient,
   loadFixtures,
@@ -18,29 +17,30 @@ await setup({
 
 const prisma = createTestClient()
 beforeAll(async () => {
-  await loadFixtures(prisma)
-  await loadProducts(prisma, [
-    {
-      slug: 'dp01',
-      name: 'Double Pack Set Vol.1 [DP-01]',
-      kind: 'DOUBLE_PACK',
-      releasedAt: '2023-09-22',
-      price: 'USD 9.99',
-      contents: '2 boosters OP-02, 1 carte DON!!',
-      sets: ['OP-02'],
-      sourceUrl: 'https://en.onepiece-cardgame.com/products/other/dp01.php',
-    },
-    {
-      slug: 'treasure-boosters-set',
-      name: 'Treasure Boosters Set',
-      kind: 'BOOSTER_SET',
-      releasedAt: '2024-08-30',
-      contents: '4 boosters parmi OP-01 et OP-02, 1 carte promo',
-      sets: ['OP-01', 'OP-02'],
-      sourceUrl:
-        'https://en.onepiece-cardgame.com/products/boosters/treasure-boosters-set.php',
-    },
-  ])
+  await loadFixtures(prisma, {
+    products: [
+      {
+        slug: 'dp01',
+        name: 'Double Pack Set Vol.1 [DP-01]',
+        kind: 'DOUBLE_PACK',
+        releasedAt: '2023-09-22',
+        price: 'USD 9.99',
+        contents: '2 boosters OP-02, 1 carte DON!!',
+        sets: ['OP-02'],
+        sourceUrl: 'https://en.onepiece-cardgame.com/products/other/dp01.php',
+      },
+      {
+        slug: 'treasure-boosters-set',
+        name: 'Treasure Boosters Set',
+        kind: 'BOOSTER_SET',
+        releasedAt: '2024-08-30',
+        contents: '4 boosters parmi OP-01 et OP-02, 1 carte promo',
+        sets: ['OP-01', 'OP-02'],
+        sourceUrl:
+          'https://en.onepiece-cardgame.com/products/boosters/treasure-boosters-set.php',
+      },
+    ],
+  })
   // Other test files may have cached /api/sets before the products existed.
   await fetch('/api/admin/cache', {
     method: 'DELETE',

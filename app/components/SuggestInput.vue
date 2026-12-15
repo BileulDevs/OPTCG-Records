@@ -15,8 +15,16 @@ const props = withDefaults(
     placeholder?: string
     maxlength?: number
     freeText?: boolean
+    /** The text shown and matched for a value, when it is not the value itself. */
+    label?: (value: string) => string
   }>(),
-  { exclude: () => [], name: undefined, placeholder: '', maxlength: 100 },
+  {
+    exclude: () => [],
+    name: undefined,
+    placeholder: '',
+    maxlength: 100,
+    label: (value: string) => value,
+  },
 )
 const emit = defineEmits<{ pick: [value: string] }>()
 const model = defineModel<string>({ default: '' })
@@ -28,18 +36,19 @@ const open = ref(false)
 const active = ref(-1)
 const list = useTemplateRef('list')
 
-/** Matching values, those starting with the text first, then alphabetical (as given). */
+/** Matching values by their label, those starting with the text first, then alphabetical. */
 const matches = computed(() => {
   const wanted = model.value.trim().toLowerCase()
   if (!wanted) return []
   const excluded = new Set(props.exclude.map((v) => v.toLowerCase()))
-  const found = props.options.filter((option) => {
-    const lower = option.toLowerCase()
-    return lower.includes(wanted) && !excluded.has(lower)
-  })
-  const starts = found.filter((o) => o.toLowerCase().startsWith(wanted))
-  const inside = found.filter((o) => !o.toLowerCase().startsWith(wanted))
-  return [...starts, ...inside].slice(0, MAX_SHOWN)
+  const found = props.options
+    .filter((value) => !excluded.has(value.toLowerCase()))
+    .map((value) => ({ value, lower: props.label(value).toLowerCase() }))
+    .filter(({ lower }) => lower.includes(wanted))
+    .sort((a, b) => a.lower.localeCompare(b.lower))
+  const starts = found.filter((o) => o.lower.startsWith(wanted))
+  const inside = found.filter((o) => !o.lower.startsWith(wanted))
+  return [...starts, ...inside].slice(0, MAX_SHOWN).map((o) => o.value)
 })
 const expanded = computed(() => open.value && matches.value.length > 0)
 
@@ -52,7 +61,8 @@ watch(expanded, async (isOpen) => {
 })
 
 /** A suggestion cut around the typed text, so the match can be highlighted. */
-function parts(option: string): { text: string; match: boolean }[] {
+function parts(value: string): { text: string; match: boolean }[] {
+  const option = props.label(value)
   const wanted = model.value.trim()
   const at = option.toLowerCase().indexOf(wanted.toLowerCase())
   if (!wanted || at < 0) return [{ text: option, match: false }]
@@ -159,7 +169,7 @@ function onKeydown(event: KeyboardEvent) {
         :aria-selected="index === active"
         class="cursor-pointer truncate px-3 py-1.5 text-sm transition-colors"
         :class="index === active ? 'bg-raised-2 text-shell' : 'text-shell/75'"
-        :title="option"
+        :title="label(option)"
         @click="pick(option)"
         @mousemove="onHover($event, index)"
       >

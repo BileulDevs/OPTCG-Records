@@ -16,7 +16,8 @@ const { data: sets } = await useFetch<SetResponse[]>('/api/sets')
 
 const { t } = useI18n()
 const { number } = useFormat()
-const filters = computed(() => activeFilters(route.query, t))
+const traitName = useTraitName()
+const filters = computed(() => activeFilters(route.query, t, traitName))
 
 usePageSeo(() => ({
   title: t('cards.title'),

@@ -1,0 +1,127 @@
+[
+  {
+    "code": "EB01-023",
+    "artVariant": null,
+    "set": "EB-01",
+    "language": "EN",
+    "name": "Edward Weevil",
+    "type": "Character",
+    "colors": [
+      "Blue"
+    ],
+    "cost": 4,
+    "life": null,
+    "power": 6000,
+    "counter": null,
+    "attribute": [
+      "Slash"
+    ],
+    "traits": [
+      "The Seven Warlords of the Sea"
+    ],
+    "effectText": "[On Play] Draw 1 card.",
+    "effects": [
+      {
+        "timing": "onPlay",
+        "text": "Draw 1 card."
+      }
+    ],
+    "keywords": [],
+    "trigger": null,
+    "rarity": "R",
+    "specialRarities": [],
+    "block": "2",
+    "artists": [],
+    "obtainedFrom": [
+      "-Memorial Collection- [EB-01]"
+    ],
+    "events": [],
+    "source": "SCRAPED",
+    "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=EB01-023",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023.png"
+  },
+  {
+    "code": "EB01-023",
+    "artVariant": "p1",
+    "set": "EB-01",
+    "language": "EN",
+    "name": "Edward Weevil",
+    "type": "Character",
+    "colors": [
+      "Blue"
+    ],
+    "cost": 4,
+    "life": null,
+    "power": 6000,
+    "counter": null,
+    "attribute": [
+      "Slash"
+    ],
+    "traits": [
+      "The Seven Warlords of the Sea"
+    ],
+    "effectText": "[On Play] Draw 1 card.",
+    "effects": [
+      {
+        "timing": "onPlay",
+        "text": "Draw 1 card."
+      }
+    ],
+    "keywords": [],
+    "trigger": null,
+    "rarity": "R",
+    "specialRarities": [
+      "SP"
+    ],
+    "block": "2",
+    "artists": [],
+    "obtainedFrom": [
+      "-THE AZURE SEA’S SEVEN- [OP14-EB04]"
+    ],
+    "events": [],
+    "source": "MANUAL",
+    "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=EB01-023",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023_p1.png"
+  },
+  {
+    "code": "EB01-023",
+    "artVariant": "p2",
+    "set": "EB-01",
+    "language": "EN",
+    "name": "Edward Weevil",
+    "type": "Character",
+    "colors": [
+      "Blue"
+    ],
+    "cost": 4,
+    "life": null,
+    "power": 6000,
+    "counter": null,
+    "attribute": [
+      "Slash"
+    ],
+    "traits": [
+      "The Seven Warlords of the Sea"
+    ],
+    "effectText": "[On Play] Draw 1 card.",
+    "effects": [
+      {
+        "timing": "onPlay",
+        "text": "Draw 1 card."
+      }
+    ],
+    "keywords": [],
+    "trigger": null,
+    "rarity": "R",
+    "specialRarities": [],
+    "block": "2",
+    "artists": [],
+    "obtainedFrom": [
+      "Seven Warlords of the Sea Binder Set"
+    ],
+    "events": [],
+    "source": "SCRAPED",
+    "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=EB01-023",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023_p2.png"
+  }
+]

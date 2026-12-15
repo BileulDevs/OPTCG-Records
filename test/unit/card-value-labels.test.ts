@@ -30,10 +30,11 @@ describe('cardValueLabel', () => {
     )
   })
 
-  it('shows DON!!, "?" and unknown values as they are, in any language', () => {
+  it('shows DON!! and unknown values as they are, "?" as Unknown', () => {
     expect(cardValueLabel(fr, 'type', 'DON')).toBe('DON!!')
     expect(cardValueLabel(en, 'type', 'DON')).toBe('DON!!')
-    expect(cardValueLabel(fr, 'attribute', '?')).toBe('?')
+    expect(cardValueLabel(fr, 'attribute', '?')).toBe('Inconnu')
+    expect(cardValueLabel(en, 'attribute', '?')).toBe('Unknown')
     expect(cardValueLabel(fr, 'keyword', 'Flying')).toBe('Flying')
     expect(cardValueLabel(fr, 'timing', 'passive')).toBe('passive')
   })

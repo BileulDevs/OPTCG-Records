@@ -1,0 +1,26 @@
+[
+  {
+    "code": "CS-2023",
+    "name": "Championship -2023-",
+    "startDate": "2023-04-01",
+    "endDate": "2023-12-31",
+    "location": "Tokyo",
+    "packs": [
+      {
+        "from": [
+          "-PARAMOUNT WAR- [OP02]"
+        ],
+        "name": "Paramount War",
+        "image": "CS-2023-PARAMOUNT-WAR",
+        "startDate": "2023-04-01",
+        "endDate": "2023-06-30"
+      },
+      {
+        "from": [
+          "Nowhere"
+        ],
+        "name": "Empty"
+      }
+    ]
+  }
+]

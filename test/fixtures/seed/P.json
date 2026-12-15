@@ -1,0 +1,49 @@
+[
+  {
+    "code": "P-001",
+    "artVariant": null,
+    "set": "P",
+    "language": "EN",
+    "name": "Monkey.D.Luffy",
+    "type": "Character",
+    "colors": [
+      "Red"
+    ],
+    "cost": 6,
+    "life": null,
+    "power": 7000,
+    "counter": null,
+    "attribute": [
+      "Strike",
+      "Special"
+    ],
+    "traits": [
+      "Supernovas",
+      "Straw Hat Crew"
+    ],
+    "effectText": "[DON!! x2] This Character gains [Rush].\n(This card can attack on the turn in which it is played.)",
+    "effects": [
+      {
+        "timing": "passive",
+        "don": 2,
+        "text": "This Character gains [Rush].\n(This card can attack on the turn in which it is played.)"
+      }
+    ],
+    "keywords": [],
+    "trigger": null,
+    "rarity": "P",
+    "specialRarities": [],
+    "block": "1",
+    "artists": [
+      "Test Illustrator",
+      "Second Studio Co., Ltd."
+    ],
+    "obtainedFrom": [
+      "Included in Promotion Pack 2022"
+    ],
+    "events": [],
+    "source": "SCRAPED",
+    "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=P-001",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/P-001.png"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "code": "EB-01",
+    "name": null,
+    "releasedAt": "2024-05-03"
+  },
+  {
+    "code": "OP-01",
+    "name": null,
+    "releasedAt": "2022-12-02"
+  },
+  {
+    "code": "OP-02",
+    "name": null,
+    "releasedAt": "2023-03-10"
+  },
+  {
+    "code": "P",
+    "name": null,
+    "releasedAt": null
+  },
+  {
+    "code": "ST-11",
+    "name": null,
+    "releasedAt": "2024-02-02"
+  }
+]

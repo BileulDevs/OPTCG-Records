@@ -22,9 +22,18 @@ export function productSetCodes(product: string): string[] {
     : [setCode(letters!, digits!)]
 }
 
-/** Sets a print came out in other than the set of its number, without duplicates. */
-export function releasedIn(obtainedFrom: string[], ownSet: string): string[] {
-  return [...new Set(obtainedFrom.flatMap(productSetCodes))].filter(
-    (code) => code !== ownSet,
-  )
+/**
+ * Sets a print came out in other than the set of its number, without duplicates. A trophy
+ * card (special rarity TROPHY) also comes out in the trophy set TR.
+ */
+export function releasedIn(
+  obtainedFrom: string[],
+  ownSet: string,
+  specialRarities: readonly string[] = [],
+): string[] {
+  const codes = [
+    ...obtainedFrom.flatMap(productSetCodes),
+    ...(specialRarities.includes('TROPHY') ? ['TR'] : []),
+  ]
+  return [...new Set(codes)].filter((code) => code !== ownSet)
 }

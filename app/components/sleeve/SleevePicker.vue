@@ -46,8 +46,9 @@ watch(search, () =>
   router.replace({ query: { ...route.query, sleevePage: undefined } }),
 )
 
+// A new sleeve shows its character: the card picked for the last one goes.
 function choose(slug: string) {
-  router.replace({ query: { ...route.query, sleeve: slug } })
+  router.replace({ query: { ...route.query, sleeve: slug, card: undefined } })
 }
 </script>
 
@@ -57,7 +58,7 @@ function choose(slug: string) {
       <span class="display text-2xl sm:text-3xl">{{
         $t('sleeves.sleeve')
       }}</span>
-      <span class="font-mono text-xs text-muted">{{ sleeves.length }}</span>
+      <span class="font-mono text-xs text-muted">{{ shown.length }}</span>
     </h2>
     <div class="mt-6">
       <label for="sleeve-search" class="eyebrow mb-2 block">{{
@@ -86,6 +87,7 @@ function choose(slug: string) {
           type="button"
           class="group w-full cursor-pointer text-left"
           :aria-pressed="s.slug === selected"
+          :title="s.name"
           @click="choose(s.slug)"
         >
           <span
@@ -108,8 +110,8 @@ function choose(slug: string) {
               class="h-full w-full object-cover"
             />
           </span>
-          <span class="mt-2 block truncate text-xs text-muted">{{
-            s.name
+          <span class="mt-2 block truncate text-center text-xs text-muted">{{
+            s.character ?? s.name
           }}</span>
         </button>
       </li>

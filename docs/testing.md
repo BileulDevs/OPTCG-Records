@@ -1,25 +1,25 @@
 # Tests
 
 ```sh
-docker compose up -d   # PostgreSQL, base de test comprise
-npx playwright-core install chromium   # une fois, pour les tests e2e
-npm run test           # unit, puis db, puis server, puis e2e
+docker compose up -d   # PostgreSQL, test database included
+npx playwright-core install chromium   # once, for the e2e tests
+npm run test           # unit, then db, then server, then e2e
 ```
 
-`TEST_DATABASE_URL` doit être défini (voir `.env.example`). La base de test est créée et migrée au lancement, puis vidée et rechargée avec le jeu de données de [`test/fixtures/`](../test/fixtures/) (12 impressions, 5 sets ; voir [card-data.md](card-data.md#jeu-de-données-de-test)). Elle n'est jamais la base de développement : les helpers refusent de tourner si les deux URL sont identiques.
+`TEST_DATABASE_URL` must be set (see `.env.example`). The test database is created and migrated at startup, then emptied and reloaded by the seed with the dataset of [`test/fixtures/seed/`](../test/fixtures/seed/) (12 prints, 5 sets; see [card-data.md](card-data.md#test-dataset)). It is never the development database: the helpers refuse to run if both URLs are the same.
 
-## Projets Vitest
+## Vitest projects
 
-| Projet   | Dossier        | Ce qu'il teste                                                                                                                                             |
-| -------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `unit`   | `test/unit/`   | Fonctions pures : scraping, parsing, normalisation, schémas, rapport d'import, erreurs, OpenAPI                                                            |
-| `db`     | `test/db/`     | Import de bout en bout dans la base de test (création, idempotence, protection `MANUAL`)                                                                   |
-| `server` | `test/server/` | Le vrai serveur Nuxt (build de production) sur la base de test, appelé en HTTP                                                                             |
-| `e2e`    | `test/e2e/`    | Parcours de fumée dans Chromium (accueil, filtres, fiche carte, onglet produits, 404), chaque page passée à axe (violations WCAG A/AA graves ou critiques) |
+| Project  | Folder         | What it tests                                                                                                                                  |
+| -------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unit`   | `test/unit/`   | Pure functions: schemas, export, errors, OpenAPI                                                                                               |
+| `db`     | `test/db/`     | Seed and export against the test database (every table, round trip, old exports without events)                                                |
+| `server` | `test/server/` | The real Nuxt server (production build) on the test database, called over HTTP                                                                 |
+| `e2e`    | `test/e2e/`    | Smoke journeys in Chromium (home, filters, card page, products tab, 404), each page run through axe (serious or critical WCAG A/AA violations) |
 
-Les projets tournent l'un après l'autre et les fichiers `db`, `server` et `e2e` un par un, puisqu'ils partagent la base de test. En CI, un service PostgreSQL fournit cette base ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)).
+The projects run one after the other, and the `db`, `server` and `e2e` files one at a time, since they share the test database. In CI, a PostgreSQL service provides this database ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)).
 
-## Routes couvertes par les tests `server`
+## Routes covered by the `server` tests
 
 | Route                       | Nominal | 400 | 404 | 429 |
 | --------------------------- | :-----: | :-: | :-: | :-: |
@@ -30,6 +30,6 @@ Les projets tournent l'un après l'autre et les fichiers `db`, `server` et `e2e`
 | `GET /api/sets/:code/cards` |    ✓    |  ✓  |  ✓  |     |
 | `GET /api/openapi.json`     |    ✓    |     |     |     |
 | `GET /api/health`           |    ✓    |     |     |     |
-| Route `/api` inconnue       |         |     |  ✓  |     |
+| Unknown `/api` route        |         |     |  ✓  |     |
 
-Le 429 est testé sur une route (avec des limites abaissées à 3 et 2 requêtes) : le compteur est commun à tout `/api`, les autres routes passent par le même middleware. `/api/health` est aussi testé sans base joignable (503, sans la cause). Les tests `server` vérifient aussi le format d'erreur, le 405, les en-têtes de cache (`ETag`, 304) et CORS.
+The 429 is tested on one route (with limits lowered to 3 and 2 requests): the counter is shared by all of `/api`, and the other routes go through the same middleware. `/api/health` is also tested with an unreachable database (503, without the cause). The `server` tests also check the error format, the 405, the cache headers (`ETag`, 304) and CORS.

@@ -1,4 +1,4 @@
-// data/sleeves.json: card sleeves, for the sleeve simulator (npm run sleeves).
+// Card sleeves, for the sleeve simulator (sleeves.json of an export).
 import { z } from 'zod'
 
 /** "sleeve-15-enel": a sleeve's id here, and its image file name ("<slug>.webp"). */

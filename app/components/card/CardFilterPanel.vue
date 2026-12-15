@@ -49,7 +49,7 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''))
           ? 'fixed inset-0 z-[55] overflow-y-auto bg-page px-5 pb-10'
           : 'hidden'
       "
-      class="lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pr-3 lg:[scrollbar-width:thin]"
+      class="lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:-ml-1 lg:overflow-y-auto lg:pr-3 lg:pb-1 lg:pl-1 lg:[scrollbar-width:thin]"
       @keydown.esc="open = false"
     >
       <div

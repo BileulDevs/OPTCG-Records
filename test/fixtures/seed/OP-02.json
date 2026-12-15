@@ -1,0 +1,86 @@
+[
+  {
+    "code": "OP02-024",
+    "artVariant": null,
+    "set": "OP-02",
+    "language": "EN",
+    "name": "Moby Dick",
+    "type": "Stage",
+    "colors": [
+      "Red"
+    ],
+    "cost": 2,
+    "life": null,
+    "power": null,
+    "counter": null,
+    "attribute": [],
+    "traits": [
+      "Whitebeard Pirates"
+    ],
+    "effectText": "[Your Turn] If you have 1 or less Life cards, your [Edward.Newgate] and all your Characters with a type including \"Whitebeard Pirates\" gain +2000 power.",
+    "effects": [
+      {
+        "timing": "passive",
+        "turn": "yours",
+        "text": "If you have 1 or less Life cards, your [Edward.Newgate] and all your Characters with a type including \"Whitebeard Pirates\" gain +2000 power."
+      }
+    ],
+    "keywords": [],
+    "trigger": "Play this card.",
+    "rarity": "C",
+    "specialRarities": [],
+    "block": "1",
+    "artists": [
+      "Studio"
+    ],
+    "obtainedFrom": [
+      "-PARAMOUNT WAR- [OP02]"
+    ],
+    "events": [
+      "CS-2023"
+    ],
+    "source": "SCRAPED",
+    "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=OP02-024",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP02-024.png"
+  },
+  {
+    "code": "OP02-068",
+    "artVariant": null,
+    "set": "OP-02",
+    "language": "EN",
+    "name": "Gum-Gum Rain",
+    "type": "Event",
+    "colors": [
+      "Blue"
+    ],
+    "cost": 0,
+    "life": null,
+    "power": null,
+    "counter": null,
+    "attribute": [],
+    "traits": [
+      "Impel Down",
+      "Straw Hat Crew"
+    ],
+    "effectText": "[Counter] You may trash 1 card from your hand: Up to 1 of your Leader or Character cards gains +3000 power during this battle.",
+    "effects": [
+      {
+        "timing": "counter",
+        "text": "You may trash 1 card from your hand: Up to 1 of your Leader or Character cards gains +3000 power during this battle."
+      }
+    ],
+    "keywords": [],
+    "trigger": "Return up to 1 Character with a cost of 2 or less to the owner's hand.",
+    "rarity": "R",
+    "specialRarities": [],
+    "block": "1",
+    "artists": [],
+    "obtainedFrom": [
+      "-PARAMOUNT WAR- [OP02]"
+    ],
+    "events": [],
+    "source": "SCRAPED",
+    "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=OP02-068",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP02-068.png"
+  }
+]

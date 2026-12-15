@@ -29,14 +29,13 @@ Routes, parameters and errors: [docs/api.md](docs/api.md).
 
 - [Nuxt 4](https://nuxt.com) (Vue 3, Nitro) with [Tailwind CSS 4](https://tailwindcss.com) and [`@nuxtjs/i18n`](https://i18n.nuxtjs.org)
 - [PostgreSQL 17](https://www.postgresql.org) and [Prisma 7](https://www.prisma.io)
-- [Zod](https://zod.dev): a single schema validates cards, from the import scripts to the API
+- [Zod](https://zod.dev): a single schema validates cards, from the seed to the API
 - [Vitest](https://vitest.dev) and `@nuxt/test-utils` for tests, ESLint and Prettier for style
 
 ## Requirements
 
 - Node.js 24
 - Docker (for PostgreSQL), or a reachable PostgreSQL 17
-- ffmpeg on the `PATH`, only for `npm run scrape-sleeves`
 
 ## Getting started
 
@@ -46,25 +45,15 @@ cp .env.example .env          # the defaults match docker-compose.yml
 docker compose up -d          # PostgreSQL on port 5432
 ```
 
-The `data/` folder is not versioned, except for the files kept by hand (corrections, illustrators, banlist, products, sleeves…). First build the card files and fetch the images from the official site:
+The data lives in the database. Cards are now added by hand (admin API); there is no scraping anymore. To fill an empty database, restore an export of `npm run export-all`:
 
 ```sh
-npm run scrape -- --all       # official card list pages      → data/raw/scraped/
-npm run parse                 # one JSON file per set          → data/parsed/
-npm run normalize             # validation, corrections, illustrators → data/normalized/
-npm run images                # card images                    → data/images/cards/
-npm run convert-webp          # WebP of the images on disk (ffmpeg) → <id>.webp, 600 px
-npm run set-images            # product image of each set      → data/images/sets/
-npm run scrape-sleeves        # official sleeves and their art (ffmpeg) → data/sleeves.json
+npm run seed -- data/exported-data/20261215   # migrations, then every table and the images of the export
 ```
 
-Then fill the database in one go:
+The seed reads and checks the whole export first, applies the migrations, then replaces every table with the export's in one transaction (a failed seed leaves the database as it was). It copies the export's `images/` folders into the served image folders, if the export has them, and clears the dev API cache.
 
-```sh
-npm run seed                  # migrations, cards, banlist, sleeves, products
-```
-
-The seed applies the migrations, then loads the cards, the banlist, the sleeves and the products (whose images it downloads), and clears the dev API cache. Every step is idempotent, so it can be run again after a new `npm run normalize`; it stops at the first step that fails. Each step also has its own command (see [Scripts](#scripts)).
+Back up regularly: `npm run export-all -- --images` writes the database and the images to `data/exported-data/<yyyymmdd>/`.
 
 Finally:
 
@@ -72,43 +61,35 @@ Finally:
 npm run dev                   # http://localhost:3000
 ```
 
-Each step and the data format are described in [docs/card-data.md](docs/card-data.md).
+The data format is described in [docs/card-data.md](docs/card-data.md).
 
-> After an `npm run import` on a running server, API responses stay cached for up to an hour: clear the cache with `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)). In development, delete `.nuxt/cache/nitro/routes`.
+> After an `npm run seed` on a running server, API responses stay cached for up to an hour: clear the cache with `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)). In development, delete `.nuxt/cache/nitro/routes`.
 
 ## Scripts
 
-| Command                                                  | Purpose                                                                                                          |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                                            | Development server                                                                                               |
-| `npm run build`, `npm run preview`                       | Production build and local preview                                                                               |
-| `npm run lint`, `npm run format`                         | ESLint, then Prettier on the whole project                                                                       |
-| `npm run typecheck`                                      | Type checking (`vue-tsc`)                                                                                        |
-| `npm run test`                                           | Unit, database, server, then e2e tests                                                                           |
-| `npm run scrape -- --all` / `-- OP-01 ST-01`             | Official card list pages, all or by set                                                                          |
-| `npm run parse`, `npm run normalize`                     | HTML pages → JSON per set → validated JSON                                                                       |
-| `npm run seed`                                           | Migrations, cards, banlist, sleeves and products into the database, in one go                                    |
-| `npm run import`                                         | Database import; a card entered by hand (`MANUAL`) is never overwritten                                          |
-| `npm run images` / `-- OP-01`                            | Card images, all or by set                                                                                       |
-| `npm run set-images`                                     | Product image of each set                                                                                        |
-| `npm run banlist`, `npm run products`, `npm run sleeves` | Load the hand-kept files from `data/`                                                                            |
-| `npm run scrape-sleeves`                                 | Official sleeves and their art                                                                                   |
-| `npm run convert-don -- <folder>`                        | Convert a DON!! card extraction into `data/don-cards.json`                                                       |
-| `npm run export-all` / `-- --images`                     | Database as JSON (one file per set), and a copy of the images with `--images` → `data/exported-data/<yyyymmdd>/` |
+| Command                              | Purpose                                                                                                          |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                        | Development server                                                                                               |
+| `npm run build`, `npm run preview`   | Production build and local preview                                                                               |
+| `npm run lint`, `npm run format`     | ESLint, then Prettier on the whole project                                                                       |
+| `npm run typecheck`                  | Type checking (`vue-tsc`)                                                                                        |
+| `npm run test`                       | Unit, database, server, then e2e tests                                                                           |
+| `npm run seed -- <export folder>`    | Restore the database (and the images) from an export                                                             |
+| `npm run export-all` / `-- --images` | Database as JSON (one file per set), and a copy of the images with `--images` → `data/exported-data/<yyyymmdd>/` |
 
 ## Configuration
 
 Everything is set through environment variables (see [.env.example](.env.example)).
 
-| Variable                                                                                                             | Purpose                                                                                            |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                                                                                       | The site's PostgreSQL database                                                                     |
-| `TEST_DATABASE_URL`                                                                                                  | Database for the tests, emptied and reloaded on every run                                          |
-| `NUXT_PUBLIC_SITE_URL`                                                                                               | Public address (canonical URLs, link previews, sitemap); leave empty locally                       |
-| `NUXT_ADMIN_TOKEN`                                                                                                   | Token for the admin API (`/api/admin/*`); when empty, the admin API stays closed                   |
-| `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                 | Rate limiting (120 and 20 requests per 60 s by default)                                            |
-| `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                        | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                           |
-| `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume |
+| Variable                                                                                                                                      | Purpose                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                                                                                                | The site's PostgreSQL database                                                                     |
+| `TEST_DATABASE_URL`                                                                                                                           | Database for the tests, emptied and reloaded on every run                                          |
+| `NUXT_PUBLIC_SITE_URL`                                                                                                                        | Public address (canonical URLs, link previews, sitemap); leave empty locally                       |
+| `NUXT_ADMIN_TOKEN`                                                                                                                            | Token for the admin API (`/api/admin/*`); when empty, the admin API stays closed                   |
+| `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                                          | Rate limiting (120 and 20 requests per 60 s by default)                                            |
+| `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                                                 | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                           |
+| `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_EVENT_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume |
 
 In production, the server serves the built JS, CSS and `public/` files already compressed (gzip and brotli). Pages and API responses are not: put a reverse proxy that compresses them (Caddy `encode zstd gzip`, nginx `gzip on`) in front of it.
 
@@ -117,18 +98,16 @@ In production, the server serves the built JS, CSS and `public/` files already c
 The [Dockerfile](Dockerfile) builds an image that holds only the built server (`.output`), run as a non-root user on port 3000. It does not apply the migrations nor load the data: both run from a checkout of the repository, before the new image starts.
 
 1. **Build the image**: `docker build -t punk-records .`
-2. **Update the database**, from a checkout holding the `data/` folder (see [Getting started](#getting-started)), pointed at the production database:
+2. **Load the database**, only for a new or lost database, from a checkout holding an export (see [Getting started](#getting-started)), pointed at the production database:
 
    ```sh
-   DATABASE_URL="postgresql://…" npm run seed   # migrations, then cards, banlist, sleeves, products
+   DATABASE_URL="postgresql://…" npm run seed -- data/exported-data/20261215
    ```
 
    Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
 
 3. **Start the container** with `DATABASE_URL`, `NUXT_PUBLIC_SITE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, sets, products, sleeves) as a persistent volume on `/app/data/images`, as [docker-compose.yml](docker-compose.yml) does (`docker compose --profile app up --build` runs the whole stack locally).
-4. **Clear the API cache** if the server was already running during the import: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).
-
-A card already in the database as `MANUAL` is never overwritten by the import. When a correction is removed from `data/corrections.json`, set its print back to `SCRAPED` in the database before importing (for example `OP09-118_p1`, no longer marked as manga art).
+4. **Clear the API cache** if the server was already running during the seed: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).
 
 ## Interface languages
 
@@ -142,7 +121,7 @@ npx playwright-core install chromium   # once, for the e2e tests
 npm run test
 ```
 
-Four Vitest projects run one after the other: `unit` (pure functions), `db` (end-to-end import), `server` (the real Nuxt server called over HTTP) and `e2e` (smoke journeys in Chromium, each page checked with axe), against a separate test database. Details: [docs/testing.md](docs/testing.md). GitHub Actions runs lint, Prettier, typecheck, tests and the build on every push.
+Four Vitest projects run one after the other: `unit` (pure functions), `db` (seed and export), `server` (the real Nuxt server called over HTTP) and `e2e` (smoke journeys in Chromium, each page checked with axe), against a separate test database. Details: [docs/testing.md](docs/testing.md). GitHub Actions runs lint, Prettier, typecheck, tests and the build on every push.
 
 ## Project layout
 
@@ -160,11 +139,8 @@ test/         unit, database and server tests, with their fixtures
 
 ## Documentation
 
-The detailed docs are in French.
-
 - [docs/api.md](docs/api.md): the public API and the admin API
-- [docs/card-data.md](docs/card-data.md): card format, processing pipeline, manual corrections
-- [docs/sources.md](docs/sources.md): data sources and collection choices
+- [docs/card-data.md](docs/card-data.md): card format, export and seed
 - [docs/site.md](docs/site.md): the website and its accessibility
 - [docs/testing.md](docs/testing.md): how the tests are organized
 

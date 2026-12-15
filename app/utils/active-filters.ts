@@ -18,6 +18,7 @@ const NOT_FILTERS = new Set(['page', 'limit', 'sort', 'order'])
 const LABELLED = new Set([
   'trait',
   'artist',
+  'event',
   'costMin',
   'costMax',
   'powerMin',
@@ -27,7 +28,14 @@ const LABELLED = new Set([
 /** Card values translated in the interface language; rarities stay as printed. */
 const TRANSLATED = new Set(['type', 'attribute', 'keyword', 'timing'] as const)
 
-function labelOf(t: Translate, key: string, value: string): string {
+function labelOf(
+  t: Translate,
+  key: string,
+  value: string,
+  traitName: (trait: string) => string,
+): string {
+  if (key === 'trait')
+    return t('filters.active.trait', { value: traitName(value) })
   if (key === 'q') return t('filters.active.search', { value })
   if (key === 'color' && (COLORS as readonly string[]).includes(value))
     return t(`colors.${value}`)
@@ -43,6 +51,8 @@ function labelOf(t: Translate, key: string, value: string): string {
 export function activeFilters(
   query: LocationQuery,
   t: Translate,
+  /** A trait's name in the interface language (useTraitName); the query keeps the English. */
+  traitName: (trait: string) => string = (trait) => trait,
 ): ActiveFilter[] {
   const keys = Object.keys(query).filter((k) => !NOT_FILTERS.has(k))
   const all = Object.fromEntries(
@@ -53,7 +63,7 @@ export function activeFilters(
   return keys.flatMap((key) =>
     queryValues(query, key).map((value) => ({
       key: `${key}=${value}`,
-      label: labelOf(t, key, value),
+      label: labelOf(t, key, value, traitName),
       query: { ...all, [key]: all[key]!.filter((v) => v !== value) },
     })),
   )

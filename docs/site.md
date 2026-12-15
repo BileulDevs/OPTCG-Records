@@ -1,24 +1,27 @@
 # Site
 
-Pages Nuxt dans [`app/`](../app/), stylées avec Tailwind CSS v4 (thème dans [`app/assets/css/main.css`](../app/assets/css/main.css)). Textes de l'interface en français, données des cartes en anglais.
+Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/assets/css/main.css`](../app/assets/css/main.css)). Interface text in English and French ([`i18n/locales/`](../i18n/locales/)), card data in English.
 
-| Page            | Contenu                                                            |
-| --------------- | ------------------------------------------------------------------ |
-| `/`             | Présentation, recherche, chiffres                                  |
-| `/cards`        | Liste filtrable et paginée ; l'URL porte les filtres               |
-| `/cards/[code]` | Fiche d'une impression (`?variant=p1`)                             |
-| `/sets`         | Sets par famille de produits                                       |
-| `/sets/[code]`  | Cartes d'un set, paginées                                          |
-| `/api-docs`     | Documentation de l'API, générée depuis `/api/openapi.json`         |
-| `/about`        | Non-affiliation, droits, conditions de l'API, données personnelles |
+| Page             | Contents                                                |
+| ---------------- | ------------------------------------------------------- |
+| `/`              | Introduction, search, figures                           |
+| `/cards`         | Filterable, paginated list; the URL carries the filters |
+| `/cards/[code]`  | Page of a print (`?variant=p1`)                         |
+| `/sets`          | Sets by product family                                  |
+| `/sets/[code]`   | Cards of a set, paginated                               |
+| `/events/[code]` | Cards of an event, one tab per pack                     |
+| `/banlist`       | Restrictions in force, then the lifted ones             |
+| `/sleeves`       | Sleeve simulator                                        |
+| `/api-docs`      | API documentation, generated from `/api/openapi.json`   |
+| `/about`         | Non-affiliation, rights, API terms, personal data       |
 
-La recherche et les filtres sont des formulaires `GET` : ils fonctionnent aussi sans JavaScript.
+Search and filters are `GET` forms: they also work without JavaScript.
 
-## Accessibilité
+## Accessibility
 
-Vérifié le 2026-11-29 sur ces pages, la page d'erreur et le panneau de filtres ouvert :
+Checked on 2026-11-29 on these pages, the error page and the open filter panel:
 
-- **Contrastes** : chaque texte visible a été comparé à son fond réel (fonds semi-transparents compris) avec le ratio WCAG ; tous atteignent AA (4,5:1, ou 3:1 pour les grands textes). Le gris le plus clair utilisé pour du texte est `slate-400` ; `slate-500` est trop pâle sur ces fonds (3,7:1).
-- **Clavier** : lien d'évitement « Aller au contenu », contour de focus visible (`:focus-visible`, cyan) sur liens, boutons et tuiles, bordure cyan sur les champs ; le bouton des filtres sur mobile porte `aria-expanded`.
-- **Lecteurs d'écran** : `lang="fr"`, navigation et formulaires nommés, chaque champ a son libellé ; les images des tuiles ont un `alt` vide (le nom et le numéro suivent en texte), celle de la fiche est décrite.
-- **Responsive** : aucun défilement horizontal à 320, 375, 768 px et sur ordinateur ; les filtres se replient derrière un bouton sous 768 px.
+- **Contrast**: every visible text was compared with its real background (semi-transparent backgrounds included) using the WCAG ratio; all reach AA (4.5:1, or 3:1 for large text). The lightest grey used for text is `slate-400`; `slate-500` is too pale on these backgrounds (3.7:1).
+- **Keyboard**: "Skip to content" link, visible focus outline (`:focus-visible`, cyan) on links, buttons and tiles, cyan border on fields; the mobile filters button carries `aria-expanded`.
+- **Screen readers**: `lang` set to the interface language, named navigation and forms, each field has its label; tile images have an empty `alt` (the name and number follow as text), the card page image is described.
+- **Responsive**: no horizontal scrolling at 320, 375, 768 px and on desktop; filters fold behind a button below 768 px.

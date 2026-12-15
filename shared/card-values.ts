@@ -1,30 +1,45 @@
 // Closed lists of card values, without Zod so pages can import them cheaply.
 // They come from the official card list (scraped 2026-11-28); extend them when a new set
 // brings a new value.
-/** "DON" is a DON!! card: entered by hand (data/don-cards.json), no stats and no effect. */
+/**
+ * "DON" is a DON!! card: entered by hand, no stats and no effect.
+ * "Trophy" is a trophy card given to a tournament winner: entered by hand
+ * in its own set TR, numbered apart from the promos.
+ */
 export const CARD_TYPES = [
   'Leader',
   'Character',
   'Event',
   'Stage',
   'DON',
+  'Trophy',
 ] as const
 
 /**
  * Print id: card number ("OP01-001", "P-001", or "OP17-DON01" for a DON!! card) and an
  * optional variant suffix ("_p1", "_r1"), with the language of a print the English list
- * lacks ("_p2-FR", see data/foreign-prints.json). Also the file name of a card image.
+ * lacks ("_p2-FR"). Also the file name of a card image.
  */
-export const PRINT_ID = /^[A-Z]+\d*-(\d{3}|DON\d{2})(_[pr]\d+(-(FR|JP|CN))?)?$/
+export const PRINT_ID =
+  /^[A-Z]+\d*-(\d{3,4}|DON\d{2,3})(_[pr]\d+(-(FR|JP|CN))?)?$/
 
 /** Versions of a DON!! card, used as its rarity; extend the list for a new version. */
 export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
 
 /**
  * Language of a print: the official English list, or a print of another language (Japanese
- * or Chinese DON!!, the prints of data/foreign-prints.json).
+ * or Chinese DON!!, the prints from other language lists).
  */
 export const LANGUAGES = ['EN', 'FR', 'JP', 'CN'] as const
+export type Language = (typeof LANGUAGES)[number]
+
+/**
+ * Path of a print image under its images folder, by language then set number:
+ * "en/OP01/OP01-001_p1.webp", "fr/OP06/OP06-118_p1-FR.webp", "jp/OP01/OP01-DON01_p1.webp".
+ */
+export function imageFile(id: string, language: string): string {
+  return `${language.toLowerCase()}/${id.slice(0, id.indexOf('-'))}/${id}.webp`
+}
 
 export const COLORS = [
   'Red',
@@ -41,12 +56,17 @@ export const RARITIES = ['L', 'C', 'UC', 'R', 'SR', 'SEC', 'P'] as const
  * the print's rarity (normalize moves them here); MANGA is set by hand in corrections.json.
  * A print can have several (OP05-119_p7 is SP and Manga). In the filters they are an AND.
  */
-export const SPECIAL_RARITIES = ['SP', 'TR', 'MANGA'] as const
+export const SPECIAL_RARITIES = ['SP', 'TR', 'MANGA', 'TROPHY'] as const
 /** How the site shows a special rarity. */
 export const SPECIAL_RARITY_LABELS: Record<
   (typeof SPECIAL_RARITIES)[number],
   string
-> = { SP: 'SP', TR: 'TR', MANGA: 'Manga' }
+> = {
+  SP: 'SP',
+  TR: 'TR',
+  MANGA: 'Manga',
+  TROPHY: 'Trophy',
+}
 /**
  * Rarities of Leader cards: picking one in the filters makes several colors an AND for the
  * Leaders (the only cards with more than one color). Add a new Leader rarity here.

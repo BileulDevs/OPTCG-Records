@@ -36,7 +36,8 @@
     "browseCards": "Parcourir les cartes",
     "home": "Accueil",
     "cardNotFound": "Carte introuvable",
-    "setNotFound": "Set introuvable"
+    "setNotFound": "Set introuvable",
+    "eventNotFound": "Événement introuvable"
   },
   "breadcrumb": "Fil d'Ariane",
   "pagination": {
@@ -58,7 +59,8 @@
       "Leader": "Leader",
       "Character": "Personnage",
       "Event": "Event",
-      "Stage": "Lieu"
+      "Stage": "Lieu",
+      "Trophy": "Trophée"
     },
     "attribute": {
       "Slash": "Tranche",
@@ -86,7 +88,8 @@
       "onYourOpponentsAttack": "Attaque adverse",
       "onBlock": "En bloquant",
       "trigger": "Déclenchement"
-    }
+    },
+    "unknown": "Inconnu"
   },
   "search": {
     "label": "Rechercher une carte",
@@ -96,7 +99,7 @@
     "toggle": "Filtres et tri",
     "title": "Filtres",
     "close": "Fermer",
-    "name": "Nom",
+    "name": "Nom ou ID",
     "set": "Set",
     "allSets": "Tous les sets",
     "includeReleased": "Toutes les cartes sorties dans ce set",
@@ -104,11 +107,12 @@
     "type": "Type",
     "rarity": "Rareté",
     "rarityCards": "Cartes",
+    "raritySpecial": "Spéciales",
     "attribute": "Attribut",
     "timing": "Effet",
     "keyword": "Mot-clé",
     "variants": "Variantes",
-    "baseOnly": "Cartes de base seulement",
+    "baseOnly": "Masquer les alternatives",
     "cost": "Coût",
     "costMin": "Coût minimum",
     "costMax": "Coût maximum",
@@ -138,7 +142,7 @@
     "reset": "Réinitialiser",
     "active": {
       "search": "« {value} »",
-      "baseOnly": "Cartes de base",
+      "baseOnly": "Sans alternatives",
       "includeReleased": "Toutes les cartes sorties dans le set",
       "trait": "Trait : {value}",
       "artist": "Illustrateur : {value}",
@@ -147,7 +151,17 @@
       "powerMin": "Puissance ≥ {value}",
       "powerMax": "Puissance ≤ {value}",
       "remove": "(retirer ce filtre)",
-      "clearAll": "Tout effacer"
+      "clearAll": "Tout effacer",
+      "event": "Événement : {value}"
+    },
+    "setFamilies": {
+      "OP": "Boosters",
+      "EB": "Extra boosters",
+      "PRB": "Premium boosters",
+      "WT100": "ONE PIECE WORLD TOP 100",
+      "ST": "Starter decks",
+      "P": "Promos",
+      "TR": "Cartes trophées"
     }
   },
   "results": {
@@ -165,11 +179,11 @@
     "imageUnavailable": "Image indisponible",
     "colors": "Couleurs",
     "effect": "Effet",
-    "donNoEffect": "Carte DON!! : pas d’effet propre.",
-    "vanilla": "Aucun effet (carte vanilla).",
     "traits": "Traits",
     "artist": "Illustrateur | Illustrateurs",
     "availableIn": "Disponible dans",
+    "allLanguages": "Toutes",
+    "printLanguages": "Langues des versions",
     "versions": "Versions de la carte",
     "specs": {
       "version": "Version",
@@ -251,7 +265,7 @@
     }
   },
   "sets": {
-    "eyebrow": "Extensions",
+    "eyebrow": "Collection",
     "title": "Sets",
     "intro": "Chaque carte appartient au set de son numéro, réimpressions comprises.",
     "loadError": "Les sets ne peuvent pas être chargés pour le moment",
@@ -261,7 +275,8 @@
       "EB": "Extra boosters",
       "PRB": "Premium boosters",
       "ST": "Starter decks",
-      "P": "Cartes promo"
+      "P": "Autres",
+      "CS": "Championnats & tournois"
     },
     "productCount": "{count} produit | {count} produits",
     "unnamed": "Nom inconnu",
@@ -449,5 +464,67 @@
     "seo": {
       "description": "Punk-Records, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles."
     }
+  },
+  "event": {
+    "seo": {
+      "description": "{name} : {count} cartes, récompenses et packs de l’événement."
+    },
+    "dates": "Du {start} au {end}",
+    "state": {
+      "upcoming": "À venir",
+      "ongoing": "En cours",
+      "ended": "Terminé"
+    },
+    "season": "Saison {n}",
+    "tournament": "Tournoi",
+    "packsLabel": "Packs de l’événement",
+    "allPacks": "Tous",
+    "previousPacks": "Packs précédents",
+    "nextPacks": "Packs suivants"
+  },
+  "setKinds": {
+    "Booster pack": "Booster",
+    "Extra booster": "Extra booster",
+    "Premium booster": "Premium booster",
+    "Starter deck": "Deck de démarrage",
+    "Starter deck ex": "Deck de démarrage EX",
+    "Ultra deck": "Ultra deck"
+  },
+  "setNames": {
+    "OP-09": "Les Nouveaux Empereurs",
+    "OP-10": "Sang royal",
+    "OP-11": "Des poings vifs comme l’éclair",
+    "OP-12": "L’Héritage du maître",
+    "OP-13": "Successeurs",
+    "OP-14": "Les Sept de la mer d’Azur",
+    "OP-15": "Aventure sur l’île de Dieu",
+    "EB-04": "Aventure sur l’île de Dieu",
+    "OP-16": "L’Heure de la bataille décisive",
+    "OP-17": "Les Guerriers les plus puissants au monde",
+    "OP-18": "La Domination de Dieu",
+    "OP-19": "Allô le monde, vous m’entendez ?",
+    "ST-15": "ROUGE Edward Newgate",
+    "ST-16": "VERT Uta",
+    "ST-17": "BLEU Don Quijote Doflamingo",
+    "ST-18": "VIOLET Monkey D. Luffy",
+    "ST-19": "NOIR Smoker",
+    "ST-20": "JAUNE Charlotte Katakuri",
+    "ST-21": "Gear 5th",
+    "ST-22": "Ace et Newgate",
+    "ST-23": "ROUGE Shanks",
+    "ST-24": "VERT Jewelry Bonney",
+    "ST-25": "BLEU Baggy",
+    "ST-26": "VIOLET/NOIR Monkey D. Luffy",
+    "ST-27": "NOIR Marshall D. Teach",
+    "ST-28": "VERT/JAUNE Yamato",
+    "ST-29": "Egg Head",
+    "ST-30": "Luffy et Ace",
+    "ST-31": "ROUGE Monkey D. Luffy",
+    "ST-32": "VERT Roronoa Zoro",
+    "ST-33": "BLEU Kuzan",
+    "ST-34": "VIOLET Charlotte Katakuri",
+    "ST-35": "ROUGE/NOIR Sabo",
+    "ST-36": "JAUNE Eustass « Captain » Kidd",
+    "ST-37": "Les Pirates et la Princesse du désert"
   }
 }

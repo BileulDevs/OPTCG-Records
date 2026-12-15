@@ -64,12 +64,13 @@ export function productSet(product: string): {
   }
 }
 
-/** The newest main booster ("OP-18"), the set the home page showcases. */
+/** The newest main booster with cards ("OP-18"), the set the home page showcases. */
 export function latestBooster(sets: SetResponse[]): SetResponse | null {
   const number = (s: SetResponse) =>
     Number(s.code.match(/^OP-(\d+)$/)?.[1] ?? -1)
   return sets.reduce<SetResponse | null>(
-    (best, s) => (number(s) > (best ? number(best) : -1) ? s : best),
+    (best, s) =>
+      s.cardCount > 0 && number(s) > (best ? number(best) : -1) ? s : best,
     null,
   )
 }

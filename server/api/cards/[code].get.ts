@@ -1,5 +1,6 @@
 // GET /api/cards/:code[?variant=p1]: a print by card number, the base print by default.
 import { z } from 'zod'
+import { comparePrints } from '#shared/card-data'
 import {
   ArtVariantSchema,
   CardCodeSchema,
@@ -28,12 +29,10 @@ export default defineEventHandler(async (event): Promise<CardResponse> => {
     })
   }
 
-  // Base print first, then the variants in their natural order (p2 before p10).
-  const ordered = [...prints].sort((a, b) =>
-    (a.artVariant ?? '').localeCompare(b.artVariant ?? '', 'en', {
-      numeric: true,
-    }),
-  )
+  // By language, base print first, then the variants in their natural order (p2 before p10).
+  const ordered = [...prints].sort(comparePrints)
+  const config = useRuntimeConfig(event)
+  const dir = print.type === 'DON' ? config.donImagesDir : config.imagesDir
   return {
     ...toCardItem(print),
     variants: ordered.flatMap((p) => (p.artVariant ? [p.artVariant] : [])),
@@ -41,7 +40,14 @@ export default defineEventHandler(async (event): Promise<CardResponse> => {
     prints: ordered.map((p) => {
       const { id, artVariant, rarity, specialRarities, language } =
         toCardItem(p)
-      return { id, artVariant, rarity, specialRarities, language }
+      return {
+        id,
+        artVariant,
+        rarity,
+        specialRarities,
+        language,
+        imageLanguages: imageLanguages(dir, id),
+      }
     }),
   }
 })
