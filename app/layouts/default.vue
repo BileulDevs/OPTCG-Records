@@ -52,7 +52,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           :aria-label="t('nav.home')"
         >
           <AppLogo
-            class="h-6 w-auto transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-12"
+            class="h-6 w-auto transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-115"
           />
           <!-- The logo alone on phones: the four links need the width. -->
           <span
