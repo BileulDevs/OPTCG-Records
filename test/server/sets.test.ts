@@ -292,8 +292,12 @@ describe('SEO', () => {
 
   it('gives every page a title and a description', async () => {
     for (const [path, title] of [
-      ['/', 'Punk-Records'],
-      ['/cards', 'Cards · Punk-Records'],
+      ['/', 'All ONE PIECE Card Game Cards · Punk-Records'],
+      ['/cards', 'ONE PIECE Card Game Card List · Punk-Records'],
+      [
+        '/cards?page=2&limit=5',
+        'ONE PIECE Card Game Card List, page 2 · Punk-Records',
+      ],
       ['/sets', 'Sets · Punk-Records'],
       ['/sets/OP-01', 'OP-01 · Set · Punk-Records'],
       ['/api-docs', 'API documentation · Punk-Records'],
