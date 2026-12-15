@@ -43,7 +43,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       "
     >
       <nav
-        class="shell flex h-16 items-center justify-between gap-6"
+        class="shell flex h-16 items-center justify-between gap-2 sm:gap-6"
         :aria-label="t('nav.label')"
       >
         <NuxtLink
@@ -52,7 +52,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           :aria-label="t('nav.home')"
         >
           <AppLogo
-            class="h-6 w-auto transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-115"
+            class="h-9 w-auto transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-115"
           />
           <!-- The logo alone on phones: the four links need the width. -->
           <span
@@ -66,7 +66,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             <li v-for="link in links" :key="link.to">
               <NuxtLink
                 :to="link.to"
-                class="rounded-full px-2.5 py-1.5 text-shell/75 transition-colors hover:text-shell sm:px-3"
+                class="rounded-full px-1.5 py-1.5 text-shell/75 transition-colors hover:text-shell sm:px-3"
                 active-class="!text-shell"
               >
                 {{ link.label }}
