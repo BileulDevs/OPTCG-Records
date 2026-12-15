@@ -108,3 +108,11 @@ describe('GET /api/events', () => {
       expect((await fetch(`/images/events/${file}`)).status, file).toBe(404)
   })
 })
+
+describe('sitemap', () => {
+  it('lists the event pages and the sleeves page', async () => {
+    const xml = await $fetch<string>('/sitemap.xml', { responseType: 'text' })
+    expect(xml).toMatch(/<loc>http:\/\/[^<]+\/events\/CS-2023<\/loc><lastmod>/)
+    expect(xml).toMatch(/<loc>http:\/\/[^<]+\/sleeves<\/loc>/)
+  })
+})

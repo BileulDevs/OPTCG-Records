@@ -1,20 +1,32 @@
-// GET /sitemap.xml: the site pages, every set and every print (about 5,200 URLs, well under
-// the 50,000 a sitemap may hold). Built from the database, then cached (nuxt.config.ts).
+// GET /sitemap.xml: the site pages, every set, event and print (about 8,000 URLs, well
+// under the 50,000 a sitemap may hold). Built from the database, then cached (nuxt.config.ts).
 // Not /api-docs/swagger: its content is only rendered in the browser.
-const PAGES = ['/', '/cards', '/sets', '/banlist', '/api-docs', '/about']
+const PAGES = [
+  '/',
+  '/cards',
+  '/sets',
+  '/sleeves',
+  '/banlist',
+  '/api-docs',
+  '/about',
+]
 
 const escape = (text: string) =>
   text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 export default defineEventHandler(async (event) => {
   const site = siteUrl(event)
-  const [sets, cards] = await Promise.all([
+  const [sets, events, cards] = await Promise.all([
     prisma.cardSet.findMany({
       select: {
         code: true,
         updatedAt: true,
         _count: { select: { products: true } },
       },
+      orderBy: { code: 'asc' },
+    }),
+    prisma.event.findMany({
+      select: { code: true, updatedAt: true },
       orderBy: { code: 'asc' },
     }),
     prisma.card.findMany({
@@ -31,6 +43,10 @@ export default defineEventHandler(async (event) => {
         ? [{ path: `/sets/${s.code}/products`, updatedAt: null }]
         : []),
     ]),
+    ...events.map((e) => ({
+      path: `/events/${e.code}`,
+      updatedAt: e.updatedAt,
+    })),
     ...cards.map((c) => ({
       path: `/cards/${c.code}${c.artVariant ? `?variant=${c.artVariant}` : ''}`,
       updatedAt: c.updatedAt,

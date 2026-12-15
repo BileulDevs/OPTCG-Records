@@ -127,7 +127,7 @@ export default defineNuxtConfig({
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
     // Built from the request host for its curl examples; the route cache hides that header.
     '/api/openapi.json': { cache: false },
-    // About 5,200 URLs rebuilt from the database: refreshed like the API. Its URLs come from
+    // About 8,000 URLs rebuilt from the database: refreshed like the API. Its URLs come from
     // NUXT_PUBLIC_SITE_URL, which production must set (else the first request's host is kept).
     '/sitemap.xml': { cache: { maxAge: API_CACHE_SECONDS } },
     // Must reflect the current state for monitoring.
