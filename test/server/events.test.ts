@@ -100,6 +100,11 @@ describe('GET /api/events', () => {
     expect(other.meta.total).toBe(0)
   })
 
+  it('names the championship in full in the breadcrumb trail', async () => {
+    const page = await $fetch<string>('/events/CS-2023')
+    expect(page).toMatch(/"position":2,"name":"Championship 2023"/)
+  })
+
   it('serves the event posters, and only them', async () => {
     const image = await fetch('/images/events/CS-2023.webp')
     expect(image.status).toBe(200)
