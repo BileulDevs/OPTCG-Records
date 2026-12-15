@@ -17,12 +17,14 @@ const EVENT_SELECT = {
 
 /**
  * A pack of an event (Event.packs): its tab name, the "obtainedFrom" of its cards and the
- * name of its visual in data/images/events.
+ * name of its visual in data/images/events; its own dates for a stage of the event.
  */
 export interface EventPack {
   name: string
   from: string[]
   image?: string
+  startDate?: string
+  endDate?: string
 }
 
 /** The event's own packs and their prints, besides its response. */
@@ -61,6 +63,7 @@ async function toFoundEvent(row: {
 }): Promise<FoundEvent> {
   const startDate = day(row.startDate)
   const endDate = day(row.endDate)
+  const today = day(new Date())!
   // Written by npm run seed from an export, validated there.
   const packs = row.packs as EventPack[]
   const counts = await Promise.all(
@@ -75,7 +78,7 @@ async function toFoundEvent(row: {
       name: row.name,
       startDate,
       endDate,
-      state: eventState(startDate, endDate, day(new Date())!),
+      state: eventState(startDate, endDate, today),
       location: row.location,
       cardCount: row._count.cards,
       image: eventImage(row.code),
@@ -83,6 +86,9 @@ async function toFoundEvent(row: {
         name: pack.name,
         cardCount: counts[i]!,
         image: pack.image ? eventImage(pack.image) : null,
+        startDate: pack.startDate ?? null,
+        endDate: pack.endDate ?? null,
+        state: eventState(pack.startDate ?? null, pack.endDate ?? null, today),
       })),
     },
   }

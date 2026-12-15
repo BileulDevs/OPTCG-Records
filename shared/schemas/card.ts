@@ -48,7 +48,7 @@ export const SetCodeSchema = z
   )
 
 /** Event code: a championship season ("CS-2024", "CS-25-26") or a
- *  tournament series ("TP", "AT-1"). */
+ *  tournament series ("SP", "AT"). */
 export const EventCodeSchema = z
   .string()
   .regex(
@@ -271,8 +271,18 @@ export interface EventResponse {
   cardCount: number
   /** Official poster, "/images/events/CS-2024.webp"; null if not downloaded. */
   image: string | null
-  /** Its packs, shown as tabs on its page, with their prints; empty when shown as one list. */
-  packs: { name: string; cardCount: number; image: string | null }[]
+  /**
+   * Its packs, shown as tabs on its page, with their prints; empty when shown as one list.
+   * A stage of the event (a season, an anniversary) has its own dates and state; null otherwise.
+   */
+  packs: {
+    name: string
+    cardCount: number
+    image: string | null
+    startDate: string | null
+    endDate: string | null
+    state: EventState | null
+  }[]
 }
 
 /** A set as the API returns it: GET /api/sets and /api/sets/:code. */

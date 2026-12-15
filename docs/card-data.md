@@ -161,12 +161,12 @@ A card the list has no print of (a new number, like the Event Pack Vol. 9 promos
 
 A championship season is an **event**, not a set: its prizes (regionals, finals, trophies) and its packs (Event Pack, Celebration Pack…) stay in the set of their number (`OP07-109_p6` is in `OP-07`), and are also linked to the event. A tournament series is one too: its Tournament Packs, its store prizes… Current events:
 
-- championship seasons: `CS-2023`, `CS-2024`, `CS-25-26-S1`, `CS-25-26-S2`, `CS-26-27-S1`, `CS-26-27-S2`, shown by their years and season ("2025-2026", "Season 1");
-- tournament series: `SP` (Store Prizes: Tournament Packs, Store Championships, Store Tournaments), `FFC` (Flame-Flame Fruit Coliseum), `AT-1`, `AT-2`, `AT-3` (Anniversary Tournaments), `TC` (Treasure Cups), shown by their name.
+- championship seasons: `CS-2023`, `CS-2024`, `CS-25-26`, `CS-26-27`, shown by their years ("2025-2026"), a tab per season or per stage;
+- tournament series: `SP` (Store Prizes: Tournament Packs, Store Championships, Store Tournaments), `FFC` (Flame-Flame Fruit Coliseum), `AT` (Anniversary Tournaments, a tab per anniversary), `TC` (Treasure Cups), shown by their name.
 
 The sets page groups them under "Championships & tournaments", seasons first.
 
-An event has a code (`CS-YYYY` or `CS-YY-YY-Sn` for a season, capitals for a series: `SP`, `AT-1`), a name (`Championship -25-26 Season 1-`, in the format of the official names), dates (`startDate`, `endDate`, regional finals included), a location (`location`, absent for a season played in several places), its poster in `data/images/events/` (`/images/events/CS-2024.webp`) and optional `packs`: `{ "name", "from" }`, one tab per pack on its page, grouping its cards whose `obtainedFrom` cites one of the names in `from`. Its state (upcoming, ongoing, over) is not stored: the API computes it from the dates. A card is linked to the events it is a prize or a pack of; an added print does not inherit those of its base print.
+An event has a code (`CS-YYYY` or `CS-YY-YY`, capitals for a series: `SP`, `AT`), a name (`Championship -25-26-`, in the format of the official names), dates (`startDate`, `endDate`, regional finals included), a location (`location`, absent for a season played in several places), its poster in `data/images/events/` (`/images/events/CS-2024.webp`) and optional `packs`: `{ "name", "from", "image", "startDate", "endDate" }`, one tab per pack on its page, grouping its cards whose `obtainedFrom` cites one of the names in `from`; a stage of the event (a season, an anniversary) has its own visual and dates, which the page header shows while its tab is open. Its state (upcoming, ongoing, over) is not stored: the API computes it from the dates. A card is linked to the events it is a prize or a pack of; an added print does not inherit those of its base print.
 
 ## Manual corrections
 

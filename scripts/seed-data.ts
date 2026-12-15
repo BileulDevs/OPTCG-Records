@@ -53,6 +53,9 @@ export const EventsSchema = z
             name: z.string().min(1),
             from: z.array(z.string().min(1)).min(1),
             image: EventCodeSchema.optional(),
+            /** Its own dates, for a stage of the event (a season, an anniversary). */
+            startDate: z.iso.date().optional(),
+            endDate: z.iso.date().optional(),
           }),
         )
         .refine(

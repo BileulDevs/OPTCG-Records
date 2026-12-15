@@ -35,13 +35,24 @@ const CS_2023: EventResponse = {
   cardCount: 1,
   image: '/images/events/CS-2023.webp',
   packs: [
-    // A pack visual is given when its file is on disk.
+    // A pack visual is given when its file is on disk; a stage of the event has its own
+    // dates and state, a plain pack none.
     {
       name: 'Paramount War',
       cardCount: 1,
       image: '/images/events/CS-2023-PARAMOUNT-WAR.webp',
+      startDate: '2023-04-01',
+      endDate: '2023-06-30',
+      state: 'ended',
     },
-    { name: 'Empty', cardCount: 0, image: null },
+    {
+      name: 'Empty',
+      cardCount: 0,
+      image: null,
+      startDate: null,
+      endDate: null,
+      state: null,
+    },
   ],
 }
 

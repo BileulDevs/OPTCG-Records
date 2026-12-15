@@ -30,10 +30,24 @@ const [{ data: found, error }, { data: cards, error: cardsError, status }] =
   ])
 const { t } = useI18n()
 const { number, date } = useFormat()
-/** Visual of the pack shown, when it has one. */
-const packImage = computed(
-  () => found.value?.packs.find((p) => p.name === pack.value)?.image ?? null,
-)
+/**
+ * What the header shows: the tab open (a season, an anniversary) with its own visual, dates,
+ * state and count when it has them, else the whole event.
+ */
+const shown = computed(() => {
+  const event = found.value
+  const tab = event?.packs.find((p) => p.name === pack.value)
+  if (!event || !tab) return event
+  const dated = Boolean(tab.startDate && tab.endDate)
+  return {
+    ...event,
+    cardCount: tab.cardCount,
+    image: tab.image ?? event.image,
+    startDate: dated ? tab.startDate : event.startDate,
+    endDate: dated ? tab.endDate : event.endDate,
+    state: dated ? tab.state : event.state,
+  }
+})
 useNotFoundError(error, t('error.eventNotFound'))
 
 /** Badge of each state: ongoing stands out in yellow, upcoming in blue, ended in red. */
@@ -111,8 +125,9 @@ usePageSeo(() => ({
       >
         <!-- The official poster, faded behind the title. -->
         <img
-          v-if="found.image"
-          :src="found.image"
+          v-if="shown?.image"
+          :key="shown.image"
+          :src="shown.image"
           alt=""
           width="600"
           height="364"
@@ -123,16 +138,16 @@ usePageSeo(() => ({
             <span v-if="kind" class="text-yolk">{{ kind }}</span>
             <!-- Computed by the API from the dates: an ongoing event stands out. -->
             <span
-              v-if="found.state"
+              v-if="shown?.state"
               class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5"
-              :class="STATE_CLASSES[found.state]"
+              :class="STATE_CLASSES[shown.state]"
             >
               <span
-                v-if="found.state === 'ongoing'"
+                v-if="shown.state === 'ongoing'"
                 class="size-1.5 rounded-full bg-yolk motion-safe:animate-pulse"
                 aria-hidden="true"
               />
-              {{ $t(`event.state.${found.state}`) }}
+              {{ $t(`event.state.${shown.state}`) }}
             </span>
           </p>
           <h1
@@ -148,16 +163,16 @@ usePageSeo(() => ({
           class="relative flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-span-4 lg:justify-self-end"
         >
           <p class="font-mono text-sm text-muted">
-            <span class="text-shell">{{ number(found.cardCount) }}</span>
+            <span class="text-shell">{{ number(shown!.cardCount) }}</span>
             {{ $t('set.cardsWithVariants') }}
-            <template v-if="found.startDate && found.endDate">
+            <template v-if="shown?.startDate && shown.endDate">
               <br />
               <i18n-t keypath="event.dates" scope="global">
                 <template #start>
-                  <span class="text-shell">{{ date(found.startDate) }}</span>
+                  <span class="text-shell">{{ date(shown.startDate) }}</span>
                 </template>
                 <template #end>
-                  <span class="text-shell">{{ date(found.endDate) }}</span>
+                  <span class="text-shell">{{ date(shown.endDate) }}</span>
                 </template>
               </i18n-t>
             </template>
@@ -239,14 +254,6 @@ usePageSeo(() => ({
         </ul>
       </nav>
 
-      <img
-        v-if="packImage"
-        :src="packImage"
-        :alt="pack"
-        width="600"
-        height="1000"
-        class="mt-10 h-56 w-auto rounded-md border border-line"
-      />
       <CardResults
         :list="cards"
         :pending="status === 'pending'"
