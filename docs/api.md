@@ -269,15 +269,32 @@ The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted
 ```json
 [
   {
-    "code": "CS-2024",
-    "name": "Championship -26-27 Season 2-",
-    "startDate": "2026-08-01",
+    "code": "CS-26-27",
+    "name": "Championship -26-27-",
+    "startDate": "2026-03-21",
     "endDate": "2027-01-31",
     "state": "ongoing",
     "location": null,
-    "cardCount": 19,
-    "image": "/images/events/CS-26-27-S2.webp",
-    "packs": []
+    "cardCount": 93,
+    "image": "/images/events/CS-26-27.webp",
+    "packs": [
+      {
+        "name": "Season 1",
+        "cardCount": 72,
+        "image": "/images/events/CS-26-27-S1.webp",
+        "startDate": "2026-03-21",
+        "endDate": "2026-09-19",
+        "state": "ended"
+      },
+      {
+        "name": "Season 2",
+        "cardCount": 56,
+        "image": "/images/events/CS-26-27-S2.webp",
+        "startDate": "2026-08-01",
+        "endDate": "2027-01-31",
+        "state": "ongoing"
+      }
+    ]
   }
 ]
 ```
@@ -287,7 +304,7 @@ The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted
 - `location`: where the event takes place; `null` for a season played in several places;
 - `cardCount`: prints linked to the event, variants included. They stay in the set of their number (see [card-data.md](card-data.md#events));
 - `image`: path of the official poster; `null` if missing;
-- `packs`: its packs, shown as tabs on its page (`[{ "name": "Tournament Pack Vol.1", "cardCount": 5 }]`); empty for an event shown as one block.
+- `packs`: its packs, shown as tabs on its page (`[{ "name": "Tournament Pack Vol.1", "cardCount": 5, … }]`); empty for an event shown as one block. A stage of the event (a season, an anniversary) has its own `image`, `startDate`, `endDate` and `state`, shown in the page header when its tab is open; they are `null` for a plain pack.
 
 `GET /api/events/:code` returns one event in the same format (404 if it does not exist, 400 if the code is malformed); `GET /api/events/:code/cards` its prints, with the pagination, filters, search and sorting of `GET /api/cards` (an `event` parameter is ignored); `pack=<name>` keeps only the prints of one of its packs (400 for a pack it does not have).
 

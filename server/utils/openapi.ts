@@ -677,10 +677,34 @@ export function openApiDocument(origin: string): Json {
                   image: {
                     type: ['string', 'null'],
                     description:
-                      'Path of the pack visual, such as /images/events/CS-26-27-EVENT-PACK.webp; null if there is none.',
+                      'Path of its visual, such as /images/events/CS-26-27-S1.webp; null if there is none.',
+                  },
+                  startDate: {
+                    type: ['string', 'null'],
+                    format: 'date',
+                    description:
+                      'First day of a stage of the event (a season, an anniversary); null for a plain pack.',
+                  },
+                  endDate: {
+                    type: ['string', 'null'],
+                    format: 'date',
+                    description:
+                      'Last day of that stage, included; null for a plain pack.',
+                  },
+                  state: {
+                    enum: [...EVENT_STATES, null],
+                    description:
+                      'State of that stage, computed like the event state.',
                   },
                 },
-                required: ['name', 'cardCount', 'image'],
+                required: [
+                  'name',
+                  'cardCount',
+                  'image',
+                  'startDate',
+                  'endDate',
+                  'state',
+                ],
               },
             },
           },
