@@ -4,7 +4,6 @@ import AxeBuilder from '@axe-core/playwright'
 import { createPage, setup, url, type NuxtPage } from '@nuxt/test-utils/e2e'
 import type { Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { loadProducts } from '../../scripts/products'
 import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
 
 await setup({
@@ -15,19 +14,20 @@ await setup({
 
 const prisma = createTestClient()
 beforeAll(async () => {
-  await loadFixtures(prisma)
-  await loadProducts(prisma, [
-    {
-      slug: 'dp01',
-      name: 'Double Pack Set Vol.1 [DP-01]',
-      kind: 'DOUBLE_PACK',
-      releasedAt: '2023-09-22',
-      price: 'USD 9.99',
-      contents: '2 boosters OP-02, 1 carte DON!!',
-      sets: ['OP-02'],
-      sourceUrl: 'https://en.onepiece-cardgame.com/products/other/dp01.php',
-    },
-  ])
+  await loadFixtures(prisma, {
+    products: [
+      {
+        slug: 'dp01',
+        name: 'Double Pack Set Vol.1 [DP-01]',
+        kind: 'DOUBLE_PACK',
+        releasedAt: '2023-09-22',
+        price: 'USD 9.99',
+        contents: '2 boosters OP-02, 1 carte DON!!',
+        sets: ['OP-02'],
+        sourceUrl: 'https://en.onepiece-cardgame.com/products/other/dp01.php',
+      },
+    ],
+  })
 })
 afterAll(() => prisma.$disconnect())
 

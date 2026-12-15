@@ -2,9 +2,10 @@
   {
     "code": "ST11-005",
     "artVariant": null,
+    "set": "ST-11",
+    "language": "EN",
     "name": "I'm invincible",
     "type": "Event",
-    "rarity": "C",
     "colors": [
       "Green"
     ],
@@ -17,22 +18,25 @@
       "Music",
       "FILM"
     ],
-    "keywords": [],
+    "effectText": "[Main] Set up to 1 of your [Uta] Leader as active.",
     "effects": [
       {
         "timing": "main",
         "text": "Set up to 1 of your [Uta] Leader as active."
       }
     ],
+    "keywords": [],
     "trigger": "Up to 1 of your Leader or Character cards gains +1000 power during this turn.",
-    "effectText": "[Main] Set up to 1 of your [Uta] Leader as active.",
+    "rarity": "C",
+    "specialRarities": [],
     "block": "2",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/ST11-005.png",
-    "set": "ST-11",
+    "artists": [],
     "obtainedFrom": [
       "-Uta-[ST-11]"
     ],
+    "events": [],
+    "source": "MANUAL",
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=ST11-005",
-    "source": "MANUAL"
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/ST11-005.png"
   }
 ]

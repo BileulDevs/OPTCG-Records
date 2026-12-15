@@ -1,12 +1,12 @@
 # API
 
-API publique en lecture seule, sous `/api` (sans numéro de version). Les champs d'une carte sont décrits dans [card-data.md](card-data.md).
+Public read-only API, under `/api` (no version number). The fields of a card are described in [card-data.md](card-data.md).
 
 ## OpenAPI
 
-La description OpenAPI 3.1 de toutes les routes publiques est servie sur [`/api/openapi.json`](http://localhost:3000/api/openapi.json) : paramètres, réponses, erreurs et un exemple `curl` par route (`x-codeSamples`, lu par Scalar, Redoc ou Swagger UI). Elle est construite dans [`server/utils/openapi.ts`](../server/utils/openapi.ts) : le schéma des cartes et les listes de valeurs (types, couleurs, raretés…) viennent des schémas Zod partagés, et un test vérifie qu'elle décrit chaque route de `server/api`. Les exemples utilisent l'hôte qui sert le document ; cette route n'est donc pas mise en cache.
+The OpenAPI 3.1 description of every public route is served at [`/api/openapi.json`](http://localhost:3000/api/openapi.json): parameters, responses, errors and one `curl` example per route (`x-codeSamples`, read by Scalar, Redoc or Swagger UI). It is built in [`server/utils/openapi.ts`](../server/utils/openapi.ts): the card schema and the value lists (types, colours, rarities…) come from the shared Zod schemas, and a test checks that it describes every route of `server/api`. The examples use the host that serves the document; so this route is not cached.
 
-Exemples :
+Examples:
 
 ```sh
 curl "http://localhost:3000/api/cards?color=Red&type=Leader&variant=none"
@@ -16,65 +16,65 @@ curl "http://localhost:3000/api/sets"
 curl "http://localhost:3000/api/sets/OP-01/cards?costMin=8"
 ```
 
-## Cache et CORS
+## Cache and CORS
 
-Les réponses de `/api` sont mises en cache par le serveur (règle `swr` de `routeRules` dans [`nuxt.config.ts`](../nuxt.config.ts)) :
+`/api` responses are cached by the server (`swr` rule of `routeRules` in [`nuxt.config.ts`](../nuxt.config.ts)):
 
-- `Cache-Control: s-maxage=3600, stale-while-revalidate` : une réponse sert pendant une heure, puis est encore servie le temps d'être recalculée en arrière-plan. Chaque écriture d'administration vide ce cache ; après un `npm run import`, qui écrit en base sans passer par le serveur, appelez `DELETE /api/admin/cache` (sinon les nouvelles données apparaissent au plus tard une heure après).
-- `ETag` et `Last-Modified` : une requête avec `If-None-Match` reçoit un `304` si la réponse n'a pas changé.
-- Chaque URL est mise en cache à part, paramètres compris. Une erreur n'est jamais mise en cache.
+- `Cache-Control: s-maxage=3600, stale-while-revalidate`: a response is served for an hour, then still served while it is recomputed in the background. Every admin write clears this cache; after an `npm run seed`, which writes to the database without going through the server, call `DELETE /api/admin/cache` (otherwise the new data shows up within an hour at most).
+- `ETag` and `Last-Modified`: a request with `If-None-Match` gets a `304` if the response has not changed.
+- Each URL is cached separately, parameters included. An error is never cached.
 
-CORS est ouvert à toutes les origines sur `/api` seulement (`Access-Control-Allow-Origin: *`, préflight `OPTIONS` en 204) ; les pages du site n'envoient pas ces en-têtes.
+CORS is open to every origin on `/api` only (`Access-Control-Allow-Origin: *`, `OPTIONS` preflight answered with 204); the site's pages do not send these headers.
 
-Temps de réponse mesurés le 2026-11-28 sur un build de production local (base complète, 30 requêtes par cas, curl) :
+Response times measured on 2026-11-28 on a local production build (full database, 30 requests per case, curl):
 
-| Requête                        | Sans cache (médiane) | Avec cache (médiane) |
-| ------------------------------ | -------------------: | -------------------: |
-| `/api/cards?limit=100`         |              10,6 ms |               1,6 ms |
-| `/api/cards?q=luffy&color=Red` |               9,4 ms |               1,2 ms |
-| `/api/cards/OP01-001`          |               3,1 ms |               1,0 ms |
-| `/api/sets`                    |               2,7 ms |               1,0 ms |
+| Request                        | Uncached (median) | Cached (median) |
+| ------------------------------ | ----------------: | --------------: |
+| `/api/cards?limit=100`         |           10.6 ms |          1.6 ms |
+| `/api/cards?q=luffy&color=Red` |            9.4 ms |          1.2 ms |
+| `/api/cards/OP01-001`          |            3.1 ms |          1.0 ms |
+| `/api/sets`                    |            2.7 ms |          1.0 ms |
 
-## Limitation du débit
+## Rate limiting
 
-Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute ([`server/middleware/1.rate-limit.ts`](../server/middleware/1.rate-limit.ts)) :
+Requests are counted per IP address, over a fixed one-minute window ([`server/middleware/1.rate-limit.ts`](../server/middleware/1.rate-limit.ts)):
 
-| Chemin          | Limite par défaut                   |
-| --------------- | ----------------------------------- |
-| `/api/**`       | 120 requêtes/minute                 |
-| `/api/admin/**` | 20 requêtes/minute, compteur séparé |
+| Path            | Default limit                        |
+| --------------- | ------------------------------------ |
+| `/api/**`       | 120 requests/minute                  |
+| `/api/admin/**` | 20 requests/minute, separate counter |
 
-- Chaque réponse porte `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` (secondes avant la fin de la fenêtre). Les réponses servies depuis le cache comptent aussi.
-- Au-delà : `429` (`RATE_LIMITED`) avec `Retry-After` en secondes.
-- Les appels que le serveur se fait à lui-même pendant le rendu d'une page (`useFetch` en SSR) ne sont pas comptés : ils n'ont pas d'adresse IP. Sous `nuxt dev`, aucune requête n'en a (le proxy de développement les masque) : la limite ne s'applique qu'aux builds.
-- Les compteurs sont en mémoire : ils valent pour un seul processus serveur et repartent à zéro au redémarrage. Avec plusieurs instances, il faudra un stockage partagé ; le CDN ajoutera ses propres limites (US-44).
+- Each response carries `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset` (seconds before the window ends). Responses served from the cache count too.
+- Beyond the limit: `429` (`RATE_LIMITED`) with `Retry-After` in seconds.
+- The calls the server makes to itself while rendering a page (`useFetch` in SSR) are not counted: they have no IP address. Under `nuxt dev`, no request has one (the development proxy hides it): the limit only applies to builds.
+- The counters are in memory: they hold for a single server process and reset on restart. With several instances, a shared store will be needed; the CDN will add its own limits (US-44).
 
-Réglages (`runtimeConfig.rateLimit`) : `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. Par défaut l'IP est celle de la connexion ; `NUXT_RATE_LIMIT_TRUST_PROXY=true` la lit dans `X-Forwarded-For`, à n'activer que derrière un proxy ou un CDN qui remplit cet en-tête (sinon un client peut changer d'IP à volonté). Seule la dernière entrée compte, celle que le proxy ajoute : les précédentes viennent du client. Cela suppose un seul proxy devant l'application.
+Settings (`runtimeConfig.rateLimit`): `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. By default the IP is the connection's; `NUXT_RATE_LIMIT_TRUST_PROXY=true` reads it from `X-Forwarded-For`, to enable only behind a proxy or CDN that sets this header (otherwise a client can change IP at will). Only the last entry counts, the one the proxy adds: the earlier ones come from the client. This assumes a single proxy in front of the application.
 
 ## Administration
 
-Les routes `/api/admin/*` (écriture des cartes et des sets) demandent le jeton d'administration :
+The `/api/admin/*` routes (writing cards and sets) require the admin token:
 
 ```sh
 curl -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/...
 ```
 
-- Le jeton est `NUXT_ADMIN_TOKEN` (`runtimeConfig.adminToken`, côté serveur uniquement, jamais envoyé au navigateur) ; vide, l'API d'administration reste fermée.
-- Sans jeton valide : `401` (`UNAUTHORIZED`) avec `WWW-Authenticate: Bearer`. La comparaison se fait en temps constant, sur des empreintes SHA-256, pour ne rien laisser deviner du jeton par le temps de réponse.
-- La limite de débit d'administration (20 requêtes par minute) s'applique avant le contrôle du jeton, ce qui freine les tentatives ; les réponses ne sont jamais mises en cache.
+- The token is `NUXT_ADMIN_TOKEN` (`runtimeConfig.adminToken`, server side only, never sent to the browser); when empty, the admin API stays closed.
+- Without a valid token: `401` (`UNAUTHORIZED`) with `WWW-Authenticate: Bearer`. The comparison runs in constant time, on SHA-256 digests, so the response time gives nothing away about the token.
+- The admin rate limit (20 requests per minute) applies before the token check, which slows down guessing; responses are never cached.
 
-### Cartes
+### Cards
 
-| Route                         | Corps                     | Réponse                                                                     |
-| ----------------------------- | ------------------------- | --------------------------------------------------------------------------- |
-| `POST /api/admin/cards`       | Carte (`CardInputSchema`) | `201` et la carte, `Location` vers sa route publique ; `409` si elle existe |
-| `PUT /api/admin/cards/:id`    | Carte complète            | `200` et la carte ; `404` si elle n'existe pas                              |
-| `DELETE /api/admin/cards/:id` | —                         | `204` ; `404` si elle n'existe pas                                          |
+| Route                         | Body                     | Response                                                               |
+| ----------------------------- | ------------------------ | ---------------------------------------------------------------------- |
+| `POST /api/admin/cards`       | Card (`CardInputSchema`) | `201` and the card, `Location` to its public route; `409` if it exists |
+| `PUT /api/admin/cards/:id`    | Full card                | `200` and the card; `404` if it does not exist                         |
+| `DELETE /api/admin/cards/:id` | —                        | `204`; `404` if it does not exist                                      |
 
-- `:id` est l'identifiant officiel de l'impression (`OP01-001`, `OP01-001_p1`). Un `PUT` doit garder le même `code` et le même `artVariant` : changer de numéro, c'est créer une autre impression.
-- Le corps est validé par le schéma partagé, comme à l'import : un champ invalide répond `400` avec le détail. Le set doit déjà exister.
-- Une carte créée ou modifiée ici passe en `source: "MANUAL"` : l'import ne l'écrase plus. Une carte supprimée revient au prochain import si la liste officielle l'a encore ; pour l'écarter, mieux vaut la corriger avec `PUT`.
-- Chaque écriture vide le cache de l'API : la correction est visible aussitôt.
+- `:id` is the print's id (`OP01-001`, `OP01-001_p1`). A `PUT` must keep the same `code` and `artVariant`: changing the number means creating another print.
+- The body is validated by the shared schema, as in the seed: an invalid field answers `400` with the details. The set must already exist.
+- A card created or changed here becomes `source: "MANUAL"`. A deleted card is gone for good: only a seed from an export that still has it brings it back.
+- Every write clears the API cache: the change shows at once.
 
 ```sh
 curl -X PUT -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" -H "Content-Type: application/json"   -d @OP01-006.json http://localhost:3000/api/admin/cards/OP01-006
@@ -82,28 +82,28 @@ curl -X PUT -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" -H "Content-Type: appli
 
 ### Cache
 
-`DELETE /api/admin/cache` vide toutes les réponses de l'API en cache et répond `{ "cleared": <nombre d'entrées> }`. Les routes d'écriture ci-dessus le font d'elles-mêmes ; cette route sert après un `npm run import` :
+`DELETE /api/admin/cache` clears every cached API response and answers `{ "cleared": <number of entries> }`. The write routes above do it themselves; this route is for after an `npm run seed`:
 
 ```sh
-npm run import && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
+npm run seed -- data/exported-data/20261215 && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
 ```
 
-Tout le cache est vidé, pas seulement les entrées d'une carte : une carte apparaît dans sa fiche, les listes filtrées, son set et les compteurs de sets, et les écritures sont rares. Le cache est en mémoire, propre à chaque processus serveur.
+The whole cache is cleared, not only one card's entries: a card appears on its page, in filtered lists, in its set and in the set counters, and writes are rare. The cache is in memory, one per server process.
 
 ### Sets
 
-| Route                          | Corps                            | Réponse                                                                |
+| Route                          | Body                             | Response                                                               |
 | ------------------------------ | -------------------------------- | ---------------------------------------------------------------------- |
-| `POST /api/admin/sets`         | `{ "code": "OP-30", "name": … }` | `201` et le set, `Location` vers `/api/sets/OP-30` ; `409` s'il existe |
-| `PUT /api/admin/sets/:code`    | `{ "name": … }`                  | `200` et le set ; `404` s'il n'existe pas                              |
-| `DELETE /api/admin/sets/:code` | —                                | `204` ; `409` si le set a encore des cartes, `404` s'il n'existe pas   |
+| `POST /api/admin/sets`         | `{ "code": "OP-30", "name": … }` | `201` and the set, `Location` to `/api/sets/OP-30`; `409` if it exists |
+| `PUT /api/admin/sets/:code`    | `{ "name": … }`                  | `200` and the set; `404` if it does not exist                          |
+| `DELETE /api/admin/sets/:code` | —                                | `204`; `409` if the set still has cards, `404` if it does not exist    |
 
-- `name` est le nom du produit, ou `null`. Le code ne change pas : une carte appartient au set de son numéro.
-- Un set doit exister avant d'y créer une carte. L'import met à jour le nom d'un set depuis la liste officielle, mais garde celui saisi ici quand la liste n'en donne pas.
+- `name` is the product name, or `null`. The code does not change: a card belongs to the set of its number.
+- A set must exist before a card is created in it.
 
-## Erreurs
+## Errors
 
-Toute erreur de l'API renvoie du JSON au même format :
+Every API error returns JSON in the same format:
 
 ```json
 {
@@ -117,46 +117,46 @@ Toute erreur de l'API renvoie du JSON au même format :
 }
 ```
 
-| Statut | `code`               | Cas                                                                                                 |
-| -----: | -------------------- | --------------------------------------------------------------------------------------------------- |
-|    409 | `CONFLICT`           | Création d'une carte qui existe déjà (`/api/admin`)                                                 |
-|    401 | `UNAUTHORIZED`       | Jeton d'administration absent ou invalide (`/api/admin`)                                            |
-|    400 | `BAD_REQUEST`        | Paramètre invalide ; `details` liste chaque paramètre en cause (`path` et `message`)                |
-|    404 | `NOT_FOUND`          | Carte, variante ou set inconnu, ou route `/api` inexistante                                         |
-|    405 | `METHOD_NOT_ALLOWED` | Autre méthode que `GET` : l'API publique est en lecture seule                                       |
-|    429 | `RATE_LIMITED`       | Trop de requêtes                                                                                    |
-|    500 | `INTERNAL_ERROR`     | Erreur du serveur ; le message est toujours « Internal server error », la cause reste dans les logs |
+| Status | `code`               | Case                                                                                     |
+| -----: | -------------------- | ---------------------------------------------------------------------------------------- |
+|    409 | `CONFLICT`           | Creating a card that already exists (`/api/admin`)                                       |
+|    401 | `UNAUTHORIZED`       | Admin token missing or invalid (`/api/admin`)                                            |
+|    400 | `BAD_REQUEST`        | Invalid parameter; `details` lists each parameter at fault (`path` and `message`)        |
+|    404 | `NOT_FOUND`          | Unknown card, variant or set, or a `/api` route that does not exist                      |
+|    405 | `METHOD_NOT_ALLOWED` | A method other than `GET`: the public API is read-only                                   |
+|    429 | `RATE_LIMITED`       | Too many requests                                                                        |
+|    500 | `INTERNAL_ERROR`     | Server error; the message is always "Internal server error", the cause stays in the logs |
 
-`details` vaut `null` sauf pour un 400. Le type `ApiErrorBody` est dans [`shared/schemas/error.ts`](../shared/schemas/error.ts).
+`details` is `null` except for a 400. The `ApiErrorBody` type is in [`shared/schemas/error.ts`](../shared/schemas/error.ts).
 
 ## `GET /api/cards/:code`
 
-Une impression par son numéro de carte : l'impression de base par défaut, ou une variante avec `?variant=`.
+One print by its card number: the base print by default, or a variant with `?variant=`.
 
-| Requête                          | Réponse                                |
-| -------------------------------- | -------------------------------------- |
-| `/api/cards/OP01-001`            | Impression de base `OP01-001`          |
-| `/api/cards/OP01-001?variant=p1` | Illustration alternative `OP01-001_p1` |
-| `/api/cards/OP01-006?variant=r1` | Réimpression `OP01-006_r1`             |
-| `/api/cards/OP01-999`            | 404, carte inconnue                    |
-| `/api/cards/OP01-001?variant=p9` | 404, variante inconnue                 |
-| `/api/cards/op01-1`              | 400, numéro ou variante mal formé      |
+| Request                          | Response                         |
+| -------------------------------- | -------------------------------- |
+| `/api/cards/OP01-001`            | Base print `OP01-001`            |
+| `/api/cards/OP01-001?variant=p1` | Alternate art `OP01-001_p1`      |
+| `/api/cards/OP01-006?variant=r1` | Reprint `OP01-006_r1`            |
+| `/api/cards/OP01-999`            | 404, unknown card                |
+| `/api/cards/OP01-001?variant=p9` | 404, unknown variant             |
+| `/api/cards/op01-1`              | 400, malformed number or variant |
 
-La réponse reprend les champs de la carte (`set` est le code du set), avec en plus :
+The response has the card's fields (`set` is the set code), plus:
 
-- `id` : identifiant officiel de l'impression (`OP01-001_p1`) ;
-- `variants` : variantes du même numéro, sans l'impression de base (`["p1", "p2"]`).
+- `id`: id of the print (`OP01-001_p1`);
+- `variants`: variants of the same number, without the base print (`["p1", "p2"]`).
 
-Le type `CardResponse` est dans [`shared/schemas/card.ts`](../shared/schemas/card.ts).
+The `CardResponse` type is in [`shared/schemas/card.ts`](../shared/schemas/card.ts).
 
 ## `GET /api/cards`
 
-Toutes les impressions (bases et variantes), page par page, du set le plus ancien au plus récent (les promos en dernier) : chaque impression de base est suivie de ses variantes.
+Every print (bases and variants), page by page, from the oldest set to the newest (promos last): each base print is followed by its variants.
 
-| Paramètre | Défaut | Valeurs           |
-| --------- | -----: | ----------------- |
-| `page`    |      1 | Entier ≥ 1        |
-| `limit`   |     20 | Entier de 1 à 100 |
+| Parameter | Default | Values                |
+| --------- | ------: | --------------------- |
+| `page`    |       1 | Integer ≥ 1           |
+| `limit`   |      20 | Integer from 1 to 100 |
 
 ```json
 {
@@ -167,43 +167,43 @@ Toutes les impressions (bases et variantes), page par page, du set le plus ancie
 }
 ```
 
-- Chaque élément a le format de `/api/cards/:code`, sans `variants`.
-- Une page au-delà de la fin renvoie `data: []`.
-- Une valeur invalide (`page=0`, `limit=101`, `limit=abc`) renvoie une erreur 400 (voir [Erreurs](#erreurs)).
+- Each item has the format of `/api/cards/:code`, without `variants`.
+- A page past the end returns `data: []`.
+- An invalid value (`page=0`, `limit=101`, `limit=abc`) returns a 400 error (see [Errors](#errors)).
 
-### Filtres
+### Filters
 
-Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) ; pour `trait` et `artist`, seulement en répétant le paramètre, car une virgule fait partie du nom (`artist=Aidle Co., Ltd.`) : pour `attribute` et `trait`, la carte doit avoir toutes les valeurs (ET) ; pour `color`, au moins une, sauf pour les Leaders quand la rareté `L` est demandée (voir `color`) ; pour les autres, au moins une (OU).
+All optional, combined with each other (AND) and with pagination; `meta.total` counts the filtered cards. A list is written `a,b` or by repeating the parameter (`color=Red&color=Green`); for `trait` and `artist`, only by repeating the parameter, since a comma is part of the name (`artist=Aidle Co., Ltd.`): for `attribute` and `trait`, the card must have every value (AND); for `color`, at least one, except for Leaders when rarity `L` is asked for (see `color`); for the others, at least one (OR).
 
-| Paramètre              | Exemple                | Règle                                                                                                                                                                                                                                                                                                                                           |
-| ---------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`), ou le début de l’identifiant (`q=OP01-006` : la carte et ses variantes, `q=op01` : tout le set)                                                                                                                    |
-| `set`                  | `set=OP-01,ST-11`      | Codes de set du numéro de la carte (`OP17-109_p1` est dans OP-17)                                                                                                                                                                                                                                                                               |
-| `includeReleased`      | `includeReleased=true` | Avec `set` : ajoute les impressions d'autres numéros sorties dans ces sets, comme les SP et réimpressions d'un extra ou premium booster (`OP17-109_p1` dans EB-05)                                                                                                                                                                              |
-| `event`                | `event=CS-2024`        | Codes d'événement : récompenses et packs d'une saison de championnat ; liste des événements : [`GET /api/events`](#get-apievents)                                                                                                                                                                                                               |
-| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                                                                                                                                                                                                                                         |
-| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma, et raretés spéciales (`SP`, `TR`, `MANGA`) qu'une impression a en plus de celle de sa carte. Les raretés ordinaires sont un OU ; les spéciales un ET, entre elles et avec les autres : `rarity=SR,SP` donne les SP des cartes SR                                                                                             |
-| `color`                | `color=Red,Green`      | Au moins une de ces couleurs. Avec le type `Leader` dans `type` (ou la rareté `L` dans `rarity`), les Leaders, seules cartes multicolores, doivent les avoir toutes : `type=Leader,Character&color=Red,Green` donne les Leaders rouges et verts, et les Characters rouges ou verts. Un Leader est reconnu à son type, quelle que soit sa rareté |
-| `attribute`            | `attribute=Slash`      | Tous ces attributs (ET) : `Slash,Strike` donne les cartes qui ont les deux                                                                                                                                                                                                                                                                      |
-| `trait`                | `trait=Straw Hat Crew` | Tous ces traits, chacun cherché comme un trait qui contient le texte, insensible à la casse ; liste des traits : [`GET /api/traits`](#get-apitraits-et-get-apiartists)                                                                                                                                                                          |
-| `artist`               | `artist=Oda`           | Un illustrateur de la carte dont le nom contient ce texte, insensible à la casse                                                                                                                                                                                                                                                                |
-| `timing`               | `timing=onPlay`        | Au moins un effet de ces moments (`onPlay`, `whenAttacking`, `activateMain`, `counter`…) ; `trigger` inclut le [Trigger] de la carte                                                                                                                                                                                                            |
-| `keyword`              | `keyword=Blocker`      | Au moins un de ces mots-clés permanents (`Blocker`, `Rush`, `Double Attack`…)                                                                                                                                                                                                                                                                   |
-| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                                                                                                                                                                                                                                       |
-| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                                                                                                                                                                                                                                          |
-| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                                                                                                                                                                                                                                           |
+| Parameter              | Example                | Rule                                                                                                                                                                                                                                                                                                                |
+| ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `q`                    | `q=monkey d luffy`     | Search in the name, ignoring case, accents and punctuation (`Monkey.D.Luffy`, `Don’t` → `dont`), or the start of the id (`q=OP01-006`: the card and its variants, `q=op01`: the whole set)                                                                                                                          |
+| `set`                  | `set=OP-01,ST-11`      | Set codes of the card number (`OP17-109_p1` is in OP-17)                                                                                                                                                                                                                                                            |
+| `includeReleased`      | `includeReleased=true` | With `set`: adds the prints of other numbers released in those sets, like the SP and reprints of an extra or premium booster (`OP17-109_p1` in EB-05)                                                                                                                                                               |
+| `event`                | `event=CS-2024`        | Event codes: prizes and packs of a championship season; list of events: [`GET /api/events`](#get-apievents)                                                                                                                                                                                                         |
+| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                                                                                                                                                                                                             |
+| `rarity`               | `rarity=SR,SEC`        | Rarities of the schema, and special rarities (`SP`, `TR`, `MANGA`) a print has on top of its card's. Ordinary rarities are an OR; special ones an AND, among themselves and with the others: `rarity=SR,SP` gives the SP of SR cards                                                                                |
+| `color`                | `color=Red,Green`      | At least one of these colours. With type `Leader` in `type` (or rarity `L` in `rarity`), Leaders, the only multicolour cards, must have them all: `type=Leader,Character&color=Red,Green` gives the red and green Leaders, and the red or green Characters. A Leader is recognised by its type, whatever its rarity |
+| `attribute`            | `attribute=Slash`      | All these attributes (AND): `Slash,Strike` gives the cards that have both                                                                                                                                                                                                                                           |
+| `trait`                | `trait=Straw Hat Crew` | All these traits, each matched as a trait containing the text, case-insensitive; list of traits: [`GET /api/traits`](#get-apitraits-and-get-apiartists)                                                                                                                                                             |
+| `artist`               | `artist=Oda`           | An illustrator of the card whose name contains this text, case-insensitive                                                                                                                                                                                                                                          |
+| `timing`               | `timing=onPlay`        | At least one effect with one of these timings (`onPlay`, `whenAttacking`, `activateMain`, `counter`…); `trigger` includes the card's [Trigger]                                                                                                                                                                      |
+| `keyword`              | `keyword=Blocker`      | At least one of these permanent keywords (`Blocker`, `Rush`, `Double Attack`…)                                                                                                                                                                                                                                      |
+| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Inclusive bounds; cards without a cost (Leaders) are excluded as soon as a bound is given                                                                                                                                                                                                                           |
+| `powerMin`, `powerMax` | `powerMin=6000`        | Same for power                                                                                                                                                                                                                                                                                                      |
+| `variant`              | `variant=none`         | `none`: base prints only; `p1`, `r1`…: that variant                                                                                                                                                                                                                                                                 |
 
-### Tri
+### Sorting
 
-- `sort` : `release` (défaut), `id`, `name`, `cost`, `power` ou `set` ; `order` : `asc` (défaut) ou `desc`. `release` trie par date de sortie du set (les promos, sans date, en dernier), puis par numéro : OP-01 vient en premier, comme dans le catalogue du site. `id` trie par numéro, dans l'ordre alphabétique (EB01 avant OP01).
-- À valeur égale, les cartes sont départagées par `id`, pour que les pages restent stables.
-- Avec `cost` ou `power`, les cartes sans valeur passent en fin de liste.
+- `sort`: `release` (default), `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the set's release date (promos, without a date, last), then by number: OP-01 comes first, as in the site's catalogue. `id` sorts by number, alphabetically (EB01 before OP01).
+- Ties are broken by `id`, so pages stay stable.
+- With `cost` or `power`, cards without a value go to the end of the list.
 
-Une valeur inconnue (`color=Pink`, `sort=rarity`) ou des bornes inversées (`costMin=5&costMax=3`) renvoient 400.
+An unknown value (`color=Pink`, `sort=rarity`) or inverted bounds (`costMin=5&costMax=3`) return 400.
 
 ## `GET /api/sets`
 
-Tous les sets (62), triés par code, sans pagination :
+Every set (62), sorted by code, without pagination:
 
 ```json
 [
@@ -219,24 +219,24 @@ Tous les sets (62), triés par code, sans pagination :
 ]
 ```
 
-- `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
-- `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)) ;
-- `releasedCount` : impressions sorties dans le set : celles de `cardCount` plus les nouvelles illustrations et réimpressions d'autres numéros sorties dedans (ce que liste `includeReleased=true`). PRB-01 a 66 impressions de son numéro et 383 sorties dedans ;
-- `productCount` : nombre de produits qui contiennent des boosters du set (double packs, illustration boxes…), listés par `GET /api/sets/:code/products` ;
-- `releasedAt` : date de sortie anglaise (`AAAA-MM-JJ`), relevée sur la liste des produits du site officiel et tenue dans `data/set-releases.json` ; `null` si elle est inconnue (promos) ;
-- `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel. Les promos et les cartes trophées, sans produit, prennent l'image d'une de leurs cartes (`/images/cards/en/P-033.webp`, `/images/cards/en/TR-001.webp`) ; `null` s'il n'y en a pas.
+- `name`: product name on the official list, `null` if unknown;
+- `cardCount`: number of prints in the set, variants included. A card belongs to the set of its number (see [card-data.md](card-data.md));
+- `releasedCount`: prints released in the set: those of `cardCount` plus the new artworks and reprints of other numbers released in it (what `includeReleased=true` lists). PRB-01 has 66 prints of its own numbers and 383 released in it;
+- `productCount`: number of products containing boosters of the set (double packs, illustration boxes…), listed by `GET /api/sets/:code/products`;
+- `releasedAt`: English release date (`YYYY-MM-DD`), taken from the official site's product list; `null` if unknown (promos);
+- `image`: path of the product image (`/images/sets/EB-01.webp`), taken from the official site's product list. Promos and trophy cards, which have no product, use the image of one of their cards (`/images/cards/en/P-033.webp`, `/images/cards/en/TR-001.webp`); `null` if there is none.
 
 ## `GET /api/sets/:code`
 
-Un set au même format, par exemple `/api/sets/OP-01`. 404 si le set n'existe pas, 400 si le code est mal formé.
+One set in the same format, for example `/api/sets/OP-01`. 404 if the set does not exist, 400 if the code is malformed.
 
 ## `GET /api/sets/:code/cards`
 
-Les impressions d'un set, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `set` est ignoré). 404 si le set n'existe pas.
+The prints of a set, with the pagination, filters, search and sorting of `GET /api/cards` (a `set` parameter is ignored). 404 if the set does not exist.
 
 ## `GET /api/sets/:code/products`
 
-Les produits qui contiennent des boosters du set, du plus récent au plus ancien : double packs, illustration boxes, tins, coffrets. Liste vide si le set n'en a pas, 404 si le set n'existe pas. Par exemple `/api/sets/OP-08/products` :
+The products containing boosters of the set, newest first: double packs, illustration boxes, tins, booster sets. Empty list if the set has none, 404 if the set does not exist. For example `/api/sets/OP-08/products`:
 
 ```json
 [
@@ -254,17 +254,17 @@ Les produits qui contiennent des boosters du set, du plus récent au plus ancien
 ]
 ```
 
-- `slug` : identifiant tiré de la page officielle ;
-- `kind` : `DOUBLE_PACK`, `ILLUSTRATION_BOX`, `TIN` ou `BOOSTER_SET` (boosters tirés de plusieurs sets) ;
-- `price` : prix conseillé tel que publié, `null` s'il est inconnu ; `contents` : contenu, en français ;
-- `sets` : tous les sets dont le produit contient des boosters ;
-- `image` : chemin de l'image (`/images/products/ib03.webp`), téléchargée par `npm run products` ; `null` si la page officielle n'en a pas encore.
+- `slug`: id taken from the official page;
+- `kind`: `DOUBLE_PACK`, `ILLUSTRATION_BOX`, `TIN` or `BOOSTER_SET` (boosters drawn from several sets);
+- `price`: suggested price as published, `null` if unknown; `contents`: contents, in French;
+- `sets`: every set whose boosters the product contains;
+- `image`: path of the image (`/images/products/ib03.webp`); `null` if there is none yet.
 
-La liste est tenue dans `data/products.json` (voir [card-data.md](card-data.md#produits)).
+See [card-data.md](card-data.md#products).
 
 ## `GET /api/events`
 
-Les événements (saisons de championnat et séries de tournois : `CS-2024`, `SP`), triés par code, sans pagination :
+The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted by code, without pagination:
 
 ```json
 [
@@ -282,18 +282,18 @@ Les événements (saisons de championnat et séries de tournois : `CS-2024`, `SP
 ]
 ```
 
-- `startDate`, `endDate` : premier et dernier jour (`AAAA-MM-JJ`, inclus), finales régionales comprises ; `null` tant qu'ils sont inconnus ;
-- `state` : `upcoming`, `ongoing` (de `startDate` à `endDate` inclus) ou `ended`, calculé au jour de la requête, jamais stocké ; `null` si une date manque ;
-- `location` : lieu de l'événement ; `null` pour une saison jouée en plusieurs lieux ;
-- `cardCount` : impressions liées à l'événement, variantes comprises. Elles restent dans le set de leur numéro (voir [card-data.md](card-data.md#événements)) ;
-- `image` : chemin de l'affiche officielle, téléchargée par `npm run set-images` ; `null` si elle manque ;
-- `packs` : ses packs, affichés en onglets sur sa page (`[{ "name": "Tournament Pack Vol.1", "cardCount": 5 }]`) ; vide pour un événement affiché d'un bloc.
+- `startDate`, `endDate`: first and last day (`YYYY-MM-DD`, inclusive), regional finals included; `null` while unknown;
+- `state`: `upcoming`, `ongoing` (from `startDate` to `endDate` inclusive) or `ended`, computed on the day of the request, never stored; `null` if a date is missing;
+- `location`: where the event takes place; `null` for a season played in several places;
+- `cardCount`: prints linked to the event, variants included. They stay in the set of their number (see [card-data.md](card-data.md#events));
+- `image`: path of the official poster; `null` if missing;
+- `packs`: its packs, shown as tabs on its page (`[{ "name": "Tournament Pack Vol.1", "cardCount": 5 }]`); empty for an event shown as one block.
 
-`GET /api/events/:code` renvoie un événement au même format (404 s'il n'existe pas, 400 si le code est mal formé) ; `GET /api/events/:code/cards` ses impressions, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `event` est ignoré) ; `pack=<nom>` n'en garde que les impressions d'un de ses packs (400 pour un pack qu'il n'a pas).
+`GET /api/events/:code` returns one event in the same format (404 if it does not exist, 400 if the code is malformed); `GET /api/events/:code/cards` its prints, with the pagination, filters, search and sorting of `GET /api/cards` (an `event` parameter is ignored); `pack=<name>` keeps only the prints of one of its packs (400 for a pack it does not have).
 
-## `GET /api/traits` et `GET /api/artists`
+## `GET /api/traits` and `GET /api/artists`
 
-Tous les traits imprimés sur une carte, et tous les illustrateurs crédités, sans doublon, triés sans tenir compte de la casse. Ils servent à proposer des valeurs aux filtres `trait` et `artist` (quelques centaines de noms, sans pagination).
+Every trait printed on a card, and every credited illustrator, without duplicates, sorted ignoring case. They feed suggestions for the `trait` and `artist` filters (a few hundred names, without pagination).
 
 ```json
 ["FILM", "Fish-Man", "Impel Down", "Land of Wano", "…"]
@@ -301,7 +301,7 @@ Tous les traits imprimés sur une carte, et tous les illustrateurs crédités, s
 
 ## `GET /api/banlist`
 
-La liste officielle des restrictions, sans pagination : celles en vigueur d'abord, de la plus récente à la plus ancienne, puis celles levées, pour l'historique. Une restriction vaut pour toutes les impressions de ses numéros de carte.
+The official list of restrictions, without pagination: those in force first, newest to oldest, then the lifted ones, for the history. A restriction applies to every print of its card numbers.
 
 ```json
 [
@@ -329,13 +329,13 @@ La liste officielle des restrictions, sans pagination : celles en vigueur d'abor
 ]
 ```
 
-- `kind` : `BANNED` (interdite dans un deck), `RESTRICTED` (au plus `maxCopies` exemplaires) ou `PAIR` (les deux cartes ne peuvent pas être dans le même deck) ;
-- `cards` : la carte, ou les deux cartes d'une paire, décrites par leur impression de base ; `name` et `type` valent `null` pour un numéro absent de la base ;
-- `effectiveFrom` : date d'entrée en vigueur anglaise (`AAAA-MM-JJ`) ; `liftedAt` : date de levée, `null` tant que la restriction s'applique ;
-- `sourceUrl` : annonce officielle.
+- `kind`: `BANNED` (not allowed in a deck), `RESTRICTED` (at most `maxCopies` copies) or `PAIR` (the two cards cannot be in the same deck);
+- `cards`: the card, or both cards of a pair, described by their base print; `name` and `type` are `null` for a number missing from the database;
+- `effectiveFrom`: English date it takes effect (`YYYY-MM-DD`); `liftedAt`: date it was lifted, `null` while the restriction applies;
+- `sourceUrl`: official announcement.
 
-La liste est tenue dans `data/banlist.json` et chargée par `npm run banlist` (voir [card-data.md](card-data.md#banlist)).
+See [card-data.md](card-data.md#banlist).
 
 ## `GET /api/health`
 
-Pour la supervision et le redémarrage automatique : `200` `{ "status": "ok", "database": "ok" }` si l'application et la base répondent, `503` `{ "status": "error", "database": "unreachable" }` si la base ne répond pas en 2 secondes. La cause n'est écrite que dans les logs du serveur, jamais dans la réponse. Cette route n'est pas mise en cache (`Cache-Control: no-store`) mais compte dans la limite de débit.
+For monitoring and automatic restarts: `200` `{ "status": "ok", "database": "ok" }` if the application and the database respond, `503` `{ "status": "error", "database": "unreachable" }` if the database does not respond within 2 seconds. The cause is written only to the server logs, never to the response. This route is not cached (`Cache-Control: no-store`) but counts toward the rate limit.

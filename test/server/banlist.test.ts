@@ -2,7 +2,6 @@ import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { RestrictionResponse } from '../../shared/schemas/banlist'
-import { loadBanlist } from '../../scripts/banlist'
 import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
 
 await setup({
@@ -12,22 +11,23 @@ await setup({
 
 const prisma = createTestClient()
 beforeAll(async () => {
-  await loadFixtures(prisma)
-  await loadBanlist(prisma, [
-    {
-      kind: 'BANNED',
-      cardCodes: ['OP02-024'],
-      effectiveFrom: '2023-12-08',
-      liftedAt: '2026-04-01',
-      sourceUrl: 'https://en.onepiece-cardgame.com/topics/029.php',
-    },
-    { kind: 'BANNED', cardCodes: ['OP01-006'], effectiveFrom: '2024-06-21' },
-    {
-      kind: 'PAIR',
-      cardCodes: ['OP01-001', 'ST11-005'],
-      effectiveFrom: '2026-11-27',
-    },
-  ])
+  await loadFixtures(prisma, {
+    banlist: [
+      {
+        kind: 'BANNED',
+        cardCodes: ['OP02-024'],
+        effectiveFrom: '2023-12-08',
+        liftedAt: '2026-04-01',
+        sourceUrl: 'https://en.onepiece-cardgame.com/topics/029.php',
+      },
+      { kind: 'BANNED', cardCodes: ['OP01-006'], effectiveFrom: '2024-06-21' },
+      {
+        kind: 'PAIR',
+        cardCodes: ['OP01-001', 'ST11-005'],
+        effectiveFrom: '2026-11-27',
+      },
+    ],
+  })
 })
 afterAll(() => prisma.$disconnect())
 

@@ -1,4 +1,4 @@
-// data/banlist.json: the official banlist, current and lifted entries (npm run banlist).
+// The official banlist, current and lifted entries (banlist.json of an export).
 import { z } from 'zod'
 import { CardCodeSchema, type CardItem } from './card.ts'
 

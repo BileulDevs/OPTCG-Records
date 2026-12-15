@@ -1,82 +1,81 @@
-# Données des cartes
+# Card data
 
-Format figé le 2026-11-28 à partir des données réelles : 5 118 impressions, 62 pages de la liste officielle anglaise (voir [sources.md](sources.md)). Le schéma de référence est `CardInputSchema` dans [`shared/schemas/card.ts`](../shared/schemas/card.ts) ; ce document en explique les choix.
+Format fixed on 2026-11-28 from the real data: 5,118 prints, 62 pages of the official English card list. The reference schema is `CardInputSchema` in [`shared/schemas/card.ts`](../shared/schemas/card.ts); this document explains its choices.
 
-## Chaîne de traitement
+## Where the data comes from
+
+The database is the source of truth. Cards are no longer fetched from the web: a new card is entered by hand (admin API, see [api.md](api.md#administration)). The data was built from the official English list, TCGplayer, the French, Japanese and Chinese sites, and Cardmarket (DON!!); this document describes what it holds.
 
 ```text
-npm run scrape -- --all   pages HTML brutes        data/raw/scraped/
-npm run parse             JSON par set              data/parsed/
-npm run normalize         JSON validé par set       data/normalized/  (rejets : data/rejects/)
-npm run import            sets et cartes en base    PostgreSQL (idempotent)
-npm run images            images des cartes         data/images/cards/ (NUXT_IMAGES_DIR)
+npm run export-all [-- --images]    backup of the database (and the images)   data/exported-data/<yyyymmdd>/
+npm run seed -- <export folder>     database emptied, then reloaded from an export
 ```
 
-`data/` est ignoré par git, sauf [`data/corrections.json`](../data/corrections.json).
+See [Export and seed](#export-and-seed).
 
-## Une entrée = une impression
+## One entry = one print
 
-Une carte est identifiée par `code` + `artVariant`. Le même code (par exemple `OP01-001`) existe en plusieurs impressions :
+A card is identified by `code` + `artVariant`. The same code (for example `OP01-001`) exists in several prints:
 
-| `artVariant` | Sens                                             | Nombre |
-| ------------ | ------------------------------------------------ | -----: |
-| `null`       | Impression de base                               |  2 969 |
-| `p1` … `p10` | Illustration alternative (parallèle)             |  1 737 |
-| `r1`, `r2`…  | Réimpression dans un autre produit (même numéro) |    412 |
+| `artVariant` | Meaning                                       | Count |
+| ------------ | --------------------------------------------- | ----: |
+| `null`       | Base print                                    | 2,969 |
+| `p1` … `p10` | Alternate art (parallel)                      | 1,737 |
+| `r1`, `r2`…  | Reprint in another product (same card number) |   412 |
 
-Les variantes suivent notre propre numérotation : pour chaque numéro, les `p` d'un côté et les `r` de l'autre sont comptés 1, 2, 3… sans trou, d'abord les impressions de la liste officielle dans son ordre, puis celles ajoutées hors liste ([`data/extra-prints.json`](#impressions-hors-liste)) dans le leur. Les impressions d'une autre langue ont leur propre série (`_p1-FR`, `_p2-FR`…). Le site anglais saute des numéros (`p3` puis `p5`) et les images viennent de plusieurs sources : suivre ses numéros n'a plus de sens. Toute variante a son impression de base.
+Variants follow our own numbering: for each card number, the `p` on one side and the `r` on the other are counted 1, 2, 3… without gaps, first the prints of the official list in its order, then those added from outside the list ([Prints outside the list](#prints-outside-the-list)) in theirs. Prints in another language have their own series (`_p1-FR`, `_p2-FR`…). The English site skips numbers (`p3` then `p5`) and the images come from several sources: following its numbers no longer makes sense. Every variant has its base print.
 
-La renumérotation est la dernière étape de `npm run normalize` ([`scripts/renumber.ts`](../scripts/renumber.ts)) : `data/corrections.json`, `data/artists.json` et les fichiers d'impressions gardent les identifiants de leur source (le site anglais, TCGplayer, le site de la langue), et seules les cartes normalisées reçoivent les nôtres. Une impression ajoutée un jour à la liste officielle décale les suivantes du même numéro : l'import met leurs lignes à jour, et `npm run images` retélécharge les images dont la source a changé.
+A new print takes the next number of its series (`p` or `r`): existing numbers never move.
 
-Une impression peut varier de sa base :
+A print can differ from its base:
 
-- **rareté spéciale** : 159 variantes sont `SP CARD` ou `TR` sur la liste officielle (voir `specialRarities`) ;
-- **block icon** : 107 réimpressions récentes ont un autre bloc, dont `X` ;
-- **mise en forme du texte** : retours à la ligne différents (les `effects` structurés restent identiques).
+- **special rarity**: 159 variants are `SP CARD` or `TR` on the official list (see `specialRarities`);
+- **block icon**: 107 recent reprints have another block, including `X`;
+- **text layout**: different line breaks (the structured `effects` stay the same).
 
-Le texte et les stats d'une variante restent donc stockés par impression, sans être recopiés depuis la base.
+So the text and stats of a variant are stored per print, not copied from the base.
 
-## En base
+## In the database
 
-Le modèle Prisma ([`prisma/schema.prisma`](../prisma/schema.prisma)) a trois tables :
+The Prisma model ([`prisma/schema.prisma`](../prisma/schema.prisma)) has these card tables:
 
-- **`CardSet`** : un set par code (`OP-01`, `P`, `TR`…), avec son nom de produit.
-- **`Card`** : une ligne par impression, rattachée à son set. Les champs reprennent ceux du schéma Zod ci-dessous ; `type`, `colors` et `source` sont des enums PostgreSQL, `effects` est en JSON.
-- **`Event`** : un événement par code (`CS-2024`, `SP`), lié à ses impressions (plusieurs à plusieurs ; voir [Événements](#événements)).
+- **`CardSet`**: one set per code (`OP-01`, `P`, `TR`…), with its product name.
+- **`Card`**: one row per print, attached to its set. The fields are those of the Zod schema below; `type`, `colors` and `source` are PostgreSQL enums, `effects` is JSON.
+- **`Event`**: one event per code (`CS-2024`, `SP`), linked to its prints (many to many; see [Events](#events)).
 
-La clé primaire d'une carte est son **identifiant** (`id` = `OP01-001`, `OP01-001_p1`), le numéro suivi de notre variante (voir plus haut). Un identifiant ajouté à la main dans `corrections.json` ou `artists.json` reste celui de la [liste anglaise](https://en.onepiece-cardgame.com/cardlist/), qui peut différer du nôtre : les autres versions du site (française, japonaise) numérotent aussi autrement (le Chopper manga est `EB01-006_p2` en anglais, `EB01-006_p1` en français). Elle est à côté de `code` et `artVariant` : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. La colonne `searchName` sert à la recherche `q` : le nom en minuscules, sans accents ni ponctuation (`searchKey` dans [`shared/search.ts`](../shared/search.ts)). L'import la calcule ; elle n'est pas renvoyée par l'API. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
+The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the card number followed by our variant (see above). It can differ from the official site's, which skips numbers and differs by language (the manga Chopper is `EB01-006_p2` in English, `EB01-006_p1` in French). It sits next to `code` and `artVariant`: a unique constraint on `(code, artVariant)` would let two base prints through, since PostgreSQL treats two `null` as different. The `searchName` column serves the `q` search: the name in lower case, without accents or punctuation (`searchKey` in [`shared/search.ts`](../shared/search.ts)). The seed and the admin API compute it; the API does not return it. There is no `verified` field: it was for reviewing OCR cards, dropped in v1.
 
-## Champs
+## Fields
 
-Dans l'ordre de l'API et des fichiers : l'impression, la carte, son texte, ce qui est propre à l'impression, puis la provenance. L'API ajoute `id` en tête.
+In the order of the API and the files: the print, the card, its text, what is specific to the print, then the provenance. The API adds `id` first.
 
-| Champ              | Format                                                                         | Cas particuliers                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`             | `OP01-001`, `P-001`, `OP17-DON01`                                              | Les promos ont un numéro sans set (`P-001`). Les DON!! n'ont pas de numéro officiel : `<set>-DON<nn>`.                                                                                                                                                                                                                                                                                                                                            |
-| `set`              | `OP-01`, `ST-15`, `PRB-01`, `P`                                                | Tiré du numéro de carte. Une carte d'OP-01 réimprimée dans un PRB reste dans `OP-01`.                                                                                                                                                                                                                                                                                                                                                             |
-| `type`             | `Leader`, `Character`, `Event`, `Stage`, `DON`, `Trophy`                       | `DON` : carte DON!!, saisie à la main (voir plus bas), affichée « DON!! » sur le site. `Trophy` : carte trophée d'un tournoi (voir plus bas).                                                                                                                                                                                                                                                                                                     |
-| `colors`           | Liste, au moins une                                                            | 170 cartes bicolores, toutes des Leaders.                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `cost`             | Entier ≥ 0                                                                     | Absent (`null`) pour les Leaders, obligatoire sinon. Le site affiche « - » pour 43 Events à coût 0 : la normalisation les met à **0**.                                                                                                                                                                                                                                                                                                            |
-| `life`             | Entier                                                                         | Leaders seulement (le site le met dans la case « Cost »).                                                                                                                                                                                                                                                                                                                                                                                         |
-| `power`, `counter` | Entier ou `null`                                                               | Pas de puissance pour les Events et les Stages ; 1 071 Characters n'ont pas de counter.                                                                                                                                                                                                                                                                                                                                                           |
-| `attribute`        | Liste                                                                          | `?` est imprimé sur Imu (OP13-079) et Saint Gunko (OP18-065). Quelques cartes ont deux attributs.                                                                                                                                                                                                                                                                                                                                                 |
-| `traits`           | Liste                                                                          | Casse d'origine conservée (noms propres : `SMILE`, `FILM`).                                                                                                                                                                                                                                                                                                                                                                                       |
-| `effectText`       | Texte officiel ou `null`                                                       | 438 cartes sans texte (vanilla).                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `effects`          | Une entrée par capacité                                                        | Voir ci-dessous.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `keywords`         | `Blocker`, `Rush`, `Rush: Character`, `Double Attack`, `Banish`, `Unblockable` | Mots-clés permanents seulement, sans leur texte de rappel. Un mot-clé accordé par un effet (« gains [Rush] ») reste dans le texte de l'effet.                                                                                                                                                                                                                                                                                                     |
-| `trigger`          | Texte ou `null`                                                                | Sans le préfixe `[Trigger]`. 384 Characters ont un trigger.                                                                                                                                                                                                                                                                                                                                                                                       |
-| `rarity`           | `L C UC R SR SEC P`, ou pour un DON!! `STANDARD GOLD FOIL PROMO`               | Rareté de la carte, la même sur toutes ses impressions : une SP d'une carte SR est `SR`. Un DON!! a pour rareté sa version.                                                                                                                                                                                                                                                                                                                       |
-| `specialRarities`  | Liste de `SP TR MANGA`, dans cet ordre                                         | Raretés de l'impression en plus de celle de la carte (affichée « SR / SP »), plusieurs possibles (`OP05-119_p7` est SP et Manga). La liste officielle donne `SP CARD` ou `TR` comme rareté : la normalisation les déplace ici et reprend la rareté de l'impression de base. `MANGA` est posé à la main dans [`data/corrections.json`](../data/corrections.json) (`"fields": { "specialRarities": ["MANGA"] }`). Filtre `rarity=SP` de l'API (ET). |
-| `block`            | `"1"` à `"9"` ou `"X"`                                                         | Texte, car certaines cartes affichent `X`. Une impression d'OP-15 n'en a pas.                                                                                                                                                                                                                                                                                                                                                                     |
-| `artists`          | Liste                                                                          | Illustrateurs crédités sur l'impression, dans l'ordre imprimé ; liste vide tant qu'ils ne sont pas renseignés. Tenus à la main dans [`data/artists.json`](../data/artists.json) (voir [Illustrateurs](#illustrateurs)). Filtre `artist` de l'API (contient, insensible à la casse).                                                                                                                                                               |
-| `obtainedFrom`     | Liste de produits                                                              | Une impression peut venir de plusieurs produits ; une seule n'en indique aucun (ST14-010_r1).                                                                                                                                                                                                                                                                                                                                                     |
-| `events`           | Codes d'événement                                                              | Événements dont l'impression est une récompense ou un pack (`CS-2024`) ; liste vide pour la plupart. Tenus sur la carte dans les fichiers de données (voir [Événements](#événements)). Filtre `event` de l'API.                                                                                                                                                                                                                                   |
-| `releasedIn`       | Codes de set (calculé)                                                         | Sets où l'impression est sortie hors du set de son numéro, lus à la fin des produits d'`obtainedFrom` (`[EB-05]`, et les deux sets d'un booster combiné `[OP14-EB04]`). Écrit par l'import, non renvoyé par l'API : il sert au filtre `includeReleased`.                                                                                                                                                                                          |
-| `source`           | `SCRAPED` ou `MANUAL`                                                          | `MANUAL` pour une carte saisie ou corrigée à la main ; une carte corrigée garde son `sourceUrl`. Pas d'OCR en v1, donc pas de champ `verified`.                                                                                                                                                                                                                                                                                                   |
-| `sourceUrl`        | URL https ou `null`                                                            | Lien vers la carte sur la liste officielle. Le site n'a pas de page par carte : c'est une recherche par numéro (`/cardlist/?freewords=OP01-001`), qui affiche l'impression et ses variantes. `null` pour une carte saisie à la main absente du site.                                                                                                                                                                                              |
-| `imageUrl`         | URL https absolue                                                              | Sans le paramètre anti-cache `?261124` du site, commun à toutes les images.                                                                                                                                                                                                                                                                                                                                                                       |
+| Field              | Format                                                                         | Special cases                                                                                                                                                                                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`             | `OP01-001`, `P-001`, `OP17-DON01`                                              | Promos have a number without a set (`P-001`). DON!! have no official number: `<set>-DON<nn>`.                                                                                                                                                                                            |
+| `set`              | `OP-01`, `ST-15`, `PRB-01`, `P`                                                | Taken from the card number. An OP-01 card reprinted in a PRB stays in `OP-01`.                                                                                                                                                                                                           |
+| `type`             | `Leader`, `Character`, `Event`, `Stage`, `DON`, `Trophy`                       | `DON`: DON!! card, entered by hand (see below), shown as "DON!!" on the site. `Trophy`: tournament trophy card (see below).                                                                                                                                                              |
+| `colors`           | List, at least one                                                             | 170 two-colour cards, all Leaders.                                                                                                                                                                                                                                                       |
+| `cost`             | Integer ≥ 0                                                                    | Absent (`null`) for Leaders, required otherwise. The official site shows "-" for 43 Events with cost 0: they are **0**.                                                                                                                                                                  |
+| `life`             | Integer                                                                        | Leaders only (the site puts it in the "Cost" box).                                                                                                                                                                                                                                       |
+| `power`, `counter` | Integer or `null`                                                              | No power for Events and Stages; 1,071 Characters have no counter.                                                                                                                                                                                                                        |
+| `attribute`        | List                                                                           | `?` is printed on Imu (OP13-079) and Saint Gunko (OP18-065). A few cards have two attributes.                                                                                                                                                                                            |
+| `traits`           | List                                                                           | Original case kept (proper names: `SMILE`, `FILM`).                                                                                                                                                                                                                                      |
+| `effectText`       | Official text or `null`                                                        | 438 cards without text (vanilla).                                                                                                                                                                                                                                                        |
+| `effects`          | One entry per ability                                                          | See below.                                                                                                                                                                                                                                                                               |
+| `keywords`         | `Blocker`, `Rush`, `Rush: Character`, `Double Attack`, `Banish`, `Unblockable` | Permanent keywords only, without their reminder text. A keyword granted by an effect ("gains [Rush]") stays in the effect's text.                                                                                                                                                        |
+| `trigger`          | Text or `null`                                                                 | Without the `[Trigger]` prefix. 384 Characters have a trigger.                                                                                                                                                                                                                           |
+| `rarity`           | `L C UC R SR SEC P`, or for a DON!! `STANDARD GOLD FOIL PROMO`                 | Rarity of the card, the same on all its prints: an SP of an SR card is `SR`. A DON!!'s rarity is its version.                                                                                                                                                                            |
+| `specialRarities`  | List of `SP TR MANGA`, in that order                                           | Rarities of the print on top of the card's (shown "SR / SP"), possibly several (`OP05-119_p7` is SP and Manga). The official list gives `SP CARD` or `TR` as the rarity: those values go here, and the rarity is the base print's. `MANGA` is set by hand. API filter `rarity=SP` (AND). |
+| `block`            | `"1"` to `"9"` or `"X"`                                                        | Text, since some cards show `X`. One OP-15 print has none.                                                                                                                                                                                                                               |
+| `artists`          | List                                                                           | Illustrators credited on the print, in printed order; empty list while unknown. Read on the cards (see [Illustrators](#illustrators)). API filter `artist` (contains, case-insensitive).                                                                                                 |
+| `obtainedFrom`     | List of products                                                               | A print can come from several products; a single one names none (ST14-010_r1).                                                                                                                                                                                                           |
+| `events`           | Event codes                                                                    | Events the print is a prize or a pack of (`CS-2024`); empty for most. See [Events](#events). API filter `event`.                                                                                                                                                                         |
+| `releasedIn`       | Set codes (computed)                                                           | Sets the print came out in other than the set of its number, read at the end of the `obtainedFrom` products (`[EB-05]`, and both sets of a combined booster `[OP14-EB04]`). Computed when the card is written, not returned by the API: it serves the `includeReleased` filter.          |
+| `source`           | `SCRAPED` or `MANUAL`                                                          | `MANUAL` for a card entered or corrected by hand; a corrected card keeps its `sourceUrl`. No OCR in v1, so no `verified` field.                                                                                                                                                          |
+| `sourceUrl`        | https URL or `null`                                                            | Link to the card on the official list. The site has no page per card: it is a search by number (`/cardlist/?freewords=OP01-001`), which shows the print and its variants. `null` for a card entered by hand and absent from the site.                                                    |
+| `imageUrl`         | Absolute https URL                                                             | Without the site's `?261124` cache-busting parameter, common to all images.                                                                                                                                                                                                              |
 
-## Effets structurés
+## Structured effects
 
 ```json
 {
@@ -88,19 +87,19 @@ Dans l'ordre de l'API et des fichiers : l'impression, la carte, son texte, ce qu
 }
 ```
 
-- `timing` : `passive` (aucun tag de déclenchement : effet continu ou déclencheur écrit en toutes lettres), `onPlay`, `whenAttacking`, `activateMain`, `main`, `counter`, `onKO`, `endOfYourTurn`, `onYourOpponentsAttack`, `onBlock`, `trigger`.
-- `don`, `turn` (`yours` / `opponents`) et `oncePerTurn` n'apparaissent que s'ils s'appliquent.
-- Le site colle parfois deux capacités sur une ligne (`…your Leader.[On Your Opponent's Attack] …`) : elles sont séparées.
-- Les options `•` d'un « Choose one: » et le texte de rappel d'un mot-clé accordé restent dans la capacité qui les précède.
-- Un nom de carte entre crochets dans le texte (`[Monkey.D.Luffy]`) n'est pas un tag. Un tag inconnu en début de capacité est signalé dans `data/parsed/parse-log.json`.
+- `timing`: `passive` (no trigger tag: a continuous effect or a trigger written out in words), `onPlay`, `whenAttacking`, `activateMain`, `main`, `counter`, `onKO`, `endOfYourTurn`, `onYourOpponentsAttack`, `onBlock`, `trigger`.
+- `don`, `turn` (`yours` / `opponents`) and `oncePerTurn` appear only when they apply.
+- The site sometimes runs two abilities together on one line (`…your Leader.[On Your Opponent's Attack] …`): they are split.
+- The `•` options of a "Choose one:" and the reminder text of a granted keyword stay in the ability before them.
+- A card name in brackets in the text (`[Monkey.D.Luffy]`) is not a tag.
 
-## Cartes trophées
+## Trophy cards
 
-Les cartes trophées remises aux vainqueurs d'un tournoi (le fruit du Flame-Flame Fruit Coliseum…) ne se jouent pas et n'ont pas de numéro officiel. Elles sont saisies à la main dans [`data/trophy-cards.json`](../data/trophy-cards.json), au format de `data/don-cards.json`, avec le type `Trophy`, la rareté `P` et aucune statistique (ni coût, ni puissance, ni compteur, ni trigger, ni bloc). Elles forment leur propre set, `TR` (« Trophy Cards »), numéroté `TR-001`, `TR-002`… à part des promos (la page des sets le range avec elles, sous « Promos & trophées »), pour ne pas prendre un numéro que Bandai donnerait plus tard à une promo. Les versions d'un même trophée (une par région) sont des variantes : `TR-001_p1`. `npm run normalize` les ajoute au fichier `TR`, `npm run images` télécharge leur image.
+The trophy cards given to tournament winners (the Flame-Flame Fruit Coliseum fruit…) are not playable and have no official number. They are entered by hand, with type `Trophy`, rarity `P` and no stats (no cost, power, counter, trigger or block). They form their own set, `TR` ("Trophy Cards"), numbered `TR-001`, `TR-002`… apart from the promos (the sets page lists it with them, under "Promos & trophies"), so as not to take a number Bandai might later give a promo. The versions of one trophy (one per region) are variants: `TR-001_p1`.
 
-## Cartes DON!!
+## DON!! cards
 
-La liste officielle ne contient pas les DON!!. Ils viennent d'une extraction faite à la main (pages Cardmarket enregistrées : un `cards.json` et ses images), que `npm run convert-don -- <dossier>` ([`scripts/convert-don.ts`](../scripts/convert-don.ts)) transforme en [`data/don-cards.json`](../data/don-cards.json) et en images dans `data/images/don/`. Le JSON est versionné ; les images ne le sont pas (comme celles des autres cartes) : sur un nouveau poste ou un serveur, relancer `npm run convert-don` depuis le dossier de l'extraction, à conserver. `npm run normalize` valide ensuite les DON!! et les ajoute au fichier de leur set ; `npm run import` les charge comme les autres cartes (puis `DELETE /api/admin/cache`).
+The official list has no DON!!. They come from a hand-made extraction of Cardmarket pages. A DON!! in the database:
 
 ```json
 {
@@ -130,186 +129,118 @@ La liste officielle ne contient pas les DON!!. Ils viennent d'une extraction fai
 }
 ```
 
-Règles de la conversion :
+Rules:
 
-- **Seulement les DON!! avec image** : une entrée sans image (les deux d'OP18 dans l'extraction actuelle) est écartée.
-- **Une carte par visuel** : les entrées au même nom (sans « (V.n) ») et au même set sont les impressions d'un même DON!!, numéroté `<set>-DON<nn>` par ordre alphabétique (`OP17-DON01`…). Ses impressions sont des variantes : l'anglaise d'abord, puis les japonaises et chinoises (`PRB01-DON15`, `_p1`, `_p2`). Un visuel qui n'existe qu'en japonais a sa version japonaise pour base.
-- **Langue** (`language`, champ de toutes les cartes, `EN` par défaut) : `JP` pour les sets « -JP » de Cardmarket et les noms « Japan », `CN` pour les noms « Chinese » ; `FR`, `JP` ou `CN` pour les [impressions d'autres langues](#impressions-dautres-langues). La liste montre toutes les impressions, chacune en tuile (badge de langue hors anglais) ; la fiche d'une carte liste ses impressions avec leur version et leur langue.
-- **Version** (`rarity`) : par langue, la première impression est `STANDARD` (`PROMO` pour les promos), la suivante `GOLD` (bord doré) ou `FOIL` dans les premium boosters. Une nouvelle version s'ajoute à `DON_RARITIES` dans [`shared/card-values.ts`](../shared/card-values.ts).
-- **Set** : le code Cardmarket (`OP17` → `OP-17`, `PRB01-JP` → `PRB-01`, promos `OPPR`, `STP`, `UP`, `DEMO` → `P`), sauf quand le nom en cite un (`EB04 - Egghead` → `EB-04`). `/api/cards?set=OP-17` et `/sets/OP-17` incluent donc les DON!! d'OP-17 ; `type=DON` les isole, `rarity=GOLD` filtre une version.
-- **Nom** : `DON!! (<sujet>)`, sans les codes de set (`DON!! (Lucci)`) ; un DON!! de set porte le nom du set (`DON!! (OP-16)`, `DON!! (Promo)`). La recherche `q=lucci` le trouve.
-- **Texte** : « Your Turn +1000 », comme imprimé (`effectText`, et un effet structuré `Your Turn` / `+1000`). **Rien d'autre** : pas de couleur, de stat, d'attribut, de trait, de mot-clé, de trigger ni de bloc ; le schéma le vérifie. Tous les champs restent présents dans l'API, vides (`null` ou `[]`). `source` vaut `MANUAL` : l'import ne les écrase jamais.
-- **Images** : `data/images/don/<langue>/<SET>/<id>.webp` (par exemple `en/OP01/OP01-DON01.webp`, `jp/OP01/OP01-DON01_p1.webp`), réencodées en WebP par le script quel que soit le format de l'extraction (qui nomme des PNG `.jpg`), servies par `/images/don/<langue>/<id>` ([`server/routes/images/don/[lang]/[id].get.ts`](../server/routes/images/don/%5Blang%5D/%5Bid%5D.get.ts)). Elles font 251 × 351 et viennent de Cardmarket ; certaines montrent une impression française.
+- **One card per artwork**: entries with the same name (without "(V.n)") and the same set are the prints of one DON!!, numbered `<set>-DON<nn>` in alphabetical order (`OP17-DON01`…). Its prints are variants: the English one first, then the Japanese and Chinese ones (`PRB01-DON15`, `_p1`, `_p2`). An artwork that exists only in Japanese has its Japanese version as its base.
+- **Language** (`language`, a field of every card, `EN` by default): `JP` for Cardmarket's "-JP" sets and "Japan" names, `CN` for "Chinese" names; `FR`, `JP` or `CN` for [prints in other languages](#prints-in-other-languages). The list shows every print, each as a tile (with a language badge when not English); a card's page lists its prints with their version and language.
+- **Version** (`rarity`): per language, the first print is `STANDARD` (`PROMO` for promos), the next `GOLD` (gold border) or `FOIL` in premium boosters. A new version is added to `DON_RARITIES` in [`shared/card-values.ts`](../shared/card-values.ts).
+- **Set**: the Cardmarket code (`OP17` → `OP-17`, `PRB01-JP` → `PRB-01`, promos `OPPR`, `STP`, `UP`, `DEMO` → `P`), unless the name cites one (`EB04 - Egghead` → `EB-04`). So `/api/cards?set=OP-17` and `/sets/OP-17` include OP-17's DON!!; `type=DON` isolates them, `rarity=GOLD` filters one version.
+- **Name**: `DON!! (<subject>)`, without set codes (`DON!! (Lucci)`); a set DON!! carries the set's name (`DON!! (OP-16)`, `DON!! (Promo)`). The search `q=lucci` finds it.
+- **Text**: "Your Turn +1000", as printed (`effectText`, and a structured effect `Your Turn` / `+1000`). **Nothing else**: no colour, stat, attribute, trait, keyword, trigger or block; the schema checks it. Every field is still present in the API, empty (`null` or `[]`). `source` is `MANUAL`.
+- **Images**: `data/images/don/<lang>/<SET>/<id>.webp` (for example `en/OP01/OP01-DON01.webp`, `jp/OP01/OP01-DON01_p1.webp`), in WebP, served at `/images/don/<lang>/<id>` ([`server/routes/images/don/[lang]/[id].get.ts`](../server/routes/images/don/%5Blang%5D/%5Bid%5D.get.ts)). They are 251 × 351 and come from Cardmarket; some show a French print.
 
-## Impressions d'autres langues
+## Prints in other languages
 
-Certaines TR ne sortent que dans une langue : le site français, le japonais (repris par les sites Asie) et le chinois en listent qui manquent à la liste anglaise (le coréen n'en a aucune). Elles sont tenues à la main dans [`data/foreign-prints.json`](../data/foreign-prints.json), versionné : une entrée par impression, avec seulement ce qui la distingue.
+Some TR come out in one language only: the French, Japanese (mirrored by the Asian sites) and Chinese sites list some that the English list lacks (the Korean one has none). They are in the database like the other prints, with their language.
 
-```json
-{
-  "id": "OP06-118_p2-FR",
-  "rarity": "TR",
-  "obtainedFrom": ["-A FIST OF DIVINE SPEED- [OP-11]"],
-  "imageUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP06-118_p2.webp",
-  "sourceUrl": "https://fr.onepiece-cardgame.com/cardlist/?freewords=OP06-118"
-}
-```
+- **Id**: number and variant, followed by the language (`-FR`, `-JP`, `-CN`). Each site numbers its prints its own way: `OP06-118_p2` is the manga Zoro in English and a TR in French, hence the suffix, which can never meet an English id.
+- **The rest** (English name, effect, stats, traits…) follows the base print of the same number; `language` comes from the suffix, `source` is `MANUAL`. The print joins the set of its number, and `obtainedFrom` (the English name of the booster it comes out in, Chinese `OPC-11` → `OP-11`) gives `releasedIn`.
+- **Images**: 600 px WebP like the others (`OP06-118_p2-FR.webp`).
 
-- **Identifiant** : celui du site de la langue, suivi de la langue (`-FR`, `-JP`, `-CN`). Chaque site numérote ses impressions à sa façon : `OP06-118_p2` est le Zoro manga en anglais et une TR en français, d'où le suffixe, qui ne peut pas rencontrer un identifiant anglais. Le site chinois écrit `OP18-092_01` (→ `OP18-092_p1-CN`) ou rien du tout : le numéro est alors celui du nom de son image (`EB02-026_02.png` → `EB02-026_p2-CN`), `p1` sans numéro. Le site affiche ensuite la série de la langue renumérotée (`EB02-026_p1-CN`).
-- **Le reste** (nom anglais, effet, stats, traits…) est copié par `npm run normalize` de l'impression de base du même numéro, corrections comprises ; `language` vient du suffixe, `source` vaut `MANUAL`. L'impression rejoint le set de son numéro, et `obtainedFrom` (le nom anglais du booster où elle sort, `OPC-11` chinois → `OP-11`) donne `releasedIn`.
-- **Images** : PNG pour les sites japonais et chinois, WebP pour le français, toutes réencodées en WebP de 600 px comme les autres (`OP06-118_p2-FR.webp`).
-- Une entrée invalide, en double, déjà présente dans la liste ou sans impression de base est signalée (`invalid foreign print`) et fait échouer la commande.
+## Prints outside the list
 
-## Impressions hors liste
+The English list has no promos (Judge Packs, Regionals, Championship, Illustration Box…), no stamped pre-release cards ("Release Event", "Pre-Release") and lacks some decks. These prints were taken from TCGplayer:
 
-La liste anglaise ne contient pas les promos (Judge Packs, Regionals, Championship, Illustration Box…), les cartes à tampon des avant-premières (« Release Event », « Pre-Release ») ni certains decks. Ces impressions sont reprises de TCGplayer dans [`data/extra-prints.json`](../data/extra-prints.json), versionné, sur le modèle des impressions d'autres langues :
+- **Id**: `_r` for the same artwork as an existing print with a stamp or another finish, `_p` for another artwork, numbered after the list's variants.
+- **The rest** follows the base print; `artists` and `obtainedFrom` (the TCGplayer product) are their own, `language` is `EN`, `source` `MANUAL`. The card's link (`sourceUrl`) leads to TCGplayer.
+- **Images**: transparent corners, with the rounding of the official images.
 
-```json
-{
-  "id": "OP15-079_r1",
-  "specialRarities": [],
-  "obtainedFrom": ["OP15-EB04: Adventure on Kami's Island Release Event Cards"],
-  "artists": ["Tanaka Kenichi"],
-  "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686406_in_1000x1000.jpg",
-  "sourceUrl": "https://www.tcgplayer.com/product/686406"
-}
-```
+A card the list has no print of (a new number, like the Event Pack Vol. 9 promos) is entered in full from its TCGplayer page; it is `MANUAL`.
 
-- **Identifiant** : numéro et variante, sans langue (la carte est anglaise) : `_r` pour la même illustration qu'une impression existante avec un tampon ou une autre finition, `_p` pour une autre illustration, numérotés après les variantes de la liste. Ce n'est qu'une clé d'entrée : le site affiche notre numérotation, qui les range après les impressions de la liste. Un futur identifiant officiel identique ferait échouer `npm run normalize` (`already a print of the list`) : il faudra alors changer le numéro de l'entrée.
-- **Le reste** est copié de l'impression de base comme pour les autres langues ; `artists` et `obtainedFrom` (le produit TCGplayer) sont propres à l'entrée, `language` vaut `EN`, `source` `MANUAL`.
-- **Images** : `npm run images` les télécharge depuis TCGplayer et rend leurs coins transparents (TCGplayer les remplit de blanc), avec l'arrondi des images officielles. Le lien de la fiche mène à TCGplayer.
-- Le rapprochement avec nos impressions (comparaison des images) et les cas à vérifier à la main sont dans [extra-prints-review.md](extra-prints-review.md).
+## Events
 
-Une carte dont la liste n'a aucune impression (un nouveau numéro, comme les promos de l'Event Pack Vol. 9) n'a pas d'impression de base à copier : elle est saisie en entier dans [`data/extra-cards.json`](../data/extra-cards.json), versionné, d'après sa fiche TCGplayer. Ses champs sont ceux d'une carte lue sur la liste (`code`, `name`, `type`, `rarity`, `colors`, `cost`, `life`, `power`, `counter`, `attribute`, `traits`, `effectText` sans texte de rappel, une capacité par ligne, `trigger`, `block`, `set`, `obtainedFrom`), plus `artists`, `imageUrl` et `sourceUrl`. `npm run normalize` en déduit les mots-clés et les effets, l'ajoute aux cartes de son set avant la normalisation, puis la valide comme les autres ; elle est `MANUAL`. Un numéro que la liste contient déjà fait échouer la normalisation : il faut alors retirer l'entrée.
+A championship season is an **event**, not a set: its prizes (regionals, finals, trophies) and its packs (Event Pack, Celebration Pack…) stay in the set of their number (`OP07-109_p6` is in `OP-07`), and are also linked to the event. A tournament series is one too: its Tournament Packs, its store prizes… Current events:
 
-## Événements
+- championship seasons: `CS-2023`, `CS-2024`, `CS-25-26-S1`, `CS-25-26-S2`, `CS-26-27-S1`, `CS-26-27-S2`, shown by their years and season ("2025-2026", "Season 1");
+- tournament series: `SP` (Store Prizes: Tournament Packs, Store Championships, Store Tournaments), `FFC` (Flame-Flame Fruit Coliseum), `AT-1`, `AT-2`, `AT-3` (Anniversary Tournaments), `TC` (Treasure Cups), shown by their name.
 
-Une saison de championnat est un **événement**, pas un set : ses récompenses (régionaux, finales, trophées) et ses packs (Event Pack, Celebration Pack…) restent dans le set de leur numéro (`OP07-109_p6` est dans `OP-07`), et sont en plus liés à l'événement. Une série de tournois en est un aussi : ses Tournament Packs, ses récompenses de boutique… Événements actuels :
+The sets page groups them under "Championships & tournaments", seasons first.
 
-- saisons de championnat : `CS-2023`, `CS-2024`, `CS-25-26-S1`, `CS-25-26-S2`, `CS-26-27-S1`, `CS-26-27-S2`, affichées par leurs années et leur saison (« 2025-2026 », « Saison 1 ») ;
-- séries de tournois : `SP` (Store Prizes : Tournament Packs, Store Championships, Store Tournaments), `FFC` (Flame-Flame Fruit Coliseum), `AT-1`, `AT-2`, `AT-3` (Anniversary Tournaments), `TC` (Treasure Cups), affichées par leur nom.
+An event has a code (`CS-YYYY` or `CS-YY-YY-Sn` for a season, capitals for a series: `SP`, `AT-1`), a name (`Championship -25-26 Season 1-`, in the format of the official names), dates (`startDate`, `endDate`, regional finals included), a location (`location`, absent for a season played in several places), its poster in `data/images/events/` (`/images/events/CS-2024.webp`) and optional `packs`: `{ "name", "from" }`, one tab per pack on its page, grouping its cards whose `obtainedFrom` cites one of the names in `from`. Its state (upcoming, ongoing, over) is not stored: the API computes it from the dates. A card is linked to the events it is a prize or a pack of; an added print does not inherit those of its base print.
 
-La page des sets les regroupe sous « Championnats & tournois », les saisons d'abord.
+## Manual corrections
 
-- [`data/events.json`](../data/events.json), versionné, donne le code, le nom (`Championship -25-26 Season 1-`, au format des noms officiels), les dates (`startDate`, `endDate`, finales régionales comprises, absentes tant que le site officiel ne les publie pas en texte), le lieu (`location`, absent pour une saison jouée en plusieurs lieux) et l'affiche officielle de chaque événement, et ses `packs` facultatifs : `{ "name", "from" }`, un onglet par pack sur sa page, qui regroupe ses cartes dont `obtainedFrom` cite un des noms de `from` (le pack et son pack de vainqueur) ; son état (à venir, en cours, terminé) n'est pas stocké : l'API le calcule depuis les dates ; `crop` (`largeur:hauteur:x:y`, ffmpeg) retire son cadre. `npm run set-images` télécharge l'affiche dans `data/images/events/` (`/images/events/CS-2024.webp`).
-- **Les événements d'une carte** sont écrits sur la carte : `"events": ["CS-2024"]` dans son entrée de `data/extra-prints.json` ou de `data/extra-cards.json`, et une correction `{ "events": ["CS-2024"] }` dans `data/corrections.json` pour une carte de la liste officielle (les Event Packs). Une impression ajoutée ne reprend jamais les événements de son impression de base.
-- `npm run normalize` échoue sur un code absent de `data/events.json` : une faute de frappe ne crée pas d'événement.
-- `npm run import` écrit les événements du fichier puis les lie aux cartes qui portent leur code : un tag retiré d'un fichier est retiré en base. Un événement retiré du fichier est gardé, comme tout ce que l'import ne supprime pas.
+The official list had a few errors, corrected in the database (the corrected card is `MANUAL`):
 
-Un nouvel événement s'ajoute dans `data/events.json` (le code suit `CS-AAAA` ou `CS-AA-AA-Sn` pour une saison, des majuscules pour une série : `SP`, `AT-1` ; l'affiche est facultative), puis ses cartes reçoivent son code.
+| Print         | Error on the site                                             | Correction                     |
+| ------------- | ------------------------------------------------------------- | ------------------------------ |
+| `ST11-005`    | Japanese trait `音楽` (its variants p1 and p2: `Music`)       | `traits: ["Music", "FILM"]`    |
+| `EB01-023_p1` | 8000 power and 1000 counter, the only one of its three prints | `power: 6000`, `counter: null` |
 
-## Corrections manuelles
+## Illustrators
 
-La liste officielle contient quelques erreurs. Elles sont corrigées dans [`data/corrections.json`](../data/corrections.json), versionné, et appliquées par `npm run normalize` :
+The official list does not give the illustrators: they were read on the cards, in printed order. A print without a credit keeps an empty list: that is the case of artwork taken from the manga or the anime (the first Leaders and Characters, many Events and Stages).
 
-```json
-{
-  "code": "ST11-005",
-  "artVariant": null,
-  "fields": { "traits": ["Music", "FILM"] },
-  "reason": "Untranslated Japanese trait on the official English list."
-}
-```
+## Evolving the format
 
-- Une correction vise une seule impression ; la carte corrigée passe en `source: "MANUAL"` et reste validée par le schéma.
-- Une correction qui ne correspond à aucune carte, ou qui nomme un champ inconnu, fait échouer la normalisation.
-
-Corrections actuelles :
-
-| Impression    | Erreur sur le site                                                   | Correction                     |
-| ------------- | -------------------------------------------------------------------- | ------------------------------ |
-| `ST11-005`    | Trait japonais `音楽` (ses variantes p1 et p2 : `Music`)             | `traits: ["Music", "FILM"]`    |
-| `EB01-023_p1` | 8000 de puissance et 1000 de counter, seule de ses trois impressions | `power: 6000`, `counter: null` |
-
-## Illustrateurs
-
-La liste officielle ne donne pas les illustrateurs. Ils sont tenus à la main dans [`data/artists.json`](../data/artists.json), versionné, par identifiant d'impression, dans l'ordre imprimé :
-
-```json
-{
-  "EB02-004": ["Masahiro Shimanuki", "Takashi Tokushige"],
-  "OP03-084": ["Misa Tsutsui"]
-}
-```
-
-`npm run normalize` les ajoute aux cartes ; une impression absente du fichier garde une liste vide. Ils ne passent pas par `corrections.json` : ce ne sont pas des corrections de la liste officielle, et la carte reste `SCRAPED`. Un identifiant qui ne correspond à aucune carte est signalé (`unmatched artists`) et fait échouer la commande, comme une correction mal ciblée.
-
-Ne les saisissez pas directement en base ni dans `data/normalized/` : `npm run normalize` reconstruit ce dossier, puis `npm run import` remet en base ce qu'il contient.
-
-## Faire évoluer le format
-
-Un nouveau set peut apporter une nouvelle rareté, un nouveau mot-clé ou un nouveau tag d'effet. Dans ce cas, la normalisation rejette les cartes concernées ou le parseur signale un tag inconnu. Il faut alors ajouter la valeur aux listes de `shared/schemas/card.ts`, et au tableau des tags de `scripts/effects.ts` pour un tag d'effet.
-
-## Import en base
-
-`npm run import` lit `data/normalized/`, revalide chaque carte avec le schéma, puis écrit set par set dans une transaction :
-
-- un set est créé ou mis à jour avec son nom de produit (lu dans la page d'accueil en cache) ;
-- une carte absente est créée, une carte modifiée est mise à jour, une carte identique n'est pas touchée : relancer l'import ne change rien ;
-- une carte `MANUAL` en base n'est jamais écrasée par une version `SCRAPED` (une correction faite en base est conservée), mais une carte `MANUAL` venue de `data/corrections.json` la met à jour ;
-- aucune carte n'est supprimée.
+A new set can bring a new rarity, keyword or effect tag: the admin API then rejects the card. Add the value to the lists in `shared/schemas/card.ts`.
 
 ## Banlist
 
-[`data/banlist.json`](../data/banlist.json) tient la liste officielle des restrictions, à la main, d'après les annonces du site officiel (lien `sourceUrl` sur chaque entrée). `npm run banlist` la valide avec `shared/schemas/banlist.ts` puis remplace toute la table `Restriction` dans une transaction : le fichier fait foi.
+The `Restriction` table holds the official list of restrictions, from the official site's announcements (`sourceUrl` link on each entry), validated by `shared/schemas/banlist.ts`.
 
-- `kind` : `BANNED` (interdite dans un deck), `RESTRICTED` (au plus `maxCopies` exemplaires ; aucune carte aujourd'hui) ou `PAIR` (les deux cartes de `cardCodes` ne peuvent pas être dans le même deck). Une carte liée à plusieurs autres donne une paire par entrée.
-- `cardCodes` : numéros de carte, sans suffixe de variante : la restriction vaut pour toutes les impressions.
-- `effectiveFrom` : date d'entrée en vigueur anglaise (globale) ; `liftedAt` : date de levée, absente tant que la restriction s'applique. Les entrées levées restent pour l'historique.
+- `kind`: `BANNED` (not allowed in a deck), `RESTRICTED` (at most `maxCopies` copies; no card today) or `PAIR` (the two cards of `cardCodes` cannot be in the same deck). A card linked to several others gives one pair per entry.
+- `cardCodes`: card numbers, without a variant suffix: the restriction applies to every print.
+- `effectiveFrom`: English (global) date it takes effect; `liftedAt`: date it was lifted, absent while the restriction applies. Lifted entries stay for the history.
 
-À chaque nouvelle annonce : ajouter les entrées, renseigner `liftedAt` sur celles qui sont levées, puis relancer `npm run banlist`.
+## Products
 
-## Produits
+The `Product` table lists the products that contain booster packs of existing sets, from the [official product list](https://en.onepiece-cardgame.com/products/): double packs, illustration boxes, tins and booster sets (validated by `shared/schemas/product.ts`). The English site sells no separate display: so there is none. Their image is in `data/images/products/` (`NUXT_PRODUCT_IMAGES_DIR`), served at `/images/products/`, as WebP of at most 600 px.
 
-[`data/products.json`](../data/products.json) liste, à la main, les produits qui contiennent des boosters de sets existants, d'après la [liste officielle des produits](https://en.onepiece-cardgame.com/products/) : double packs, illustration boxes, tins et coffrets de boosters. Le site anglais ne vend pas de display à part : il n'y en a donc pas. `npm run products` valide le fichier avec `shared/schemas/product.ts`, remplace toute la table `Product` dans une transaction (un code de set inconnu fait échouer le chargement), puis télécharge l'image des produits qui n'en ont pas encore dans `data/images/products/` (`NUXT_PRODUCT_IMAGES_DIR`), servie à `/images/products/`. Comme celles des sets (`npm run set-images`), elle est réencodée en WebP de 600 px au plus, sans ses métadonnées.
+- `slug`: file name of the official page (`dp01`, `ib-ex01`);
+- `sets`: every set whose boosters the product contains; a box covering several appears on the page of each;
+- `contents`: contents in French; `price`: suggested price as published.
 
-- `slug` : nom de fichier de la page officielle (`dp01`, `ib-ex01`) ;
-- `sets` : tous les sets dont le produit contient des boosters ; une boîte qui en couvre plusieurs apparaît sur la page de chacun ;
-- `contents` : contenu en français ; `price` : prix conseillé tel que publié ;
-- `imageUrl` : photo du produit sur la page officielle, en `.webp` (`img_item01.webp`, sous `renewal/images/products/…` ou `onepiececg/bccard/en/product(s)/…`). Les pages récentes (`products/dp11.html`…) chargent leurs images en différé : l'URL est dans l'attribut `data-src` de la première image `img_item01`, pas dans `src`. Un produit sans `imageUrl` s'affiche sans image ; relancer le script télécharge celles ajoutées depuis.
+## Test dataset
 
-Les réponses de l'API sont gardées une heure en cache partagé : après un chargement, `DELETE /api/admin/cache` les rafraîchit tout de suite.
+[`test/fixtures/seed/`](../test/fixtures/seed/) is an export (in the `npm run export-all` format) of 12 real prints over 5 sets, and one event. They cover the special cases:
 
-## Rapport d'import
+| Print(s)                  | Case                                   |
+| ------------------------- | -------------------------------------- |
+| `OP01-001`, `OP01-001_p1` | Leader and its parallel variant        |
+| `OP01-006`, `OP01-006_r1` | Reprint                                |
+| `OP01-037`                | Character with counter and trigger     |
+| `OP02-068`                | Event with cost 0 ("-" on the site)    |
+| `OP02-024`                | Stage                                  |
+| `EB01-023`, `_p1`, `_p2`  | Variant corrected by hand (`MANUAL`)   |
+| `ST11-005`                | Base card corrected by hand (`MANUAL`) |
+| `P-001`                   | Promo                                  |
 
-Chaque `npm run import` se termine par un rapport, affiché dans la console et enregistré dans `data/reports/import-<date>.json` :
-
-- **compteurs** : cartes créées, mises à jour, inchangées, conservées `MANUAL`, et rejetées à la dernière normalisation (`data/rejects/`) ;
-- **cartes `MANUAL`** en base, avec la raison de `data/corrections.json`, ou « edited in the database » pour une carte modifiée directement en base ;
-- **écarts entre impressions d'un même numéro** sur les champs de jeu (type, couleurs, coût, vie, puissance, counter), avec la valeur de chaque impression. C'est ce contrôle qui a révélé l'erreur d'EB01-023_p1 : un écart signale le plus souvent une erreur de la liste officielle, à corriger dans `data/corrections.json`.
-
-## Jeu de données de test
-
-[`test/fixtures/normalized/`](../test/fixtures/normalized/) contient 12 vraies impressions réparties sur 5 sets, au format de `data/normalized/`, avec leur [`corrections.json`](../test/fixtures/corrections.json). Elles couvrent les cas particuliers :
-
-| Impression(s)             | Cas                                         |
-| ------------------------- | ------------------------------------------- |
-| `OP01-001`, `OP01-001_p1` | Leader et sa variante parallèle             |
-| `OP01-006`, `OP01-006_r1` | Réimpression                                |
-| `OP01-037`                | Character avec counter et trigger           |
-| `OP02-068`                | Event à coût 0 (« - » sur le site)          |
-| `OP02-024`                | Stage                                       |
-| `EB01-023`, `_p1`, `_p2`  | Variante corrigée à la main (`MANUAL`)      |
-| `ST11-005`                | Carte de base corrigée à la main (`MANUAL`) |
-| `P-001`                   | Promo                                       |
-
-Les tests `db` ([`test/db/`](../test/db/)) chargent ce jeu dans une base séparée, `TEST_DATABASE_URL` (voir `.env.example`), jamais dans la base de développement : `loadFixtures()` vide la base puis lance le vrai import. La base est créée et migrée au lancement des tests ; en local, seul le conteneur Docker doit tourner. La CI démarre un service PostgreSQL pour ces tests.
+The `db` tests ([`test/db/`](../test/db/)) load this dataset into a separate database, `TEST_DATABASE_URL` (see `.env.example`), never the development database: `loadFixtures()` runs the real seed, plus a test's own banlist or products. The database is created and migrated when the tests start; locally, only the Docker container needs to run. CI starts a PostgreSQL service for these tests.
 
 ## Images
 
-Le site officiel sert ses images avec `Cross-Origin-Resource-Policy: same-site` : les navigateurs refusent de les afficher sur un autre domaine. Punk-Records les télécharge donc et les sert lui-même, sans service externe.
+The official site serves its images with `Cross-Origin-Resource-Policy: same-site`: browsers refuse to show them on another domain. So Punk-Records serves its own, without an external service.
 
-- `npm run images` (ou `npm run images -- OP-01` pour certains sets) télécharge depuis `imageUrl` les images absentes du dossier, une toutes les 2 secondes, sous le nom de l'impression (`OP01-001.webp`, `OP01-001_p1.webp`) : le PNG du site officiel, ou le WebP du site français, est réencodé en WebP de 600 px (ffmpeg requis, [`scripts/webp.ts`](../scripts/webp.ts)). L'URL de chaque image est notée dans `sources.json`, à côté des images : une image dont l'impression a changé d'URL (renumérotation) est retéléchargée. Un passage complet prend un peu moins de 3 heures ; les suivants ne récupèrent que les nouvelles cartes.
-- Le dossier est `NUXT_IMAGES_DIR` (par défaut `data/images/cards`, ignoré par git), rangé par langue puis par set : `<langue>/<SET>/<id>.webp`, par exemple `en/OP01/OP01-001_p1.webp` ou `fr/OP06/OP06-118_p1-FR.webp` (`imageFile` dans [`shared/card-values.ts`](../shared/card-values.ts)). La langue est celle du print en base (`language`). Environ 600 Mo pour toutes les impressions (115 Ko en moyenne). En production, c'est un volume persistant ; il n'a pas besoin de sauvegarde, puisque le script peut tout retélécharger.
-- `npm run convert-webp` encode en WebP les images téléchargées avant le passage au WebP ([`scripts/webp.ts`](../scripts/webp.ts), ffmpeg requis) : une seule taille par carte, `<id>.webp` en 600 px à côté de sa source, dans tous les sous-dossiers (qualité 80, ~115 Ko au lieu de ~340 Ko en PNG) ; les DON!! gardent leur taille. Une seconde taille pour les grilles a été écartée : sur mobile et sur écran haute densité, le navigateur prendrait de toute façon le 600 px. Le ré-encodage retire les métadonnées (EXIF, ICC) et refuse un fichier qui n'est pas une image. Les PNG et JPEG d'origine sont gardés ; ce qui est déjà converti est sauté, le script peut donc être relancé. Un passage complet prend une à deux minutes.
-- Le site sert uniquement ces WebP, sur `/images/cards/<langue>/<id>.webp` ([`server/routes/images/cards/[lang]/[file].get.ts`](../server/routes/images/cards/%5Blang%5D/%5Bfile%5D.get.ts)), la langue en minuscules (`en`, `fr`, `jp`, `cn`), avec un cache navigateur de 30 jours. Une image absente répond 404 et la page affiche « Image indisponible ».
-- Les images de la liste officielle portent un filigrane « SAMPLE ».
-- Les sleeves (`npm run scrape-sleeves`, dossier `data/images/sleeves`, 600×838 en WebP, recadrées et redressées si elles sont couchées) : les pages récentes montrent chaque design à part (`img_item02`…, ou `img.webp` / `img_item01` pour une sleeve vendue seule). Les pages anciennes (sleeve001 à 027) n'ont qu'une bannière où chaque sleeve fait 200 px de large, trop petite : leurs images viennent de [`data/sleeve-art.json`](../data/sleeve-art.json) (slug → adresse d'une photo produit relevée à la main chez un revendeur : TCGplayer, Japan Figure, Totalcards, Jumpichiban). Une sleeve encore sans image est listée dans `data/reports/sleeves-missing-art.json`.
+- The folder is `NUXT_IMAGES_DIR` (by default `data/images/cards`, ignored by git), sorted by language then set: `<lang>/<SET>/<id>.webp`, for example `en/OP01/OP01-001_p1.webp` or `fr/OP06/OP06-118_p1-FR.webp` (`imageFile` in [`shared/card-values.ts`](../shared/card-values.ts)). The language is the print's in the database (`language`). An image is 600 px wide in WebP (quality 80, ~115 KB); DON!! keep their size. In production it is a persistent volume: back it up with `npm run export-all -- --images`.
+- The site serves only these WebP, at `/images/cards/<lang>/<id>.webp` ([`server/routes/images/cards/[lang]/[file].get.ts`](../server/routes/images/cards/%5Blang%5D/%5Bfile%5D.get.ts)), the language in lower case (`en`, `fr`, `jp`, `cn`), with a 30-day browser cache. A missing image answers 404 and the page shows "Image unavailable".
+- The images of the official list carry a "SAMPLE" watermark.
+- Sleeves are in `data/images/sleeves`, as 600×838 WebP.
 
-## Export complet
+## Export and seed
 
-`npm run export-all` ([`scripts/export-all.ts`](../scripts/export-all.ts)) sauvegarde la base, et les images si on le demande, dans `data/exported-data/<aaaammjj>/` (ignoré par git ; `-2`, `-3`… pour un second export le même jour) :
+`npm run export-all` ([`scripts/export-all.ts`](../scripts/export-all.ts)) backs up the database, and the images if asked, to `data/exported-data/<yyyymmdd>/` (ignored by git; `-2`, `-3`… for another export the same day):
 
-- `cards-data/<SET>.json` : les cartes de la base, une liste par set, au format de `data/normalized` (sans les colonnes propres à la base : `id`, `setId`, `searchName`, `releasedIn`, dates), triées par identifiant. Juste après un import, ces fichiers sont identiques à `data/normalized`.
-- `cards-data/sets.json`, `products.json`, `banlist.json`, `sleeves.json` : les autres tables, dates au format `aaaa-mm-jj`, produits avec les codes de leurs sets.
-- `images/cards`, `don`, `sets`, `products`, `sleeves`, avec `npm run export-all -- --images` seulement : une copie des dossiers d'images du serveur (`NUXT_IMAGES_DIR`… comme dans `nuxt.config.ts`, par défaut `data/images/*`) ; un dossier absent est signalé et sauté. Avec toutes les images, l'export pèse un peu moins de 2 Go.
+- `cards-data/<SET>.json`: the cards, one list per set, in the `CardInputSchema` format (without the database-only columns: `id`, `setId`, `searchName`, `releasedIn`, dates), sorted by id, with the codes of their events.
+- `cards-data/sets.json`, `events.json`, `products.json`, `banlist.json`, `sleeves.json`: the other tables, dates as `yyyy-mm-dd`, products with the codes of their sets.
+- `images/cards`, `don`, `sets`, `events`, `products`, `sleeves`, with `npm run export-all -- --images` only: a copy of the server's image folders (`NUXT_IMAGES_DIR`… as in `nuxt.config.ts`, by default `data/images/*`); a missing folder is reported and skipped. With all the images, the export weighs a little under 2 GB.
+
+`npm run seed -- <export folder>` ([`scripts/seed.ts`](../scripts/seed.ts), [`scripts/seed-data.ts`](../scripts/seed-data.ts)) does the reverse, for a new or lost database:
+
+1. reads the whole export and validates it (shared schemas, each print once, every set and event it cites present): an invalid export touches nothing;
+2. applies the migrations;
+3. empties the `Card`, `CardSet`, `Event`, `Product`, `Restriction` and `Sleeve` tables, then loads the export's, in a single transaction: on error, the database stays as it was;
+4. copies the export's `images/` folders into the server's image folders, if it has any;
+5. clears the development API cache.
+
+An export made before 2026-12-15 has no `events.json`: it loads without events. An export followed by a seed gives back the same database (checked table by table, card ↔ event links included).

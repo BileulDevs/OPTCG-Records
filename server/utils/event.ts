@@ -61,7 +61,7 @@ async function toFoundEvent(row: {
 }): Promise<FoundEvent> {
   const startDate = day(row.startDate)
   const endDate = day(row.endDate)
-  // Written by npm run import from data/events.json, validated there.
+  // Written by npm run seed from an export, validated there.
   const packs = row.packs as EventPack[]
   const counts = await Promise.all(
     packs.map((pack) =>

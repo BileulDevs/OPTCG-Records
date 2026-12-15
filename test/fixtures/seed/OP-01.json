@@ -2,9 +2,10 @@
   {
     "code": "OP01-001",
     "artVariant": null,
+    "set": "OP-01",
+    "language": "EN",
     "name": "Roronoa Zoro",
     "type": "Leader",
-    "rarity": "L",
     "colors": [
       "Red"
     ],
@@ -19,7 +20,7 @@
       "Supernovas",
       "Straw Hat Crew"
     ],
-    "keywords": [],
+    "effectText": "[DON!! x1] [Your Turn] All of your Characters gain +1000 power.",
     "effects": [
       {
         "timing": "passive",
@@ -28,23 +29,27 @@
         "text": "All of your Characters gain +1000 power."
       }
     ],
+    "keywords": [],
     "trigger": null,
-    "effectText": "[DON!! x1] [Your Turn] All of your Characters gain +1000 power.",
+    "rarity": "L",
+    "specialRarities": [],
     "block": "1",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001.png",
-    "set": "OP-01",
+    "artists": [],
     "obtainedFrom": [
       "-ROMANCE DAWN- [OP01]"
     ],
+    "events": [],
+    "source": "SCRAPED",
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-001",
-    "source": "SCRAPED"
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001.png"
   },
   {
     "code": "OP01-001",
     "artVariant": "p1",
+    "set": "OP-01",
+    "language": "EN",
     "name": "Roronoa Zoro",
     "type": "Leader",
-    "rarity": "L",
     "colors": [
       "Red"
     ],
@@ -59,7 +64,7 @@
       "Supernovas",
       "Straw Hat Crew"
     ],
-    "keywords": [],
+    "effectText": "[DON!! x1] [Your Turn] All of your Characters gain +1000 power.",
     "effects": [
       {
         "timing": "passive",
@@ -68,23 +73,27 @@
         "text": "All of your Characters gain +1000 power."
       }
     ],
+    "keywords": [],
     "trigger": null,
-    "effectText": "[DON!! x1] [Your Turn] All of your Characters gain +1000 power.",
+    "rarity": "L",
+    "specialRarities": [],
     "block": "1",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001_p1.png",
-    "set": "OP-01",
+    "artists": [],
     "obtainedFrom": [
       "-ROMANCE DAWN- [OP01]"
     ],
+    "events": [],
+    "source": "SCRAPED",
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-001",
-    "source": "SCRAPED"
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001_p1.png"
   },
   {
     "code": "OP01-006",
     "artVariant": null,
+    "set": "OP-01",
+    "language": "EN",
     "name": "Otama",
     "type": "Character",
-    "rarity": "UC",
     "colors": [
       "Red"
     ],
@@ -98,30 +107,34 @@
     "traits": [
       "Land of Wano"
     ],
-    "keywords": [],
+    "effectText": "[On Play] Give up to 1 of your opponent's Characters −2000 power during this turn.",
     "effects": [
       {
         "timing": "onPlay",
         "text": "Give up to 1 of your opponent's Characters −2000 power during this turn."
       }
     ],
+    "keywords": [],
     "trigger": null,
-    "effectText": "[On Play] Give up to 1 of your opponent's Characters −2000 power during this turn.",
+    "rarity": "UC",
+    "specialRarities": [],
     "block": "1",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006.png",
-    "set": "OP-01",
+    "artists": [],
     "obtainedFrom": [
       "-ROMANCE DAWN- [OP01]"
     ],
+    "events": [],
+    "source": "SCRAPED",
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-006",
-    "source": "SCRAPED"
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006.png"
   },
   {
     "code": "OP01-006",
     "artVariant": "r1",
+    "set": "OP-01",
+    "language": "EN",
     "name": "Otama",
     "type": "Character",
-    "rarity": "UC",
     "colors": [
       "Red"
     ],
@@ -135,30 +148,34 @@
     "traits": [
       "Land of Wano"
     ],
-    "keywords": [],
+    "effectText": "[On Play] Give up to 1 of your opponent's Characters −2000 power during this turn.",
     "effects": [
       {
         "timing": "onPlay",
         "text": "Give up to 1 of your opponent's Characters −2000 power during this turn."
       }
     ],
+    "keywords": [],
     "trigger": null,
-    "effectText": "[On Play] Give up to 1 of your opponent's Characters −2000 power during this turn.",
+    "rarity": "UC",
+    "specialRarities": [],
     "block": "1",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006_r1.png",
-    "set": "OP-01",
+    "artists": [],
     "obtainedFrom": [
       "-ONE PIECE CARD THE BEST- [PRB-01]"
     ],
+    "events": [],
+    "source": "SCRAPED",
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-006",
-    "source": "SCRAPED"
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-006_r1.png"
   },
   {
     "code": "OP01-037",
     "artVariant": null,
+    "set": "OP-01",
+    "language": "EN",
     "name": "Kawamatsu",
     "type": "Character",
-    "rarity": "C",
     "colors": [
       "Green"
     ],
@@ -174,17 +191,20 @@
       "Land of Wano",
       "The Akazaya Nine"
     ],
-    "keywords": [],
-    "effects": [],
-    "trigger": "Play this card.",
     "effectText": null,
+    "effects": [],
+    "keywords": [],
+    "trigger": "Play this card.",
+    "rarity": "C",
+    "specialRarities": [],
     "block": "1",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-037.png",
-    "set": "OP-01",
+    "artists": [],
     "obtainedFrom": [
       "-ROMANCE DAWN- [OP01]"
     ],
+    "events": [],
+    "source": "SCRAPED",
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-037",
-    "source": "SCRAPED"
+    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-037.png"
   }
 ]

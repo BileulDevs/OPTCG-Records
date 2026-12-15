@@ -47,7 +47,7 @@ export const SetCodeSchema = z
     'expected a set code like OP-01, P, TR or WT100',
   )
 
-/** Event code (data/events.json): a championship season ("CS-2024", "CS-25-26") or a
+/** Event code: a championship season ("CS-2024", "CS-25-26") or a
  *  tournament series ("TP", "AT-1"). */
 export const EventCodeSchema = z
   .string()
@@ -170,7 +170,7 @@ export const CardInputSchema = z
     /** Illustrators credited on the print, in printed order; empty until known. */
     artists: z.array(text).default([]),
     obtainedFrom: z.array(text),
-    /** Events the print is a prize or a pack of (data/events.json), by code; most have none. */
+    /** Events the print is a prize or a pack of, by code; most have none. */
     events: z.array(EventCodeSchema).default([]),
     source: z.enum(SOURCES),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */

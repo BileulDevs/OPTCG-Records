@@ -4,20 +4,13 @@ import 'dotenv/config'
 import { fileURLToPath } from 'node:url'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '../../server/generated/prisma/client'
-import { type ImportPaths, importCards } from '../../scripts/import'
-import type { ImportReport } from '../../scripts/import-report'
+import { readExport, restore, type SeedData } from '../../scripts/seed-data'
 
 const fixture = (path: string): string =>
   fileURLToPath(new URL(`../fixtures/${path}`, import.meta.url))
 
-/** The test dataset: a dozen real prints over five sets, one in an event (see docs/card-data.md). */
-export const FIXTURE_PATHS: ImportPaths = {
-  normalizedDir: fixture('normalized'),
-  rejectsDir: fixture('rejects'),
-  correctionsFile: fixture('corrections.json'),
-  releasesFile: fixture('set-releases.json'),
-  eventsFile: fixture('events.json'),
-}
+/** The test dataset, an export of a dozen real prints over five sets, one in an event (see docs/card-data.md). */
+export const FIXTURE_DIR = fixture('seed')
 
 /** TEST_DATABASE_URL, checked so a test can never wipe the development database. */
 export function testDatabaseUrl(): string {
@@ -35,14 +28,12 @@ export function createTestClient(): PrismaClient {
   })
 }
 
-/** Empty the test database and import the test dataset into it. */
+/** Replace the test database with the test dataset, plus the tables a test gives. */
 export async function loadFixtures(
   prisma: PrismaClient,
-): Promise<ImportReport> {
-  await prisma.$executeRawUnsafe(
-    'TRUNCATE "Card", "CardSet", "Event" RESTART IDENTITY CASCADE',
-  )
-  return importCards(prisma, FIXTURE_PATHS)
+  extra: Partial<SeedData> = {},
+): Promise<void> {
+  await restore(prisma, { ...(await readExport(FIXTURE_DIR)), ...extra })
 }
 
 /** Admin token of the server in server tests (a test value, not a secret). */

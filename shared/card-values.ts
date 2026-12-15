@@ -2,9 +2,9 @@
 // They come from the official card list (scraped 2026-11-28); extend them when a new set
 // brings a new value.
 /**
- * "DON" is a DON!! card: entered by hand (data/don-cards.json), no stats and no effect.
+ * "DON" is a DON!! card: entered by hand, no stats and no effect.
  * "Trophy" is a trophy card given to a tournament winner: entered by hand
- * (data/trophy-cards.json) in its own set TR, numbered apart from the promos.
+ * in its own set TR, numbered apart from the promos.
  */
 export const CARD_TYPES = [
   'Leader',
@@ -18,7 +18,7 @@ export const CARD_TYPES = [
 /**
  * Print id: card number ("OP01-001", "P-001", or "OP17-DON01" for a DON!! card) and an
  * optional variant suffix ("_p1", "_r1"), with the language of a print the English list
- * lacks ("_p2-FR", see data/foreign-prints.json). Also the file name of a card image.
+ * lacks ("_p2-FR"). Also the file name of a card image.
  */
 export const PRINT_ID =
   /^[A-Z]+\d*-(\d{3,4}|DON\d{2,3})(_[pr]\d+(-(FR|JP|CN))?)?$/
@@ -28,7 +28,7 @@ export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
 
 /**
  * Language of a print: the official English list, or a print of another language (Japanese
- * or Chinese DON!!, the prints of data/foreign-prints.json).
+ * or Chinese DON!!, the prints from other language lists).
  */
 export const LANGUAGES = ['EN', 'FR', 'JP', 'CN'] as const
 export type Language = (typeof LANGUAGES)[number]

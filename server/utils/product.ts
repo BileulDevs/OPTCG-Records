@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import type { ProductResponse } from '#shared/schemas/product'
 
-/** Address of the image of a product, or null when npm run products downloaded none. */
+/** Address of the image of a product, or null when it has none. */
 function productImage(slug: string): string | null {
   const dir = resolve(useRuntimeConfig().productImagesDir)
   return existsSync(join(dir, `${slug}.webp`))

@@ -20,7 +20,7 @@ const SET_IMAGE_CARDS: Record<string, string> = {
 }
 
 /**
- * Address of the image of a set: its product image (npm run set-images), or the card
+ * Address of the image of a set: its product image, or the card
  * chosen in SET_IMAGE_CARDS, or null. Checked on disk, so the site never asks for a
  * missing image.
  */

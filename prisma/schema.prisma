@@ -40,10 +40,10 @@ model CardSet {
   code       String    @unique
   /// Product name on the official list, e.g. "BOOSTER PACK -ROMANCE DAWN- [OP-01]".
   name       String?
-  /// English release date (data/set-releases.json); null if unknown, e.g. for promos.
+  /// English release date; null if unknown, e.g. for promos.
   releasedAt DateTime? @db.Date
   cards      Card[]
-  /// Products that hold booster packs of the set (data/products.json).
+  /// Products that hold booster packs of the set.
   products   Product[]
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
@@ -59,7 +59,7 @@ model Card {
   /// Official id suffix: "p1" alternate art, "r1" reprint; null for the base print.
   artVariant      String?
   name            String
-  /// Name for search (q): lower case, no accents, punctuation as spaces. Set by the import.
+  /// Name for search (q): lower case, no accents, punctuation as spaces. Set on write (seed, admin API).
   searchName      String
   type            CardType
   /// Rarity of the card, the same on all its prints but the alternate arts of another rarity.
@@ -83,12 +83,12 @@ model Card {
   artists         String[]   @default([])
   /// SP, TR, MANGA on top of the card's rarity: OP01-047_p2 is an SR printed as an SP (rarity
   /// SR, specialRarities [SP]); OP05-119_p7 is both SP and MANGA. SP and TR come from the
-  /// official list, MANGA from data/corrections.json. Filtered with ?rarity=SP (AND).
+  /// official list, MANGA set by hand. Filtered with ?rarity=SP (AND).
   specialRarities String[]   @default([])
   imageUrl        String?
   obtainedFrom    String[]
   /// Sets the print came out in other than the set of its number, read from obtainedFrom by
-  /// the import: ["EB-05"] for OP17-109_p1. Filtered with ?includeReleased=true.
+  /// toCardData on write: ["EB-05"] for OP17-109_p1. Filtered with ?includeReleased=true.
   releasedIn      String[]   @default([])
   sourceUrl       String?
   source          CardSource @default(SCRAPED)
@@ -111,7 +111,7 @@ model Card {
 }
 
 /// An event whose prizes and packs are cards: a championship season (CS-2024, CS-25-26-S1).
-/// Named in data/events.json; its cards carry its code in the data files (npm run import).
+/// Linked to its cards (the events of a card in an export).
 model Event {
   id        Int       @id @default(autoincrement())
   code      String    @unique
@@ -140,7 +140,7 @@ enum RestrictionKind {
   PAIR
 }
 
-/// An entry of the official banlist (data/banlist.json, loaded by npm run banlist), current
+/// An entry of the official banlist, current
 /// or lifted. It applies to a card number, so to every print of it.
 model Restriction {
   id            Int             @id @default(autoincrement())
@@ -171,8 +171,8 @@ enum ProductKind {
   BOOSTER_SET
 }
 
-/// A product that packages booster packs of existing sets (data/products.json, loaded by
-/// npm run products): double packs, illustration boxes, tins.
+/// A product that packages booster packs of existing sets: double packs, illustration
+/// boxes, tins.
 model Product {
   id         Int         @id @default(autoincrement())
   /// Short id from the official page: "dp01", "ib-ex01", "treasure-boosters-set".
@@ -194,7 +194,7 @@ model Product {
   updatedAt  DateTime    @updatedAt
 }
 
-/// A card sleeve (data/sleeves.json, loaded by npm run sleeves). Its art is
+/// A card sleeve. Its art is
 /// data/images/sleeves/<slug>.webp, served at /images/sleeves/<slug>.webp.
 model Sleeve {
   id           Int       @id @default(autoincrement())
