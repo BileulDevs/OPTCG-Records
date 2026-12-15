@@ -5,7 +5,7 @@ import type { CardItem, CardResponse } from '#shared/schemas/card'
 import type { CardListResponse } from '#shared/schemas/card-list'
 import type { SleeveResponse } from '#shared/schemas/sleeve'
 
-/** Card shown when the URL names none and the sleeve has no character card: the silver Luffy. */
+/** Card shown first when the URL names none and the sleeve has no character card: the silver Luffy. */
 const DEFAULT_CARD = 'OP05-119_p5'
 
 const route = useRoute()
@@ -38,7 +38,7 @@ function higherPrint(a: CardItem, b: CardItem): CardItem {
 }
 
 // With no card in the URL, the sleeve's character ("Red ver. Monkey.D.Luffy ②"
-// → Monkey.D.Luffy, "Luffy & Ace" → Luffy). Fruits and patterns find none: the default stays.
+// → Monkey.D.Luffy, "Luffy & Ace" → Luffy). Fruits and patterns find none: the card shown before stays.
 const character = computed(() =>
   queryValue(route.query, 'card')
     ? ''
@@ -69,8 +69,12 @@ const { data: characterCard } = await useAsyncData(
 )
 
 // A print id is "<code>" or "<code>_<variant>".
-const cardId = computed(
-  () => queryValue(route.query, 'card') || characterCard.value || DEFAULT_CARD,
+const cardId = computed<string>(
+  (previous) =>
+    queryValue(route.query, 'card') ||
+    characterCard.value ||
+    previous ||
+    DEFAULT_CARD,
 )
 const { data: card } = await useFetch<CardResponse>(
   () => `/api/cards/${encodeURIComponent(cardId.value.split('_')[0]!)}`,
