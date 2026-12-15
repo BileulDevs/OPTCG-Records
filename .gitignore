@@ -26,10 +26,11 @@ logs
 # Local data: exports, images (kept out of git)
 data/*
 !data/.gitkeep
-# Set visuals are few and small (about 4 MB): kept in git, unlike the card images.
+# Set visuals and event posters are few and small (about 5 MB): kept in git, unlike the card images.
 !data/images/
 data/images/*
 !data/images/sets/
+!data/images/events/
 
 # Local Claude Code app config
 .claude/

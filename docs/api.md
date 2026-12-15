@@ -289,7 +289,7 @@ The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted
       {
         "name": "Season 2",
         "cardCount": 56,
-        "image": "/images/events/CS-26-27-S2.webp",
+        "image": "/images/events/CS-26-27.webp",
         "startDate": "2026-08-01",
         "endDate": "2027-01-31",
         "state": "ongoing"
