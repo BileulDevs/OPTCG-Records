@@ -23,7 +23,7 @@ const { data: showcase } = await useFetch<CardListResponse>('/api/cards', {
 
 const { t } = useI18n()
 usePageSeo(() => ({
-  title: 'Punk-Records',
+  title: t('home.seo.title'),
   description: t('home.seo.description'),
 }))
 

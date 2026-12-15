@@ -205,12 +205,15 @@
     "eyebrow": "Catalogue",
     "title": "Cartes",
     "seo": {
+      "title": "Cartes ONE PIECE Card Game",
+      "titlePage": "Cartes ONE PIECE Card Game, page {page}",
       "descriptionAll": "Toutes les cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.",
       "description": "{count} cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté."
     }
   },
   "home": {
     "seo": {
+      "title": "Toutes les cartes ONE PIECE Card Game",
       "description": "Toutes les cartes du ONE PIECE Card Game : recherche par nom, filtres, fiches détaillées, sets et API publique gratuite."
     },
     "hero": {
