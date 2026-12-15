@@ -58,7 +58,7 @@ function choose(slug: string) {
       <span class="display text-2xl sm:text-3xl">{{
         $t('sleeves.sleeve')
       }}</span>
-      <span class="font-mono text-xs text-muted">{{ sleeves.length }}</span>
+      <span class="font-mono text-xs text-muted">{{ shown.length }}</span>
     </h2>
     <div class="mt-6">
       <label for="sleeve-search" class="eyebrow mb-2 block">{{
