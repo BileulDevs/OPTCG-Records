@@ -87,6 +87,7 @@ function choose(slug: string) {
           type="button"
           class="group w-full cursor-pointer text-left"
           :aria-pressed="s.slug === selected"
+          :title="s.name"
           @click="choose(s.slug)"
         >
           <span
@@ -109,8 +110,8 @@ function choose(slug: string) {
               class="h-full w-full object-cover"
             />
           </span>
-          <span class="mt-2 block truncate text-xs text-muted">{{
-            s.name
+          <span class="mt-2 block truncate text-center text-xs text-muted">{{
+            s.character ?? s.name
           }}</span>
         </button>
       </li>
