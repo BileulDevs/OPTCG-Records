@@ -72,6 +72,7 @@ export default defineNuxtConfig({
         { property: 'og:site_name', content: 'Punk-Records' },
         { property: 'og:type', content: 'website' },
       ],
+      link: [{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     },
   },
   runtimeConfig: {
@@ -114,6 +115,7 @@ export default defineNuxtConfig({
     '/**': { headers: SECURITY_HEADERS },
     '/app-logo.webp': { headers: STATIC_CACHE },
     '/favicon.ico': { headers: STATIC_CACHE },
+    '/apple-touch-icon.png': { headers: STATIC_CACHE },
     '/og.jpg': { headers: STATIC_CACHE },
     '/images/backs/**': { headers: STATIC_CACHE },
     '/images/attributes/**': { headers: STATIC_CACHE },
