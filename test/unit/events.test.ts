@@ -1,6 +1,5 @@
-import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { EventsSchema, readEvents } from '../../scripts/events'
+import { EventsSchema } from '../../scripts/seed-data'
 import { eventState } from '../../shared/event-state'
 
 const event = {
@@ -10,11 +9,6 @@ const event = {
 }
 
 describe('EventsSchema', () => {
-  it('accepts data/events.json', async () => {
-    const events = await readEvents()
-    expect(events.length).toBeGreaterThan(0)
-  })
-
   it('rejects a malformed code and a code listed twice', () => {
     expect(
       EventsSchema.safeParse([{ ...event, code: 'cs-2024' }]).success,
@@ -43,11 +37,6 @@ describe('EventsSchema', () => {
         { ...event, packs: [{ name: 'Vol.1', from: [] }] },
       ]).success,
     ).toBe(false)
-  })
-
-  it('reads no event from a missing file', async () => {
-    const missing = fileURLToPath(new URL('./no-events.json', import.meta.url))
-    expect(await readEvents(missing)).toEqual([])
   })
 })
 

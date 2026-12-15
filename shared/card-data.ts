@@ -1,4 +1,4 @@
-// Database row of a card, shared by the import script and the admin API.
+// Database row of a card, shared by the seed and the admin API.
 import type { CardInput } from './schemas/card.ts'
 import { LANGUAGES } from './card-values.ts'
 import { releasedIn } from './released-in.ts'
@@ -21,7 +21,7 @@ export function cardId(card: Pick<CardInput, 'code' | 'artVariant'>): string {
  * key and the other sets it came out in (sorted, as the migration backfill writes them).
  */
 export function toCardData(card: CardInput, setId: number): CardData {
-  // The events are a relation, linked once every card is in (scripts/import.ts).
+  // The events are a relation, linked once every card is in (scripts/seed-data.ts).
   const { set: _set, events: _events, ...fields } = card
   return {
     id: cardId(card),

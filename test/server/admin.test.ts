@@ -21,9 +21,7 @@ afterAll(() => prisma.$disconnect())
 
 const fixtures: CardInput[] = JSON.parse(
   readFileSync(
-    fileURLToPath(
-      new URL('../fixtures/normalized/OP-01.json', import.meta.url),
-    ),
+    fileURLToPath(new URL('../fixtures/seed/OP-01.json', import.meta.url)),
     'utf8',
   ),
 )

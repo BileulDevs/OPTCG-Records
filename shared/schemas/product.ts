@@ -1,4 +1,4 @@
-// data/products.json: products that package booster packs of existing sets (npm run products).
+// Products that package booster packs of existing sets (products.json of an export).
 import { z } from 'zod'
 import { SetCodeSchema } from './card.ts'
 
@@ -19,7 +19,7 @@ export const ProductInputSchema = z.object({
   contents: z.string().min(1),
   sets: z.array(SetCodeSchema).min(1),
   sourceUrl: z.url({ protocol: /^https$/ }),
-  /** Main image on the official page, downloaded by npm run products; none when the page has only a placeholder. */
+  /** Main image on the official page; not in an export (the image is in images/products). */
   imageUrl: z.url({ protocol: /^https$/ }).optional(),
 })
 

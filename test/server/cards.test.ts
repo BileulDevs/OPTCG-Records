@@ -305,7 +305,7 @@ describe('GET /api/cards filters and sort', () => {
 
 describe('manga prints', () => {
   it('filters them with rarity=MANGA, keeping their rarity', async () => {
-    // OP01-001_p1 as if it had manga art (data/corrections.json sets the mark).
+    // OP01-001_p1 as if it had manga art (the mark is a field of the card).
     await prisma.card.update({
       where: { id: 'OP01-001_p1' },
       data: { specialRarities: ['MANGA'] },

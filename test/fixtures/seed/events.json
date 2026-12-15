@@ -7,14 +7,18 @@
     "location": "Tokyo",
     "packs": [
       {
+        "from": [
+          "-PARAMOUNT WAR- [OP02]"
+        ],
         "name": "Paramount War",
-        "from": ["-PARAMOUNT WAR- [OP02]"],
         "image": "CS-2023-PARAMOUNT-WAR"
       },
-      { "name": "Empty", "from": ["Nowhere"] }
-    ],
-    "image": {
-      "url": "https://en.onepiece-cardgame.com/images/events/2023/championship/index/img_mv.png"
-    }
+      {
+        "from": [
+          "Nowhere"
+        ],
+        "name": "Empty"
+      }
+    ]
   }
 ]

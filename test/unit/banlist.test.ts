@@ -1,20 +1,5 @@
-import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { readBanlist } from '../../scripts/banlist'
 import { RestrictionInputSchema } from '../../shared/schemas/banlist'
-
-const file = fileURLToPath(new URL('../../data/banlist.json', import.meta.url))
-
-describe('data/banlist.json', () => {
-  it('holds the official banlist of November 27, 2026', async () => {
-    const entries = await readBanlist(file)
-    const inForce = entries.filter((e) => !e.liftedAt)
-    expect(inForce.filter((e) => e.kind === 'BANNED')).toHaveLength(6)
-    expect(inForce.filter((e) => e.kind === 'PAIR')).toHaveLength(5)
-    expect(inForce.filter((e) => e.kind === 'RESTRICTED')).toHaveLength(0)
-    expect(entries.filter((e) => e.liftedAt)).toHaveLength(8)
-  })
-})
 
 describe('RestrictionInputSchema', () => {
   const banned = {

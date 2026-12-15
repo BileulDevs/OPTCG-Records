@@ -2,8 +2,9 @@
 // Usage: npm run export-all              (the database only)
 //        npm run export-all -- --images  (and the images)
 // Writes data/exported-data/<yyyymmdd>/ (-2, -3… for a second export the same day):
-//   cards-data/<SET>.json  the cards of each set, in the format of data/normalized
-//   cards-data/sets.json, products.json, banlist.json, sleeves.json  the other tables
+//   cards-data/<SET>.json  the cards of each set (CardInputSchema)
+//   cards-data/sets.json, events.json, products.json, banlist.json, sleeves.json  the other
+//   tables; npm run seed -- <export folder> loads them all back
 //   images/cards, don, sets, products, sleeves  the image folders, as in data/images, with
 //   --images only (about 2 GB)
 // The image folders are those of the server (NUXT_IMAGES_DIR…, defaults in data/images).
@@ -44,11 +45,14 @@ export function formatDate(date = new Date()): string {
 const day = (date: Date | null) => date?.toISOString().slice(0, 10) ?? null
 
 /**
- * Card rows grouped by set code, each card in the normalized format (without the database
- * columns: id, setId, searchName, releasedIn, dates), sorted by print id.
+ * Card rows grouped by set code, each card in the seed format (without the database columns:
+ * id, setId, searchName, releasedIn, dates; its events by code), sorted by print id.
  */
 export function cardsBySet(
-  rows: (Record<string, unknown> & { set: { code: string } })[],
+  rows: (Record<string, unknown> & {
+    set: { code: string }
+    events?: { code: string }[]
+  })[],
 ): Map<string, CardInput[]> {
   const cards = rows.map((row) => {
     const {
@@ -59,9 +63,14 @@ export function cardsBySet(
       updatedAt: _u,
       searchName: _s,
       releasedIn: _r,
+      events = [],
       ...fields
     } = row
-    return CardInputSchema.parse({ ...fields, set: set.code })
+    return CardInputSchema.parse({
+      ...fields,
+      set: set.code,
+      events: events.map((e) => e.code).sort(),
+    })
   })
   const byId = (a: CardInput, b: CardInput) =>
     cardId(a).localeCompare(cardId(b), 'en', { numeric: true })
@@ -91,22 +100,29 @@ const writeJson = (dir: string, name: string, value: unknown) =>
   writeFile(join(dir, name), `${JSON.stringify(value, null, 2)}\n`)
 
 /** Every table as JSON files in dir; returns the number of cards. */
-async function exportTables(
+export async function exportTables(
   prisma: PrismaClient,
   dir: string,
 ): Promise<number> {
-  const [cards, sets, products, restrictions, sleeves] = await Promise.all([
-    prisma.card.findMany({ include: { set: { select: { code: true } } } }),
-    prisma.cardSet.findMany({ orderBy: { code: 'asc' } }),
-    prisma.product.findMany({
-      include: { sets: { select: { code: true }, orderBy: { code: 'asc' } } },
-      orderBy: { slug: 'asc' },
-    }),
-    prisma.restriction.findMany({
-      orderBy: [{ effectiveFrom: 'asc' }, { id: 'asc' }],
-    }),
-    prisma.sleeve.findMany({ orderBy: { slug: 'asc' } }),
-  ])
+  const [cards, sets, events, products, restrictions, sleeves] =
+    await Promise.all([
+      prisma.card.findMany({
+        include: {
+          set: { select: { code: true } },
+          events: { select: { code: true } },
+        },
+      }),
+      prisma.cardSet.findMany({ orderBy: { code: 'asc' } }),
+      prisma.event.findMany({ orderBy: { code: 'asc' } }),
+      prisma.product.findMany({
+        include: { sets: { select: { code: true }, orderBy: { code: 'asc' } } },
+        orderBy: { slug: 'asc' },
+      }),
+      prisma.restriction.findMany({
+        orderBy: [{ effectiveFrom: 'asc' }, { id: 'asc' }],
+      }),
+      prisma.sleeve.findMany({ orderBy: { slug: 'asc' } }),
+    ])
   for (const [set, list] of cardsBySet(cards)) {
     await writeJson(dir, `${set}.json`, list)
   }
@@ -117,6 +133,15 @@ async function exportTables(
       code: s.code,
       name: s.name,
       releasedAt: day(s.releasedAt),
+    })),
+  )
+  await writeJson(
+    dir,
+    'events.json',
+    events.map(({ id: _i, createdAt: _c, updatedAt: _u, ...e }) => ({
+      ...e,
+      startDate: day(e.startDate),
+      endDate: day(e.endDate),
     })),
   )
   await writeJson(
