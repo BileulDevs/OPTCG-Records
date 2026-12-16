@@ -2,7 +2,10 @@ import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { describe, expect, it } from 'vitest'
 
-await setup({ rootDir: fileURLToPath(new URL('../..', import.meta.url)) })
+await setup({
+  rootDir: fileURLToPath(new URL('../..', import.meta.url)),
+  env: { NUXT_PUBLIC_SITE_NAME: 'Test site' },
+})
 
 describe('server setup', () => {
   it('serves the app over HTTP', async () => {
@@ -52,7 +55,7 @@ describe('accessibility basics', () => {
       ignoreResponseError: true,
     })
     // Nuxt's own message stays in the serialized error payload, not in the page.
-    expect(html).toContain('<title>Page introuvable · Punk-Records</title>')
+    expect(html).toContain('<title>Page introuvable · Test site</title>')
     expect(html).toMatch(/<h1[^>]*>Page introuvable<\/h1>/)
   })
 })
@@ -79,9 +82,7 @@ describe('interface language', () => {
     const html = await $fetch<string>('/cards', {
       headers: { 'accept-language': 'en-US', cookie: 'i18n_locale=fr' },
     })
-    expect(html).toContain(
-      '<title>Cartes ONE PIECE Card Game · Punk-Records</title>',
-    )
+    expect(html).toContain('<title>Cartes · Test site</title>')
   })
 })
 
@@ -90,7 +91,7 @@ describe('page /about', () => {
     const html = await $fetch<string>('/about', {
       headers: { 'accept-language': 'fr' },
     })
-    expect(html).toContain('<title>À propos · Punk-Records</title>')
+    expect(html).toContain('<title>À propos · Test site</title>')
     expect(html).toContain('ni affilié, ni approuvé')
     expect(html).toContain('ONE PIECE CARD GAME © Bandai')
     expect(html).toContain('sans garantie de disponibilité')

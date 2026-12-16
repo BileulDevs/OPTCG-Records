@@ -8,7 +8,6 @@ import {
   SPECIAL_RARITIES,
 } from '#shared/schemas/card'
 
-/** Relations to load with a card: its set and event codes, which the API returns as codes. */
 export const CARD_INCLUDE = {
   set: { select: { code: true } },
   events: { select: { code: true }, orderBy: { code: 'asc' } },
@@ -16,7 +15,6 @@ export const CARD_INCLUDE = {
 
 type CardRow = Prisma.CardGetPayload<{ include: typeof CARD_INCLUDE }>
 
-/** A database row as the API returns it: the shared card shape plus the print id. */
 export function toCardItem(row: CardRow): CardItem {
   const {
     id,
@@ -55,7 +53,6 @@ function rarityWhere(rarities: string[]): Prisma.CardWhereInput {
   }
 }
 
-/** Prisma filter for the list query; every filter is optional and they combine with AND. */
 export async function cardWhere(
   query: CardListQuery,
 ): Promise<Prisma.CardWhereInput> {
@@ -112,7 +109,6 @@ export async function cardWhere(
       }))
     : []
   return {
-    // Each alternative (set, timing, one trait) is its own condition: they combine with AND.
     AND: [
       set,
       timing,
@@ -122,12 +118,9 @@ export async function cardWhere(
       ...traits,
     ].filter((c) => c !== undefined),
     type: query.type && { in: query.type },
-    // Any of the colors, unless the Leader rule above applies.
     colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,
-    // Every attribute asked for: Slash and Strike means cards with both.
     attribute: query.attribute && { hasEvery: query.attribute },
     keywords: query.keyword && { hasSome: query.keyword },
-    // Any of the illustrators asked for.
     events: query.event && { some: { code: { in: query.event } } },
     artists: query.artist && {
       hasSome: (await canonicalGroups('artists', query.artist)).flat(),
@@ -153,7 +146,6 @@ const DISTINCT_VALUES = {
       SELECT DISTINCT unnest(artists) AS value FROM "Card"`,
 }
 
-/** Columns whose values are suggested to the filters: GET /api/traits and /api/artists. */
 export type SuggestedColumn = keyof typeof DISTINCT_VALUES
 
 /** Every value of a text-array column, sorted as a reader expects ("a" before "B"). */
@@ -210,10 +202,6 @@ export function cardOrderBy(
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 
-/**
- * One page of prints matching the list query: GET /api/cards and /api/sets/:code/cards;
- * extra narrows it further (the pack of an event).
- */
 export async function listCards(
   query: CardListQuery,
   extra?: Prisma.CardWhereInput,

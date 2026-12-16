@@ -12,7 +12,6 @@ const { number } = useFormat()
 
 /** Product families, by the prefix of the set code; unknown prefixes go last. */
 const FAMILIES = ['OP', 'EB', 'PRB', 'P', 'ST']
-/** The "Others" family (prefix P): promos, then the WORLD TOP 100 Leader, then trophies. */
 const OTHERS = ['P', 'WT100', 'TR']
 
 const families = computed(() => {
@@ -45,8 +44,6 @@ const families = computed(() => {
       })),
     }))
   if (!events.value?.length) return setFamilies
-  // Championships and tournaments are events, not sets: their tiles lead to the event
-  // page, the championship seasons first.
   return [
     ...setFamilies,
     {
@@ -60,8 +57,6 @@ const families = computed(() => {
             Number(!b.code.startsWith('CS-')),
         )
         .map((e) => {
-          // A championship: its years as the big text, its season under ("2025-2026",
-          // "Season 1"). A tournament series: its name.
           const { title, season, championship } = eventLabel(e.code, e.name)
           return {
             ...e,
@@ -87,7 +82,6 @@ const { active, select } = useScrollSpy(
   140,
 )
 
-/** A smooth scroll to a family, for this bar only; instant when motion is reduced. */
 function jump(id: string) {
   select(id)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -183,7 +177,6 @@ usePageSeo(() => ({
           :key="set.code"
           class="border-r border-b border-line"
         >
-          <!-- A championship shows its poster, a landscape image, and leads to its event. -->
           <SetTile
             :set="set"
             :poster="family.prefix === 'CS'"

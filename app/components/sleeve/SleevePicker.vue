@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// The sleeves to choose from, searched by name or character and paged here: the whole
-// list is already loaded. The choice and the page live in the URL (?sleeve=…&sleevePage=2).
 import type { SleeveResponse } from '#shared/schemas/sleeve'
 import { searchKey } from '#shared/search'
 
@@ -31,7 +29,6 @@ const shown = computed(() => {
 })
 const perPage = useMediaSize(PAGE_SIZES)
 
-// A new search starts back on its first page.
 const page = computed(() => {
   const pages = Math.max(Math.ceil(shown.value.length / perPage.value), 1)
   return Math.min(Number(queryValue(route.query, 'sleevePage')) || 1, pages)
@@ -46,7 +43,6 @@ watch(search, () =>
   router.replace({ query: { ...route.query, sleevePage: undefined } }),
 )
 
-// A new sleeve shows its character: the card picked for the last one goes.
 function choose(slug: string) {
   router.replace({ query: { ...route.query, sleeve: slug, card: undefined } })
 }
@@ -98,7 +94,6 @@ function choose(slug: string) {
                 : 'ring-transparent group-hover:ring-line-strong'
             "
           >
-            <!-- Not CardImage: a sleeve has square corners. -->
             <img
               v-if="s.image"
               :src="s.image"

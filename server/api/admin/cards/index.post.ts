@@ -1,4 +1,3 @@
-// POST /api/admin/cards: create a print (admin token required, see 2.admin-auth.ts).
 import type { CardItem } from '#shared/schemas/card'
 import { cardId, toCardData } from '#shared/card-data'
 

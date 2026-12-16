@@ -1,4 +1,3 @@
-// POST /api/admin/sets: create a set (admin token required, see 2.admin-auth.ts).
 import { SetInputSchema, type SetResponse } from '#shared/schemas/card'
 
 export default defineEventHandler(async (event): Promise<SetResponse> => {

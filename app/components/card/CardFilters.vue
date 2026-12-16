@@ -30,7 +30,6 @@ const setTitle = (set: SetResponse) => setName(set).title
 /** Order of the set families in the set select; P (promos) and TR (trophies) last. */
 const SET_FAMILIES = ['OP', 'EB', 'PRB', 'WT100', 'ST', 'P', 'TR']
 const familyOf = (code: string) => code.split('-')[0]!
-/** The sets in sections, as on the sets page: boosters, extra boosters, premium boosters… */
 const setGroups = computed(() =>
   [...Map.groupBy(props.sets ?? [], (s) => familyOf(s.code))]
     .sort(
@@ -47,8 +46,6 @@ const setGroups = computed(() =>
     })),
 )
 
-// Colors, types, attributes, effect tags and keywords read in the interface language (the
-// URL keeps the English values); rarities stay as printed.
 const colorLabels = computed(() =>
   Object.fromEntries(COLORS.map((c) => [c, t(`colors.${c}`)])),
 )
@@ -87,12 +84,10 @@ const checkboxGroups = computed(() => [
       },
       {
         label: t('filters.raritySpecial'),
-        // Like the type: trophy cards are found by their set (TR).
         values: SPECIAL_RARITIES.filter((rarity) => rarity !== 'TROPHY'),
       },
       { label: 'DON!!', values: DON_RARITIES },
     ],
-    // TR spelled out here only: cards keep the short label.
     labels: { ...SPECIAL_RARITY_LABELS, TR: 'Treasure Rare' },
   },
   {
@@ -115,7 +110,6 @@ const checkboxGroups = computed(() => [
     labels: translated('keyword', KEYWORDS),
   },
 ])
-/** A value as shown on its chip: "Rouge" for Red, "DON!!" for the DON type. */
 function labelOf(
   group: { labels?: Record<string, string> },
   value: string,
@@ -144,8 +138,6 @@ function apply(event?: Event) {
   clearTimeout(searchTimer)
   if (!form.value) return
   const query = formQuery(form.value)
-  // Picking a set also lists the prints released in it (alternate arts, reprints of other
-  // numbers); the visitor can still untick it. No set, no such option.
   if (!query.set) delete query.includeReleased
   else if ((event?.target as HTMLSelectElement | null)?.name === 'set')
     query.includeReleased = ['true']
@@ -154,7 +146,6 @@ function apply(event?: Event) {
   router.push({ path: '/cards', query })
 }
 
-// "Appliquer" also closes the filter sheet on small screens; a single change does not.
 function submit() {
   apply()
   emit('applied')
@@ -173,7 +164,6 @@ const { data: artistOptions } = useFetch<string[]>('/api/artists', {
   default: () => [],
 })
 
-// Traits are shown in the visitor's language but filtered by their English name.
 const traitName = useTraitName()
 
 // Traits picked so far, one hidden "trait" input each: a card must have them all. The
@@ -184,7 +174,6 @@ watch(
   (values) => (traits.value = values),
   { immediate: true },
 )
-/** What is being typed in the trait field, not a filter until picked. */
 const traitDraft = ref('')
 
 async function setTraits(next: string[]) {
@@ -193,20 +182,17 @@ async function setTraits(next: string[]) {
   apply()
 }
 
-/** Adds a trait: a suggestion picked, or free text confirmed with Enter. */
 function addTrait(value: string) {
   traitDraft.value = ''
   if (!traits.value.includes(value)) setTraits([...traits.value, value])
 }
 
-// The illustrator field is a plain filter (it has a name); picking a suggestion applies it.
 const artist = ref('')
 watch(
   () => queryValue(props.query, 'artist'),
   (value) => (artist.value = value),
   { immediate: true },
 )
-// Typing in the name field searches by itself once the visitor pauses.
 const SEARCH_DELAY_MS = 600
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 function searchSoon() {
@@ -268,8 +254,6 @@ async function pickArtist() {
             </option>
           </optgroup>
         </select>
-        <!-- A set alone is the set of the card number: this adds the alternate arts and
-             reprints of other numbers that came out in it. -->
         <label
           v-if="queryValue(query, 'set')"
           class="chip mt-3 flex w-full rounded-lg py-2 text-sm"

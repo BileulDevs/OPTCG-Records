@@ -2,7 +2,6 @@
 import type { SetResponse } from '#shared/schemas/card'
 import type { ProductResponse } from '#shared/schemas/product'
 
-// The products holding booster packs of a set, under its header (pages/sets/[code].vue).
 const props = defineProps<{ set: SetResponse }>()
 
 const { data: products, error } = await useFetch<ProductResponse[]>(

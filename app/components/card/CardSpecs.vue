@@ -6,11 +6,6 @@ const { t } = useI18n()
 
 const dash = (value: number | string | null) => value ?? '—'
 
-/**
- * The stats printed on the card, the game ones first in large numerals. A Leader shows
- * its life where other cards show their cost; a DON!! card has no stat, only its version,
- * and a trophy card only its rarity.
- */
 const specs = computed(() => {
   const c = props.card
   if (c.type === 'DON')
@@ -24,7 +19,6 @@ const specs = computed(() => {
     { label: t('card.specs.power'), value: dash(c.power), big: true },
     {
       label: t('card.specs.counter'),
-      // As printed on the card: "+1000".
       value: c.counter === null ? '—' : `+${c.counter}`,
       big: true,
     },
@@ -34,21 +28,18 @@ const specs = computed(() => {
         c.attribute.map((a) => cardValueLabel(t, 'attribute', a)).join(' / ') ||
         '—',
       big: false,
-      // The printed icon, as in the filters; a pair has its own split icon.
       icon: attributesIcon(c.attribute),
     },
     {
       label: t('card.specs.block'),
       value: dash(c.block),
       big: false,
-      // Drawn as printed on the card: the number inside its Devil Fruit.
       block: c.block,
     },
     { label: t('card.specs.rarity'), value: rarityLabel(c), big: false },
   ]
 })
 
-/** A DON!! or trophy card has a single spec: its box fits the word, never cut. */
 const single = computed(() => specs.value.length === 1)
 </script>
 
@@ -70,7 +61,6 @@ const single = computed(() => specs.value.length === 1)
         v-if="'icon' in spec && spec.icon"
         class="mt-2 flex items-center gap-2 text-lg leading-snug font-medium"
       >
-        <!-- Its name follows as text, so no alt. Pair icons are not all square. -->
         <img
           :src="spec.icon"
           alt=""

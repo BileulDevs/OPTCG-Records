@@ -1,5 +1,4 @@
 <script setup lang="ts">
-/** The API shown the way a developer meets it: a request and its answer. */
 defineProps<{ cardCount: number | null }>()
 
 const origin = useSiteUrl()

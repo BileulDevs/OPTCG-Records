@@ -99,7 +99,6 @@ async function uniqueExportDir(): Promise<string> {
 const writeJson = (dir: string, name: string, value: unknown) =>
   writeFile(join(dir, name), `${JSON.stringify(value, null, 2)}\n`)
 
-/** Every table as JSON files in dir; returns the number of cards. */
 export async function exportTables(
   prisma: PrismaClient,
   dir: string,

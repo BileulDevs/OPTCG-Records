@@ -18,7 +18,6 @@ const lifted = computed(() =>
     .filter((r) => r.liftedAt)
     .toSorted((a, b) => b.liftedAt!.localeCompare(a.liftedAt!)),
 )
-/** Date of the latest notice in force: when the list last changed. */
 const updatedAt = computed(() => inForce.value[0]?.effectiveFrom ?? null)
 
 const { t } = useI18n()

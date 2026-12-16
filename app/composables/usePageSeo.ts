@@ -11,7 +11,6 @@ export interface PageSeo {
 
 const DESCRIPTION_LENGTH = 160
 
-/** Link preview of the pages without an image of their own (public/og.jpg). */
 const DEFAULT_IMAGE = { src: '/og.jpg', width: 1200, height: 630 }
 
 /** Public address of the site: NUXT_PUBLIC_SITE_URL, else the address of the request. */
@@ -20,17 +19,13 @@ export function useSiteUrl(): string {
   return (configured || useRequestURL().origin).replace(/\/$/, '')
 }
 
-/** Text shortened on a word boundary to fit a meta description. */
 export function shorten(text: string, max = DESCRIPTION_LENGTH): string {
   const flat = text.replace(/\s+/g, ' ').trim()
   if (flat.length <= max) return flat
   return `${flat.slice(0, max - 1).replace(/\s+\S*$/, '')}…`
 }
 
-/**
- * Title, description, canonical URL and Open Graph / Twitter tags of a page. The canonical
- * URL keeps only the query parameters that change the content (page, variant).
- */
+/** The canonical URL keeps only the query parameters that change the content. */
 export function usePageSeo(seo: MaybeRefOrGetter<PageSeo>): void {
   const site = useSiteUrl()
   const route = useRoute()
@@ -44,8 +39,8 @@ export function usePageSeo(seo: MaybeRefOrGetter<PageSeo>): void {
     const query = kept.toString()
     return `${site}${route.path}${query ? `?${query}` : ''}`
   })
+  const { siteName } = useRuntimeConfig().public
   const { t } = useI18n()
-  // Size and alt text are known for the default image only.
   const isDefault = computed(() => !meta.value.image)
   const image = computed(() => {
     const src = meta.value.image || DEFAULT_IMAGE.src
@@ -61,7 +56,8 @@ export function usePageSeo(seo: MaybeRefOrGetter<PageSeo>): void {
     ogImage: () => image.value,
     ogImageWidth: () => (isDefault.value ? DEFAULT_IMAGE.width : undefined),
     ogImageHeight: () => (isDefault.value ? DEFAULT_IMAGE.height : undefined),
-    ogImageAlt: () => (isDefault.value ? t('common.ogImageAlt') : undefined),
+    ogImageAlt: () =>
+      isDefault.value ? t('common.ogImageAlt', { siteName }) : undefined,
     twitterCard: 'summary_large_image',
   })
   useHead({ link: [{ rel: 'canonical', href: url }] })

@@ -197,14 +197,13 @@ const ERRORS = {
 }
 const NOT_FOUND = { description: 'Not found.', ...json(ref('Error')) }
 
-/** curl example for an operation, against the server that serves the document. */
 const curl = (origin: string, path: string): Json => ({
   'x-codeSamples': [
     { lang: 'Shell', label: 'curl', source: `curl "${origin}${path}"` },
   ],
 })
 
-export function openApiDocument(origin: string): Json {
+export function openApiDocument(origin: string, siteName: string): Json {
   // id first, as the API returns it.
   const fields = cardFieldsSchema()
   const card = {
@@ -221,7 +220,7 @@ export function openApiDocument(origin: string): Json {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'Punk-Records API',
+      title: `${siteName} API`,
       version: '1.0.0',
       description:
         'Read-only public API of One Piece Card Game card data. Responses are cached ' +
@@ -229,7 +228,6 @@ export function openApiDocument(origin: string): Json {
         '(RateLimit-* headers). Every error answers { error: { code, message, details } }.',
     },
     servers: [{ url: origin }],
-    // Groups of routes, in this order in Swagger UI.
     tags: [
       { name: 'Cards', description: 'Prints: search, filters and one card.' },
       { name: 'Traits', description: 'Traits printed on the cards.' },

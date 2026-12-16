@@ -1,10 +1,8 @@
 import { KEYWORDS } from '#shared/card-values'
 import type { Effect, Timing } from '#shared/schemas/card'
 
-/** A piece of effect text: plain words, or a bracketed term printed as a colored box. */
 export type EffectSegment = { text: string } | { tag: string; keyword: boolean }
 
-/** Tags of an effect as printed on the card (the card data is in English). */
 export const TIMING_TAGS: Record<Timing, string | null> = {
   passive: null,
   onPlay: 'On Play',
@@ -33,7 +31,6 @@ const BOXED = [
 const escape = (term: string) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const BOXED_PATTERN = new RegExp(`\\[(${BOXED.map(escape).join('|')})\\]`, 'g')
 
-/** Effect text split around its boxed terms: "with a [Trigger] gain" → text, tag, text. */
 export function effectSegments(text: string): EffectSegment[] {
   const segments: EffectSegment[] = []
   let last = 0

@@ -1,10 +1,6 @@
 @import 'tailwindcss';
 
-/* Punk-Records art direction: "the archive of Egghead".
-   A near-black lab (cards are the only colorful things on screen), an egg-shell white for
-   text, and one signature accent, yolk, for what is active or important. Unbounded for
-   display, DM Sans for reading, Geist Mono for the archive's data (codes, counts, labels).
-   Every text pair passes WCAG AA; "faint" is for decoration and large numerals only. */
+/* "faint" is below WCAG AA: decoration and large numerals only. */
 @theme static {
   --color-page: #0b0c10;
   --color-raised: #131419;
@@ -19,7 +15,6 @@
   --color-on-yolk: #1a1405;
   --color-danger: #ff6369;
 
-  /* The six colors of the game, for color dots and filters. */
   --color-op-red: #e5484d;
   --color-op-green: #30a46c;
   --color-op-blue: #3e8bff;
@@ -27,7 +22,6 @@
   --color-op-black: #55555e;
   --color-op-yellow: #f5d90a;
 
-  /* Effect tags, after the colored boxes printed on the cards. */
   --color-tag-blue: #2563c9;
   --color-tag-pink: #c8325e;
   --color-tag-red: #d13b2f;
@@ -96,12 +90,10 @@
 }
 
 @layer components {
-  /* Page width and gutters, shared by every section so edges line up. */
   .shell {
     @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
   }
 
-  /* Small label above a title: "Catalogue". */
   .eyebrow {
     @apply font-mono text-[0.6875rem] tracking-[0.18em] text-muted uppercase;
   }
@@ -113,7 +105,6 @@
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97];
   }
-  /* Used with .btn: class="btn btn-primary". */
   .btn-primary {
     @apply bg-yolk text-on-yolk hover:bg-[#ffd166];
   }
@@ -133,7 +124,6 @@
     background-size: 0.75rem;
   }
 
-  /* A filter toggle: a visually hidden checkbox inside a label drawn as a chip. */
   .chip {
     @apply relative inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-colors select-none hover:border-line-strong hover:text-shell;
   }
@@ -165,7 +155,6 @@
   }
 }
 
-/* Route changes: a short cross-fade, nothing that delays reading. */
 .page-enter-active,
 .page-leave-active {
   transition:

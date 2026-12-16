@@ -1,4 +1,3 @@
-/** The parts of the OpenAPI document (server/utils/openapi.ts) the documentation page reads. */
 interface OpenApiParameter {
   name: string
   in: 'query' | 'path'
@@ -28,7 +27,6 @@ export interface OpenApiDocument {
   >
 }
 
-/** One route as the documentation page shows it. */
 export interface ApiRoute {
   path: string
   /** Fragment id built from the path: "/api/cards/{code}" → "api-cards-code". */
@@ -41,7 +39,6 @@ export interface ApiRoute {
     description: string
     values: string
   }[]
-  /** The curl command of the document, and the URL it calls, to open in the browser. */
   example: string
   exampleUrl: string
 }
@@ -77,7 +74,6 @@ export function parameterValues(
   return `${type}${range}${fallback}`.trim()
 }
 
-/** The routes of the OpenAPI document, in its order, ready to display. */
 export function apiRoutes(doc: OpenApiDocument, t: Translate): ApiRoute[] {
   return Object.entries(doc.paths).map(([path, { get }]) => {
     const example = get['x-codeSamples']?.[0]?.source ?? ''

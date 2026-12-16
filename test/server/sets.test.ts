@@ -235,7 +235,7 @@ describe('SEO', () => {
   it('gives a card page its title, description, canonical URL and Open Graph tags', async () => {
     const page = await html('/cards/OP01-001?variant=p1&color=Red')
     expect(page).toContain(
-      '<title>Roronoa Zoro (OP01-001_p1) · Punk-Records</title>',
+      '<title>Roronoa Zoro (OP01-001_p1) · Test site</title>',
     )
     expect(meta(page, 'description')).toMatch(
       /^Roronoa Zoro \(OP01-001_p1\), a Red Leader from the OP-01 set\./,
@@ -257,7 +257,7 @@ describe('SEO', () => {
     expect(meta(page, 'og:image')).toMatch(/^http:\/\/[^"]+\/og\.jpg$/)
     expect(meta(page, 'og:image:width')).toBe('1200')
     expect(meta(page, 'og:image:height')).toBe('630')
-    expect(meta(page, 'og:image:alt')).toMatch(/^Punk-Records: /)
+    expect(meta(page, 'og:image:alt')).toMatch(/^Test site: /)
     expect(meta(page, 'twitter:card')).toBe('summary_large_image')
     const image = await fetch('/og.jpg')
     expect(image.status).toBe(200)
@@ -292,15 +292,14 @@ describe('SEO', () => {
 
   it('gives every page a title and a description', async () => {
     for (const [path, title] of [
-      ['/', 'All ONE PIECE Card Game Cards · Punk-Records'],
-      ['/cards', 'ONE PIECE Card Game Card List · Punk-Records'],
-      [
-        '/cards?page=2&limit=5',
-        'ONE PIECE Card Game Card List, page 2 · Punk-Records',
-      ],
-      ['/sets', 'Sets · Punk-Records'],
-      ['/sets/OP-01', 'OP-01 · Set · Punk-Records'],
-      ['/api-docs', 'API documentation · Punk-Records'],
+      ['/', 'All ONE PIECE Card Game Cards · Test site'],
+      ['/cards', 'Cards · Test site'],
+      ['/cards?page=2&limit=5', 'Cards, page 2 · Test site'],
+      ['/sets', 'Sets · Test site'],
+      ['/sets/OP-01', 'OP-01 · Set · Test site'],
+      ['/restrictions', 'Banlist · Test site'],
+      ['/restrictions/blocks', 'Block rotation · Test site'],
+      ['/api-docs', 'API documentation · Test site'],
     ] as const) {
       const page = await html(path)
       expect(page, path).toContain(`<title>${title}</title>`)

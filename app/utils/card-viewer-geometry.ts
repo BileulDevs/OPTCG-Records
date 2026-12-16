@@ -131,5 +131,4 @@ export const SLEEVE_RIM = RIM_STRIPS.flatMap(
     }))
   },
 )
-/** Where the flat part of the front sheet (and its glare) begins. */
 export const RIM_INSET = `${RIM}px`

@@ -1,4 +1,3 @@
-// GET /images/events/CS-2024.webp: the poster of an event.
 import { EventCodeSchema } from '#shared/schemas/card'
 
 export default defineEventHandler((event) =>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { ProductResponse } from '#shared/schemas/product'
 
-/** A product of a set: its official shot, on the white of the photo, then its details. */
 const props = defineProps<{ product: ProductResponse; currentSet: string }>()
 
 const { date } = useFormat()

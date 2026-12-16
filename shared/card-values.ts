@@ -1,6 +1,5 @@
 // Closed lists of card values, without Zod so pages can import them cheaply.
-// They come from the official card list (scraped 2026-11-28); extend them when a new set
-// brings a new value.
+// Extend them when a new set brings a new value.
 /**
  * "DON" is a DON!! card: entered by hand, no stats and no effect.
  * "Trophy" is a trophy card given to a tournament winner: entered by hand
@@ -52,8 +51,8 @@ export const COLORS = [
 export const RARITIES = ['L', 'C', 'UC', 'R', 'SR', 'SEC', 'P'] as const
 /**
  * Special rarities of a print, on top of the rarity of its card (Card.specialRarities): OP01-047_p2
- * is an SR printed as an SP CARD, shown "SR / SP". The official list gives SP CARD and TR as
- * the print's rarity (normalize moves them here); MANGA is set by hand in corrections.json.
+ * is an SR printed as an SP CARD, shown "SR / SP". SP and TR come from the official list,
+ * MANGA is set by hand.
  * A print can have several (OP05-119_p7 is SP and Manga). In the filters they are an AND.
  */
 export const SPECIAL_RARITIES = ['SP', 'TR', 'MANGA', 'TROPHY'] as const
@@ -90,8 +89,8 @@ export const KEYWORDS = [
   'Unblockable',
 ] as const
 /**
- * Reminder text printed after a keyword, the same on every card: the import drops it, the
- * card page shows it from here.
+ * Reminder text printed after a keyword, the same on every card: left out of the card data,
+ * the card page shows it from here.
  */
 export const KEYWORD_REMINDERS: Record<(typeof KEYWORDS)[number], string> = {
   Blocker:

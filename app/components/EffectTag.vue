@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// The colored boxes printed on the cards: players read the color before the words.
 const props = defineProps<{ label: string; keyword?: boolean }>()
 
 const TONES = {

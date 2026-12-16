@@ -1,4 +1,3 @@
-// PUT /api/admin/cards/:id: replace a print with the body (admin token required).
 import type { CardItem } from '#shared/schemas/card'
 import { cardId, toCardData } from '#shared/card-data'
 

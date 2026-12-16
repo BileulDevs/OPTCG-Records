@@ -1,4 +1,3 @@
-// Smoke journeys in a real browser on the test dataset, each page checked with axe.
 import { fileURLToPath } from 'node:url'
 import AxeBuilder from '@axe-core/playwright'
 import { createPage, setup, url, type NuxtPage } from '@nuxt/test-utils/e2e'

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-const repoUrl = 'https://github.com/BileulDevs/Punk-Records'
+const { siteName, repoUrl } = useRuntimeConfig().public
 const issuesUrl = `${repoUrl}/issues`
 
-// An editorial layout: the heading in a narrow column, the text at a reading measure.
 const section = 'grid gap-6 border-b border-line py-12 lg:grid-cols-12'
 const heading = 'display text-2xl lg:col-span-4'
 const number =
@@ -14,7 +13,7 @@ const list =
 const { t } = useI18n()
 usePageSeo(() => ({
   title: t('about.title'),
-  description: t('about.seo.description'),
+  description: t('about.seo.description', { siteName }),
 }))
 </script>
 
@@ -22,7 +21,7 @@ usePageSeo(() => ({
   <article class="shell pt-12 sm:pt-16">
     <PageHeader :eyebrow="$t('about.eyebrow')" :title="$t('about.title')">
       <template #lead>
-        <p>{{ $t('about.lead') }}</p>
+        <p>{{ $t('about.lead', { siteName }) }}</p>
       </template>
     </PageHeader>
 
@@ -32,7 +31,7 @@ usePageSeo(() => ({
         {{ $t('about.rights.title') }}
       </h2>
       <div :class="body">
-        <p>{{ $t('about.rights.intro') }}</p>
+        <p>{{ $t('about.rights.intro', { siteName }) }}</p>
         <ul :class="list">
           <li>ONE PIECE © Eiichiro Oda / Shueisha, Toei Animation.</li>
           <li>ONE PIECE CARD GAME © Bandai.</li>
@@ -78,7 +77,7 @@ usePageSeo(() => ({
           </i18n-t>
           <li>{{ $t('about.terms.abuse') }}</li>
           <li>{{ $t('about.terms.asIs') }}</li>
-          <li>{{ $t('about.terms.credit') }}</li>
+          <li>{{ $t('about.terms.credit', { siteName }) }}</li>
         </ul>
       </div>
     </section>
@@ -104,6 +103,7 @@ usePageSeo(() => ({
       </h2>
       <div :class="body">
         <i18n-t keypath="about.source.text" tag="p" scope="global">
+          <template #siteName>{{ siteName }}</template>
           <template #link>
             <a
               :href="repoUrl"

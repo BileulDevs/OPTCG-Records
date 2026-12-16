@@ -36,14 +36,11 @@ const blocks = computed(() =>
     } as const
   }),
 )
-/** Last day of the block a card counts as. */
 const untilOf = (block: string) => {
   const day = data.value?.blocks.find((b) => String(b.block) === block)
   return day ? date(day.allowedUntil) : ''
 }
 
-// First the cards whose own block has left, still legal; then those already safe from a
-// later rotation.
 const rescued = computed(() =>
   (data.value?.exceptions ?? []).filter(
     (e) => e.block !== 'X' && Number(e.block) < oldest.value,

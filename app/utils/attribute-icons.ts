@@ -6,7 +6,6 @@ type Attribute = (typeof ATTRIBUTES)[number]
 const fileName = (attribute: string) =>
   attribute === '?' ? 'unknown' : attribute.toLowerCase()
 
-/** Icon of a card attribute as printed on the cards (public/images/attributes/). */
 export function attributeIcon(attribute: Attribute): string {
   return `/images/attributes/${fileName(attribute)}.webp`
 }

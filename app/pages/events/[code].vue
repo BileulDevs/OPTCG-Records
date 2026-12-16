@@ -4,14 +4,12 @@ import type { CardListResponse } from '#shared/schemas/card-list'
 import type { ApiErrorBody } from '#shared/schemas/error'
 import type { FetchError } from 'ofetch'
 
-// An event (a championship season): its header over its poster, then its cards, as a set page.
 // The template keeps a root <div> even without an event: the page transition needs an
 // element, not the comment a lone v-if leaves.
 
 const route = useRoute()
 const code = computed(() => String(route.params.code))
 const page = computed(() => queryValue(route.query, 'page') || '1')
-// The pack shown, for an event with packs (?pack=Tournament Pack Vol.1); all when none.
 const pack = computed(() => queryValue(route.query, 'pack'))
 const path = computed(() => `/api/events/${encodeURIComponent(code.value)}`)
 
@@ -30,10 +28,6 @@ const [{ data: found, error }, { data: cards, error: cardsError, status }] =
   ])
 const { t } = useI18n()
 const { number, date } = useFormat()
-/**
- * What the header shows: the tab open (a season, an anniversary) with its own visual, dates,
- * state and count when it has them, else the whole event.
- */
 const shown = computed(() => {
   const event = found.value
   const tab = event?.packs.find((p) => p.name === pack.value)
@@ -50,7 +44,6 @@ const shown = computed(() => {
 })
 useNotFoundError(error, t('error.eventNotFound'))
 
-/** Badge of each state: ongoing stands out in yellow, upcoming in blue, ended in red. */
 const STATE_CLASSES = {
   ongoing: 'border-yolk/40 bg-yolk/10 text-yolk',
   upcoming: 'border-op-blue/40 bg-op-blue/10 text-op-blue',
@@ -58,7 +51,6 @@ const STATE_CLASSES = {
 } as const
 
 const name = computed(() => splitSetName(found.value?.name ?? null))
-// Shown as years and season ("2025-2026", "Season 1") or by its name, not as its code.
 const label = computed(() =>
   eventLabel(code.value, found.value?.name ?? code.value),
 )
@@ -89,14 +81,12 @@ const arrows = computed(() => [
     enabled: canNext.value,
   },
 ])
-// Opened on a pack far down the list (a shared link): its tab is scrolled into view.
 onMounted(() => {
   const list = packList.value
   const active = list?.querySelector<HTMLElement>('[aria-current="page"]')
   if (list && active) list.scrollLeft = active.offsetLeft - list.offsetLeft
 })
 
-// Named in full ("Championship 2025-2026") where the header is not there to explain it.
 const pageName = computed(() =>
   label.value.championship
     ? [kind.value, fullLabel.value].filter(Boolean).join(' ')
@@ -125,7 +115,6 @@ usePageSeo(() => ({
       <header
         class="relative isolate mt-8 grid gap-8 overflow-hidden border-b border-line pb-10 lg:grid-cols-12 lg:items-end"
       >
-        <!-- The official poster, faded behind the title. -->
         <img
           v-if="shown?.image"
           :key="shown.image"
@@ -138,7 +127,6 @@ usePageSeo(() => ({
         <div class="relative lg:col-span-8">
           <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2">
             <span v-if="kind" class="text-yolk">{{ kind }}</span>
-            <!-- Computed by the API from the dates: an ongoing event stands out. -->
             <span
               v-if="shown?.state"
               class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5"
@@ -192,8 +180,6 @@ usePageSeo(() => ({
         </div>
       </header>
 
-      <!-- An event with packs (the store prizes): one tab per pack, all of them first. -->
-      <!-- Grabbed and flung with the mouse, swiped on touch, stepped with the arrows. -->
       <nav
         v-if="found.packs.length"
         :aria-label="$t('event.packsLabel')"

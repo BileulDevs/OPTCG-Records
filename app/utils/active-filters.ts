@@ -7,7 +7,6 @@ export type Translate = (key: string, named?: Record<string, unknown>) => string
 export interface ActiveFilter {
   key: string
   label: string
-  /** The list query without this one value, page reset. */
   query: Record<string, string[]>
 }
 
@@ -25,7 +24,6 @@ const LABELLED = new Set([
   'powerMax',
 ])
 
-/** Card values translated in the interface language; rarities stay as printed. */
 const TRANSLATED = new Set(['type', 'attribute', 'keyword', 'timing'] as const)
 
 function labelOf(
@@ -47,7 +45,6 @@ function labelOf(
   return value
 }
 
-/** One removable chip per filter value of the card list's query. */
 export function activeFilters(
   query: LocationQuery,
   t: Translate,

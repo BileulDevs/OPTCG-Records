@@ -1,4 +1,3 @@
-// Database row of a card, shared by the seed and the admin API.
 import type { CardInput } from './schemas/card.ts'
 import { LANGUAGES } from './card-values.ts'
 import { releasedIn } from './released-in.ts'

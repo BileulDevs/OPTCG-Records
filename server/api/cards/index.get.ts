@@ -1,4 +1,3 @@
-// GET /api/cards: every print, filtered, sorted and paginated (see docs/api.md).
 import {
   type CardListResponse,
   CardListQuerySchema,

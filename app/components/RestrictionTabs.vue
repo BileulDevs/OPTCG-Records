@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// The two sides of deck legality: the official banlist and the block rotation.
 const TABS = [
   { to: '/restrictions', label: 'banlist.tabs.cards' },
   { to: '/restrictions/blocks', label: 'banlist.tabs.blocks' },
