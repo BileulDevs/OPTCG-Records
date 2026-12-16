@@ -29,11 +29,6 @@ enum Color {
   Yellow
 }
 
-enum CardSource {
-  SCRAPED
-  MANUAL
-}
-
 /// A set a card number belongs to: "OP-01", "ST-15", "P" (promos).
 model CardSet {
   id         Int       @id @default(autoincrement())
@@ -91,7 +86,6 @@ model Card {
   /// toCardData on write: ["EB-05"] for OP17-109_p1. Filtered with ?includeReleased=true.
   releasedIn      String[]   @default([])
   sourceUrl       String?
-  source          CardSource @default(SCRAPED)
   /// Language printed on the card: EN (the official list), JP or CN (some DON!! prints).
   language        String     @default("EN")
   set             CardSet    @relation(fields: [setId], references: [id])

@@ -15,8 +15,7 @@ export function invalidField(path: string, message: string): Error {
 }
 
 export async function readCardBody(event: H3Event): Promise<CardInput> {
-  const card = await readValidatedBody(event, CardInputSchema.parse)
-  return { ...card, source: 'MANUAL' }
+  return readValidatedBody(event, CardInputSchema.parse)
 }
 
 export async function readCardId(event: H3Event): Promise<string> {

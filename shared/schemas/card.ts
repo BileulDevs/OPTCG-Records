@@ -13,7 +13,6 @@ import {
   type Language,
   PRINT_ID,
   RARITIES,
-  SOURCES,
   SPECIAL_RARITIES,
   TIMINGS,
 } from '../card-values.ts'
@@ -172,7 +171,6 @@ export const CardInputSchema = z
     obtainedFrom: z.array(text),
     /** Events the print is a prize or a pack of, by code; most have none. */
     events: z.array(EventCodeSchema).default([]),
-    source: z.enum(SOURCES),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
     imageUrl: z.url({ protocol: /^https$/ }).nullable(),
