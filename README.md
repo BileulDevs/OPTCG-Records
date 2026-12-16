@@ -151,3 +151,7 @@ test/         unit, database, server and e2e tests, with their fixtures
 Work happens on `dev`: one branch per change, merged into `dev`, then `dev` goes into `main` through a pull request. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`…).
 
 Found a mistake on a card, want content taken down as a rights holder, or have a suggestion? [Open an issue](https://github.com/BileulDevs/OPTCG-Records/issues).
+
+## License
+
+The source code is under the [MIT license](LICENSE). It does not cover the card names, texts, artwork, images and videos, which belong to their respective owners.
