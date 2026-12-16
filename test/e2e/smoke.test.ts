@@ -26,6 +26,16 @@ beforeAll(async () => {
         sourceUrl: 'https://en.onepiece-cardgame.com/products/other/dp01.php',
       },
     ],
+    sleeves: [
+      { slug: 'sleeve033-enel', name: 'Sleeves – Enel', obtainedFrom: [] },
+    ],
+    banlist: [
+      {
+        kind: 'PAIR',
+        cardCodes: ['OP01-001', 'ST11-005'],
+        effectiveFrom: '2026-11-27',
+      },
+    ],
   })
 })
 afterAll(() => prisma.$disconnect())
@@ -85,6 +95,27 @@ describe('smoke journeys', () => {
     await page.getByRole('link', { name: /^Products/ }).click()
     await page.waitForURL(/\/sets\/OP-02\/products$/)
     await page.getByText('Double Pack Set Vol.1').first().waitFor()
+    expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('names the cards of the sleeve simulator', async () => {
+    const page = await createPage('/sleeves', english)
+    await page
+      .getByRole('button', { name: /Roronoa Zoro.*OP01-001/ })
+      .first()
+      .waitFor()
+    expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('fits the banned pairs in a 320 px screen', async () => {
+    const page = await createPage('/restrictions', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    await page.getByRole('heading', { level: 1 }).waitFor()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
     expect(await axeViolations(page)).toEqual([])
   })
 

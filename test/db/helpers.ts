@@ -50,6 +50,7 @@ export function serverEnv(
     NUXT_SET_IMAGES_DIR: fixture('images-sets'),
     NUXT_EVENT_IMAGES_DIR: fixture('images-events'),
     NUXT_PRODUCT_IMAGES_DIR: fixture('images-products'),
+    NUXT_SLEEVE_IMAGES_DIR: fixture('images-sleeves'),
     NUXT_PUBLIC_SITE_NAME: 'Test site',
     NUXT_ADMIN_TOKEN: TEST_ADMIN_TOKEN,
     NUXT_RATE_LIMIT_MAX: '100000',
