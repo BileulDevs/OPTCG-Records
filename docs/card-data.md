@@ -193,6 +193,15 @@ The `Restriction` table holds the official list of restrictions, from the offici
 - `cardCodes`: card numbers, without a variant suffix: the restriction applies to every print.
 - `effectiveFrom`: English (global) date it takes effect; `liftedAt`: date it was lifted, absent while the restriction applies. Lifted entries stay for the history.
 
+## Block rotation
+
+Every April 1, the oldest block leaves the Standard Regulation ([announcement](https://en.onepiece-cardgame.com/topics/013.php)). Nothing is stored: `shared/block-rotation.ts` computes the season from the date, and the rest from the `block` of each print.
+
+- A reprint with an updated block counts for all the prints of its card number: the older ones are legal again. Bandai updates blocks since block 4, so a reprint as block 2 or 3 (the 1st Anniversary Set) does not count, nor does a trophy card.
+- A card with a block `X` print, or a character with a `MANGA` (Super Parallel) print, never rotates.
+
+So `block` must be the number **printed on that image**, reprints included. The card list of the official site is not reliable for it: it says 1 for the OP-05 cards, which print 2, and gives a reprint the block of the original card. The result was compared with the [official list of exceptions](https://en.onepiece-cardgame.com/rules/blockicon-card/) on 2026-12-16: same 56 card numbers.
+
 ## Products
 
 The `Product` table lists the products that contain booster packs of existing sets, from the [official product list](https://en.onepiece-cardgame.com/products/): double packs, illustration boxes, tins and booster sets (validated by `shared/schemas/product.ts`). The English site sells no separate display: so there is none. Their image is in `data/images/products/` (`NUXT_PRODUCT_IMAGES_DIR`), served at `/images/products/`, as WebP of at most 600 px.

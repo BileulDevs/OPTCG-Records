@@ -1,7 +1,10 @@
 import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { RestrictionResponse } from '../../shared/schemas/banlist'
+import type {
+  BlocksResponse,
+  RestrictionResponse,
+} from '../../shared/schemas/banlist'
 import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
 
 await setup({
@@ -27,6 +30,11 @@ beforeAll(async () => {
         effectiveFrom: '2026-11-27',
       },
     ],
+  })
+  // A reprint as block X, which the dataset lacks.
+  await prisma.card.updateMany({
+    where: { code: 'OP01-006', artVariant: { not: null } },
+    data: { block: 'X' },
   })
 })
 afterAll(() => prisma.$disconnect())
@@ -73,5 +81,26 @@ describe('GET /api/banlist', () => {
     expect(response.headers.get('cache-control')).toBe(
       'max-age=0, s-maxage=3600, stale-while-revalidate',
     )
+  })
+})
+
+describe('block rotation', () => {
+  it('gives the current season and describes the exceptions', async () => {
+    const { season, exceptions } = await $fetch<BlocksResponse>('/api/blocks')
+    expect(season.blocks).toHaveLength(4)
+    expect(exceptions).toEqual([
+      expect.objectContaining({
+        code: 'OP01-006',
+        type: 'Character',
+        block: '1',
+        treatedAs: 'X',
+      }),
+    ])
+  })
+
+  it('shows the cards still legal on the page', async () => {
+    const page = await $fetch<string>('/banlist/blocks')
+    expect(page).toContain('Still legal')
+    expect(page).toContain('/cards/OP01-006')
   })
 })

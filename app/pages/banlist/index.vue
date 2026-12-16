@@ -48,6 +48,7 @@ usePageSeo(() => ({
         </i18n-t>
       </template>
     </PageHeader>
+    <BanlistTabs />
 
     <StatePanel
       v-if="error"

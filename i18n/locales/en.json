@@ -16,7 +16,7 @@
     "skip": "Skip to content",
     "cards": "Cards",
     "sets": "Sets",
-    "banlist": "Banlist",
+    "banlist": "Restrictions",
     "sleeves": "Sleeves",
     "api": "API"
   },
@@ -352,6 +352,44 @@
     "sourceLink": "official banned card list ↗",
     "seo": {
       "description": "Banned cards and banned pairs in the ONE PIECE Card Game, from the official list, with their history."
+    },
+    "tabs": {
+      "label": "Tournament legality",
+      "cards": "Banned cards",
+      "blocks": "Block rotation"
+    }
+  },
+  "blocks": {
+    "title": "Block rotation",
+    "lead": "Every card has a block number in its lower right corner. Each year on April 1, the oldest block leaves Standard tournaments, except for a few cards that stay legal.",
+    "loadError": "The block rotation can’t be loaded right now",
+    "season": "Current season",
+    "seasonHint": "Standard Regulation, from {from} to {until}.",
+    "blockNumber": "Block {block}",
+    "until": "until {date}",
+    "noLimit": "no end date",
+    "xHint": "Super Parallel (manga) cards and their other versions: they don’t rotate.",
+    "status": {
+      "out": "No longer legal",
+      "last": "Last season",
+      "legal": "Legal"
+    },
+    "notes": {
+      "number": "The number printed on the card counts, not its set.",
+      "reprint": "When a card is reprinted with a newer number, all its older versions become legal again.",
+      "extra": "The Extra Regulation has no rotation: every block is legal there. The banlist applies to both regulations.",
+      "dates": "Bandai has detailed the seasons up to March 2028; later dates follow the same pace."
+    },
+    "rescued": "Still legal",
+    "rescuedHint": "Their block has left Standard, but these cards are still legal there, in all their versions.",
+    "safe": "Safe from rotation",
+    "safeHint": "Their block is still legal, and they will stay legal once it leaves.",
+    "treatedAsX": "Block X, no end date",
+    "treatedAs": "Counts as block {block}, until {date}",
+    "rulesLink": "rotation announcement ↗",
+    "exceptionsLink": "official list of exceptions ↗",
+    "seo": {
+      "description": "The blocks legal in ONE PIECE Card Game Standard tournaments, when each one leaves, and the cards still legal despite the rotation."
     }
   },
   "sleeves": {

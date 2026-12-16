@@ -1,5 +1,6 @@
 // The official banlist, current and lifted entries (banlist.json of an export).
 import { z } from 'zod'
+import type { BlockException, BlockRotation } from '../block-rotation.ts'
 import { CardCodeSchema, type CardItem } from './card.ts'
 
 export const RESTRICTION_KINDS = ['BANNED', 'RESTRICTED', 'PAIR'] as const
@@ -49,4 +50,9 @@ export interface RestrictionResponse {
   /** Date it was lifted; null while in force. */
   liftedAt: string | null
   sourceUrl: string | null
+}
+
+/** GET /api/blocks: the current Standard season, its blocks and the exempt cards, described. */
+export interface BlocksResponse extends Omit<BlockRotation, 'exceptions'> {
+  exceptions: (RestrictionCard & Omit<BlockException, 'code'>)[]
 }
