@@ -248,7 +248,7 @@ describe('SEO', () => {
     expect(meta(page, 'og:image:width')).toBeUndefined()
     expect(meta(page, 'twitter:card')).toBe('summary_large_image')
     expect(page).toMatch(
-      /<link rel="canonical" href="http:\/\/[^"]+\/cards\/OP01-001\?variant=p1">/,
+      /<link rel="canonical" href="http:\/\/site\.test\/cards\/OP01-001\?variant=p1">/,
     )
   })
 
@@ -323,7 +323,7 @@ describe('SEO', () => {
   it('points robots.txt to the sitemap and away from the API', async () => {
     const robots = await html('/robots.txt')
     expect(robots).toContain('Disallow: /api/')
-    expect(robots).toMatch(/Sitemap: http:\/\/\S+\/sitemap\.xml/)
+    expect(robots).toMatch(/Sitemap: http:\/\/site\.test\/sitemap\.xml/)
   })
 })
 

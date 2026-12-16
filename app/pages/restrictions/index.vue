@@ -135,7 +135,9 @@ usePageSeo(() => ({
             :key="entry.cards.map((c) => c.code).join('+')"
             class="border border-line p-5"
           >
-            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+            <div
+              class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"
+            >
               <RestrictionTile :card="entry.cards[0]!" />
               <span
                 class="display -mt-12 self-center text-2xl text-yolk"
