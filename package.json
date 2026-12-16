@@ -15,7 +15,9 @@
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
     "seed": "node scripts/seed.ts",
-    "export-all": "node scripts/export-all.ts"
+    "export-all": "node scripts/export-all.ts",
+    "server:deploy": "node scripts/server.ts deploy",
+    "server:data": "node scripts/server.ts data"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

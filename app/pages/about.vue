@@ -90,8 +90,28 @@ usePageSeo(() => ({
       <div :class="body">
         <ul :class="list">
           <li>{{ $t('about.privacy.noTracking') }}</li>
+          <li>{{ $t('about.privacy.statistics') }}</li>
           <li>{{ $t('about.privacy.rateLimit') }}</li>
-          <li>{{ $t('about.privacy.logs') }}</li>
+          <i18n-t keypath="about.privacy.logs" tag="li" scope="global">
+            <template #cloudflare>
+              <a
+                href="https://www.cloudflare.com/privacypolicy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link text-shell"
+                >Cloudflare</a
+              >
+            </template>
+            <template #ovh>
+              <a
+                href="https://www.ovhcloud.com/en/terms-and-conditions/privacy-policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link text-shell"
+                >OVHcloud</a
+              >
+            </template>
+          </i18n-t>
         </ul>
       </div>
     </section>
@@ -114,6 +134,30 @@ usePageSeo(() => ({
             >
           </template>
         </i18n-t>
+      </div>
+    </section>
+
+    <section aria-labelledby="legal-title" :class="section">
+      <h2 id="legal-title" :class="heading">
+        <span :class="number">05</span>
+        {{ $t('about.legal.title') }}
+      </h2>
+      <div :class="body">
+        <ul :class="list">
+          <li>{{ $t('about.legal.publisher') }}</li>
+          <i18n-t keypath="about.legal.contact" tag="li" scope="global">
+            <template #link>
+              <a
+                :href="issuesUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link text-shell"
+                >{{ $t('about.legal.contactLink') }}</a
+              >
+            </template>
+          </i18n-t>
+          <li>{{ $t('about.legal.host') }}</li>
+        </ul>
       </div>
     </section>
   </article>
