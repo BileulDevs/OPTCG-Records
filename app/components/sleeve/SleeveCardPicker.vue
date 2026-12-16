@@ -96,7 +96,6 @@ function choose(id: string) {
           type="button"
           class="group w-full cursor-pointer"
           :aria-pressed="item.id === selected"
-          :aria-label="`${item.name} (${item.id})`"
           @click="choose(item.id)"
         >
           <span
@@ -109,6 +108,7 @@ function choose(id: string) {
           >
             <CardImage :src="cardImageUrl(item)" alt="" />
           </span>
+          <span class="sr-only">{{ item.name }}</span>
           <span
             class="mt-1 block truncate font-mono text-[0.625rem] text-faint"
             >{{ item.id }}</span
