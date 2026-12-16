@@ -99,7 +99,7 @@ In production, the server serves the built JS, CSS and `public/` files already c
 
 The [Dockerfile](Dockerfile) builds an image that holds only the built server (`.output`), run as a non-root user on port 3000. It does not apply the migrations nor load the data: both run from a checkout of the repository, before the new image starts.
 
-1. **Build the image**: `docker build -t punk-records .`
+1. **Build the image**: `docker build -t optcg-records .`
 2. **Load the database**, only for a new or lost database, from a checkout holding an export (see [Getting started](#getting-started)), pointed at the production database:
 
    ```sh
@@ -150,4 +150,4 @@ test/         unit, database, server and e2e tests, with their fixtures
 
 Work happens on `dev`: one branch per change, merged into `dev`, then `dev` goes into `main` through a pull request. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`…).
 
-Found a mistake on a card, want content taken down as a rights holder, or have a suggestion? [Open an issue](https://github.com/BileulDevs/Punk-Records/issues).
+Found a mistake on a card, want content taken down as a rights holder, or have a suggestion? [Open an issue](https://github.com/BileulDevs/OPTCG-Records/issues).
