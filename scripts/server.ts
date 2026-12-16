@@ -81,10 +81,19 @@ async function deploy(host: string, ref: string): Promise<void> {
   const commit = git('rev-parse', '--verify', `${ref}^{commit}`)
     .toString()
     .trim()
-  console.log(`Building ${git('log', '-1', '--format=%h %s', commit)}`)
+  const version = git('log', '-1', '--format=%h %s', commit).toString().trim()
+  console.log(`Building ${version}`)
   run(
     'docker',
-    ['build', '--quiet', '--tag', `${IMAGE}:next`, '-'],
+    [
+      'build',
+      '--quiet',
+      '--label',
+      `version=${version}`,
+      '--tag',
+      `${IMAGE}:next`,
+      '-',
+    ],
     git('archive', commit),
   )
   console.log('Sending it to the server')
