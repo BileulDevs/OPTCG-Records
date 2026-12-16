@@ -97,6 +97,12 @@ export function dropNulls(value: unknown): unknown {
   )
 }
 
+/** Exports made before 2026-12-17 give each card a `source`, since removed. */
+function dropSource(cards: unknown): unknown {
+  if (!Array.isArray(cards)) return cards
+  return cards.map(({ source: _source, ...card }) => card)
+}
+
 async function readJson(file: string): Promise<unknown> {
   return JSON.parse(await readFile(file, 'utf8'))
 }
@@ -128,7 +134,7 @@ export async function readExport(dir: string): Promise<SeedData> {
   for (const name of files.filter(
     (f) => f.endsWith('.json') && !TABLE_FILES.includes(f),
   )) {
-    cards.push(...(await table(name, z.array(CardInputSchema), (v) => v)))
+    cards.push(...(await table(name, z.array(CardInputSchema), dropSource)))
   }
   const data: SeedData = {
     sets: await table('sets.json', SetsSchema),

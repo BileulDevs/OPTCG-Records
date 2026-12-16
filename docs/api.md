@@ -73,7 +73,7 @@ curl -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admi
 
 - `:id` is the print's id (`OP01-001`, `OP01-001_p1`). A `PUT` must keep the same `code` and `artVariant`: changing the number means creating another print.
 - The body is validated by the shared schema, as in the seed: an invalid field answers `400` with the details. The set must already exist.
-- A card created or changed here becomes `source: "MANUAL"`. A deleted card is gone for good: only a seed from an export that still has it brings it back.
+- A deleted card is gone for good: only a seed from an export that still has it brings it back.
 - Every write clears the API cache: the change shows at once.
 
 ```sh

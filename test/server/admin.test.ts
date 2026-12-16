@@ -56,7 +56,7 @@ describe('admin card routes', () => {
     expect(await prisma.card.count()).toBe(12)
   })
 
-  it('creates a print as MANUAL, then refuses it a second time', async () => {
+  it('creates a print, then refuses it a second time', async () => {
     const response = await admin('POST', '', newPrint)
     expect(response.status).toBe(201)
     expect(response.headers.get('location')).toBe(
@@ -65,12 +65,11 @@ describe('admin card routes', () => {
     expect(await response.json()).toMatchObject({
       id: 'OP01-006_r2',
       set: 'OP-01',
-      source: 'MANUAL',
     })
     const row = await prisma.card.findUniqueOrThrow({
       where: { id: 'OP01-006_r2' },
     })
-    expect(row).toMatchObject({ source: 'MANUAL', searchName: 'otama' })
+    expect(row).toMatchObject({ searchName: 'otama' })
 
     const again = await admin('POST', '', newPrint)
     expect(again.status).toBe(409)
@@ -97,17 +96,16 @@ describe('admin card routes', () => {
     ])
   })
 
-  it('replaces a print, which becomes MANUAL', async () => {
+  it('replaces a print', async () => {
     const response = await admin('PUT', '/OP01-006', { ...otama, power: 1000 })
     expect(response.status).toBe(200)
     expect(await response.json()).toMatchObject({
       id: 'OP01-006',
       power: 1000,
-      source: 'MANUAL',
     })
     expect(
       await prisma.card.findUniqueOrThrow({ where: { id: 'OP01-006' } }),
-    ).toMatchObject({ power: 1000, source: 'MANUAL' })
+    ).toMatchObject({ power: 1000 })
   })
 
   it('refuses a PUT whose body is another print, or an unknown print', async () => {
@@ -286,7 +284,6 @@ describe('DON!! cards', () => {
     set: 'OP-01',
     obtainedFrom: [],
     sourceUrl: null,
-    source: 'MANUAL',
   }
   const ids = async (query: string) =>
     (await (await fetch(`/api/cards?${query}`)).json()).data.map(

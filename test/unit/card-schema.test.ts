@@ -32,7 +32,6 @@ const leader: CardInput = {
   set: 'OP-01',
   obtainedFrom: ['-ROMANCE DAWN- [OP01]'],
   sourceUrl: 'https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-001',
-  source: 'SCRAPED',
 }
 
 const event: CardInput = {
@@ -94,7 +93,6 @@ describe('CardInputSchema: valid cards', () => {
       effectText: null,
       set: 'P',
       obtainedFrom: [],
-      source: 'MANUAL',
       sourceUrl: null,
     }
     expect(issuesOf(vanilla)).toEqual([])
@@ -124,7 +122,6 @@ describe('CardInputSchema: invalid cards', () => {
       'sourceUrl',
     ],
     ['a malformed set', { set: 'OP01' }, 'set'],
-    ['an OCR source, dropped from v1', { source: 'OCR' }, 'source'],
     ['an unexpected field', { verified: true }, ''],
   ])('rejects %s', (_, patch, path) => {
     const issues = issuesOf({ ...leader, ...patch })

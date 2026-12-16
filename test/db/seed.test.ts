@@ -114,13 +114,13 @@ describe('a seed over a changed database', () => {
   })
 })
 
-describe('an export made before events.json', () => {
-  it('loads without events', async () => {
+describe('an old export', () => {
+  it('loads without events and with the source of each card', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'seed-'))
     try {
       await cp(FIXTURE_DIR, dir, { recursive: true })
       await rm(join(dir, 'events.json'))
-      // Those exports wrote no event on the cards either.
+      // Those exports wrote no event on the cards either, and a source since removed.
       for (const name of [
         'OP-02.json',
         'OP-01.json',
@@ -132,7 +132,9 @@ describe('an export made before events.json', () => {
         const cards = JSON.parse(await readFile(file, 'utf8')) as object[]
         await writeFile(
           file,
-          JSON.stringify(cards.map((c) => ({ ...c, events: [] }))),
+          JSON.stringify(
+            cards.map((c) => ({ ...c, events: [], source: 'MANUAL' })),
+          ),
         )
       }
       const data = await readExport(dir)
