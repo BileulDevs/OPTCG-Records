@@ -493,16 +493,24 @@
     },
     "privacy": {
       "title": "Personal data",
-      "noTracking": "No accounts, no analytics and no third-party trackers. A single cookie, i18n_locale, remembers the language you picked for the site.",
+      "noTracking": "No accounts, no ads and no third-party trackers. A single cookie, i18n_locale, remembers the language you picked for the site.",
+      "statistics": "To know what is used, the server records which pages and API routes are requested, with their searches and filters, without any IP address, cookie or identifier.",
       "rateLimit": "To enforce rate limits, the server counts each IP address’s requests in memory for one minute at most; this counter is never written to disk.",
-      "logs": "The app keeps no access logs. The host or the CDN in front of the site may keep IP addresses in their own logs, for security and troubleshooting; how long they are kept will be stated here at launch."
+      "logs": "Visitors’ IP addresses are visible to {cloudflare}, which visits go through and which protects the site, and to {ovh}, which hosts the server. They may keep them in their logs, for security and troubleshooting, under their own policies."
     },
     "source": {
       "title": "Source code",
       "text": "The {siteName} source code is public on {link}. Spotted a mistake on a card or have a suggestion? Open an issue."
     },
+    "legal": {
+      "title": "Legal notice",
+      "publisher": "Publisher: BileulDevs, as a private, non-professional individual.",
+      "contact": "Contact: open a {link}.",
+      "contactLink": "GitHub issue",
+      "host": "Host: OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. The server is in Madrid, Spain."
+    },
     "seo": {
-      "description": "{siteName}, a fan project not affiliated with Bandai: rights, API terms of use and personal data."
+      "description": "{siteName}, a fan project not affiliated with Bandai: rights, API terms of use, personal data and legal notice."
     }
   },
   "event": {
