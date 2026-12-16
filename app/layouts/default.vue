@@ -5,7 +5,7 @@ const links = computed(() => [
   { to: '/cards', label: t('nav.cards') },
   { to: '/sets', label: t('nav.sets') },
   { to: '/sleeves', label: t('nav.sleeves') },
-  { to: '/banlist', label: t('nav.banlist') },
+  { to: '/restrictions', label: t('nav.restrictions') },
   { to: '/api-docs', label: t('nav.api') },
 ])
 
@@ -62,11 +62,12 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         </NuxtLink>
 
         <div class="flex items-center gap-2 sm:gap-4">
-          <ul class="flex items-center gap-1 text-sm sm:gap-2">
+          <!-- Tighter on phones, so the five links leave the logo its width. -->
+          <ul class="flex items-center text-[0.8125rem] sm:gap-2 sm:text-sm">
             <li v-for="link in links" :key="link.to">
               <NuxtLink
                 :to="link.to"
-                class="rounded-full px-1.5 py-1.5 text-shell/75 transition-colors hover:text-shell sm:px-3"
+                class="rounded-full px-[1.25vw] py-1.5 text-shell/75 transition-colors hover:text-shell sm:px-3"
                 active-class="!text-shell"
               >
                 {{ link.label }}

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// A card of the banlist: its base print, linked to its page. The image has an empty alt:
+// A card of the banlist or of the block exceptions: its base print, linked to its page. The image has an empty alt:
 // the name and number follow as text.
-import type { RestrictionCard } from '#shared/schemas/banlist'
+import type { RestrictionCard } from '#shared/schemas/restrictions'
 
 defineProps<{ card: RestrictionCard }>()
 </script>

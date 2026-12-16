@@ -16,7 +16,7 @@
     "skip": "Aller au contenu",
     "cards": "Cartes",
     "sets": "Sets",
-    "banlist": "Banlist",
+    "restrictions": "Restrictions",
     "sleeves": "Sleeves",
     "api": "API"
   },
@@ -352,6 +352,44 @@
     "sourceLink": "liste officielle des cartes bannies ↗",
     "seo": {
       "description": "Les cartes bannies et les paires interdites du ONE PIECE Card Game, d’après la liste officielle, avec leur historique."
+    },
+    "tabs": {
+      "label": "Cartes jouables en tournoi",
+      "cards": "Cartes bannies",
+      "blocks": "Rotation des blocs"
+    }
+  },
+  "blocks": {
+    "title": "Rotation des blocs",
+    "lead": "Chaque carte porte un numéro de bloc, en bas à droite. Chaque année, le 1er avril, le bloc le plus ancien quitte les tournois Standard, sauf quelques cartes qui restent autorisées.",
+    "loadError": "La rotation des blocs ne peut pas être chargée pour le moment",
+    "season": "Saison en cours",
+    "seasonHint": "Règlement Standard, du {from} au {until}.",
+    "blockNumber": "Bloc {block}",
+    "until": "jusqu’au {date}",
+    "noLimit": "sans date de fin",
+    "xHint": "Cartes Super Parallel (manga) et leurs autres versions : elles ne suivent pas la rotation.",
+    "status": {
+      "out": "Plus autorisé",
+      "last": "Dernière saison",
+      "legal": "Autorisé"
+    },
+    "notes": {
+      "number": "C’est le numéro imprimé sur la carte qui compte, pas son set.",
+      "reprint": "Quand une carte est réimprimée avec un numéro plus récent, toutes ses anciennes versions redeviennent jouables.",
+      "extra": "Le règlement Extra n’a pas de rotation : tous les blocs y sont autorisés. La banlist, elle, vaut pour les deux règlements.",
+      "dates": "Bandai a détaillé les saisons jusqu’en mars 2028 ; les dates suivantes prolongent le même rythme."
+    },
+    "rescued": "Encore autorisées",
+    "rescuedHint": "Leur bloc est sorti du Standard, mais ces cartes y restent jouables, dans toutes leurs versions.",
+    "safe": "Protégées de la rotation",
+    "safeHint": "Leur bloc est encore autorisé, et elles resteront jouables quand il sortira.",
+    "treatedAsX": "Bloc X, sans date de fin",
+    "treatedAs": "Compte comme bloc {block}, jusqu’au {date}",
+    "rulesLink": "annonce de la rotation ↗",
+    "exceptionsLink": "liste officielle des exceptions ↗",
+    "seo": {
+      "description": "Les blocs autorisés en tournoi Standard du ONE PIECE Card Game, la date de sortie de chacun et les cartes encore jouables malgré la rotation."
     }
   },
   "sleeves": {

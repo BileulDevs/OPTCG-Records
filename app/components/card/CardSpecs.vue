@@ -37,7 +37,13 @@ const specs = computed(() => {
       // The printed icon, as in the filters; a pair has its own split icon.
       icon: attributesIcon(c.attribute),
     },
-    { label: t('card.specs.block'), value: dash(c.block), big: false },
+    {
+      label: t('card.specs.block'),
+      value: dash(c.block),
+      big: false,
+      // Drawn as printed on the card: the number inside its Devil Fruit.
+      block: c.block,
+    },
     { label: t('card.specs.rarity'), value: rarityLabel(c), big: false },
   ]
 })
@@ -73,6 +79,10 @@ const single = computed(() => specs.value.length === 1)
           class="size-6 shrink-0 object-contain"
         />
         <span class="min-w-0">{{ spec.value }}</span>
+      </dd>
+      <!-- One text line high, like its neighbors: the stem rises into the margin. -->
+      <dd v-else-if="'block' in spec && spec.block" class="mt-2 h-7">
+        <BlockIcon :block="spec.block" class="relative -top-1.5 h-8 w-auto" />
       </dd>
       <dd
         v-else

@@ -11,7 +11,7 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 - **Catalog**: every print (base, alternate art, reprints, DON!!), with name search and filters by set, color, type, rarity, attribute, effect, keyword, trait, illustrator, cost and power.
 - **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
 - **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, with their cards and the products that contain them (double packs, illustration boxes, tins).
-- **Banlist**: banned and restricted cards, banned pairs and their history.
+- **Banlist**: banned and restricted cards, banned pairs and their history, and the block rotation with its exceptions.
 - **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
 - **Languages**: English and French interface. The first visit follows the browser language (English otherwise), then the choice is kept in a cookie. Card data stays in English, as printed.
 

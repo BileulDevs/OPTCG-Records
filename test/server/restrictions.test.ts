@@ -1,7 +1,10 @@
 import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { RestrictionResponse } from '../../shared/schemas/banlist'
+import type {
+  RestrictionResponse,
+  RotationResponse,
+} from '../../shared/schemas/restrictions'
 import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
 
 await setup({
@@ -28,12 +31,19 @@ beforeAll(async () => {
       },
     ],
   })
+  // A reprint as block X, which the dataset lacks.
+  await prisma.card.updateMany({
+    where: { code: 'OP01-006', artVariant: { not: null } },
+    data: { block: 'X' },
+  })
 })
 afterAll(() => prisma.$disconnect())
 
-describe('GET /api/banlist', () => {
+const banlist = () => $fetch<RestrictionResponse[]>('/api/restrictions/banlist')
+
+describe('GET /api/restrictions/banlist', () => {
   it('lists the restrictions in force, newest first, then the lifted ones', async () => {
-    const list = await $fetch<RestrictionResponse[]>('/api/banlist')
+    const list = await banlist()
     expect(list.map((r) => [r.kind, r.cards.map((c) => c.code)])).toEqual([
       ['PAIR', ['OP01-001', 'ST11-005']],
       ['BANNED', ['OP01-006']],
@@ -42,8 +52,7 @@ describe('GET /api/banlist', () => {
   })
 
   it('gives each card its name, type and colors, from its base print', async () => {
-    const [pair, banned, lifted] =
-      await $fetch<RestrictionResponse[]>('/api/banlist')
+    const [pair, banned, lifted] = await banlist()
     expect(pair).toEqual({
       kind: 'PAIR',
       cards: [
@@ -69,9 +78,32 @@ describe('GET /api/banlist', () => {
   })
 
   it('is cached like the rest of the API', async () => {
-    const response = await fetch('/api/banlist')
+    const response = await fetch('/api/restrictions/banlist')
     expect(response.headers.get('cache-control')).toBe(
       'max-age=0, s-maxage=3600, stale-while-revalidate',
     )
+  })
+})
+
+describe('GET /api/restrictions/blocks', () => {
+  it('gives the current season and describes the exceptions', async () => {
+    const { season, exceptions } = await $fetch<RotationResponse>(
+      '/api/restrictions/blocks',
+    )
+    expect(season.blocks).toHaveLength(4)
+    expect(exceptions).toEqual([
+      expect.objectContaining({
+        code: 'OP01-006',
+        type: 'Character',
+        block: '1',
+        treatedAs: 'X',
+      }),
+    ])
+  })
+
+  it('shows the cards still legal on the page', async () => {
+    const page = await $fetch<string>('/restrictions/blocks')
+    expect(page).toContain('Still legal')
+    expect(page).toContain('/cards/OP01-006')
   })
 })

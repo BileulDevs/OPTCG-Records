@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { RestrictionResponse } from '#shared/schemas/banlist'
+import type { RestrictionResponse } from '#shared/schemas/restrictions'
 
-const { data: restrictions, error } =
-  await useFetch<RestrictionResponse[]>('/api/banlist')
+const { data: restrictions, error } = await useFetch<RestrictionResponse[]>(
+  '/api/restrictions/banlist',
+)
 
 const inForce = computed(() =>
   (restrictions.value ?? []).filter((r) => !r.liftedAt),
@@ -48,6 +49,7 @@ usePageSeo(() => ({
         </i18n-t>
       </template>
     </PageHeader>
+    <RestrictionTabs />
 
     <StatePanel
       v-if="error"
@@ -73,7 +75,7 @@ usePageSeo(() => ({
           class="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6"
         >
           <li v-for="entry in banned" :key="entry.cards[0]!.code">
-            <BanCard :card="entry.cards[0]!" />
+            <RestrictionTile :card="entry.cards[0]!" />
             <p class="mt-1 font-mono text-[0.6875rem] text-faint">
               {{
                 $t('banlist.since', { date: formatDate(entry.effectiveFrom) })
@@ -100,7 +102,7 @@ usePageSeo(() => ({
           class="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6"
         >
           <li v-for="entry in restricted" :key="entry.cards[0]!.code">
-            <BanCard :card="entry.cards[0]!" />
+            <RestrictionTile :card="entry.cards[0]!" />
             <p class="mt-1 font-mono text-[0.6875rem] text-faint">
               {{
                 $t(
@@ -135,13 +137,13 @@ usePageSeo(() => ({
             class="border border-line p-5"
           >
             <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-              <BanCard :card="entry.cards[0]!" />
+              <RestrictionTile :card="entry.cards[0]!" />
               <span
                 class="display -mt-12 self-center text-2xl text-yolk"
                 :aria-label="$t('banlist.and')"
                 >×</span
               >
-              <BanCard :card="entry.cards[1]!" />
+              <RestrictionTile :card="entry.cards[1]!" />
             </div>
             <p class="mt-4 font-mono text-[0.6875rem] text-faint">
               {{

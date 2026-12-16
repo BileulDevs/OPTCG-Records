@@ -15,7 +15,7 @@ import {
   TIMINGS,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
-import { RESTRICTION_KINDS } from '#shared/schemas/banlist'
+import { RESTRICTION_KINDS } from '#shared/schemas/restrictions'
 import { PRODUCT_KINDS } from '#shared/schemas/product'
 import { EVENT_STATES } from '#shared/event-state'
 import { API_ERROR_CODES } from '#shared/schemas/error'
@@ -240,7 +240,10 @@ export function openApiDocument(origin: string): Json {
         description:
           'Championship seasons, tournament series and their prints.',
       },
-      { name: 'Banlist', description: 'Banned cards and banned pairs.' },
+      {
+        name: 'Restrictions',
+        description: 'Banned cards, banned pairs and block rotation.',
+      },
       { name: 'Sleeves', description: 'Card sleeves.' },
       {
         name: 'Service',
@@ -484,11 +487,11 @@ export function openApiDocument(origin: string): Json {
           ...curl(origin, '/api/artists'),
         },
       },
-      '/api/banlist': {
+      '/api/restrictions/banlist': {
         get: {
-          tags: ['Banlist'],
-          summary: 'List restrictions',
-          operationId: 'listRestrictions',
+          tags: ['Restrictions'],
+          summary: 'Banlist',
+          operationId: 'listBanlist',
           description:
             'The official banlist: restrictions in force first, newest first, then lifted ones for the history. A restriction applies to every print of its card numbers.',
           responses: {
@@ -498,7 +501,24 @@ export function openApiDocument(origin: string): Json {
             },
             '429': ERRORS['429'],
           },
-          ...curl(origin, '/api/banlist'),
+          ...curl(origin, '/api/restrictions/banlist'),
+        },
+      },
+      '/api/restrictions/blocks': {
+        get: {
+          tags: ['Restrictions'],
+          summary: 'Block rotation',
+          operationId: 'getBlocks',
+          description:
+            'The blocks allowed in the current Standard Regulation season, and the cards that stay legal once their block has left. Computed from the date and the block printed on each card. The Extra Regulation allows every block.',
+          responses: {
+            '200': {
+              description: 'The current season, its blocks and the exceptions.',
+              ...json(ref('BlockRotation')),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/restrictions/blocks'),
         },
       },
       '/api/health': {
@@ -812,6 +832,71 @@ export function openApiDocument(origin: string): Json {
             'sourceUrl',
             'image',
           ],
+        },
+        BlockRotation: {
+          type: 'object',
+          properties: {
+            season: {
+              type: 'object',
+              description: 'The current season, from April 1 to March 31.',
+              properties: {
+                from: { type: 'string', format: 'date' },
+                until: { type: 'string', format: 'date' },
+                blocks: {
+                  type: 'array',
+                  description: 'Block numbers allowed, on top of X.',
+                  items: { type: 'integer' },
+                },
+              },
+              required: ['from', 'until', 'blocks'],
+            },
+            blocks: {
+              type: 'array',
+              description:
+                'Every block up to this season, with its sets (reprint sets excluded).',
+              items: {
+                type: 'object',
+                properties: {
+                  block: { type: 'integer' },
+                  allowedUntil: { type: 'string', format: 'date' },
+                  sets: { type: 'array', items: { type: 'string' } },
+                },
+                required: ['block', 'allowedUntil', 'sets'],
+              },
+            },
+            exceptions: {
+              type: 'array',
+              description:
+                'Cards legal whatever block they print; every print of the number counts.',
+              items: {
+                type: 'object',
+                properties: {
+                  code: { type: 'string' },
+                  name: { type: ['string', 'null'] },
+                  type: { enum: [...CARD_TYPES, null] },
+                  colors: { type: 'array', items: { enum: [...COLORS] } },
+                  block: {
+                    type: 'string',
+                    description: 'Oldest block it prints.',
+                  },
+                  treatedAs: {
+                    type: 'string',
+                    description:
+                      'Block it counts as: X never rotates, a number leaves with that block.',
+                  },
+                },
+                required: [
+                  'code',
+                  'name',
+                  'type',
+                  'colors',
+                  'block',
+                  'treatedAs',
+                ],
+              },
+            },
+          },
+          required: ['season', 'blocks', 'exceptions'],
         },
         Restriction: {
           type: 'object',
