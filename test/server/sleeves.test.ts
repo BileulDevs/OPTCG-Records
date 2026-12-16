@@ -22,6 +22,12 @@ const ENEL = {
   obtainedFrom: ['OFFICIAL CARD SLEEVES 14'],
   sourceUrl: 'https://en.onepiece-cardgame.com/products/sleeve033.html',
 }
+const ZORO = {
+  slug: 'zoro',
+  name: 'Zoro sleeves',
+  character: 'Red ver. Roronoa Zoro ②',
+  obtainedFrom: [],
+}
 
 const prisma = createTestClient()
 beforeAll(async () => {
@@ -29,6 +35,7 @@ beforeAll(async () => {
     sleeves: [
       { slug: 'undated', name: 'Undated sleeves', obtainedFrom: [] },
       ENEL,
+      ZORO,
       {
         slug: 'sleeve047-loki',
         name: 'OFFICIAL CARD SLEEVES 17 – Loki',
@@ -52,6 +59,7 @@ describe('GET /api/sleeves', () => {
       'sleeve047-loki',
       'sleeve033-enel',
       'undated',
+      'zoro',
     ])
     expect(list[2]).toEqual({
       slug: 'undated',
@@ -61,7 +69,15 @@ describe('GET /api/sleeves', () => {
       obtainedFrom: [],
       sourceUrl: null,
       image: null,
+      card: null,
     })
+  })
+
+  it('gives the highest print of the character', async () => {
+    const list = await $fetch<SleeveResponse[]>('/api/sleeves')
+    const { card } = list.find((s) => s.slug === ZORO.slug)!
+    expect(card).toMatch(/^OP01-001/)
+    expect(await $fetch(`/api/sleeves/${ZORO.slug}`)).toMatchObject({ card })
   })
 })
 
@@ -70,6 +86,7 @@ describe('GET /api/sleeves/:slug', () => {
     expect(await $fetch(`/api/sleeves/${ENEL.slug}`)).toEqual({
       ...ENEL,
       image: '/images/sleeves/sleeve033-enel.webp',
+      card: null,
     })
   })
 

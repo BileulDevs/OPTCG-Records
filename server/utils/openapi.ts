@@ -826,6 +826,11 @@ export function openApiDocument(origin: string, siteName: string): Json {
               description:
                 'Path of the art, such as /images/sleeves/sleeve033-enel.webp; null if there is none.',
             },
+            card: {
+              type: ['string', 'null'],
+              description:
+                'Id of the highest print of the character, such as "OP15-118_p2"; null if no card has that name.',
+            },
           },
           required: [
             'slug',
@@ -835,6 +840,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             'obtainedFrom',
             'sourceUrl',
             'image',
+            'card',
           ],
         },
         BlockRotation: {
