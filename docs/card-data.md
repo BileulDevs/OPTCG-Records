@@ -23,7 +23,7 @@ A card is identified by `code` + `artVariant`. The same code (for example `OP01-
 | `p1` … `p12` | Alternate art (parallel)                      | 2,711 |
 | `r1`, `r2`…  | Reprint in another product (same card number) | 1,900 |
 
-Variants follow our own numbering: for each card number, the `p` on one side and the `r` on the other are counted 1, 2, 3… without gaps, first the prints of the official list in its order, then those added from outside the list ([Prints outside the list](#prints-outside-the-list)) in theirs. Some prints in another language have their own series (`_p1-FR`, `_p2-FR`…), see [Prints in other languages](#prints-in-other-languages). The English site skips numbers (`p3` then `p5`) and the images come from several sources: following its numbers no longer makes sense. Every variant has its base print.
+Variants follow our own numbering: for each card number, the `p` on one side and the `r` on the other are counted 1, 2, 3… without gaps, first the prints of the official list in its order, then those added from outside the list ([Prints outside the list](#prints-outside-the-list)) in theirs. Some prints in another language have their own series (`OP06-118_p1-FR`), see [Prints in other languages](#prints-in-other-languages). The English site skips numbers (`p3` then `p5`) and the images come from several sources: following its numbers no longer makes sense. Every variant has its base print.
 
 A new print takes the next number of its series (`p` or `r`): existing numbers never move.
 
@@ -146,7 +146,7 @@ Some prints came out in one language only: the French, Japanese and Chinese site
 
 - **Id**: `language` tells the language, not the id. Most of these prints follow the common numbering (`OP01-001_p3` is Japanese); the first ones entered carry the language as a suffix (`-FR`, `-JP`, `-CN`). Each site numbers its prints its own way: `OP06-118_p2` is the manga Zoro in English and a TR in French, hence that suffix, which can never meet an English id.
 - **The rest** (English name, effect, stats, traits…) follows the base print of the same number; `source` is `MANUAL`. A number that exists only in Japanese (`P-087`, `WTL-001`) has its Japanese print as its base. The print joins the set of its number, and `obtainedFrom` (the English name of the booster it comes out in, Chinese `OPC-11` → `OP-11`) gives `releasedIn`.
-- **Images**: 600 px WebP like the others (`OP06-118_p2-FR.webp`).
+- **Images**: 600 px WebP like the others (`OP06-118_p1-FR.webp`).
 
 ## Prints outside the list
 

@@ -106,12 +106,12 @@ const CARD_FILTERS = [
   listQuery(
     'rarity',
     { enum: [...RARITIES, ...DON_RARITIES, ...SPECIAL_RARITIES] },
-    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards; the special rarities (SP, TR, MANGA) a print has on top of the rarity of its card. Ordinary rarities are an OR; the special ones an AND, with each other and with the others: rarity=SR,SP gives the SP prints of the SR cards.',
+    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards; TROPHY for trophy cards; the special rarities (SP, TR, MANGA, TROPHY) a print has on top of the rarity of its card. Ordinary rarities are an OR; the special ones an AND, with each other and with the others: rarity=SR,SP gives the SP prints of the SR cards.',
   ),
   listQuery(
     'color',
     { enum: [...COLORS] },
-    'Cards with at least one of these colors. Once a Leader rarity (L) is in rarity, Leaders, the only cards with several colors, must have all of them: rarity=L,SR&color=Red,Green gives the red and green Leaders and the red or green SRs.',
+    'Cards with at least one of these colors. Once Leader is in type, or L in rarity, Leaders, the only cards with several colors, must have all of them: type=Leader,Character&color=Red,Green gives the red and green Leaders and the red or green Characters.',
   ),
   listQuery(
     'attribute',
@@ -184,7 +184,7 @@ const SLEEVE_PARAM = {
   name: 'slug',
   in: 'path',
   required: true,
-  description: 'Sleeve id, such as sleeve-15-enel.',
+  description: 'Sleeve id, such as sleeve033-enel.',
   schema: { type: 'string', pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' },
 }
 
@@ -211,7 +211,8 @@ export function openApiDocument(origin: string, siteName: string): Json {
     properties: {
       id: {
         type: 'string',
-        description: 'Official print id: "OP01-001", "OP01-001_p1".',
+        description:
+          'Print id, the card number and the variant: "OP01-001", "OP01-001_p1".',
       },
       ...(fields.properties as Json),
     },
@@ -448,7 +449,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             '404': NOT_FOUND,
             ...ERRORS,
           },
-          ...curl(origin, '/api/sleeves/sleeve-15-enel'),
+          ...curl(origin, '/api/sleeves/sleeve033-enel'),
         },
       },
       '/api/traits': {
@@ -559,7 +560,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           prints: {
             type: 'array',
             description:
-              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), special rarities and language.',
+              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), special rarities, language, and the languages it has an image in.',
             items: {
               type: 'object',
               properties: {
@@ -571,6 +572,10 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   items: { enum: [...SPECIAL_RARITIES] },
                 },
                 language: { enum: [...LANGUAGES] },
+                imageLanguages: {
+                  type: 'array',
+                  items: { enum: [...LANGUAGES] },
+                },
               },
               required: [
                 'id',
@@ -578,6 +583,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
                 'rarity',
                 'specialRarities',
                 'language',
+                'imageLanguages',
               ],
             },
           },
@@ -616,7 +622,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             releasedCount: {
               type: 'integer',
               description:
-                'Prints that came out in the set: cardCount plus the alternate arts and reprints of other card numbers released in it (what includeReleased=true lists).',
+                'Prints that came out in the set: cardCount plus the alternate arts and reprints of other card numbers released in it (what includeReleased=true lists on /api/sets/{code}/cards).',
             },
             productCount: {
               type: 'integer',
@@ -651,7 +657,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             name: {
               type: 'string',
               description:
-                'As the official sets are named: "Championship -25-26 Season 1-".',
+                'Name of the season or the tournament series: "Championship -25-26-", "Treasure Cups".',
             },
             startDate: {
               type: ['string', 'null'],
@@ -792,7 +798,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           properties: {
             slug: {
               type: 'string',
-              description: 'Id of the sleeve: "sleeve-15-enel".',
+              description: 'Id of the sleeve: "sleeve033-enel".',
             },
             name: { type: 'string' },
             character: {
@@ -818,7 +824,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             image: {
               type: ['string', 'null'],
               description:
-                'Path of the art, such as /images/sleeves/sleeve-15-enel.webp; null if there is none.',
+                'Path of the art, such as /images/sleeves/sleeve033-enel.webp; null if there is none.',
             },
           },
           required: [
