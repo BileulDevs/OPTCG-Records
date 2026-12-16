@@ -493,16 +493,24 @@
     },
     "privacy": {
       "title": "Données personnelles",
-      "noTracking": "Pas de compte, pas de mesure d'audience ni de traceur tiers. Un seul cookie, i18n_locale, retient la langue choisie pour le site.",
+      "noTracking": "Pas de compte, pas de publicité ni de traceur tiers. Un seul cookie, i18n_locale, retient la langue choisie pour le site.",
+      "statistics": "Pour savoir ce qui est utilisé, le serveur note les pages et les routes de l'API demandées, avec leurs recherches et leurs filtres, sans adresse IP, cookie ni identifiant.",
       "rateLimit": "Pour limiter le débit, le serveur compte les requêtes de chaque adresse IP en mémoire, pendant une minute au plus ; ce compteur n'est jamais écrit sur disque.",
-      "logs": "L'application ne tient pas de journal des accès. L'hébergeur ou le réseau de diffusion placé devant le site peut conserver les adresses IP dans ses propres journaux, pour la sécurité et le diagnostic ; leur durée de conservation sera indiquée ici à la mise en ligne."
+      "logs": "L'adresse IP des visiteurs est visible par {cloudflare}, par qui passent les visites et qui protège le site, et par {ovh}, qui héberge le serveur. Ils peuvent la conserver dans leurs journaux, pour la sécurité et le diagnostic, selon leurs propres règles."
     },
     "source": {
       "title": "Code source",
       "text": "Le code de {siteName} est public sur {link}. Une erreur dans une carte ou une suggestion ? Ouvrez une issue."
     },
+    "legal": {
+      "title": "Mentions légales",
+      "publisher": "Éditeur : BileulDevs, à titre personnel et non professionnel.",
+      "contact": "Contact : une {link}.",
+      "contactLink": "issue GitHub",
+      "host": "Hébergeur : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Le serveur se trouve à Madrid, en Espagne."
+    },
     "seo": {
-      "description": "{siteName}, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles."
+      "description": "{siteName}, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API, données personnelles et mentions légales."
     }
   },
   "event": {
