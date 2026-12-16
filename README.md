@@ -97,6 +97,8 @@ In production, the server serves the built JS, CSS and `public/` files already c
 
 ## Deployment
 
+optcgrecords.com runs on a server updated with `npm run server:deploy` (code) and `npm run server:data` (database and images): see [docs/deployment.md](docs/deployment.md). To host the site in another way:
+
 The [Dockerfile](Dockerfile) builds an image that holds only the built server (`.output`), run as a non-root user on port 3000. It does not apply the migrations nor load the data: both run from a checkout of the repository, before the new image starts.
 
 1. **Build the image**: `docker build -t optcg-records .`
@@ -132,7 +134,8 @@ app/          the website (pages, components, composables)
 server/       the API and the image routes (Nitro)
 shared/       Zod schemas and value lists shared by the site, the API and the scripts
 prisma/       schema and migrations
-scripts/      export of the database and the images, and the seed that restores it
+scripts/      export and seed of the data, update of the production server
+deploy/       containers and reverse proxy of the production server
 i18n/         interface translations
 data/         served images and exports (only the set and event images are in git)
 docs/         detailed documentation
@@ -143,6 +146,7 @@ test/         unit, database, server and e2e tests, with their fixtures
 
 - [docs/api.md](docs/api.md): the public API and the admin API
 - [docs/card-data.md](docs/card-data.md): card format, export and seed
+- [docs/deployment.md](docs/deployment.md): the production server, its installation and its updates
 - [docs/site.md](docs/site.md): the website and its accessibility
 - [docs/testing.md](docs/testing.md): how the tests are organized
 
