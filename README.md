@@ -11,6 +11,7 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 - **Catalog**: every print (base, alternate art, reprints, DON!!), with name search and filters by set, color, type, rarity, attribute, effect, keyword, trait, illustrator, cost and power.
 - **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
 - **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, with their cards and the products that contain them (double packs, illustration boxes, tins).
+- **Championships and tournaments**: the prizes and packs of each season or tournament series.
 - **Restrictions**: banned and restricted cards, banned pairs and their history, and the block rotation with its exceptions.
 - **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
 - **Languages**: English and French interface. The first visit follows the browser language (English otherwise), then the choice is kept in a cookie. Card data stays in English, as printed.
@@ -107,7 +108,7 @@ The [Dockerfile](Dockerfile) builds an image that holds only the built server (`
 
    Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
 
-3. **Start the container** with `DATABASE_URL`, `NUXT_PUBLIC_SITE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, sets, products, sleeves) as a persistent volume on `/app/data/images`, as [docker-compose.yml](docker-compose.yml) does (`docker compose --profile app up --build` runs the whole stack locally).
+3. **Start the container** with `DATABASE_URL`, `NUXT_PUBLIC_SITE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, DON!!, sets, events, products, sleeves) as a persistent volume on `/app/data/images`, as [docker-compose.yml](docker-compose.yml) does (`docker compose --profile app up --build` runs the whole stack locally).
 4. **Clear the API cache** if the server was already running during the seed: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).
 
 ## Interface languages
@@ -131,11 +132,11 @@ app/          the website (pages, components, composables)
 server/       the API and the image routes (Nitro)
 shared/       Zod schemas and value lists shared by the site, the API and the scripts
 prisma/       schema and migrations
-scripts/      fetching, normalizing and importing the data
+scripts/      export of the database and the images, and the seed that restores it
 i18n/         interface translations
-data/         fetched data and hand-kept files (partly outside git)
+data/         served images and exports (only the set and event images are in git)
 docs/         detailed documentation
-test/         unit, database and server tests, with their fixtures
+test/         unit, database, server and e2e tests, with their fixtures
 ```
 
 ## Documentation
