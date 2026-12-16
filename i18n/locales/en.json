@@ -439,8 +439,8 @@
         "text": "Call the API from any website, straight from the browser."
       },
       "data": {
-        "title": "Official card list data",
-        "text": "English text, taken from the official card list. A fan project, not affiliated with Bandai: images stay on the official site."
+        "title": "Data in English",
+        "text": "Card text in English, mostly taken from the official card list. A fan project, not affiliated with Bandai: the cards and their images belong to their rights holders."
       },
       "readOnly": {
         "title": "Read-only",
