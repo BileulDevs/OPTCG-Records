@@ -92,8 +92,8 @@ export default defineNuxtConfig({
       siteName: 'OPTCG Records',
       // Public repository, linked for the source code and the issues; NUXT_PUBLIC_REPO_URL.
       repoUrl: 'https://github.com/BileulDevs/OPTCG-Records',
-      // Public address for canonical URLs, link previews and the sitemap, e.g.
-      // https://example.com (NUXT_PUBLIC_SITE_URL); empty uses the request's.
+      // Public address for canonical URLs, link previews and the sitemap (NUXT_PUBLIC_SITE_URL).
+      // Empty uses the request's, as in development; $production below sets it.
       siteUrl: '',
     },
     // Requests per client IP and window on /api (server/middleware/rate-limit.ts).
@@ -105,6 +105,9 @@ export default defineNuxtConfig({
       windowSeconds: 60,
       trustProxy: false,
     },
+  },
+  $production: {
+    runtimeConfig: { public: { siteUrl: 'https://optcgrecords.com' } },
   },
   nitro: {
     // Gzip and brotli copies of _nuxt/ and public/ files, built once and served by Nitro.
@@ -127,8 +130,7 @@ export default defineNuxtConfig({
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
     // Built from the request host for its curl examples; the route cache hides that header.
     '/api/openapi.json': { cache: false },
-    // About 8,000 URLs rebuilt from the database: refreshed like the API. Its URLs come from
-    // NUXT_PUBLIC_SITE_URL, which production must set (else the first request's host is kept).
+    // About 8,000 URLs rebuilt from the database: refreshed like the API.
     '/sitemap.xml': { cache: { maxAge: API_CACHE_SECONDS } },
     // Must reflect the current state for monitoring.
     '/api/health': { cache: false },
