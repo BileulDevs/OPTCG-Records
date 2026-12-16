@@ -10,6 +10,7 @@ const links = computed(() => [
 ])
 
 const route = useRoute()
+const inSection = (to: string) => `${route.path}/`.startsWith(`${to}/`)
 const isHome = computed(() => route.path === '/')
 
 const scrolled = ref(false)
@@ -65,7 +66,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
               <NuxtLink
                 :to="link.to"
                 class="rounded-full px-[1.25vw] py-1.5 text-shell/75 transition-colors hover:text-shell sm:px-3"
-                active-class="!text-shell"
+                :class="{ '!text-shell': inSection(link.to) }"
               >
                 {{ link.label }}
               </NuxtLink>

@@ -293,13 +293,12 @@ describe('SEO', () => {
   it('gives every page a title and a description', async () => {
     for (const [path, title] of [
       ['/', 'All ONE PIECE Card Game Cards · Test site'],
-      ['/cards', 'ONE PIECE Card Game Card List · Test site'],
-      [
-        '/cards?page=2&limit=5',
-        'ONE PIECE Card Game Card List, page 2 · Test site',
-      ],
+      ['/cards', 'Cards · Test site'],
+      ['/cards?page=2&limit=5', 'Cards, page 2 · Test site'],
       ['/sets', 'Sets · Test site'],
       ['/sets/OP-01', 'OP-01 · Set · Test site'],
+      ['/restrictions', 'Banlist · Test site'],
+      ['/restrictions/blocks', 'Block rotation · Test site'],
       ['/api-docs', 'API documentation · Test site'],
     ] as const) {
       const page = await html(path)

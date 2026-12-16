@@ -205,8 +205,7 @@
     "eyebrow": "Catalogue",
     "title": "Cartes",
     "seo": {
-      "title": "Cartes ONE PIECE Card Game",
-      "titlePage": "Cartes ONE PIECE Card Game, page {page}",
+      "titlePage": "Cartes, page {page}",
       "descriptionAll": "Toutes les cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.",
       "description": "{count} cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté."
     }
@@ -389,7 +388,7 @@
     "rulesLink": "annonce de la rotation ↗",
     "exceptionsLink": "liste officielle des exceptions ↗",
     "seo": {
-      "description": "Les blocs autorisés en tournoi Standard du ONE PIECE Card Game, la date de sortie de chacun et les cartes encore jouables malgré la rotation."
+      "description": "Les blocs autorisés en tournoi Standard du ONE PIECE Card Game, jusqu’à quand chacun est jouable et les cartes encore jouables malgré la rotation."
     }
   },
   "sleeves": {

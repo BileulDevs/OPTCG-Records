@@ -24,7 +24,7 @@ usePageSeo(() => ({
   title:
     page.value > 1
       ? t('cards.seo.titlePage', { page: page.value })
-      : t('cards.seo.title'),
+      : t('cards.title'),
   description: data.value
     ? t('cards.seo.description', { count: number(data.value.meta.total) })
     : t('cards.seo.descriptionAll'),
