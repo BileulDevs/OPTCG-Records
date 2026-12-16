@@ -1,6 +1,5 @@
 import type { COLORS } from '#shared/card-values'
 
-/** Background class of each card color, for color dots, bars and filters. */
 export const COLOR_CLASSES: Record<(typeof COLORS)[number], string> = {
   Red: 'bg-op-red',
   Green: 'bg-op-green',
@@ -10,7 +9,6 @@ export const COLOR_CLASSES: Record<(typeof COLORS)[number], string> = {
   Yellow: 'bg-op-yellow',
 }
 
-/** CSS color of each card color, for glows drawn from a card's own colors. */
 export const COLOR_VALUES: Record<(typeof COLORS)[number], string> = {
   Red: 'var(--color-op-red)',
   Green: 'var(--color-op-green)',

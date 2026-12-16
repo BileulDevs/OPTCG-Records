@@ -1,13 +1,5 @@
 <script setup lang="ts">
-/**
- * A card to turn in 3D, in CSS only (no WebGL). It makes one turn to the left on arrival,
- * leans toward the mouse on hover with a point of light, can be grabbed and flung in any
- * direction (with inertia), then springs back exactly face up. It shows the back of its
- * type, has a paper edge made of stacked slices, and casts a shadow on a lit floor.
- * The physics lives in useCardSpin, the geometry in utils/card-viewer-geometry.
- * With a sleeve, the card sits under glossy plastic and the back shows the sleeve's art;
- * showBack makes it rest back up instead of face up.
- */
+/** The physics lives in useCardSpin, the geometry in utils/card-viewer-geometry. */
 const props = defineProps<{
   src: string
   back: string
@@ -64,7 +56,6 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
           :style="slice.style"
           aria-hidden="true"
         />
-        <!-- A sleeve has square corners; the card inside keeps its rounded ones. -->
         <template v-if="sleeve">
           <div
             v-for="strip in SLEEVE_RIM"
@@ -131,7 +122,6 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
           :style="sleeve ? { inset: RIM_INSET } : undefined"
           aria-hidden="true"
         />
-        <!-- The same light on the back: the sleeve's art, or the card back. -->
         <div
           ref="glareBack"
           class="glare-back pointer-events-none absolute inset-0 [backface-visibility:hidden]"
@@ -158,7 +148,6 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
   transform: rotateY(180deg) translateZ(v-bind(halfThickness));
 }
 
-/* The silver lining of the sleeve's back, seen through the clear front around the card. */
 .sleeve-lining {
   background: linear-gradient(
     135deg,
@@ -170,7 +159,6 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
   );
 }
 
-/* The flat part of the clear front sheet: a gloss over the card (the curl draws the edge). */
 .sleeve-front {
   background: linear-gradient(
     125deg,
@@ -191,7 +179,6 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
   transform: rotateY(180deg) translateZ(v-bind(glareBackDepth));
 }
 
-/* A faintly lit floor, so the shadow reads on a dark page. */
 .floor {
   background: radial-gradient(
     55% 50% at 50% 50%,

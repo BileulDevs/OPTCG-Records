@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { OpenApiDocument } from '~/utils/api-routes'
 
-// The page is generated from the OpenAPI document, so it always matches the API.
 const { data: doc, error } =
   await useFetch<OpenApiDocument>('/api/openapi.json')
 

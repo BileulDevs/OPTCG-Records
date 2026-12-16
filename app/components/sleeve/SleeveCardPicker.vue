@@ -1,7 +1,4 @@
 <script setup lang="ts">
-// The card to sleeve, searched by name: the API looks in names only and lists every version
-// of each card. The search, the page and the choice live in the URL (?q=nami&page=2&card=…),
-// so the pagination works as in the catalogue.
 import type { CardListResponse } from '#shared/schemas/card-list'
 
 defineProps<{ selected?: string }>()
@@ -21,7 +18,6 @@ const route = useRoute()
 const router = useRouter()
 const { number } = useFormat()
 
-// What is typed goes to the URL a moment after the last key, back on page 1.
 const search = ref(queryValue(route.query, 'q'))
 let timer: ReturnType<typeof setTimeout> | undefined
 watch(search, (value) => {

@@ -23,10 +23,8 @@ function normalize(angle: number): number {
 }
 
 /**
- * The physics of CardViewer3D: one turn on arrival, a lean toward the mouse on hover, drag
- * and fling with inertia, then a spring back face up (or back up with showBack). Each frame
- * writes the transforms of the card, its glare and its shadow straight to the DOM; the loop
- * stops at rest and wakes on the next interaction. Returns the stage's event handlers.
+ * Each frame writes the transforms straight to the DOM, without Vue; the loop stops at rest
+ * and wakes on the next interaction. Returns the stage's event handlers.
  */
 export function useCardSpin(
   els: {
@@ -65,8 +63,6 @@ export function useCardSpin(
     if (!card || !glare || !glareBack || !shadow) return
     // Rounded: no "1e-15deg" residue in the style, which keeps a blurry 3D layer.
     card.style.transform = `rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${scale.toFixed(4)})`
-    // Under the mouse, a point of light at the pointer; otherwise it follows the angle, as if
-    // a lamp hung above the card.
     const gx = hovering ? px * 100 : 50 + Math.sin((ry * Math.PI) / 180) * 60
     const gy = hovering ? py * 100 : 50 - Math.sin((rx * Math.PI) / 180) * 60
     const light = hovering ? 0.32 : 0.18
@@ -81,7 +77,6 @@ export function useCardSpin(
 
   /** Back face up, by the nearest way: a card shown from behind keeps turning forward. */
   function springBack(dt: number) {
-    // Under the mouse it leans toward the pointer, as if pressed where the pointer is.
     const lean = hovering && !reduced
     const tx =
       Math.round(rx / 360) * 360 + (lean ? (0.5 - py) * 2 * HOVER_TILT : 0)
@@ -120,7 +115,6 @@ export function useCardSpin(
     previous = now
     if (!dragging) {
       if (now - lastTouch < FREE_TIME) {
-        // Free glide after a fling.
         rx += vx * dt
         ry += vy * dt
         vx *= FRICTION ** (dt / 16)
@@ -133,7 +127,6 @@ export function useCardSpin(
     scale += (lifted - scale) * Math.min(dt / 120, 1)
     if (Math.abs(lifted - scale) < 0.0005) scale = lifted
     render()
-    // At rest (settled face up, no pointer, no glide): stop until the next interaction.
     const resting =
       !dragging &&
       !hovering &&
@@ -144,7 +137,6 @@ export function useCardSpin(
     frame = resting ? 0 : requestAnimationFrame(tick)
   }
 
-  /** Restarts the animation loop after a rest. */
   function wake() {
     if (frame) return
     previous = performance.now()
@@ -223,12 +215,10 @@ export function useCardSpin(
     wake()
   }
 
-  // Flipping to the back (or front) is a move too.
   watch(showBack, wake)
 
   onMounted(() => {
     reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    // Arrival: one full turn to the left, ending face up.
     if (!reduced) ry = 360
     wake()
   })

@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import type { SetResponse } from '#shared/schemas/card'
 
-/**
- * The home hero: the background video sets the scene, the title, the search and the
- * archive's live counts do the work, and a ticker of every set runs at the bottom next to
- * the button that pauses the video.
- */
 const props = defineProps<{
   sets: SetResponse[] | null | undefined
   latest: SetResponse | null

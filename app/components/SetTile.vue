@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import type { SetResponse } from '#shared/schemas/card'
 
-/**
- * A set in the sets grid: its code, card count, product kind and title over its product
- * image, set in a corner, dimmed and faded into the tile so the text stays readable; the
- * image lights up on hover. Promos show one of their cards instead; a championship its
- * poster, over the whole tile; a set without an image keeps the plain tile.
- */
 defineProps<{
   set: SetResponse & { kind: string | null; title: string | null }
   /** The image is a landscape poster: it covers the tile. */
@@ -36,8 +30,6 @@ defineProps<{
       <span class="fade pointer-events-none absolute inset-0 -z-10" />
     </template>
     <template v-else-if="set.image">
-      <!-- A card image (promos) sits in the same square as a product image, centered at
-           the height a product takes in it, so both tiles look alike. -->
       <span
         class="pointer-events-none absolute -right-6 -bottom-8 -z-10 flex aspect-square h-[130%] items-center justify-center opacity-35 grayscale-[35%] transition-[opacity,filter,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-70 group-hover:grayscale-0"
       >
@@ -68,7 +60,6 @@ defineProps<{
       <span
         class="display transition-colors group-hover:text-yolk"
         :class="
-          // A championship code (CS-25-26) is twice as long as OP-01: one line, smaller.
           // A code or years on one line; a long one (CS-25-26) smaller. A name may wrap.
           heading && heading.length > 9
             ? 'text-xl leading-tight sm:text-2xl'
@@ -107,7 +98,6 @@ defineProps<{
   --tile: var(--color-raised);
 }
 
-/* Darker on the left and at the bottom, where the text sits. */
 .fade {
   background:
     linear-gradient(90deg, var(--tile) 30%, transparent 85%),

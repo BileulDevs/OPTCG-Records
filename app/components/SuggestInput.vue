@@ -1,9 +1,7 @@
 <script setup lang="ts">
 /**
- * A text field that suggests known values as you type, styled like the site's other fields
- * (a native datalist cannot be). ARIA combobox pattern: arrows move through the list,
- * Enter picks, Escape closes; the typed part of each suggestion is highlighted.
- * "pick" fires with the value chosen; with freeText, Enter on no suggestion picks the text.
+ * ARIA combobox pattern. "pick" fires with the value chosen; with freeText, Enter on no
+ * suggestion picks the text.
  */
 const props = withDefaults(
   defineProps<{
@@ -29,14 +27,12 @@ const props = withDefaults(
 const emit = defineEmits<{ pick: [value: string] }>()
 const model = defineModel<string>({ default: '' })
 
-/** Suggestions shown at once; the list scrolls past that. */
 const MAX_SHOWN = 50
 
 const open = ref(false)
 const active = ref(-1)
 const list = useTemplateRef('list')
 
-/** Matching values by their label, those starting with the text first, then alphabetical. */
 const matches = computed(() => {
   const wanted = model.value.trim().toLowerCase()
   if (!wanted) return []
@@ -60,7 +56,6 @@ watch(expanded, async (isOpen) => {
   list.value?.scrollIntoView({ block: 'nearest' })
 })
 
-/** A suggestion cut around the typed text, so the match can be highlighted. */
 function parts(value: string): { text: string; match: boolean }[] {
   const option = props.label(value)
   const wanted = model.value.trim()

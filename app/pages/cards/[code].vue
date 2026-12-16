@@ -27,7 +27,6 @@ const officialSource = computed(() => {
     : null
 })
 
-/** Language of the image shown: ?lang=jp when the print has an image in it, else its own. */
 const imageLanguage = computed(() => {
   const found = card.value
   if (!found) return 'EN'
@@ -56,7 +55,6 @@ const breadcrumbs = computed(() =>
     : [],
 )
 
-/** A glow behind the card, drawn from its own colors (yolk for a colorless DON!!). */
 const glow = computed(() => {
   const colors = card.value?.colors.map((c) => COLOR_VALUES[c]) ?? []
   const [first = 'var(--color-yolk)', second = first] = colors

@@ -21,7 +21,6 @@ const filters = computed(() => activeFilters(route.query, t, traitName))
 
 const page = computed(() => data.value?.meta.page ?? 1)
 usePageSeo(() => ({
-  // Numbered from page 2, so that no two pages share a title.
   title:
     page.value > 1
       ? t('cards.seo.titlePage', { page: page.value })

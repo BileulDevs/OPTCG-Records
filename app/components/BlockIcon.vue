@@ -1,7 +1,4 @@
 <script setup lang="ts">
-// The block icon printed in the lower right corner of a card: a Devil Fruit with the block
-// number (or X) inside. Traced over an average of the official card images. It is text to
-// screen readers through its label.
 defineProps<{ block: string | number }>()
 </script>
 

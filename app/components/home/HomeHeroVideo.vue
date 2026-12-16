@@ -1,9 +1,7 @@
 <script setup lang="ts">
 /**
- * Background video of the home hero, kept in sync with the pause button through
- * `v-model:playing`. Files in public/videos/, encoded with ffmpeg (no audio, faststart):
- * 1080p for wide screens, 720p below 768px. The browser takes the first it can play: AV1,
- * up to three times lighter, else H.264 (iPhones without an AV1 decoder).
+ * Files in public/videos/, encoded with ffmpeg (no audio, faststart). The browser takes the
+ * first it can play: AV1, lighter, else H.264 (iPhones without an AV1 decoder).
  */
 const sources = [
   {
@@ -97,8 +95,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-/* Always underneath: a night sea with a yolk glow on the horizon, seen when the video
-   cannot play (error, data saver, reduced motion). */
 .fallback {
   background:
     radial-gradient(
@@ -110,14 +106,12 @@ onMounted(() => {
     linear-gradient(180deg, #0b0c10 0%, #0e1522 60%, #0b0c10 100%);
 }
 
-/* Legibility: darker at the bottom and on the left, where the text sits. */
 .scrim {
   background:
     linear-gradient(0deg, #0b0c10 0%, rgb(11 12 16 / 0.6) 35%, transparent 70%),
     linear-gradient(90deg, rgb(11 12 16 / 0.75) 0%, transparent 65%);
 }
 
-/* The texture of a lab screen. */
 .dot-grid {
   background-image: radial-gradient(
     rgb(255 255 255 / 0.5) 0.6px,

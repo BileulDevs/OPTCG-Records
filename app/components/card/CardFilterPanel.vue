@@ -2,11 +2,6 @@
 import type { SetResponse } from '#shared/schemas/card'
 import type { LocationQuery } from 'vue-router'
 
-/**
- * The catalogue filters: a sticky column from lg up, a full-screen sheet behind a button
- * below. While the sheet is open the page behind cannot scroll and focus starts on its
- * close button; Escape or "Appliquer" closes it.
- */
 defineProps<{
   query: LocationQuery
   sets: SetResponse[] | null | undefined

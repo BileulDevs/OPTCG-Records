@@ -4,7 +4,6 @@ import type { CardListResponse } from '#shared/schemas/card-list'
 import type { ApiErrorBody } from '#shared/schemas/error'
 import type { FetchError } from 'ofetch'
 
-// The cards of a set, under its header (pages/sets/[code].vue).
 const props = defineProps<{ set: SetResponse }>()
 
 const route = useRoute()
@@ -17,7 +16,6 @@ const {
 } = await useFetch<CardListResponse, FetchError<ApiErrorBody>>(
   () => `/api/sets/${encodeURIComponent(props.set.code)}/cards`,
   {
-    // The set's own cards and those released in it, mixed in the usual order.
     query: computed(() => ({ page: page.value, includeReleased: 'true' })),
   },
 )
