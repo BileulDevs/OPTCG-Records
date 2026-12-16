@@ -90,6 +90,59 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
   })
 
+  it('scrolls past the card with a finger, or turns it without scrolling', async () => {
+    const page = await createPage('/cards/OP01-001', {
+      ...english,
+      viewport: { width: 390, height: 700 },
+      hasTouch: true,
+      isMobile: true,
+    })
+    const stage = page.getByRole('img', { name: /Roronoa Zoro/ }).first()
+    const card = stage.locator('> div')
+    const touch = await (page as Page).context().newCDPSession(page as Page)
+    /** Swipes from the middle of the card; gives its rotation before the finger lifts. */
+    async function swipe(dx: number, dy: number) {
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+      await page.waitForFunction(() =>
+        document
+          .querySelector<HTMLElement>('[role=img] > div')
+          ?.style.transform.startsWith('rotateX(0deg) rotateY(0deg)'),
+      )
+      const box = (await stage.boundingBox())!
+      const at = (share: number) => [
+        {
+          x: box.x + box.width / 2 + dx * share,
+          y: box.y + box.height / 2 + dy * share,
+        },
+      ]
+      const send = (type: 'touchStart' | 'touchMove', share: number) =>
+        touch.send('Input.dispatchTouchEvent', { type, touchPoints: at(share) })
+      await send('touchStart', 0)
+      for (let i = 1; i <= 10; i++) await send('touchMove', i / 10)
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)))
+      const transform = await card.evaluate((el) => el.style.transform)
+      const scrolled = await page.evaluate(() => scrollY)
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchEnd',
+        touchPoints: [],
+      })
+      const angle = Number(/rotateY\((.+?)deg/.exec(transform)![1])
+      return { scrolled, angle: Math.abs(angle) }
+    }
+
+    const vertical = await swipe(-20, -200)
+    expect(vertical.scrolled).toBeGreaterThan(100)
+    expect(vertical.angle).toBe(0)
+    for (const [dx, dy] of [
+      [-120, 0],
+      [-120, -150],
+    ] as const) {
+      const turned = await swipe(dx, dy)
+      expect(turned.scrolled).toBe(0)
+      expect(turned.angle).toBeGreaterThan(30)
+    }
+  })
+
   it('opens the products tab of a set', async () => {
     const page = await createPage('/sets/OP-02', english)
     await page.getByRole('link', { name: /^Products/ }).click()
