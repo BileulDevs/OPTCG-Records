@@ -18,10 +18,9 @@ const message = computed(() =>
   notFound.value ? t('error.notFoundText') : t('common.retryLater'),
 )
 
-// Rendered instead of app.vue, so without its title template nor its lang.
-useLanguageHead()
+useSiteHead()
 useHead({
-  title: computed(() => `${title.value} · Punk-Records`),
+  title,
   meta: [{ name: 'robots', content: 'noindex' }],
 })
 </script>

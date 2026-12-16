@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
 
 /** How long an API response is served from the cache before being refreshed (seconds). */
@@ -66,12 +65,9 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
-      // Pages set their own title and description (app/composables/usePageSeo.ts); the
-      // lang attribute and og:locale follow the current locale (app/app.vue).
-      meta: [
-        { property: 'og:site_name', content: 'Punk-Records' },
-        { property: 'og:type', content: 'website' },
-      ],
+      // Pages set their own title and description (app/composables/usePageSeo.ts); the site name,
+      // lang attribute and og:locale come from app/composables/useSiteHead.ts.
+      meta: [{ property: 'og:type', content: 'website' }],
       link: [{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     },
   },
@@ -92,8 +88,12 @@ export default defineNuxtConfig({
     // Sleeve art, put by hand; NUXT_SLEEVE_IMAGES_DIR.
     sleeveImagesDir: 'data/images/sleeves',
     public: {
+      // Name shown everywhere on the site and in the API documentation; NUXT_PUBLIC_SITE_NAME.
+      siteName: 'Punk-Records',
+      // Public repository, linked for the source code and the issues; NUXT_PUBLIC_REPO_URL.
+      repoUrl: 'https://github.com/BileulDevs/Punk-Records',
       // Public address for canonical URLs, link previews and the sitemap, e.g.
-      // https://punk-records.example (NUXT_PUBLIC_SITE_URL); empty uses the request's.
+      // https://example.com (NUXT_PUBLIC_SITE_URL); empty uses the request's.
       siteUrl: '',
     },
     // Requests per client IP and window on /api (server/middleware/rate-limit.ts).
@@ -120,9 +120,9 @@ export default defineNuxtConfig({
     '/images/backs/**': { headers: STATIC_CACHE },
     '/images/attributes/**': { headers: STATIC_CACHE },
     '/videos/**': { headers: STATIC_CACHE },
-    // Card data only changes on import: cache API responses (ETag, Cache-Control,
+    // Card data rarely changes: cache API responses (ETag, Cache-Control,
     // stale-while-revalidate; errors are never cached) and open them to any origin.
-    // A fresh import is visible after at most API_CACHE_SECONDS.
+    // A change made outside the admin API is visible after at most API_CACHE_SECONDS.
     // Browsers revalidate every time (server/plugins/api-cache-control.ts).
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
     // Built from the request host for its curl examples; the route cache hides that header.

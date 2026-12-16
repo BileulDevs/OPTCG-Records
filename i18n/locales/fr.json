@@ -8,11 +8,11 @@
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
     "language": "Langue",
-    "ogImageAlt": "Punk-Records : toutes les cartes, sets et effets du ONE PIECE Card Game, avec une API publique"
+    "ogImageAlt": "{siteName} : toutes les cartes, sets et effets du ONE PIECE Card Game, avec une API publique"
   },
   "nav": {
     "label": "Navigation principale",
-    "home": "Punk-Records, accueil",
+    "home": "{siteName}, accueil",
     "skip": "Aller au contenu",
     "cards": "Cartes",
     "sets": "Sets",
@@ -468,17 +468,17 @@
       "fallback": "La {link} reste disponible.",
       "fallbackLink": "documentation",
       "seo": {
-        "description": "Swagger UI de l'API publique Punk-Records : chaque route du ONE PIECE Card Game à essayer depuis le navigateur."
+        "description": "Swagger UI de l'API publique {siteName} : chaque route du ONE PIECE Card Game à essayer depuis le navigateur."
       }
     }
   },
   "about": {
     "eyebrow": "Projet",
     "title": "À propos",
-    "lead": "Punk-Records est un projet de fans : une base de données des cartes du ONE PIECE Card Game, consultable sur ce site et par une API publique.",
+    "lead": "{siteName} est un projet de fans : une base de données des cartes du ONE PIECE Card Game, consultable sur ce site et par une API publique.",
     "rights": {
       "title": "Non-affiliation et droits",
-      "intro": "Punk-Records n'est ni affilié, ni approuvé, ni soutenu par Bandai, Bandai Namco, Shueisha, Toei Animation ou Eiichiro Oda.",
+      "intro": "{siteName} n'est ni affilié, ni approuvé, ni soutenu par Bandai, Bandai Namco, Shueisha, Toei Animation ou Eiichiro Oda.",
       "content": "Les noms, textes, illustrations et images des cartes appartiennent à leurs détenteurs. Ils viennent de la {link} et sont reproduits à titre informatif, sans usage commercial.",
       "contentLink": "liste officielle des cartes",
       "takedown": "Un détenteur de droits qui souhaite le retrait d'un contenu peut le demander par une {link} ; il sera retiré au plus vite.",
@@ -490,7 +490,7 @@
       "freeLink": "documentation",
       "abuse": "Un client qui abuse du service (contournement des limites, aspiration répétée de toute la base) peut être bloqué.",
       "asIs": "Le service est fourni tel quel, sans garantie de disponibilité, d'exactitude ni de pérennité. Les données et les routes peuvent changer.",
-      "credit": "Ne présentez pas ces données comme officielles. Un lien vers Punk-Records et vers la liste officielle est apprécié."
+      "credit": "Ne présentez pas ces données comme officielles. Un lien vers {siteName} et vers la liste officielle est apprécié."
     },
     "privacy": {
       "title": "Données personnelles",
@@ -500,10 +500,10 @@
     },
     "source": {
       "title": "Code source",
-      "text": "Le code de Punk-Records est public sur {link}. Une erreur dans une carte ou une suggestion ? Ouvrez une issue."
+      "text": "Le code de {siteName} est public sur {link}. Une erreur dans une carte ou une suggestion ? Ouvrez une issue."
     },
     "seo": {
-      "description": "Punk-Records, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles."
+      "description": "{siteName}, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles."
     }
   },
   "event": {

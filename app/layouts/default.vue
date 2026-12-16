@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Over the home video the header is clear; it turns solid once the page scrolls.
+const { siteName, repoUrl } = useRuntimeConfig().public
 const { t } = useI18n()
 const links = computed(() => [
   { to: '/cards', label: t('nav.cards') },
@@ -12,7 +12,6 @@ const links = computed(() => [
 const route = useRoute()
 const isHome = computed(() => route.path === '/')
 
-// The bar is clear only at the top of the home page, over the video.
 const scrolled = ref(false)
 const solid = computed(() => !isHome.value || scrolled.value)
 function onScroll() {
@@ -49,20 +48,18 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         <NuxtLink
           to="/"
           class="group flex items-center gap-2.5"
-          :aria-label="t('nav.home')"
+          :aria-label="t('nav.home', { siteName })"
         >
           <AppLogo
             class="h-9 w-auto transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-115"
           />
-          <!-- The logo alone on phones: the four links need the width. -->
           <span
             class="display hidden text-[0.95rem] tracking-[-0.02em] whitespace-nowrap sm:inline"
-            >Punk-Records</span
+            >{{ siteName }}</span
           >
         </NuxtLink>
 
         <div class="flex items-center gap-2 sm:gap-4">
-          <!-- Tighter on phones, so the five links leave the logo its width. -->
           <ul class="flex items-center text-[0.8125rem] sm:gap-2 sm:text-sm">
             <li v-for="link in links" :key="link.to">
               <NuxtLink
@@ -74,7 +71,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
               </NuxtLink>
             </li>
           </ul>
-          <!-- Phones lack the width next to the five links: the footer has it too. -->
           <div class="hidden sm:block"><LanguageSwitcher /></div>
         </div>
       </nav>
@@ -89,7 +85,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         <div class="space-y-5 md:col-span-6">
           <p class="flex items-center gap-3">
             <AppLogo class="h-9 w-auto" />
-            <span class="display text-2xl">Punk-Records</span>
+            <span class="display text-2xl">{{ siteName }}</span>
           </p>
           <p class="max-w-md text-sm leading-relaxed text-muted">
             {{ t('footer.tagline') }}
@@ -118,7 +114,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
               </li>
               <li>
                 <a
-                  href="https://github.com/BileulDevs/Punk-Records"
+                  :href="repoUrl"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="link"
