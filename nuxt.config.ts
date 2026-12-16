@@ -91,7 +91,7 @@ export default defineNuxtConfig({
       // Name shown everywhere on the site and in the API documentation; NUXT_PUBLIC_SITE_NAME.
       siteName: 'OPTCG Records',
       // Public repository, linked for the source code and the issues; NUXT_PUBLIC_REPO_URL.
-      repoUrl: 'https://github.com/BileulDevs/Punk-Records',
+      repoUrl: 'https://github.com/BileulDevs/OPTCG-Records',
       // Public address for canonical URLs, link previews and the sitemap, e.g.
       // https://example.com (NUXT_PUBLIC_SITE_URL); empty uses the request's.
       siteUrl: '',
