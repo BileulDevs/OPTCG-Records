@@ -1,0 +1,62 @@
+# The production stack, run on the server from ~/optcg (docs/deployment.md).
+# Only Caddy publishes ports: Docker opens them past the firewall, so never add one to db or app.
+name: optcg
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: optcg
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: optcg
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U optcg -d optcg']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    # Built on the PC and sent by npm run server:deploy; never pulled from a registry.
+    image: optcg-records:latest
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://optcg:${POSTGRES_PASSWORD:?}@db:5432/optcg
+      NUXT_ADMIN_TOKEN: ${NUXT_ADMIN_TOKEN:?}
+      NUXT_RATE_LIMIT_TRUST_PROXY: 'true'
+    volumes:
+      - ./images:/app/data/images:ro
+    healthcheck:
+      test:
+        ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:3000/api/health']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-optcgrecords.com}
+    ports:
+      # IPv4 only: Docker hides the address of IPv6 visitors, who would share one rate limit.
+      - '0.0.0.0:80:80'
+      - '0.0.0.0:443:443'
+    volumes:
+      # The folder, not the file: a replaced file would stay the old one in the container.
+      - ./caddy:/etc/caddy:ro
+      # requests.log, read for the statistics.
+      - ./logs:/var/log/caddy
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:
