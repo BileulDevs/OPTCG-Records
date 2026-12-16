@@ -54,7 +54,7 @@ model Card {
   /// Official id suffix: "p1" alternate art, "r1" reprint; null for the base print.
   artVariant      String?
   name            String
-  /// Name for search (q): lower case, no accents, punctuation as spaces. Set on write (seed, admin API).
+  /// Name for search (q): lower case, no accents, punctuation as spaces. Set on write (seed).
   searchName      String
   type            CardType
   /// Rarity of the card, the same on all its prints but the alternate arts of another rarity.

@@ -4,7 +4,7 @@ Format fixed on 2026-11-28 from the official English card list. The counts below
 
 ## Where the data comes from
 
-The database is the source of truth. Cards are no longer fetched from the web: a new card is entered by hand (admin API, see [api.md](api.md#administration)). The data was built from the official English list, TCGplayer, the French, Japanese and Chinese sites, and Cardmarket (DON!!); this document describes what it holds.
+The database is the source of truth. Cards are no longer fetched from the web: a new card is entered by hand. The data was built from the official English list, TCGplayer, the French, Japanese and Chinese sites, and Cardmarket (DON!!); this document describes what it holds.
 
 ```text
 npm run export-all [-- --images]    backup of the database (and the images)   data/exported-data/<yyyymmdd>/
@@ -44,7 +44,7 @@ The Prisma model ([`prisma/schema.prisma`](../prisma/schema.prisma)) has these t
 - **`Event`**: one event per code (`CS-2024`, `SP`), linked to its prints (many to many; see [Events](#events)).
 - **`Product`** ([Products](#products)), **`Restriction`** ([Banlist](#banlist)) and **`Sleeve`** (the official sleeves of the simulator).
 
-The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the card number followed by our variant (see above). It can differ from the official site's, which skips numbers and differs by language (the manga Chopper is `EB01-006_p2` in English, `EB01-006_p1` in French). It sits next to `code` and `artVariant`: a unique constraint on `(code, artVariant)` would let two base prints through, since PostgreSQL treats two `null` as different. The `searchName` column serves the `q` search: the name in lower case, without accents or punctuation (`searchKey` in [`shared/search.ts`](../shared/search.ts)). The seed and the admin API compute it; the API does not return it. There is no `verified` field: it was for reviewing OCR cards, dropped in v1.
+The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the card number followed by our variant (see above). It can differ from the official site's, which skips numbers and differs by language (the manga Chopper is `EB01-006_p2` in English, `EB01-006_p1` in French). It sits next to `code` and `artVariant`: a unique constraint on `(code, artVariant)` would let two base prints through, since PostgreSQL treats two `null` as different. The `searchName` column serves the `q` search: the name in lower case, without accents or punctuation (`searchKey` in [`shared/search.ts`](../shared/search.ts)). The seed computes it; the API does not return it. There is no `verified` field: it was for reviewing OCR cards, dropped in v1.
 
 ## Fields
 
@@ -182,7 +182,7 @@ The official list does not give the illustrators: they were read on the cards, i
 
 ## Evolving the format
 
-A new set can bring a new rarity, keyword or effect tag: the admin API then rejects the card. Add the value to the lists in [`shared/card-values.ts`](../shared/card-values.ts).
+A new set can bring a new rarity, keyword or effect tag: the schema then rejects the card. Add the value to the lists in [`shared/card-values.ts`](../shared/card-values.ts).
 
 ## Banlist
 

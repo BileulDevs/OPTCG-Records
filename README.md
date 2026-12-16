@@ -46,7 +46,7 @@ cp .env.example .env          # the defaults match docker-compose.yml
 docker compose up -d          # PostgreSQL on port 5432
 ```
 
-The data lives in the database. Cards are now added by hand (admin API); there is no scraping anymore. To fill an empty database, restore an export of `npm run export-all`:
+The data lives in the database. Cards are now added by hand; there is no scraping anymore. To fill an empty database, restore an export of `npm run export-all`:
 
 ```sh
 npm run seed -- data/exported-data/20261215   # migrations, then every table and the images of the export
@@ -88,7 +88,7 @@ Everything is set through environment variables (see [.env.example](.env.example
 | `TEST_DATABASE_URL`                                                                                                                           | Database for the tests, emptied and reloaded on every run                                                                                       |
 | `NUXT_PUBLIC_SITE_NAME`, `NUXT_PUBLIC_REPO_URL`                                                                                               | Name of the site (pages, titles, API documentation) and link to its source code                                                                 |
 | `NUXT_PUBLIC_SITE_URL`                                                                                                                        | Public address (canonical URLs, link previews, sitemap): `https://optcgrecords.com` in a production build, the request's address in development |
-| `NUXT_ADMIN_TOKEN`                                                                                                                            | Token for the admin API (`/api/admin/*`); when empty, the admin API stays closed                                                                |
+| `NUXT_ADMIN_TOKEN`                                                                                                                            | Token to clear the API cache (`/api/admin/cache`); when empty, the admin API stays closed                                                       |
 | `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                                          | Rate limiting (120 and 20 requests per 60 s by default)                                                                                         |
 | `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                                                 | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                                                                        |
 | `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_EVENT_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume                                              |
@@ -144,7 +144,7 @@ test/         unit, database, server and e2e tests, with their fixtures
 
 ## Documentation
 
-- [docs/api.md](docs/api.md): the public API and the admin API
+- [docs/api.md](docs/api.md): the public API and how to clear its cache
 - [docs/card-data.md](docs/card-data.md): card format, export and seed
 - [docs/deployment.md](docs/deployment.md): the production server, its installation and its updates
 - [docs/site.md](docs/site.md): the website and its accessibility
