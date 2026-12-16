@@ -20,7 +20,7 @@ curl "http://localhost:3000/api/sets/OP-01/cards?costMin=8"
 
 `/api` responses are cached by the server (`swr` rule of `routeRules` in [`nuxt.config.ts`](../nuxt.config.ts)):
 
-- `Cache-Control: s-maxage=3600, stale-while-revalidate`: a response is served for an hour, then still served while it is recomputed in the background. Every admin write clears this cache; after an `npm run seed`, which writes to the database without going through the server, call `DELETE /api/admin/cache` (otherwise the new data shows up within an hour at most).
+- `Cache-Control: s-maxage=3600, stale-while-revalidate`: a response is served for an hour, then still served while it is recomputed in the background. After an `npm run seed`, which writes to the database without going through the server, call `DELETE /api/admin/cache` (otherwise the new data shows up within an hour at most).
 - `ETag` and `Last-Modified`: a request with `If-None-Match` gets a `304` if the response has not changed.
 - Each URL is cached separately, parameters included. An error is never cached.
 
@@ -53,53 +53,16 @@ Settings (`runtimeConfig.rateLimit`): `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_AD
 
 ## Administration
 
-The `/api/admin/*` routes (writing cards and sets) require the admin token:
-
-```sh
-curl -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/...
-```
-
-- The token is `NUXT_ADMIN_TOKEN` (`runtimeConfig.adminToken`, server side only, never sent to the browser); when empty, the admin API stays closed.
-- Without a valid token: `401` (`UNAUTHORIZED`) with `WWW-Authenticate: Bearer`. The comparison runs in constant time, on SHA-256 digests, so the response time gives nothing away about the token.
-- The admin rate limit (20 requests per minute) applies before the token check, which slows down guessing; responses are never cached.
-
-### Cards
-
-| Route                         | Body                     | Response                                                               |
-| ----------------------------- | ------------------------ | ---------------------------------------------------------------------- |
-| `POST /api/admin/cards`       | Card (`CardInputSchema`) | `201` and the card, `Location` to its public route; `409` if it exists |
-| `PUT /api/admin/cards/:id`    | Full card                | `200` and the card; `404` if it does not exist                         |
-| `DELETE /api/admin/cards/:id` | —                        | `204`; `404` if it does not exist                                      |
-
-- `:id` is the print's id (`OP01-001`, `OP01-001_p1`). A `PUT` must keep the same `code` and `artVariant`: changing the number means creating another print.
-- The body is validated by the shared schema, as in the seed: an invalid field answers `400` with the details. The set must already exist.
-- A deleted card is gone for good: only a seed from an export that still has it brings it back.
-- Every write clears the API cache: the change shows at once.
-
-```sh
-curl -X PUT -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" -H "Content-Type: application/json"   -d @OP01-006.json http://localhost:3000/api/admin/cards/OP01-006
-```
-
-### Cache
-
-`DELETE /api/admin/cache` clears every cached API response and answers `{ "cleared": <number of entries> }`. The write routes above do it themselves; this route is for after an `npm run seed`:
+The public API is read-only. One route needs the admin token: `DELETE /api/admin/cache` clears every cached API response and answers `{ "cleared": <number of entries> }`. It is for after a write to the database made without the server, such as an `npm run seed`:
 
 ```sh
 npm run seed -- data/exported-data/20261215 && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
 ```
 
-The whole cache is cleared, not only one card's entries: a card appears on its page, in filtered lists, in its set and in the set counters, and writes are rare. The cache is in memory, one per server process.
-
-### Sets
-
-| Route                          | Body                             | Response                                                               |
-| ------------------------------ | -------------------------------- | ---------------------------------------------------------------------- |
-| `POST /api/admin/sets`         | `{ "code": "OP-30", "name": … }` | `201` and the set, `Location` to `/api/sets/OP-30`; `409` if it exists |
-| `PUT /api/admin/sets/:code`    | `{ "name": … }`                  | `200` and the set; `404` if it does not exist                          |
-| `DELETE /api/admin/sets/:code` | —                                | `204`; `409` if the set still has cards, `404` if it does not exist    |
-
-- `name` is the product name, or `null`. The code does not change: a card belongs to the set of its number.
-- A set must exist before a card is created in it.
+- The whole cache is cleared, not only one card's entries: a card appears on its page, in filtered lists, in its set and in the set counters. The cache is in memory, one per server process.
+- The token is `NUXT_ADMIN_TOKEN` (`runtimeConfig.adminToken`, server side only, never sent to the browser); when empty, the admin API stays closed.
+- Without a valid token: `401` (`UNAUTHORIZED`) with `WWW-Authenticate: Bearer`. The comparison runs in constant time, on SHA-256 digests, so the response time gives nothing away about the token.
+- The admin rate limit (20 requests per minute) applies before the token check, which slows down guessing; responses are never cached.
 
 ## Errors
 
@@ -119,7 +82,6 @@ Every API error returns JSON in the same format:
 
 | Status | `code`               | Case                                                                                     |
 | -----: | -------------------- | ---------------------------------------------------------------------------------------- |
-|    409 | `CONFLICT`           | Creating a card that already exists (`/api/admin`)                                       |
 |    401 | `UNAUTHORIZED`       | Admin token missing or invalid (`/api/admin`)                                            |
 |    400 | `BAD_REQUEST`        | Invalid parameter; `details` lists each parameter at fault (`path` and `message`)        |
 |    404 | `NOT_FOUND`          | Unknown card, variant or set, or a `/api` route that does not exist                      |

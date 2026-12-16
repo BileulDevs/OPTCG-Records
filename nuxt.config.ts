@@ -125,7 +125,7 @@ export default defineNuxtConfig({
     '/videos/**': { headers: STATIC_CACHE },
     // Card data rarely changes: cache API responses (ETag, Cache-Control,
     // stale-while-revalidate; errors are never cached) and open them to any origin.
-    // A change made outside the admin API is visible after at most API_CACHE_SECONDS.
+    // A change in the database is visible after at most API_CACHE_SECONDS.
     // Browsers revalidate every time (server/plugins/api-cache-control.ts).
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
     // Built from the request host for its curl examples; the route cache hides that header.
@@ -134,7 +134,7 @@ export default defineNuxtConfig({
     '/sitemap.xml': { cache: { maxAge: API_CACHE_SECONDS } },
     // Must reflect the current state for monitoring.
     '/api/health': { cache: false },
-    // Admin answers depend on the token and must reflect writes at once.
+    // Admin answers depend on the token.
     '/api/admin/**': { cache: false },
   },
   hooks: {
