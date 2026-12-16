@@ -292,8 +292,12 @@ describe('SEO', () => {
 
   it('gives every page a title and a description', async () => {
     for (const [path, title] of [
-      ['/', 'Punk-Records'],
-      ['/cards', 'Cards · Punk-Records'],
+      ['/', 'All ONE PIECE Card Game Cards · Punk-Records'],
+      ['/cards', 'ONE PIECE Card Game Card List · Punk-Records'],
+      [
+        '/cards?page=2&limit=5',
+        'ONE PIECE Card Game Card List, page 2 · Punk-Records',
+      ],
       ['/sets', 'Sets · Punk-Records'],
       ['/sets/OP-01', 'OP-01 · Set · Punk-Records'],
       ['/api-docs', 'API documentation · Punk-Records'],
@@ -304,11 +308,11 @@ describe('SEO', () => {
     }
   })
 
-  it('lists the pages, sets and prints in the sitemap', async () => {
+  it('lists the pages, sets, events and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    // 6 site pages (with the banlist, without Swagger UI), 5 sets, 12 prints.
-    expect(xml.match(/<url>/g)).toHaveLength(6 + 5 + 12)
+    // 7 site pages (with the banlist, without Swagger UI), 5 sets, 1 event, 12 prints.
+    expect(xml.match(/<url>/g)).toHaveLength(7 + 5 + 1 + 12)
     expect(xml).not.toContain('/api-docs/swagger')
     expect(xml).toMatch(/<loc>http:\/\/[^<]+\/banlist<\/loc>/)
     expect(xml).toMatch(

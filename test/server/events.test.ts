@@ -100,11 +100,24 @@ describe('GET /api/events', () => {
     expect(other.meta.total).toBe(0)
   })
 
+  it('names the championship in full in the breadcrumb trail', async () => {
+    const page = await $fetch<string>('/events/CS-2023')
+    expect(page).toMatch(/"position":2,"name":"Championship 2023"/)
+  })
+
   it('serves the event posters, and only them', async () => {
     const image = await fetch('/images/events/CS-2023.webp')
     expect(image.status).toBe(200)
     expect(image.headers.get('content-type')).toBe('image/webp')
     for (const file of ['CS-2024.webp', 'OP-01.webp', '..%2Fsecret.webp'])
       expect((await fetch(`/images/events/${file}`)).status, file).toBe(404)
+  })
+})
+
+describe('sitemap', () => {
+  it('lists the event pages and the sleeves page', async () => {
+    const xml = await $fetch<string>('/sitemap.xml', { responseType: 'text' })
+    expect(xml).toMatch(/<loc>http:\/\/[^<]+\/events\/CS-2023<\/loc><lastmod>/)
+    expect(xml).toMatch(/<loc>http:\/\/[^<]+\/sleeves<\/loc>/)
   })
 })

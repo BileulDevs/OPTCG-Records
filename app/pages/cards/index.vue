@@ -19,8 +19,13 @@ const { number } = useFormat()
 const traitName = useTraitName()
 const filters = computed(() => activeFilters(route.query, t, traitName))
 
+const page = computed(() => data.value?.meta.page ?? 1)
 usePageSeo(() => ({
-  title: t('cards.title'),
+  // Numbered from page 2, so that no two pages share a title.
+  title:
+    page.value > 1
+      ? t('cards.seo.titlePage', { page: page.value })
+      : t('cards.seo.title'),
   description: data.value
     ? t('cards.seo.description', { count: number(data.value.meta.total) })
     : t('cards.seo.descriptionAll'),

@@ -84,7 +84,7 @@ const shown = computed(() =>
         @click="shownLanguage = lang"
       >
         {{ lang ?? $t('card.allLanguages') }}
-        <span class="text-faint">{{
+        <span :class="shownLanguage === lang ? 'text-muted' : 'text-faint'">{{
           lang ? prints.filter((p) => p.lang === lang).length : prints.length
         }}</span>
       </button>

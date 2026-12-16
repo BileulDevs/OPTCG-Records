@@ -96,10 +96,15 @@ onMounted(() => {
   if (list && active) list.scrollLeft = active.offsetLeft - list.offsetLeft
 })
 
-usePageSeo(() => ({
-  title: label.value.championship
+// Named in full ("Championship 2025-2026") where the header is not there to explain it.
+const pageName = computed(() =>
+  label.value.championship
     ? [kind.value, fullLabel.value].filter(Boolean).join(' ')
     : fullLabel.value,
+)
+
+usePageSeo(() => ({
+  title: pageName.value,
   description: t('event.seo.description', {
     count: found.value?.cardCount ?? 0,
     name: found.value?.name ?? code.value,
@@ -113,10 +118,7 @@ usePageSeo(() => ({
       <div class="flex items-center gap-4">
         <BackLink />
         <BreadcrumbTrail
-          :items="[
-            { label: $t('nav.sets'), to: '/sets' },
-            { label: fullLabel },
-          ]"
+          :items="[{ label: $t('nav.sets'), to: '/sets' }, { label: pageName }]"
         />
       </div>
 
