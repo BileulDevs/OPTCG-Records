@@ -1,14 +1,24 @@
 <script setup lang="ts">
 /**
  * Background video of the home hero, kept in sync with the pause button through
- * `v-model:playing`. Files in public/videos/, encoded with ffmpeg (H.264, no audio,
- * faststart): 1080p for wide screens, 720p below 768px.
+ * `v-model:playing`. Files in public/videos/, encoded with ffmpeg (no audio, faststart):
+ * 1080p for wide screens, 720p below 768px. The browser takes the first it can play: AV1,
+ * up to three times lighter, else H.264 (iPhones without an AV1 decoder).
  */
 const sources = [
+  {
+    src: '/videos/hero-1080-av1.mp4',
+    type: 'video/mp4; codecs="av01.0.08M.08"',
+    media: '(min-width: 768px)',
+  },
   {
     src: '/videos/hero-1080.mp4',
     type: 'video/mp4',
     media: '(min-width: 768px)',
+  },
+  {
+    src: '/videos/hero-720-av1.mp4',
+    type: 'video/mp4; codecs="av01.0.05M.08"',
   },
   {
     src: '/videos/hero-720.mp4',
