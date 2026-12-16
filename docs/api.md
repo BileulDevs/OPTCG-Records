@@ -322,10 +322,13 @@ The official sleeves, newest first, without pagination:
     "releasedAt": "2026-12-18",
     "obtainedFrom": ["OFFICIAL CARD SLEEVES 17"],
     "sourceUrl": "https://en.onepiece-cardgame.com/products/sleeve047.html",
-    "image": "/images/sleeves/sleeve047-loki.webp"
+    "image": "/images/sleeves/sleeve047-loki.webp",
+    "card": "OP17-119_p3"
   }
 ]
 ```
+
+`card` is the id of the highest print of the character, the one the simulator shows first; `null` if no card has that name.
 
 `GET /api/sleeves/:slug` returns one sleeve in the same format; 404 if it does not exist.
 
