@@ -15,6 +15,11 @@ const HOVER_SCALE = 1.02
 /** Arrow keys turn the card by this many degrees. */
 const KEY_STEP = 20
 
+/** A finger moves this far (px) before it either scrolls the page or takes the card. */
+const TOUCH_SLOP = 6
+/** It takes the card from this share of sideways movement: a slanted swipe still turns it. */
+const SIDEWAYS_RATIO = 0.6
+
 type Element = Readonly<ShallowRef<HTMLElement | null>>
 
 /** An angle brought back between -180 and 180, so a drag starts from a small number. */
@@ -42,6 +47,8 @@ export function useCardSpin(
   let vx = 0
   let vy = 0
   let dragging = false
+  /** A finger is down, and has not yet chosen between the page and the card. */
+  let undecided = false
   let lastX = 0
   let lastY = 0
   let lastT = 0
@@ -144,7 +151,17 @@ export function useCardSpin(
   }
 
   function onPointerDown(event: PointerEvent) {
-    if (event.button !== 0) return
+    if (event.button !== 0 || !event.isPrimary) return
+    if (event.pointerType !== 'mouse') {
+      undecided = true
+      lastX = event.clientX
+      lastY = event.clientY
+    } else {
+      startDrag(event)
+    }
+  }
+
+  function startDrag(event: PointerEvent) {
     wake()
     dragging = true
     vx = vy = 0
@@ -161,7 +178,22 @@ export function useCardSpin(
     }
   }
 
+  function chooseGesture(event: PointerEvent) {
+    const dx = Math.abs(event.clientX - lastX)
+    const dy = Math.abs(event.clientY - lastY)
+    if (Math.max(dx, dy) < TOUCH_SLOP) return
+    undecided = false
+    if (dx > dy * SIDEWAYS_RATIO) startDrag(event)
+  }
+
+  /** Once the finger has the card, the page stays still until it is lifted. */
+  function onTouchMove(event: TouchEvent) {
+    if (dragging && event.cancelable) event.preventDefault()
+  }
+
   function onPointerMove(event: PointerEvent) {
+    if (!event.isPrimary) return
+    if (undecided) return chooseGesture(event)
     if (!dragging) {
       const stage = els.stage.value
       if (event.pointerType !== 'mouse' || !stage) return
@@ -187,6 +219,8 @@ export function useCardSpin(
   }
 
   function onPointerUp(event: PointerEvent) {
+    if (!event.isPrimary) return
+    undecided = false
     if (!dragging) return
     dragging = false
     lastTouch = performance.now()
@@ -224,5 +258,12 @@ export function useCardSpin(
   })
   onBeforeUnmount(() => cancelAnimationFrame(frame))
 
-  return { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey }
+  return {
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    onPointerLeave,
+    onTouchMove,
+    onKey,
+  }
 }
