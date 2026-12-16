@@ -6,16 +6,18 @@ export default defineEventHandler((event) => {
   if (!isApiPath(event.path)) return
   const config = useRuntimeConfig(event).rateLimit
   const admin = isAdminApiPath(event.path)
+  // No address: a call the server makes to itself while rendering a page (useFetch during
+  // SSR), which must not use up the visitor's quota, though it carries their headers. Every
+  // request from outside has one in production; behind `nuxt dev`'s proxy none do, so the
+  // limit only applies to builds.
+  const socketIp = getRequestIP(event)
+  if (!socketIp) return
   // X-Forwarded-For is only trusted behind a proxy that sets it (NUXT_RATE_LIMIT_TRUST_PROXY),
   // and only its last entry: h3's getRequestIP reads the first, which the client controls.
   const ip =
     (config.trustProxy &&
       forwardedClientIp(getRequestHeader(event, 'x-forwarded-for'))) ||
-    getRequestIP(event)
-  // No address: a call the server makes to itself while rendering a page (useFetch during
-  // SSR), which must not use up a shared quota. Every request from outside has one in
-  // production; behind `nuxt dev`'s proxy none do, so the limit only applies to builds.
-  if (!ip) return
+    socketIp
   const result = limiter.hit(
     `${admin ? 'admin' : 'api'}:${ip}`,
     admin ? config.adminMax : config.max,
