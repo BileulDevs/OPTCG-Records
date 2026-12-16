@@ -229,7 +229,7 @@ The `db` tests ([`test/db/`](../test/db/)) load this dataset into a separate dat
 
 ## Images
 
-The official site serves its images with `Cross-Origin-Resource-Policy: same-site`: browsers refuse to show them on another domain. So Punk-Records serves its own, without an external service.
+The official site serves its images with `Cross-Origin-Resource-Policy: same-site`: browsers refuse to show them on another domain. So the site serves its own, without an external service.
 
 - The folder is `NUXT_IMAGES_DIR` (by default `data/images/cards`, ignored by git), sorted by language then set: `<lang>/<SET>/<id>.webp`, for example `en/OP01/OP01-001_p1.webp` or `fr/OP06/OP06-118_p1-FR.webp` (`imageFile` in [`shared/card-values.ts`](../shared/card-values.ts)). The language is the print's in the database (`language`). An image is 600 px wide in WebP (quality 80, ~115 KB); DON!! keep their size. In production it is a persistent volume: back it up with `npm run export-all -- --images`.
 - The site serves only these WebP, at `/images/cards/<lang>/<id>.webp` ([`server/routes/images/cards/[lang]/[file].get.ts`](../server/routes/images/cards/%5Blang%5D/%5Bfile%5D.get.ts)), the language in lower case (`en`, `fr`, `jp`, `cn`), with a 30-day browser cache. A missing image answers 404 and the page shows "Image unavailable".
