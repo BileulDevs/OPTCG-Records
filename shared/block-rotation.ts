@@ -44,7 +44,6 @@ export function standardSeason(today: string): StandardSeason {
   }
 }
 
-/** What the rotation needs of a print. */
 export interface BlockPrint {
   code: string
   type: string

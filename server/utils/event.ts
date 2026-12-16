@@ -27,7 +27,6 @@ export interface EventPack {
   endDate?: string
 }
 
-/** The event's own packs and their prints, besides its response. */
 export interface FoundEvent {
   response: EventResponse
   packs: EventPack[]
@@ -44,7 +43,6 @@ function eventImage(name: string): string | null {
     : null
 }
 
-/** Where clause of the prints of a pack of an event. */
 export function packWhere(code: string, pack: EventPack) {
   return {
     events: { some: { code } },
@@ -94,7 +92,6 @@ async function toFoundEvent(row: {
   }
 }
 
-/** Every event, by code: oldest season first. */
 export async function listEvents(): Promise<EventResponse[]> {
   const rows = await prisma.event.findMany({
     select: EVENT_SELECT,
@@ -103,7 +100,6 @@ export async function listEvents(): Promise<EventResponse[]> {
   return (await Promise.all(rows.map(toFoundEvent))).map((e) => e.response)
 }
 
-/** The event named by the :code route parameter (400 if malformed), or a 404. */
 export async function getEventOr404(event: H3Event): Promise<FoundEvent> {
   const { code } = await getValidatedRouterParams(
     event,

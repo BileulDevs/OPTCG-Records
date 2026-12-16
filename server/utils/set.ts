@@ -12,18 +12,13 @@ export const SET_SELECT = {
   _count: { select: { cards: true, products: true } },
 } as const
 
-/** Sets without a product image, shown with one of their cards instead. */
 const SET_IMAGE_CARDS: Record<string, string> = {
   P: 'P-033',
   TR: 'TR-001',
   WT100: 'WTL-001',
 }
 
-/**
- * Address of the image of a set: its product image, or the card
- * chosen in SET_IMAGE_CARDS, or null. Checked on disk, so the site never asks for a
- * missing image.
- */
+/** Checked on disk, so the site never asks for a missing image. */
 function setImage(code: string): string | null {
   const config = useRuntimeConfig()
   const card = SET_IMAGE_CARDS[code]
@@ -74,7 +69,6 @@ async function releasedCounts(code?: string): Promise<Map<string, number>> {
   return new Map(rows.map((r) => [r.code, r.count]))
 }
 
-/** Every set, by code. */
 export async function listSets(): Promise<SetResponse[]> {
   const [rows, counts] = await Promise.all([
     prisma.cardSet.findMany({ select: SET_SELECT, orderBy: { code: 'asc' } }),
@@ -83,7 +77,6 @@ export async function listSets(): Promise<SetResponse[]> {
   return rows.map((row) => toSetResponse(row, counts.get(row.code) ?? 0))
 }
 
-/** The :code route parameter, validated as a set code (400 otherwise). */
 export async function readSetCode(event: H3Event): Promise<string> {
   const { code } = await getValidatedRouterParams(
     event,
@@ -92,7 +85,6 @@ export async function readSetCode(event: H3Event): Promise<string> {
   return code
 }
 
-/** The set named by the :code route parameter, or a 404. */
 export async function getSetOr404(event: H3Event): Promise<SetResponse> {
   const code = await readSetCode(event)
   const row = await prisma.cardSet.findUnique({
@@ -103,7 +95,6 @@ export async function getSetOr404(event: H3Event): Promise<SetResponse> {
   return describeSet(row)
 }
 
-/** One set row as the API returns it, with its count of prints released in it. */
 export async function describeSet(
   row: Parameters<typeof toSetResponse>[0],
 ): Promise<SetResponse> {

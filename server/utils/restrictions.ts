@@ -20,10 +20,6 @@ export async function describeCards(
     byCode.get(code) ?? { code, name: null, type: null, colors: [] }
 }
 
-/**
- * Every restriction: those in force first, newest first, then the lifted ones, newest
- * first. Each card is described by its base print (a restriction applies to every print).
- */
 export async function listRestrictions(): Promise<RestrictionResponse[]> {
   const rows = await prisma.restriction.findMany({
     orderBy: [{ effectiveFrom: 'desc' }, { id: 'asc' }],
@@ -45,7 +41,6 @@ export async function listRestrictions(): Promise<RestrictionResponse[]> {
     }))
 }
 
-/** The block rotation today, computed from every print, its exempt cards described. */
 export async function describeRotation(): Promise<RotationResponse> {
   const prints = await prisma.card.findMany({
     where: { block: { not: null } },

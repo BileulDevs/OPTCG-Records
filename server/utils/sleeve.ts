@@ -5,7 +5,6 @@ import { z } from 'zod'
 import type { Sleeve } from '../generated/prisma/client.ts'
 import { SleeveSlugSchema, type SleeveResponse } from '#shared/schemas/sleeve'
 
-/** Address of a sleeve's art, or null when its file is not in the images folder. */
 function sleeveImage(slug: string): string | null {
   const dir = resolve(useRuntimeConfig().sleeveImagesDir)
   return existsSync(join(dir, `${slug}.webp`))
@@ -25,7 +24,6 @@ function toSleeveResponse(row: Sleeve): SleeveResponse {
   }
 }
 
-/** Every sleeve, newest first (unknown dates last). */
 export async function listSleeves(): Promise<SleeveResponse[]> {
   const rows = await prisma.sleeve.findMany({
     orderBy: [{ releasedAt: { sort: 'desc', nulls: 'last' } }, { slug: 'asc' }],
@@ -33,7 +31,6 @@ export async function listSleeves(): Promise<SleeveResponse[]> {
   return rows.map(toSleeveResponse)
 }
 
-/** The sleeve named by the :slug route parameter, or a 404 (400 for a malformed slug). */
 export async function getSleeveOr404(event: H3Event): Promise<SleeveResponse> {
   const { slug } = await getValidatedRouterParams(
     event,

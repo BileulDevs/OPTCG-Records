@@ -1,4 +1,3 @@
-// vue-i18n options. Messages are in i18n/locales/<code>.json, loaded by @nuxtjs/i18n.
 export default defineI18nConfig(() => ({
   fallbackLocale: 'en',
   pluralRules: {

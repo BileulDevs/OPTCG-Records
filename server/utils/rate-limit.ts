@@ -1,6 +1,6 @@
 // Fixed-window request counter per key (client IP), kept in memory.
 // shortcut: one process only; with several server instances, move the counts to a shared
-// store (Redis via unstorage) or rely on the CDN limits (US-44).
+// store (Redis via unstorage) or rely on the CDN limits.
 
 export interface RateLimitResult {
   allowed: boolean

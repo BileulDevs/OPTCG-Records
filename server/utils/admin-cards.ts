@@ -1,4 +1,3 @@
-// Shared steps of the admin card routes (server/api/admin/cards).
 import type { H3Event } from 'h3'
 import { z } from 'zod'
 import {
@@ -15,16 +14,11 @@ export function invalidField(path: string, message: string): Error {
   })
 }
 
-/**
- * Request body as a card, validated by the shared schema. A card written by an admin is
- * always MANUAL, so the next import never overwrites it.
- */
 export async function readCardBody(event: H3Event): Promise<CardInput> {
   const card = await readValidatedBody(event, CardInputSchema.parse)
   return { ...card, source: 'MANUAL' }
 }
 
-/** The print id of the route (:id). */
 export async function readCardId(event: H3Event): Promise<string> {
   const { id } = await getValidatedRouterParams(
     event,
@@ -33,7 +27,7 @@ export async function readCardId(event: H3Event): Promise<string> {
   return id
 }
 
-/** Id of the set row of a card; the set must exist (create it first, US-38). */
+/** Id of the set row of a card; the set must exist. */
 export async function setIdOf(card: CardInput): Promise<number> {
   const set = await prisma.cardSet.findUnique({ where: { code: card.set } })
   if (!set) throw invalidField('set', `Unknown set ${card.set}`)
