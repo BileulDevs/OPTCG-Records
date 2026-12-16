@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// Tilts its slot toward the pointer, with a soft glare: mouse and pen only, never on touch
-// or with reduced motion. Only transform and opacity change, so it stays on the GPU.
 const props = withDefaults(defineProps<{ max?: number; scale?: number }>(), {
   max: 10,
   scale: 1.02,

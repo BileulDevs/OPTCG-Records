@@ -9,7 +9,7 @@ import {
   type Language,
 } from '#shared/card-values'
 
-/** Card images change only with a new extraction: a month in browser caches. */
+/** Card images rarely change: a month in browser caches. */
 const MAX_AGE_SECONDS = 30 * 24 * 3600
 
 /**
@@ -82,7 +82,6 @@ export async function servePrintImage(
   return sent
 }
 
-/** Languages print `id` has an image in, filed in `dir` as imageFile names it. */
 export function imageLanguages(dir: string, id: string): Language[] {
   return LANGUAGES.filter((lang) =>
     existsSync(join(resolve(dir), imageFile(id, lang))),

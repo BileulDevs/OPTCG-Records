@@ -1,7 +1,5 @@
-/** Numbers and dates written the way the current locale reads them. */
 export function useFormat() {
   const { locale, locales } = useI18n()
-  // BCP 47 tag of the locale ("fr-FR"), for Intl.
   const tag = computed(
     () => locales.value.find((l) => l.code === locale.value)?.language,
   )

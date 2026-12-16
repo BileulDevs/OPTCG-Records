@@ -1,12 +1,8 @@
 <script setup lang="ts">
 import { withoutEmptyParams } from '~/utils/query'
 
-/**
- * Swagger UI on the same OpenAPI document as the documentation page, to try each route
- * from the browser. Swagger UI is browser-only and heavy (about 1 MB): its script and
- * styles load on this page only, after mount, so the server renders the page frame and
- * no other page pays for it. It is self-hosted (swagger-ui-dist): no third-party request.
- */
+// Swagger UI is browser-only and heavy (about 1 MB): its script and styles load on this
+// page only, after mount. Self-hosted (swagger-ui-dist): no third-party request.
 const container = useTemplateRef('container')
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 
@@ -42,10 +38,11 @@ onMounted(async () => {
 // Swagger UI's own dark theme hangs on this class of <html>; set on this page only.
 useHead({ htmlAttrs: { class: 'dark-mode' } })
 
+const { siteName } = useRuntimeConfig().public
 const { t } = useI18n()
 usePageSeo(() => ({
   title: 'Swagger UI',
-  description: t('api.swagger.seo.description'),
+  description: t('api.swagger.seo.description', { siteName }),
 }))
 </script>
 
@@ -97,7 +94,6 @@ usePageSeo(() => ({
 </template>
 
 <style scoped>
-/* Swagger UI's dark theme, on the site's surface and in its fonts. */
 .swagger :deep(.swagger-ui),
 .swagger :deep(.swagger-ui .scheme-container) {
   background: transparent;
@@ -114,7 +110,6 @@ usePageSeo(() => ({
   font-family: var(--font-mono);
 }
 
-/* The page header already gives the title and the document link. */
 .swagger :deep(.swagger-ui .information-container) {
   display: none;
 }

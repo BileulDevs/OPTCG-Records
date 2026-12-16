@@ -7,8 +7,6 @@ export interface MediaSize {
 }
 
 /**
- * The size of the first media query that matches, kept up to date while the window is
- * resized. Used to page a grid by its column count, so a page always ends on a full row.
  * The server cannot know the screen: it renders the first (widest) size, and the browser
  * corrects it on mount.
  */

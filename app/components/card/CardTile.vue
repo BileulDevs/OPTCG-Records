@@ -5,8 +5,6 @@ import type { CardItem } from '#shared/schemas/card'
 
 const props = defineProps<{ card: CardItem; eager?: boolean }>()
 
-// The tile's info line, shortened to stay on one line (the card page shows it all): the
-// language suffix of the id is the badge next to it, STANDARD is the plain DON!! version.
 const shortId = (id: string) => id.replace(/-(CN|JP|FR)$/, '')
 const shortRarity = (card: CardItem) =>
   rarityLabel(card)

@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import type { CardItem, SetResponse } from '#shared/schemas/card'
 
-/**
- * The headline cards of the newest booster in a rail: grabbed and flung with the mouse,
- * swiped on touch, stepped with the arrows. It ends on a "whole set" card instead of
- * scrolling through the set.
- */
 const props = defineProps<{ set: SetResponse; cards: CardItem[] }>()
 const { t } = useI18n()
 

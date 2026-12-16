@@ -9,7 +9,6 @@ const reminderOf = (keyword: string) =>
 </script>
 
 <template>
-  <!-- A card without effect (vanilla) has no section at all. -->
   <section
     v-if="card.effects.length || card.keywords.length"
     aria-labelledby="effects-title"

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Empty and error states: say what happened, then what to do (default and action slots).
 withDefaults(defineProps<{ title: string; tone?: 'empty' | 'error' }>(), {
   tone: 'empty',
 })

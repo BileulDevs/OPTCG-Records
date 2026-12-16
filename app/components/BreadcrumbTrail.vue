@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 
-/** The trail to the current page; the last item is the page itself and has no link. */
 const props = defineProps<{
   items: { label: string; to?: RouteLocationRaw }[]
 }>()
 
-// The same trail for search engines (BreadcrumbList), which show it in place of the URL.
 const site = useSiteUrl()
 const router = useRouter()
 useJsonLd(() => ({

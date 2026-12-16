@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { SetResponse } from '#shared/schemas/card'
 
-// A set: its header, then its cards (index) or its products (products), as tabs when the
-// set has products. The child page gets the set as a prop.
 // The template keeps a root <div> even without a set: the page transition needs an
 // element, not the comment a lone v-if leaves.
 

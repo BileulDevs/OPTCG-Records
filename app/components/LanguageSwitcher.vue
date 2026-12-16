@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// The interface language, from the locales of nuxt.config.ts; the choice is kept in the
-// i18n_locale cookie. Card data stays in English whatever is picked.
 const { t, locale, locales, setLocale } = useI18n()
 
 function onChange(event: Event) {

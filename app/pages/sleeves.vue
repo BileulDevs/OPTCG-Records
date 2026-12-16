@@ -1,11 +1,8 @@
 <script setup lang="ts">
-// The sleeve on show and the card in it, chosen in the two pickers. The URL holds the
-// choice (?sleeve=…&card=OP01-001_p1), so a sleeved card can be shared.
 import type { CardItem, CardResponse } from '#shared/schemas/card'
 import type { CardListResponse } from '#shared/schemas/card-list'
 import type { SleeveResponse } from '#shared/schemas/sleeve'
 
-/** Card shown first when the URL names none and the sleeve has no character card: the silver Luffy. */
 const DEFAULT_CARD = 'OP05-119_p5'
 
 const route = useRoute()
@@ -21,7 +18,6 @@ const sleeve = computed(
     null,
 )
 
-/** Rarity filters from the highest print to the lowest (special rarities first). */
 const PRINT_TIERS = ['MANGA', 'TR', 'SP', 'SEC', 'SR', 'L', 'R', 'UC', 'C', 'P']
 /** Base rarities, lowest first: the rank of a print within its tier. */
 const RARITY_RANK = ['P', 'C', 'UC', 'R', 'L', 'SR', 'SEC']
@@ -68,7 +64,6 @@ const { data: characterCard } = await useAsyncData(
   { watch: [character] },
 )
 
-// A print id is "<code>" or "<code>_<variant>".
 const cardId = computed<string>(
   (previous) =>
     queryValue(route.query, 'card') ||
@@ -86,7 +81,6 @@ const { data: card } = await useFetch<CardResponse>(
   },
 )
 
-// The sleeve is what the page is about: show its art first, the card a click away.
 const showBack = ref(true)
 
 const { t } = useI18n()
@@ -124,7 +118,6 @@ usePageSeo(() => ({
     </StatePanel>
 
     <div v-else class="grid gap-12 pt-10 lg:grid-cols-2 lg:gap-16">
-      <!-- Viewer -->
       <div>
         <div class="mx-auto max-w-sm lg:sticky lg:top-24">
           <CardViewer3D
@@ -158,7 +151,6 @@ usePageSeo(() => ({
           </div>
           <dl v-if="sleeve" class="mt-6 space-y-1 text-center text-sm">
             <dt class="sr-only">{{ $t('sleeves.character') }}</dt>
-            <!-- A plain sleeve has no character: its name stands in. -->
             <dd class="text-shell">{{ sleeve.character ?? sleeve.name }}</dd>
             <dt class="sr-only">{{ $t('sleeves.obtainedFrom') }}</dt>
             <dd v-if="sleeve.obtainedFrom.length" class="text-muted">
@@ -172,7 +164,6 @@ usePageSeo(() => ({
         </div>
       </div>
 
-      <!-- Choices -->
       <div class="min-w-0 space-y-12">
         <SleevePicker :sleeves="dressable" :selected="sleeve?.slug" />
         <SleeveCardPicker :selected="card?.id" />

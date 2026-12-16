@@ -11,7 +11,7 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 - **Catalog**: every print (base, alternate art, reprints, DON!!), with name search and filters by set, color, type, rarity, attribute, effect, keyword, trait, illustrator, cost and power.
 - **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
 - **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, with their cards and the products that contain them (double packs, illustration boxes, tins).
-- **Banlist**: banned and restricted cards, banned pairs and their history.
+- **Banlist**: banned and restricted cards, banned pairs and their history, and the block rotation with its exceptions.
 - **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
 - **Languages**: English and French interface. The first visit follows the browser language (English otherwise), then the choice is kept in a cookie. Card data stays in English, as printed.
 
@@ -85,6 +85,7 @@ Everything is set through environment variables (see [.env.example](.env.example
 | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `DATABASE_URL`                                                                                                                                | The site's PostgreSQL database                                                                     |
 | `TEST_DATABASE_URL`                                                                                                                           | Database for the tests, emptied and reloaded on every run                                          |
+| `NUXT_PUBLIC_SITE_NAME`, `NUXT_PUBLIC_REPO_URL`                                                                                               | Name of the site (pages, titles, API documentation) and link to its source code                    |
 | `NUXT_PUBLIC_SITE_URL`                                                                                                                        | Public address (canonical URLs, link previews, sitemap); leave empty locally                       |
 | `NUXT_ADMIN_TOKEN`                                                                                                                            | Token for the admin API (`/api/admin/*`); when empty, the admin API stays closed                   |
 | `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                                          | Rate limiting (120 and 20 requests per 60 s by default)                                            |

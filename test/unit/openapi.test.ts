@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { openApiDocument } from '../../server/utils/openapi'
 
 type Json = Record<string, unknown>
-const doc = openApiDocument('https://api.example.com') as Json & {
+const doc = openApiDocument('https://api.example.com', 'Test site') as Json & {
   paths: Record<string, Record<string, Json>>
   components: { schemas: Json }
 }
@@ -64,7 +64,7 @@ describe('route groups', () => {
       'Artists',
       'Sets',
       'Events',
-      'Banlist',
+      'Restrictions',
       'Sleeves',
       'Service',
     ])

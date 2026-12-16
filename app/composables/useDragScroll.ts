@@ -9,13 +9,7 @@ const MIN_SPEED = 0.05
 /** Only the pointer moves of the last 100 ms count toward the release speed. */
 const VELOCITY_WINDOW = 100
 
-/**
- * A horizontal list you can grab and fling with the mouse (touch already scrolls natively):
- * released with speed, it glides and slows down, then settles on the nearest card. Previous
- * and next steps stop at both ends. A drag never triggers the link under it.
- */
 export function useDragScroll(el: Ref<HTMLElement | null>) {
-  /** The button is held: the cursor shows a closed hand. */
   const grabbing = ref(false)
   /** Dragging or gliding: scroll snapping is off, or it would fight the motion. */
   const free = ref(false)
@@ -41,7 +35,6 @@ export function useDragScroll(el: Ref<HTMLElement | null>) {
     clearTimeout(settleTimer)
   }
 
-  /** Scrolls to the card nearest to the left edge, then hands back to scroll snapping. */
   function settle() {
     const node = el.value
     if (!node) return

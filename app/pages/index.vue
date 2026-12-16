@@ -9,8 +9,7 @@ const cardCount = computed(() =>
   sets.value ? sets.value.reduce((n, s) => n + s.cardCount, 0) : null,
 )
 
-// Leaders and top rarities of the newest booster, base prints only. Skipped when the sets
-// could not be read: there is no booster to show.
+// Skipped when the sets could not be read: there is no booster to show.
 const { data: showcase } = await useFetch<CardListResponse>('/api/cards', {
   query: computed(() => ({
     set: latest.value?.code,
@@ -27,11 +26,11 @@ usePageSeo(() => ({
   description: t('home.seo.description'),
 }))
 
-// The site and its card search, for search engines (WebSite).
+const { siteName } = useRuntimeConfig().public
 const site = useSiteUrl()
 useJsonLd({
   '@type': 'WebSite',
-  name: 'Punk-Records',
+  name: siteName,
   url: `${site}/`,
   potentialAction: {
     '@type': 'SearchAction',

@@ -4,11 +4,7 @@ import type { ApiErrorBody } from '#shared/schemas/error'
 import type { FetchError } from 'ofetch'
 import type { RouteLocationRaw } from 'vue-router'
 
-/**
- * One page of a card list with its states: the API error (a 400 lists each invalid
- * parameter), an empty result, skeletons on the first load, the cards dimmed while the
- * next page loads, and the pagination. `resetTo` adds a link that clears the filters.
- */
+/** `resetTo` adds a link that clears the filters. */
 const props = defineProps<{
   list: CardListResponse | null | undefined
   pending: boolean

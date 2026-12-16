@@ -316,7 +316,7 @@ Every trait printed on a card, and every credited illustrator, without duplicate
 ["FILM", "Fish-Man", "Impel Down", "Land of Wano", "…"]
 ```
 
-## `GET /api/banlist`
+## `GET /api/restrictions/banlist`
 
 The official list of restrictions, without pagination: those in force first, newest to oldest, then the lifted ones, for the history. A restriction applies to every print of its card numbers.
 
@@ -352,6 +352,43 @@ The official list of restrictions, without pagination: those in force first, new
 - `sourceUrl`: official announcement.
 
 See [card-data.md](card-data.md#banlist).
+
+## `GET /api/restrictions/blocks`
+
+The block rotation of the Standard Regulation: the current season, the blocks and their sets, and the cards that stay legal once their block has left. Everything is computed from the date and the block printed on each card.
+
+```json
+{
+  "season": {
+    "from": "2026-04-01",
+    "until": "2027-03-31",
+    "blocks": [2, 3, 4, 5]
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "allowedUntil": "2026-03-31",
+      "sets": ["OP-01", "OP-02", "…"]
+    }
+  ],
+  "exceptions": [
+    {
+      "code": "OP01-016",
+      "name": "Nami",
+      "type": "Character",
+      "colors": ["Red"],
+      "block": "1",
+      "treatedAs": "X"
+    }
+  ]
+}
+```
+
+- `season.blocks`: block numbers allowed, on top of `X`;
+- `blocks`: every block up to this season, its last day and its sets (without the reprint sets, which mix several blocks);
+- `exceptions`: every print of the card number is legal; `block` is the oldest block it prints, `treatedAs` the block it counts as: `X` never rotates, a number leaves with that block.
+
+See [card-data.md](card-data.md#block-rotation).
 
 ## `GET /api/health`
 

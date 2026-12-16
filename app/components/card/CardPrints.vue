@@ -5,10 +5,6 @@ import { LANGUAGES, type Language } from '#shared/card-values'
 /** language: that of the image shown on the page. */
 const props = defineProps<{ card: CardResponse; language: string }>()
 
-/**
- * Every print of the card number, once per language it has an image in, as a thumbnail
- * link; the one shown marked as current.
- */
 const prints = computed(() => {
   const c = props.card
   return c.prints.flatMap((p) => {
@@ -17,7 +13,6 @@ const prints = computed(() => {
       key: `${p.id}-${lang}`,
       lang,
       id: p.id,
-      // What tells the prints apart: the version, and the language under "All".
       rarity: rarityLabel(p),
       image: cardImageUrl({ id: p.id, type: c.type, language: lang }),
       to: {
@@ -32,21 +27,16 @@ const prints = computed(() => {
   })
 })
 
-/**
- * Language shown in the list, starting with that of the image on the page: a card has a
- * version per language, the list would repeat each art. null shows them all.
- */
+/** null shows every language. */
 const shownLanguage = ref<string | null>(props.language)
 const languages = computed(() =>
   LANGUAGES.filter((lang) => prints.value.some((p) => p.lang === lang)),
 )
-/** The language the list is narrowed to; null when it shows them all. */
 const pickedLanguage = computed(() =>
   languages.value.includes(shownLanguage.value as Language)
     ? shownLanguage.value
     : null,
 )
-/** One language, or all of them grouped by language (English first), each in print order. */
 const shown = computed(() =>
   (pickedLanguage.value ? [pickedLanguage.value] : languages.value).flatMap(
     (lang) => prints.value.filter((p) => p.lang === lang),
@@ -120,8 +110,6 @@ const shown = computed(() =>
             class="flex items-center gap-1.5 font-mono text-[0.6875rem] text-faint"
           >
             {{ print.rarity }}
-            <!-- The same badge as on the card tiles, under "All" only: a language
-                 picked already says it. -->
             <span
               v-if="!pickedLanguage"
               class="rounded-sm bg-yolk/15 px-1 text-yolk"
