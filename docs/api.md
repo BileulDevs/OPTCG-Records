@@ -145,7 +145,8 @@ One print by its card number: the base print by default, or a variant with `?var
 The response has the card's fields (`set` is the set code), plus:
 
 - `id`: id of the print (`OP01-001_p1`);
-- `variants`: variants of the same number, without the base print (`["p1", "p2"]`).
+- `variants`: variants of the same number, without the base print (`["p1", "p2"]`);
+- `prints`: every print of the number, base first, with `id`, `artVariant`, `rarity`, `specialRarities`, `language` and `imageLanguages` (the languages it has an image in).
 
 The `CardResponse` type is in [`shared/schemas/card.ts`](../shared/schemas/card.ts).
 
@@ -163,11 +164,11 @@ Every print (bases and variants), page by page, from the oldest set to the newes
   "data": [
     { "id": "OP01-001", "code": "OP01-001", "artVariant": null, "…": "…" }
   ],
-  "meta": { "page": 1, "limit": 20, "total": 5118 }
+  "meta": { "page": 1, "limit": 20, "total": 7901 }
 }
 ```
 
-- Each item has the format of `/api/cards/:code`, without `variants`.
+- Each item has the format of `/api/cards/:code`, without `variants` nor `prints`.
 - A page past the end returns `data: []`.
 - An invalid value (`page=0`, `limit=101`, `limit=abc`) returns a 400 error (see [Errors](#errors)).
 
@@ -181,8 +182,8 @@ All optional, combined with each other (AND) and with pagination; `meta.total` c
 | `set`                  | `set=OP-01,ST-11`      | Set codes of the card number (`OP17-109_p1` is in OP-17)                                                                                                                                                                                                                                                            |
 | `includeReleased`      | `includeReleased=true` | With `set`: adds the prints of other numbers released in those sets, like the SP and reprints of an extra or premium booster (`OP17-109_p1` in EB-05)                                                                                                                                                               |
 | `event`                | `event=CS-2024`        | Event codes: prizes and packs of a championship season; list of events: [`GET /api/events`](#get-apievents)                                                                                                                                                                                                         |
-| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                                                                                                                                                                                                             |
-| `rarity`               | `rarity=SR,SEC`        | Rarities of the schema, and special rarities (`SP`, `TR`, `MANGA`) a print has on top of its card's. Ordinary rarities are an OR; special ones an AND, among themselves and with the others: `rarity=SR,SP` gives the SP of SR cards                                                                                |
+| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`, `DON`, `Trophy`                                                                                                                                                                                                                                                            |
+| `rarity`               | `rarity=SR,SEC`        | Rarities of the schema, and special rarities (`SP`, `TR`, `MANGA`, `TROPHY`) a print has on top of its card's. Ordinary rarities are an OR; special ones an AND, among themselves and with the others: `rarity=SR,SP` gives the SP of SR cards                                                                      |
 | `color`                | `color=Red,Green`      | At least one of these colours. With type `Leader` in `type` (or rarity `L` in `rarity`), Leaders, the only multicolour cards, must have them all: `type=Leader,Character&color=Red,Green` gives the red and green Leaders, and the red or green Characters. A Leader is recognised by its type, whatever its rarity |
 | `attribute`            | `attribute=Slash`      | All these attributes (AND): `Slash,Strike` gives the cards that have both                                                                                                                                                                                                                                           |
 | `trait`                | `trait=Straw Hat Crew` | All these traits, each matched as a trait containing the text, case-insensitive; list of traits: [`GET /api/traits`](#get-apitraits-and-get-apiartists)                                                                                                                                                             |
@@ -203,15 +204,15 @@ An unknown value (`color=Pink`, `sort=rarity`) or inverted bounds (`costMin=5&co
 
 ## `GET /api/sets`
 
-Every set (62), sorted by code, without pagination:
+Every set, sorted by code, without pagination:
 
 ```json
 [
   {
     "code": "EB-01",
     "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
-    "cardCount": 124,
-    "releasedCount": 124,
+    "cardCount": 142,
+    "releasedCount": 142,
     "productCount": 0,
     "releasedAt": "2024-05-03",
     "image": "/images/sets/EB-01.webp"
@@ -275,12 +276,12 @@ The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted
     "endDate": "2027-01-31",
     "state": "ongoing",
     "location": null,
-    "cardCount": 93,
+    "cardCount": 105,
     "image": "/images/events/CS-26-27.webp",
     "packs": [
       {
         "name": "Season 1",
-        "cardCount": 72,
+        "cardCount": 84,
         "image": "/images/events/CS-26-27-S1.webp",
         "startDate": "2026-03-21",
         "endDate": "2026-09-19",
@@ -307,6 +308,26 @@ The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted
 - `packs`: its packs, shown as tabs on its page (`[{ "name": "Tournament Pack Vol.1", "cardCount": 5, … }]`); empty for an event shown as one block. A stage of the event (a season, an anniversary) has its own `image`, `startDate`, `endDate` and `state`, shown in the page header when its tab is open; they are `null` for a plain pack.
 
 `GET /api/events/:code` returns one event in the same format (404 if it does not exist, 400 if the code is malformed); `GET /api/events/:code/cards` its prints, with the pagination, filters, search and sorting of `GET /api/cards` (an `event` parameter is ignored); `pack=<name>` keeps only the prints of one of its packs (400 for a pack it does not have).
+
+## `GET /api/sleeves`
+
+The official sleeves, newest first, without pagination:
+
+```json
+[
+  {
+    "slug": "sleeve047-loki",
+    "name": "OFFICIAL CARD SLEEVES 17 – Loki",
+    "character": "Loki",
+    "releasedAt": "2026-12-18",
+    "obtainedFrom": ["OFFICIAL CARD SLEEVES 17"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/products/sleeve047.html",
+    "image": "/images/sleeves/sleeve047-loki.webp"
+  }
+]
+```
+
+`GET /api/sleeves/:slug` returns one sleeve in the same format; 404 if it does not exist.
 
 ## `GET /api/traits` and `GET /api/artists`
 
