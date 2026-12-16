@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { RestrictionInputSchema } from '../../shared/schemas/banlist'
+import { RestrictionInputSchema } from '../../shared/schemas/restrictions'
 
 describe('RestrictionInputSchema', () => {
   const banned = {

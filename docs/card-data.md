@@ -187,7 +187,7 @@ A new set can bring a new rarity, keyword or effect tag: the admin API then reje
 
 ## Banlist
 
-The `Restriction` table holds the official list of restrictions, from the official site's announcements (`sourceUrl` link on each entry), validated by `shared/schemas/banlist.ts`.
+The `Restriction` table holds the official list of restrictions, from the official site's announcements (`sourceUrl` link on each entry), validated by `shared/schemas/restrictions.ts`.
 
 - `kind`: `BANNED` (not allowed in a deck), `RESTRICTED` (at most `maxCopies` copies; no card today) or `PAIR` (the two cards of `cardCodes` cannot be in the same deck). A card linked to several others gives one pair per entry.
 - `cardCodes`: card numbers, without a variant suffix: the restriction applies to every print.

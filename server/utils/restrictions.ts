@@ -1,7 +1,9 @@
+import { blockRotation } from '#shared/block-rotation'
 import type {
   RestrictionCard,
   RestrictionResponse,
-} from '#shared/schemas/banlist'
+  RotationResponse,
+} from '#shared/schemas/restrictions'
 
 const day = (date: Date) => date.toISOString().slice(0, 10)
 
@@ -41,4 +43,21 @@ export async function listRestrictions(): Promise<RestrictionResponse[]> {
       liftedAt: row.liftedAt && day(row.liftedAt),
       sourceUrl: row.sourceUrl,
     }))
+}
+
+/** The block rotation today, computed from every print, its exempt cards described. */
+export async function describeRotation(): Promise<RotationResponse> {
+  const prints = await prisma.card.findMany({
+    where: { block: { not: null } },
+    select: { code: true, type: true, block: true, specialRarities: true },
+  })
+  const { exceptions, ...rotation } = blockRotation(prints, day(new Date()))
+  const card = await describeCards(exceptions.map((e) => e.code))
+  return {
+    ...rotation,
+    exceptions: exceptions.map(({ code, ...rest }) => ({
+      ...card(code),
+      ...rest,
+    })),
+  }
 }

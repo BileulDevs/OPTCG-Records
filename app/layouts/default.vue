@@ -5,7 +5,7 @@ const links = computed(() => [
   { to: '/cards', label: t('nav.cards') },
   { to: '/sets', label: t('nav.sets') },
   { to: '/sleeves', label: t('nav.sleeves') },
-  { to: '/banlist', label: t('nav.banlist') },
+  { to: '/restrictions', label: t('nav.restrictions') },
   { to: '/api-docs', label: t('nav.api') },
 ])
 

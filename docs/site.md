@@ -2,19 +2,19 @@
 
 Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/assets/css/main.css`](../app/assets/css/main.css)). Interface text in English and French ([`i18n/locales/`](../i18n/locales/)), card data in English.
 
-| Page              | Contents                                                     |
-| ----------------- | ------------------------------------------------------------ |
-| `/`               | Introduction, search, figures                                |
-| `/cards`          | Filterable, paginated list; the URL carries the filters      |
-| `/cards/[code]`   | Page of a print (`?variant=p1`)                              |
-| `/sets`           | Sets by product family                                       |
-| `/sets/[code]`    | Cards of a set, paginated                                    |
-| `/events/[code]`  | Cards of an event, one tab per pack                          |
-| `/banlist`        | Restrictions in force, then the lifted ones                  |
-| `/banlist/blocks` | Block rotation of the Standard Regulation and its exceptions |
-| `/sleeves`        | Sleeve simulator                                             |
-| `/api-docs`       | API documentation, generated from `/api/openapi.json`        |
-| `/about`          | Non-affiliation, rights, API terms, personal data            |
+| Page                   | Contents                                                     |
+| ---------------------- | ------------------------------------------------------------ |
+| `/`                    | Introduction, search, figures                                |
+| `/cards`               | Filterable, paginated list; the URL carries the filters      |
+| `/cards/[code]`        | Page of a print (`?variant=p1`)                              |
+| `/sets`                | Sets by product family                                       |
+| `/sets/[code]`         | Cards of a set, paginated                                    |
+| `/events/[code]`       | Cards of an event, one tab per pack                          |
+| `/restrictions`        | Restrictions in force, then the lifted ones                  |
+| `/restrictions/blocks` | Block rotation of the Standard Regulation and its exceptions |
+| `/sleeves`             | Sleeve simulator                                             |
+| `/api-docs`            | API documentation, generated from `/api/openapi.json`        |
+| `/about`               | Non-affiliation, rights, API terms, personal data            |
 
 Search and filters are `GET` forms: they also work without JavaScript.
 

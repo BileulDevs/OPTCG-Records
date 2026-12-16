@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Back to the page the visitor came from (the sets, the banlist, a filtered list…), at the
+// Back to the page the visitor came from (the sets, the restrictions, a filtered list…), at the
 // scroll position they left it (app/router.options.ts), whatever tab or page of this one
 // they opened since (plugins/previous-page.client.ts); only when it is on this site.
 // On a direct visit the breadcrumb is the way out.

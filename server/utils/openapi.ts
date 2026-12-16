@@ -15,7 +15,7 @@ import {
   TIMINGS,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
-import { RESTRICTION_KINDS } from '#shared/schemas/banlist'
+import { RESTRICTION_KINDS } from '#shared/schemas/restrictions'
 import { PRODUCT_KINDS } from '#shared/schemas/product'
 import { EVENT_STATES } from '#shared/event-state'
 import { API_ERROR_CODES } from '#shared/schemas/error'
@@ -241,7 +241,7 @@ export function openApiDocument(origin: string): Json {
           'Championship seasons, tournament series and their prints.',
       },
       {
-        name: 'Banlist',
+        name: 'Restrictions',
         description: 'Banned cards, banned pairs and block rotation.',
       },
       { name: 'Sleeves', description: 'Card sleeves.' },
@@ -487,11 +487,11 @@ export function openApiDocument(origin: string): Json {
           ...curl(origin, '/api/artists'),
         },
       },
-      '/api/banlist': {
+      '/api/restrictions/banlist': {
         get: {
-          tags: ['Banlist'],
-          summary: 'List restrictions',
-          operationId: 'listRestrictions',
+          tags: ['Restrictions'],
+          summary: 'Banlist',
+          operationId: 'listBanlist',
           description:
             'The official banlist: restrictions in force first, newest first, then lifted ones for the history. A restriction applies to every print of its card numbers.',
           responses: {
@@ -501,24 +501,24 @@ export function openApiDocument(origin: string): Json {
             },
             '429': ERRORS['429'],
           },
-          ...curl(origin, '/api/banlist'),
+          ...curl(origin, '/api/restrictions/banlist'),
         },
       },
-      '/api/blocks': {
+      '/api/restrictions/blocks': {
         get: {
-          tags: ['Banlist'],
+          tags: ['Restrictions'],
           summary: 'Block rotation',
           operationId: 'getBlocks',
           description:
             'The blocks allowed in the current Standard Regulation season, and the cards that stay legal once their block has left. Computed from the date and the block printed on each card. The Extra Regulation allows every block.',
           responses: {
             '200': {
-              description: 'The current season and the exceptions.',
-              ...json(ref('Blocks')),
+              description: 'The current season, its blocks and the exceptions.',
+              ...json(ref('BlockRotation')),
             },
             '429': ERRORS['429'],
           },
-          ...curl(origin, '/api/blocks'),
+          ...curl(origin, '/api/restrictions/blocks'),
         },
       },
       '/api/health': {
@@ -833,7 +833,7 @@ export function openApiDocument(origin: string): Json {
             'image',
           ],
         },
-        Blocks: {
+        BlockRotation: {
           type: 'object',
           properties: {
             season: {

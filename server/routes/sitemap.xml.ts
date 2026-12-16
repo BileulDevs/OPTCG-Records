@@ -6,8 +6,8 @@ const PAGES = [
   '/cards',
   '/sets',
   '/sleeves',
-  '/banlist',
-  '/banlist/blocks',
+  '/restrictions',
+  '/restrictions/blocks',
   '/api-docs',
   '/about',
 ]

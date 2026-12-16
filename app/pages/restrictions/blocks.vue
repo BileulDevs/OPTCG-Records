@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BLOCK_EXCEPTIONS_URL, BLOCK_RULES_URL } from '#shared/block-rotation'
-import type { BlocksResponse } from '#shared/schemas/banlist'
+import type { RotationResponse } from '#shared/schemas/restrictions'
 
 const STATUS_CLASSES = {
   out: 'border-op-red/40 bg-op-red/10 text-op-red',
@@ -8,7 +8,9 @@ const STATUS_CLASSES = {
   legal: 'border-op-blue/40 bg-op-blue/10 text-op-blue',
 } as const
 
-const { data, error } = await useFetch<BlocksResponse>('/api/blocks')
+const { data, error } = await useFetch<RotationResponse>(
+  '/api/restrictions/blocks',
+)
 const { t } = useI18n()
 const { date } = useFormat()
 
@@ -70,7 +72,7 @@ usePageSeo(() => ({
         <p>{{ $t('blocks.lead') }}</p>
       </template>
     </PageHeader>
-    <BanlistTabs />
+    <RestrictionTabs />
 
     <StatePanel
       v-if="error || !data"
@@ -168,7 +170,7 @@ usePageSeo(() => ({
           class="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6"
         >
           <li v-for="card in group.cards" :key="card.code">
-            <BanCard :card="card" />
+            <RestrictionTile :card="card" />
             <p class="mt-1 font-mono text-[0.6875rem] text-muted">
               {{
                 card.treatedAs === 'X'

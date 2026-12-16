@@ -316,7 +316,7 @@ Every trait printed on a card, and every credited illustrator, without duplicate
 ["FILM", "Fish-Man", "Impel Down", "Land of Wano", "…"]
 ```
 
-## `GET /api/banlist`
+## `GET /api/restrictions/banlist`
 
 The official list of restrictions, without pagination: those in force first, newest to oldest, then the lifted ones, for the history. A restriction applies to every print of its card numbers.
 
@@ -353,7 +353,7 @@ The official list of restrictions, without pagination: those in force first, new
 
 See [card-data.md](card-data.md#banlist).
 
-## `GET /api/blocks`
+## `GET /api/restrictions/blocks`
 
 The block rotation of the Standard Regulation: the current season, the blocks and their sets, and the cards that stay legal once their block has left. Everything is computed from the date and the block printed on each card.
 

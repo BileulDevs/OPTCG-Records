@@ -13,7 +13,7 @@ import {
 import {
   BanlistSchema,
   type RestrictionInput,
-} from '../shared/schemas/banlist.ts'
+} from '../shared/schemas/restrictions.ts'
 import { type ProductInput, ProductsSchema } from '../shared/schemas/product.ts'
 import { type SleeveInput, SleevesSchema } from '../shared/schemas/sleeve.ts'
 import { cardId, toCardData } from '../shared/card-data.ts'

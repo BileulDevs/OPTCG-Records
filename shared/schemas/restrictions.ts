@@ -1,4 +1,5 @@
-// The official banlist, current and lifted entries (banlist.json of an export).
+// What cannot be played: the official banlist, current and lifted entries (banlist.json of
+// an export), and the block rotation.
 import { z } from 'zod'
 import type { BlockException, BlockRotation } from '../block-rotation.ts'
 import { CardCodeSchema, type CardItem } from './card.ts'
@@ -40,7 +41,7 @@ export interface RestrictionCard {
   colors: CardItem['colors']
 }
 
-/** GET /api/banlist: one restriction, its cards described. */
+/** GET /api/restrictions/banlist: one entry, its cards described. */
 export interface RestrictionResponse {
   kind: (typeof RESTRICTION_KINDS)[number]
   cards: RestrictionCard[]
@@ -52,7 +53,7 @@ export interface RestrictionResponse {
   sourceUrl: string | null
 }
 
-/** GET /api/blocks: the current Standard season, its blocks and the exempt cards, described. */
-export interface BlocksResponse extends Omit<BlockRotation, 'exceptions'> {
+/** GET /api/restrictions/blocks: the current Standard season, its blocks and the exempt cards, described. */
+export interface RotationResponse extends Omit<BlockRotation, 'exceptions'> {
   exceptions: (RestrictionCard & Omit<BlockException, 'code'>)[]
 }
