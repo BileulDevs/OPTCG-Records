@@ -2,6 +2,7 @@
 import { z } from 'zod'
 import {
   ArtVariantSchema,
+  CardIdSchema,
   ATTRIBUTES,
   CARD_TYPES,
   type CardItem,
@@ -42,7 +43,7 @@ const list = <T extends z.ZodType>(item: T, { commas = true } = {}) =>
             .flatMap((v) => (commas ? String(v).split(',') : [String(v)]))
             .map((v) => v.trim())
             .filter(Boolean),
-    z.array(item).min(1).optional(),
+    z.array(item).min(1).max(MAX_LIMIT).optional(),
   )
 
 const bound = z.coerce.number().int().min(0).optional()
@@ -56,6 +57,8 @@ export const CardListQuerySchema = PaginationSchema.extend({
     .transform(searchKey)
     .pipe(z.string().min(1, 'expected letters or digits to search for'))
     .optional(),
+  /** These prints only ("OP01-006,OP01-006_p1"). */
+  id: list(CardIdSchema),
   /** Sets of the card number ("OP17-109_p1" is in OP-17). */
   set: list(SetCodeSchema),
   /** Prints of one of these events ("CS-2024"): the prizes and packs of a championship. */
@@ -70,6 +73,8 @@ export const CardListQuerySchema = PaginationSchema.extend({
   color: list(z.enum(COLORS)),
   attribute: list(z.enum(ATTRIBUTES)),
   trait: list(z.string().min(1), { commas: false }),
+  /** "any": a card with one of the traits is enough. */
+  traitMatch: z.enum(['all', 'any']).default('all'),
   /** Cards by an illustrator whose name contains one of these texts, ignoring case. */
   artist: list(z.string().trim().min(1).max(100), { commas: false }),
   /** Cards with an effect of one of these timings ("onPlay"…); "trigger" includes [Trigger]. */
@@ -83,6 +88,8 @@ export const CardListQuerySchema = PaginationSchema.extend({
   variant: z.union([z.literal('none'), ArtVariantSchema]).optional(),
   sort: z.enum(SORT_FIELDS).default(DEFAULT_SORT),
   order: z.enum(['asc', 'desc']).default('asc'),
+  /** The cards of this set (of their number) come first, then the others; each sorted alike. */
+  firstSet: SetCodeSchema.optional(),
 }).superRefine((query, ctx) => {
   for (const field of ['cost', 'power'] as const) {
     const min = query[`${field}Min`]
