@@ -102,12 +102,11 @@ export async function cardWhere(
     ],
   }
   // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
-  // trait containing "wano" and one containing "straw hat".
-  const traits = query.trait
-    ? (await canonicalGroups('traits', query.trait)).map((group) => ({
-        traits: { hasSome: group },
-      }))
-    : []
+  // trait containing "wano" and one containing "straw hat" (or with either: traitMatch=any).
+  const groups = query.trait ? await canonicalGroups('traits', query.trait) : []
+  const traits = (
+    query.traitMatch === 'any' && groups.length ? [groups.flat()] : groups
+  ).map((group) => ({ traits: { hasSome: group } }))
   return {
     AND: [
       set,
@@ -117,6 +116,7 @@ export async function cardWhere(
       leaderColors || undefined,
       ...traits,
     ].filter((c) => c !== undefined),
+    id: query.id && { in: query.id },
     type: query.type && { in: query.type },
     colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,
     attribute: query.attribute && { hasEvery: query.attribute },
@@ -208,16 +208,38 @@ export async function listCards(
 ): Promise<CardListResponse> {
   const base = await cardWhere(query)
   const where = extra ? { AND: [base, extra] } : base
-  const [rows, total] = await prisma.$transaction([
-    prisma.card.findMany({
-      where,
+  const find = (
+    tx: Prisma.TransactionClient,
+    part: Prisma.CardWhereInput,
+    skip: number,
+    take: number,
+  ) =>
+    tx.card.findMany({
+      where: part,
       include: CARD_INCLUDE,
       orderBy: cardOrderBy(query),
-      skip: (query.page - 1) * query.limit,
-      take: query.limit,
-    }),
-    prisma.card.count({ where }),
-  ])
+      skip,
+      take,
+    })
+  const skip = (query.page - 1) * query.limit
+  const { rows, total } = await prisma.$transaction(async (tx) => {
+    const total = await tx.card.count({ where })
+    if (!query.firstSet)
+      return { rows: await find(tx, where, skip, query.limit), total }
+    // Two lists end to end: the cards of the set, then the others.
+    const set = { code: query.firstSet }
+    const inSet = { AND: [where, { set }] }
+    const others = { AND: [where, { NOT: { set } }] }
+    const setTotal = await tx.card.count({ where: inSet })
+    const start = await find(tx, inSet, skip, query.limit)
+    const rest = await find(
+      tx,
+      others,
+      Math.max(skip - setTotal, 0),
+      query.limit - start.length,
+    )
+    return { rows: [...start, ...rest], total }
+  })
   return {
     data: rows.map(toCardItem),
     meta: { page: query.page, limit: query.limit, total },

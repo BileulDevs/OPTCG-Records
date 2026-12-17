@@ -11,7 +11,14 @@ export interface ActiveFilter {
 }
 
 /** Parameters that tune the list without filtering it. */
-const NOT_FILTERS = new Set(['page', 'limit', 'sort', 'order'])
+const NOT_FILTERS = new Set([
+  'page',
+  'limit',
+  'sort',
+  'order',
+  'traitMatch',
+  'firstSet',
+])
 
 /** Filters shown as "<label> <value>", with their message key. */
 const LABELLED = new Set([
