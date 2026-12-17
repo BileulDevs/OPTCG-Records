@@ -8,7 +8,9 @@ defineProps<{ eyebrow: string; title: string }>()
   >
     <div class="lg:col-span-7">
       <p class="eyebrow">{{ eyebrow }}</p>
-      <h1 class="display mt-3 text-5xl sm:text-7xl">{{ title }}</h1>
+      <h1 class="display mt-3 text-5xl wrap-anywhere sm:text-7xl">
+        {{ title }}
+      </h1>
       <div
         v-if="$slots.lead"
         class="mt-6 max-w-2xl text-lg leading-relaxed text-muted"

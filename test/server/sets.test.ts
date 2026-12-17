@@ -310,8 +310,8 @@ describe('SEO', () => {
   it('lists the pages, sets, events and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    // 8 site pages (with the two of the restrictions, without Swagger UI), 5 sets, 1 event, 12 prints.
-    expect(xml.match(/<url>/g)).toHaveLength(8 + 5 + 1 + 12)
+    // 9 site pages (with the two of the restrictions, without Swagger UI), 5 sets, 1 event, 12 prints.
+    expect(xml.match(/<url>/g)).toHaveLength(9 + 5 + 1 + 12)
     expect(xml).not.toContain('/api-docs/swagger')
     expect(xml).toMatch(/<loc>http:\/\/[^<]+\/restrictions<\/loc>/)
     expect(xml).toMatch(

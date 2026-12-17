@@ -135,6 +135,8 @@ describe('GET /api/cards', () => {
       'timing=whenever',
       'keyword=Flying',
       'includeReleased=maybe',
+      'id=Zoro',
+      'traitMatch=some',
     ]) {
       expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
     }
@@ -197,6 +199,7 @@ describe('GET /api/cards filters and sort', () => {
     // Every attribute asked for, not any of them.
     ['attribute=Special,Strike', ['P-001']],
     ['attribute=Slash,Strike', []],
+    ['id=OP01-006_r1,P-001', ['OP01-006_r1', 'P-001']],
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
@@ -204,6 +207,7 @@ describe('GET /api/cards filters and sort', () => {
     ['trait=wano&trait=akazaya', ['OP01-037']],
     ['trait=straw hat&trait=impel', ['OP02-068']],
     ['trait=straw hat&trait=nobody', []],
+    ['trait=akazaya&trait=impel&traitMatch=any', ['OP01-037', 'OP02-068']],
     // A comma is part of a trait or an illustrator name: only repetition makes a list.
     ['trait=straw hat,impel', []],
     ['artist=Studio Co., Ltd.', ['P-001']],
@@ -284,6 +288,21 @@ describe('GET /api/cards filters and sort', () => {
     const newest = await ids('sort=release&order=desc&variant=none')
     expect(newest[0]?.startsWith('EB01')).toBe(true)
     expect(newest.at(-1)).toBe('P-001')
+  })
+
+  it('puts the cards of a set first, across pages', async () => {
+    const query = 'sort=release&order=desc&variant=none&firstSet=OP-01'
+    const newest = await ids('sort=release&order=desc&variant=none')
+    const inSet = (id: string) => id.startsWith('OP01')
+    const expected = [
+      ...newest.filter(inSet),
+      ...newest.filter((id) => !inSet(id)),
+    ]
+    expect(await ids(query)).toEqual(expected)
+    const pages = await Promise.all(
+      expected.map((_, i) => ids(`${query}&limit=2&page=${i + 1}`)),
+    )
+    expect(pages.flat()).toEqual(expected)
   })
 
   it.each([

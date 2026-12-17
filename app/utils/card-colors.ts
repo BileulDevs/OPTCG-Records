@@ -17,3 +17,11 @@ export const COLOR_VALUES: Record<(typeof COLORS)[number], string> = {
   Black: 'var(--color-op-black)',
   Yellow: 'var(--color-op-yellow)',
 }
+
+/** Background and text of the cost of a card, in its color. */
+export function costClass(card: { colors: (typeof COLORS)[number][] }): string {
+  const color = card.colors[0]
+  if (!color) return 'bg-line text-shell'
+  const text = color === 'Yellow' ? 'text-on-yolk' : 'text-white'
+  return `${COLOR_CLASSES[color]} ${text}`
+}

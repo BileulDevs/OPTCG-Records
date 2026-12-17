@@ -6,6 +6,7 @@ import {
   CARD_TYPES,
   CardInputSchema,
   COLORS,
+  PRINT_ID,
   DEFAULT_SORT,
   DON_RARITIES,
   KEYWORDS,
@@ -88,6 +89,11 @@ const CARD_FILTERS = [
     'Search in the name, ignoring case, accents and punctuation ("monkey d luffy"), or the start of the card id ("OP01-006", "op01").',
   ),
   listQuery(
+    'id',
+    { type: 'string', pattern: PRINT_ID.source },
+    'These prints only: OP01-006,OP01-006_p1.',
+  ),
+  listQuery(
     'set',
     { type: 'string', pattern: '^([A-Z]+-\\d{2}|P|TR|WT100)$' },
     'Set codes: the set of the card number (OP17-109_p1 is in OP-17).',
@@ -124,6 +130,11 @@ const CARD_FILTERS = [
     'Cards with all of these traits, each matched as a trait containing the text, ignoring case. Repeat the parameter for several traits: a comma is part of a name. Known traits: GET /api/traits.',
     { explode: true },
   ),
+  query(
+    'traitMatch',
+    { enum: ['all', 'any'], default: 'all' },
+    'With trait: "any" for the cards with at least one of the traits.',
+  ),
   listQuery(
     'artist',
     { type: 'string', maxLength: 100 },
@@ -155,6 +166,11 @@ const CARD_FILTERS = [
     'Sort field; ties are broken by id, cards without the value come last.',
   ),
   query('order', { enum: ['asc', 'desc'], default: 'asc' }, 'Sort order.'),
+  query(
+    'firstSet',
+    { type: 'string', pattern: '^([A-Z]+-\\d{2}|P|TR|WT100)$' },
+    'Puts the cards of this set, such as OP-05, before all the others.',
+  ),
 ]
 
 const CODE_PARAM = {

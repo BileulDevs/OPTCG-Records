@@ -161,6 +161,56 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
   })
 
+  it('builds a deck on a 320 px screen, then opens its link', async () => {
+    const page = await createPage('/decklist', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    await page.getByRole('button', { name: /^Pick .*OP01-001/ }).click()
+    await page.getByRole('button', { name: 'All cards' }).click()
+    await page.getByRole('button', { name: /^Add .*OP01-006\)/ }).click()
+    await page.waitForURL(/\?deck=OP01-001\.006$/)
+    await page.getByRole('link', { name: /See the deck/ }).click()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+
+    await page.getByRole('button', { name: 'Versions' }).click()
+    await page.getByRole('dialog').getByText('Picked').waitFor()
+    expect(await axeViolations(page)).toEqual([])
+
+    await page.keyboard.press('Escape')
+    await page.getByLabel(/List name/).fill('Zoro, Nami & <friends>')
+    await page.getByLabel(/List name/).press('Enter')
+    await page.waitForURL(/name=/)
+    await page.reload()
+    await page.getByText('×1').waitFor()
+    expect(
+      await page.locator('meta[property="og:title"]').getAttribute('content'),
+    ).toBe('Zoro, Nami & <friends>')
+    expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('lists cards without a Leader, reached from the phone menu', async () => {
+    const page = await createPage('/about', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    await page.getByRole('button', { name: 'Menu' }).click()
+    expect(await axeViolations(page)).toEqual([])
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('link', { name: 'Decklist' })
+      .click()
+    await page.getByRole('button', { name: 'All cards' }).click()
+    await page.getByRole('button', { name: /^Add .*OP01-006\)/ }).click()
+    await page.waitForURL(/\?deck=OP01-006$/)
+    await page.getByRole('button', { name: 'Preview' }).click()
+    await page.getByText('×1').waitFor()
+    expect(await axeViolations(page)).toEqual([])
+  })
+
   it('fits the banned pairs in a 320 px screen', async () => {
     const page = await createPage('/restrictions', {
       ...english,

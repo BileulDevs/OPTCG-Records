@@ -17,8 +17,10 @@
     "cards": "Cards",
     "sets": "Sets",
     "restrictions": "Restrictions",
+    "decklist": "Decklist",
     "sleeves": "Sleeves",
-    "api": "API"
+    "api": "API",
+    "menu": "Menu"
   },
   "footer": {
     "tagline": "The ONE PIECE Card Game archive: every card, every effect, every set, right here or through a public API.",
@@ -390,6 +392,65 @@
     "seo": {
       "description": "The blocks legal in ONE PIECE Card Game Standard tournaments, when each one leaves, and the cards still legal despite the rotation."
     }
+  },
+  "deck": {
+    "eyebrow": "Deck",
+    "title": "Decklist",
+    "lead": "Build a deck around a Leader, or a plain list of cards, such as the ones you are missing. Share it with a link: nothing is stored, everything is in the page address.",
+    "yours": "Your list",
+    "chooseLeader": "Pick a Leader",
+    "changeLeader": "Change Leader",
+    "addCards": "Add cards",
+    "search": "Card name or number",
+    "allTypes": "All types",
+    "allCosts": "All costs",
+    "cost": "Cost",
+    "scope": "Cards offered",
+    "more": "Show more",
+    "noMatch": "No card matches",
+    "loadError": "Cards can’t be loaded right now",
+    "details": "See the card and its versions",
+    "versions": "Versions",
+    "cards": "Cards in the deck",
+    "empty": "No cards yet. A Leader is not required.",
+    "addOne": "Add {name}",
+    "removeOne": "Remove {name}",
+    "chooseOne": "Pick {name}",
+    "choose": "Pick",
+    "chosen": "Picked",
+    "close": "Close",
+    "cardPage": "See the card page",
+    "counter2000": "2000 counter",
+    "counter1000": "1000 counter",
+    "bricks": "Bricks",
+    "bricksHint": "Cards with no counter and no [Counter] effect",
+    "curve": "Cost curve",
+    "costCount": "Cost {cost}:",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "export": "Copy for the simulator",
+    "copyByHand": "Your browser refused to copy. Copy this text:",
+    "preview": "Preview",
+    "edit": "Edit",
+    "seeDeck": "See the deck",
+    "clear": "Clear the deck",
+    "clearAsk": "Clear the whole deck?",
+    "clearYes": "Yes, clear",
+    "clearNo": "Cancel",
+    "unknown": "Cards not found: {ids}",
+    "offColor": "These cards are not in the Leader’s colors: {names}",
+    "seo": {
+      "titleLeader": "{name} decklist",
+      "description": "Build a ONE PIECE Card Game decklist, or a list of cards, and share it with a simple link, no account needed."
+    },
+    "scopes": {
+      "suggested": "Suggestions",
+      "all": "All cards",
+      "leaders": "Leaders"
+    },
+    "removeLeader": "Remove",
+    "name": "List name (optional)",
+    "cardUnit": "cards | card | cards"
   },
   "sleeves": {
     "eyebrow": "Accessories",
