@@ -1,6 +1,9 @@
+# The site in development and its database. Both start with Docker and are reachable from this
+# computer only. To run the site without a container: docker compose up -d db, then npm run dev.
 services:
   db:
     image: postgres:17-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: punk
       POSTGRES_PASSWORD: punk
@@ -16,23 +19,45 @@ services:
       timeout: 5s
       retries: 10
 
-  # The app, behind a profile so `docker compose up` still starts only the db for npm run dev.
-  # Run: docker compose --profile app up --build (then http://localhost:3000).
+  # nuxt dev on the files of this folder: an edit shows at once.
   app:
-    build: .
+    image: node:24-alpine
+    restart: unless-stopped
+    init: true
+    working_dir: /app
+    # The packages are installed on the first start, then each time package-lock.json changes.
+    command:
+      - sh
+      - -c
+      - |
+        if ! cmp -s package-lock.json node_modules/.installed-lock.json; then
+          npm ci && cp package-lock.json node_modules/.installed-lock.json || exit 1
+        fi
+        npx prisma generate && exec npx nuxt dev --host 0.0.0.0
     depends_on:
       db:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://punk:punk@db:5432/punk_records
-      NUXT_ADMIN_TOKEN: ${NUXT_ADMIN_TOKEN:-}
-      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-}
+      # Windows and macOS do not tell a container that a file has changed.
+      CHOKIDAR_USEPOLLING: 'true'
+      CHOKIDAR_INTERVAL: '1000'
+      HUSKY: '0'
+      NUXT_TELEMETRY_DISABLED: '1'
     ports:
-      - '3000:3000'
+      - '127.0.0.1:3000:3000'
     volumes:
-      # Images downloaded by the scripts (not in the image: too big, refreshed by hand).
-      - ./data/images:/app/data/images:ro
-    profiles: [app]
+      - .:/app
+      # Apart from those of the computer, built for another system.
+      - node_modules:/app/node_modules
+    healthcheck:
+      test:
+        ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:3000/api/health']
+      interval: 30s
+      timeout: 10s
+      start_period: 10m
+      start_interval: 5s
 
 volumes:
+  node_modules:
   db-data:

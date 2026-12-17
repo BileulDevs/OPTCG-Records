@@ -1,7 +1,7 @@
 # Tests
 
 ```sh
-docker compose up -d   # PostgreSQL, test database included
+docker compose up -d db   # PostgreSQL, test database included
 npx playwright-core install chromium   # once, for the e2e tests
 npm run test           # unit, then db, then server, then e2e
 ```
