@@ -94,7 +94,8 @@ describe('smoke journeys', () => {
     { gesture: 'scrolls past the card', dx: -20, dy: -200, turns: false },
     { gesture: 'turns the card sideways', dx: -120, dy: 0, turns: true },
     { gesture: 'turns the card at a slant', dx: -120, dy: -150, turns: true },
-  ])('a finger $gesture', async ({ dx, dy, turns }) => {
+    { gesture: 'tilts the held card', dx: 0, dy: -150, hold: 250, turns: true },
+  ])('a finger $gesture', async ({ dx, dy, hold, turns }) => {
     const page = await createPage('/cards/OP01-001', {
       ...english,
       viewport: { width: 390, height: 700 },
@@ -119,14 +120,20 @@ describe('smoke journeys', () => {
           },
         ],
       })
-    await send('touchStart', 0)
-    for (let i = 1; i <= 10; i++) await send('touchMove', i / 10)
+    // Sent together unless held: a slow machine must not turn a swipe into a hold.
+    const start = send('touchStart', 0)
+    if (hold) await start.then(() => page.waitForTimeout(hold))
+    await Promise.all([start, send('touchMove', 0.1)])
+    for (let i = 2; i <= 10; i++) await send('touchMove', i / 10)
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)))
 
     const transform = await stage
       .locator('> div')
       .evaluate((el) => el.style.transform)
-    const angle = Math.abs(Number(/rotateY\((.+?)deg/.exec(transform)![1]))
+    const [x, y] = [...transform.matchAll(/rotate[XY]\((.+?)deg/g)].map((m) =>
+      Math.abs(Number(m[1])),
+    )
+    const angle = Math.max(x!, y!)
     const scrolled = await page.evaluate(() => scrollY)
     if (turns) {
       expect(scrolled).toBe(0)
