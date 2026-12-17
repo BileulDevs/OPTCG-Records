@@ -6,7 +6,6 @@ export const DECK_SIZE = 50
 const MAX_COPIES = 4
 /** Distinct prints of a list, with or without a Leader: what one API request can load. */
 export const MAX_ENTRIES = MAX_LIMIT
-const NAME_LENGTH = 60
 
 /** What the picker offers: cards sharing a trait of the Leader, every card, or the Leaders. */
 export type DeckScope = 'suggested' | 'all' | 'leaders'
@@ -59,11 +58,6 @@ export function decodeDeck(value: string): DeckEntry[] {
     }
   }
   return [...counts].slice(0, MAX_ENTRIES).map(([id, count]) => ({ id, count }))
-}
-
-/** The name of a list, from its field or its link: on one line, and short. */
-export function cleanName(value: string): string {
-  return value.replace(/\s+/g, ' ').trim().slice(0, NAME_LENGTH).trim()
 }
 
 /** Copies of a card number a deck may hold: 4, unless the card itself allows any number. */
