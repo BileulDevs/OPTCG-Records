@@ -43,7 +43,7 @@ Routes, parameters and errors: [docs/api.md](docs/api.md).
 ```sh
 npm install
 cp .env.example .env          # the defaults match docker-compose.yml
-docker compose up -d          # PostgreSQL on port 5432
+docker compose up -d db       # PostgreSQL on port 5432
 ```
 
 The data lives in the database. Cards are now added by hand; there is no scraping anymore. To fill an empty database, restore an export of `npm run export-all`:
@@ -56,11 +56,14 @@ The seed reads and checks the whole export first, applies the migrations, then r
 
 Back up regularly: `npm run export-all -- --images` writes the database and the images to `data/exported-data/<yyyymmdd>/`.
 
-Finally:
+Finally, start the site on http://localhost:3000, one way or the other:
 
 ```sh
-npm run dev                   # http://localhost:3000
+npm run dev                   # on your computer
+docker compose up -d          # or in a container, which then starts with Docker
 ```
+
+The container also runs `nuxt dev` on the files of this folder, so an edit shows at once. It installs its own packages on the first start, and again after a change of `package-lock.json` (`docker compose restart app`). Its output: `docker compose logs -f app`. Both use port 3000: `docker compose stop app` before `npm run dev`.
 
 The data format is described in [docs/card-data.md](docs/card-data.md).
 
@@ -110,7 +113,7 @@ The [Dockerfile](Dockerfile) builds an image that holds only the built server (`
 
    Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
 
-3. **Start the container** with `DATABASE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, DON!!, sets, events, products, sleeves) as a persistent volume on `/app/data/images`, as [docker-compose.yml](docker-compose.yml) does (`docker compose --profile app up --build` runs the whole stack locally).
+3. **Start the container** with `DATABASE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, DON!!, sets, events, products, sleeves) as a persistent volume on `/app/data/images`, as [deploy/compose.yml](deploy/compose.yml) does.
 4. **Clear the API cache** if the server was already running during the seed: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).
 
 ## Interface languages
@@ -120,7 +123,7 @@ Interface text lives in [`i18n/locales/`](i18n/locales/), one JSON file per lang
 ## Tests
 
 ```sh
-docker compose up -d
+docker compose up -d db
 npx playwright-core install chromium   # once, for the e2e tests
 npm run test
 ```
