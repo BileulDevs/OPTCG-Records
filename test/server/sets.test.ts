@@ -348,10 +348,40 @@ describe('admin API authentication', () => {
   })
 
   it('lets a valid token through, and never caches the answer', async () => {
-    // No admin route exists yet: getting past the check reaches the API 404.
+    // No such admin route: getting past the check reaches the API 404.
     const allowed = await call(`Bearer ${TEST_ADMIN_TOKEN}`)
     expect(allowed.status).toBe(404)
     expect((await call()).status).toBe(401)
+  })
+
+  it('clears the cache of the API', async () => {
+    const setName = async () =>
+      (await $fetch<SetResponse>('/api/sets/OP-01')).name
+    const before = await setName()
+    const rename = (name: string | null) =>
+      prisma.cardSet.update({ where: { code: 'OP-01' }, data: { name } })
+    await rename('Renamed')
+    expect(await setName()).toBe(before)
+
+    const response = await clearApiCache()
+    expect(response.status).toBe(200)
+    expect((await response.json()).cleared).toBeGreaterThan(0)
+    expect(await setName()).toBe('Renamed')
+
+    await rename(before)
+    await clearApiCache()
+    const refused = await fetch('/api/admin/cache', { method: 'DELETE' })
+    expect(refused.status).toBe(401)
+  })
+
+  it('has no route to write cards or sets', async () => {
+    for (const path of ['cards', 'sets']) {
+      const response = await fetch(`/api/admin/${path}`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
+      })
+      expect([404, 405], path).toContain(response.status)
+    }
   })
 
   it('never sends the token to the browser', async () => {

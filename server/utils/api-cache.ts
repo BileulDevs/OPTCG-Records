@@ -4,10 +4,10 @@
 const ROUTE_CACHE = 'nitro:routes'
 
 /**
- * Forget every cached API response, so the next request reads the database. Called after
- * each admin write: one card shows up in its page, the filtered lists, its set and the set
- * counts, so clearing all of it is simpler and safer than tracking each entry; writes are
- * rare. Only /api routes are cached. Returns the number of entries removed.
+ * Forget every cached API response, so the next request reads the database. One card shows
+ * up in its page, the filtered lists, its set and the set counts: clearing all of it is
+ * simpler and safer than tracking each entry. Only /api routes are cached. Returns the number
+ * of entries removed.
  */
 export async function clearApiCache(): Promise<number> {
   const storage = useStorage('cache')

@@ -90,6 +90,53 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
   })
 
+  it.each([
+    { gesture: 'scrolls past the card', dx: -20, dy: -200, turns: false },
+    { gesture: 'turns the card sideways', dx: -120, dy: 0, turns: true },
+    { gesture: 'turns the card at a slant', dx: -120, dy: -150, turns: true },
+  ])('a finger $gesture', async ({ dx, dy, turns }) => {
+    const page = await createPage('/cards/OP01-001', {
+      ...english,
+      viewport: { width: 390, height: 700 },
+      hasTouch: true,
+      isMobile: true,
+    })
+    const stage = page.getByRole('img', { name: /Roronoa Zoro/ }).first()
+    await page.waitForFunction(() =>
+      document
+        .querySelector<HTMLElement>('[role=img] > div')
+        ?.style.transform.startsWith('rotateX(0deg) rotateY(0deg)'),
+    )
+    const box = (await stage.boundingBox())!
+    const touch = await (page as Page).context().newCDPSession(page as Page)
+    const send = (type: 'touchStart' | 'touchMove', share: number) =>
+      touch.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: [
+          {
+            x: box.x + box.width / 2 + dx * share,
+            y: box.y + box.height / 2 + dy * share,
+          },
+        ],
+      })
+    await send('touchStart', 0)
+    for (let i = 1; i <= 10; i++) await send('touchMove', i / 10)
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)))
+
+    const transform = await stage
+      .locator('> div')
+      .evaluate((el) => el.style.transform)
+    const angle = Math.abs(Number(/rotateY\((.+?)deg/.exec(transform)![1]))
+    const scrolled = await page.evaluate(() => scrollY)
+    if (turns) {
+      expect(scrolled).toBe(0)
+      expect(angle).toBeGreaterThan(30)
+    } else {
+      expect(scrolled).toBeGreaterThan(100)
+      expect(angle).toBe(0)
+    }
+  })
+
   it('opens the products tab of a set', async () => {
     const page = await createPage('/sets/OP-02', english)
     await page.getByRole('link', { name: /^Products/ }).click()

@@ -41,6 +41,6 @@ The projects run one after the other, and the `db`, `server` and `e2e` files one
 | `GET /api/health`                     |    ✓    |     |     |     |
 | Unknown `/api` route                  |         |     |  ✓  |     |
 
-The admin routes (`/api/admin/*`) have their own file, [`admin.test.ts`](../test/server/admin.test.ts).
+The only admin route, `DELETE /api/admin/cache`, is tested in [`sets.test.ts`](../test/server/sets.test.ts).
 
 The 429 is tested on one route (with limits lowered to 3 and 2 requests): the counter is shared by all of `/api`, and the other routes go through the same middleware. `/api/health` is also tested with an unreachable database (503, without the cause). The `server` tests also check the error format, the 405, the cache headers (`ETag`, 304) and CORS.

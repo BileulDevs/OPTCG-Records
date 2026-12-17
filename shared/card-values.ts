@@ -116,7 +116,6 @@ export const TIMINGS = [
   'onBlock',
   'trigger',
 ] as const
-export const SOURCES = ['SCRAPED', 'MANUAL'] as const
 
 /** Fields GET /api/cards can sort on. */
 export const SORT_FIELDS = [

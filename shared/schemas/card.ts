@@ -1,6 +1,5 @@
 // Single validation schema for a card: used by the data scripts before writing to the
-// database and by the admin API routes. The closed lists of values are in
-// shared/card-values.ts.
+// database. The closed lists of values are in shared/card-values.ts.
 import { z } from 'zod'
 import type { EventState } from '../event-state.ts'
 import {
@@ -13,7 +12,6 @@ import {
   type Language,
   PRINT_ID,
   RARITIES,
-  SOURCES,
   SPECIAL_RARITIES,
   TIMINGS,
 } from '../card-values.ts'
@@ -172,7 +170,6 @@ export const CardInputSchema = z
     obtainedFrom: z.array(text),
     /** Events the print is a prize or a pack of, by code; most have none. */
     events: z.array(EventCodeSchema).default([]),
-    source: z.enum(SOURCES),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
     imageUrl: z.url({ protocol: /^https$/ }).nullable(),
@@ -242,17 +239,12 @@ export type CardResponse = CardItem & {
   > & { imageLanguages: Language[] })[]
 }
 
-/** Product name of a set, as written by an admin; null if unknown. */
-const SetNameSchema = z.string().trim().min(1).max(200).nullable()
-
-/** Body of POST /api/admin/sets. */
+/** A set entered by hand, in the back office (a separate repository). */
 export const SetInputSchema = z.strictObject({
   code: SetCodeSchema,
-  name: SetNameSchema,
+  /** Product name; null if unknown. */
+  name: z.string().trim().min(1).max(200).nullable(),
 })
-
-/** Body of PUT /api/admin/sets/:code: the code is the set's identity and stays. */
-export const SetUpdateSchema = z.strictObject({ name: SetNameSchema })
 
 /** An event as the API returns it: GET /api/events and /api/events/:code. */
 export interface EventResponse {

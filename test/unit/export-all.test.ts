@@ -28,7 +28,6 @@ const row = (id: string, set: string, artVariant: string | null = null) => ({
   imageUrl: null,
   obtainedFrom: [],
   sourceUrl: null,
-  source: 'SCRAPED',
   setId: 1,
   searchName: 'nami',
   releasedIn: [],

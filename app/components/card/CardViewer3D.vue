@@ -18,17 +18,23 @@ const glareBackDepth = computed(() =>
 )
 const slices = computed(() => cardEdgeSlices(Boolean(props.sleeve)))
 
-const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
-  useCardSpin(
-    {
-      stage: useTemplateRef('stage'),
-      card: useTemplateRef('card'),
-      glare: useTemplateRef('glare'),
-      glareBack: useTemplateRef('glareBack'),
-      shadow: useTemplateRef('shadow'),
-    },
-    () => props.showBack,
-  )
+const {
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerLeave,
+  onTouchMove,
+  onKey,
+} = useCardSpin(
+  {
+    stage: useTemplateRef('stage'),
+    card: useTemplateRef('card'),
+    glare: useTemplateRef('glare'),
+    glareBack: useTemplateRef('glareBack'),
+    shadow: useTemplateRef('shadow'),
+  },
+  () => props.showBack,
+)
 </script>
 
 <template>
@@ -44,6 +50,7 @@ const { onPointerDown, onPointerMove, onPointerUp, onPointerLeave, onKey } =
       @pointerup="onPointerUp"
       @pointercancel="onPointerUp"
       @pointerleave="onPointerLeave"
+      @touchmove="onTouchMove"
       @keydown="onKey"
       @dragstart.prevent
     >

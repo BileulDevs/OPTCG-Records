@@ -6,7 +6,6 @@ const CODES: Record<number, ApiErrorCode> = {
   401: 'UNAUTHORIZED',
   404: 'NOT_FOUND',
   405: 'METHOD_NOT_ALLOWED',
-  409: 'CONFLICT',
   429: 'RATE_LIMITED',
 }
 

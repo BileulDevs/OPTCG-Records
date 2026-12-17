@@ -36,4 +36,6 @@ export interface SleeveResponse {
   sourceUrl: string | null
   /** Path of the art, "/images/sleeves/sleeve-15-enel.webp"; null if the file is missing. */
   image: string | null
+  /** Id of the highest print of its character, "OP15-118_p2"; null if no card has that name. */
+  card: string | null
 }

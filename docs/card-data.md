@@ -4,7 +4,7 @@ Format fixed on 2026-11-28 from the official English card list. The counts below
 
 ## Where the data comes from
 
-The database is the source of truth. Cards are no longer fetched from the web: a new card is entered by hand (admin API, see [api.md](api.md#administration)). The data was built from the official English list, TCGplayer, the French, Japanese and Chinese sites, and Cardmarket (DON!!); this document describes what it holds.
+The database is the source of truth. Cards are no longer fetched from the web: a new card is entered by hand. The data was built from the official English list, TCGplayer, the French, Japanese and Chinese sites, and Cardmarket (DON!!); this document describes what it holds.
 
 ```text
 npm run export-all [-- --images]    backup of the database (and the images)   data/exported-data/<yyyymmdd>/
@@ -40,11 +40,11 @@ So the text and stats of a variant are stored per print, not copied from the bas
 The Prisma model ([`prisma/schema.prisma`](../prisma/schema.prisma)) has these tables:
 
 - **`CardSet`**: one set per code (`OP-01`, `P`, `TR`…), with its product name.
-- **`Card`**: one row per print, attached to its set. The fields are those of the Zod schema below; `type`, `colors` and `source` are PostgreSQL enums, `effects` is JSON.
+- **`Card`**: one row per print, attached to its set. The fields are those of the Zod schema below; `type` and `colors` are PostgreSQL enums, `effects` is JSON.
 - **`Event`**: one event per code (`CS-2024`, `SP`), linked to its prints (many to many; see [Events](#events)).
 - **`Product`** ([Products](#products)), **`Restriction`** ([Banlist](#banlist)) and **`Sleeve`** (the official sleeves of the simulator).
 
-The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the card number followed by our variant (see above). It can differ from the official site's, which skips numbers and differs by language (the manga Chopper is `EB01-006_p2` in English, `EB01-006_p1` in French). It sits next to `code` and `artVariant`: a unique constraint on `(code, artVariant)` would let two base prints through, since PostgreSQL treats two `null` as different. The `searchName` column serves the `q` search: the name in lower case, without accents or punctuation (`searchKey` in [`shared/search.ts`](../shared/search.ts)). The seed and the admin API compute it; the API does not return it. There is no `verified` field: it was for reviewing OCR cards, dropped in v1.
+The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the card number followed by our variant (see above). It can differ from the official site's, which skips numbers and differs by language (the manga Chopper is `EB01-006_p2` in English, `EB01-006_p1` in French). It sits next to `code` and `artVariant`: a unique constraint on `(code, artVariant)` would let two base prints through, since PostgreSQL treats two `null` as different. The `searchName` column serves the `q` search: the name in lower case, without accents or punctuation (`searchKey` in [`shared/search.ts`](../shared/search.ts)). The seed computes it; the API does not return it. There is no `verified` field: it was for reviewing OCR cards, dropped in v1.
 
 ## Fields
 
@@ -72,7 +72,6 @@ In the order of the API and the files: the print, the card, its text, what is sp
 | `obtainedFrom`     | List of products                                                                        | A print can come from several products; only `ST14-010_r1` names none.                                                                                                                                                                                                                                                                |
 | `events`           | Event codes                                                                             | Events the print is a prize or a pack of (`CS-2024`); empty for most. See [Events](#events). API filter `event`.                                                                                                                                                                                                                      |
 | `releasedIn`       | Set codes (computed)                                                                    | Sets the print came out in other than the set of its number, read at the end of the `obtainedFrom` products (`[EB-05]`, and both sets of a combined booster `[OP14-EB04]`). Computed when the card is written, not returned by the API: it serves the `includeReleased` filter.                                                       |
-| `source`           | `SCRAPED` or `MANUAL`                                                                   | `MANUAL` for a card entered or corrected by hand; a corrected card keeps its `sourceUrl`. No OCR in v1, so no `verified` field.                                                                                                                                                                                                       |
 | `sourceUrl`        | https URL or `null`                                                                     | Link to the card on the official list. The site has no page per card: it is a search by number (`/cardlist/?freewords=OP01-001`), which shows the print and its variants. `null` for a card entered by hand and absent from the site.                                                                                                 |
 | `imageUrl`         | Absolute https URL                                                                      | Without the site's `?261124` cache-busting parameter, common to all images.                                                                                                                                                                                                                                                           |
 
@@ -125,8 +124,7 @@ The official list has no DON!!. They come from a hand-made extraction of Cardmar
   "imageUrl": null,
   "set": "PRB-01",
   "obtainedFrom": ["PREMIUM BOOSTER -ONE PIECE CARD THE BEST- [PRB-01]"],
-  "sourceUrl": null,
-  "source": "MANUAL"
+  "sourceUrl": null
 }
 ```
 
@@ -137,7 +135,7 @@ Rules:
 - **Version** (`rarity`): per language, the first print is `STANDARD` (`PROMO` for promos), the next `GOLD` (gold border) or `FOIL` in premium boosters. A new version is added to `DON_RARITIES` in [`shared/card-values.ts`](../shared/card-values.ts).
 - **Set**: the Cardmarket code (`OP17` → `OP-17`, `PRB01-JP` → `PRB-01`, promos `OPPR`, `STP`, `UP`, `DEMO` → `P`), unless the name cites one (`EB04 - Egghead` → `EB-04`). So `/api/cards?set=OP-17` and `/sets/OP-17` include OP-17's DON!!; `type=DON` isolates them, `rarity=GOLD` filters one version.
 - **Name**: `DON!! (<subject>)`, without set codes (`DON!! (Lucci)`); a set DON!! carries the set's name (`DON!! (OP-16)`, `DON!! (Promo)`). The search `q=lucci` finds it.
-- **Text**: "Your Turn +1000", as printed (`effectText`, and a structured effect `Your Turn` / `+1000`). **Nothing else**: no colour, stat, attribute, trait, keyword, trigger or block; the schema checks it. Every field is still present in the API, empty (`null` or `[]`). `source` is `MANUAL`.
+- **Text**: "Your Turn +1000", as printed (`effectText`, and a structured effect `Your Turn` / `+1000`). **Nothing else**: no colour, stat, attribute, trait, keyword, trigger or block; the schema checks it. Every field is still present in the API, empty (`null` or `[]`).
 - **Images**: `data/images/don/<lang>/<SET>/<id>.webp` (for example `en/OP01/OP01-DON01.webp`, `jp/OP01/OP01-DON01_p1.webp`), in WebP, served at `/images/don/<lang>/<id>` ([`server/routes/images/don/[lang]/[id].get.ts`](../server/routes/images/don/%5Blang%5D/%5Bid%5D.get.ts)). They are 251 × 351 and come from Cardmarket; some show a French print.
 
 ## Prints in other languages
@@ -145,7 +143,7 @@ Rules:
 Some prints came out in one language only: the French, Japanese and Chinese sites list some that the English list lacks. They are in the database like the other prints, with their language: 20 French, 208 Japanese and 117 Chinese ones, DON!! aside.
 
 - **Id**: `language` tells the language, not the id. Most of these prints follow the common numbering (`OP01-001_p3` is Japanese); the first ones entered carry the language as a suffix (`-FR`, `-JP`, `-CN`). Each site numbers its prints its own way: `OP06-118_p2` is the manga Zoro in English and a TR in French, hence that suffix, which can never meet an English id.
-- **The rest** (English name, effect, stats, traits…) follows the base print of the same number; `source` is `MANUAL`. A number that exists only in Japanese (`P-087`, `WTL-001`) has its Japanese print as its base. The print joins the set of its number, and `obtainedFrom` (the English name of the booster it comes out in, Chinese `OPC-11` → `OP-11`) gives `releasedIn`.
+- **The rest** (English name, effect, stats, traits…) follows the base print of the same number. A number that exists only in Japanese (`P-087`, `WTL-001`) has its Japanese print as its base. The print joins the set of its number, and `obtainedFrom` (the English name of the booster it comes out in, Chinese `OPC-11` → `OP-11`) gives `releasedIn`.
 - **Images**: 600 px WebP like the others (`OP06-118_p1-FR.webp`).
 
 ## Prints outside the list
@@ -153,10 +151,10 @@ Some prints came out in one language only: the French, Japanese and Chinese site
 The English list has no promos (Judge Packs, Regionals, Championship, Illustration Box…), no stamped pre-release cards ("Release Event", "Pre-Release") and lacks some decks. These prints were taken from TCGplayer:
 
 - **Id**: `_r` for the same artwork as an existing print with a stamp or another finish, `_p` for another artwork, numbered after the list's variants.
-- **The rest** follows the base print; `artists` and `obtainedFrom` (the TCGplayer product) are their own, `language` is `EN`, `source` `MANUAL`. The card's link (`sourceUrl`) leads to TCGplayer.
+- **The rest** follows the base print; `artists` and `obtainedFrom` (the TCGplayer product) are their own, `language` is `EN`. The card's link (`sourceUrl`) leads to TCGplayer.
 - **Images**: transparent corners, with the rounding of the official images.
 
-A card the list has no print of (a new number, like the Event Pack Vol. 9 promos) is entered in full from its TCGplayer page; it is `MANUAL`.
+A card the list has no print of (a new number, like the Event Pack Vol. 9 promos) is entered in full from its TCGplayer page.
 
 ## Events
 
@@ -171,7 +169,7 @@ An event has a code (`CS-YYYY` or `CS-YY-YY`, capitals for a series: `SP`, `AT`)
 
 ## Manual corrections
 
-The official list had a few errors, corrected in the database (the corrected card is `MANUAL`):
+The official list had a few errors, corrected in the database:
 
 | Print         | Error on the site                                       | Correction                     |
 | ------------- | ------------------------------------------------------- | ------------------------------ |
@@ -184,7 +182,7 @@ The official list does not give the illustrators: they were read on the cards, i
 
 ## Evolving the format
 
-A new set can bring a new rarity, keyword or effect tag: the admin API then rejects the card. Add the value to the lists in [`shared/card-values.ts`](../shared/card-values.ts).
+A new set can bring a new rarity, keyword or effect tag: the schema then rejects the card. Add the value to the lists in [`shared/card-values.ts`](../shared/card-values.ts).
 
 ## Banlist
 
@@ -215,16 +213,16 @@ The `Product` table lists the products that contain booster packs of existing se
 
 [`test/fixtures/seed/`](../test/fixtures/seed/) is an export (in the `npm run export-all` format) of 12 real prints over 5 sets, and one event. They cover the special cases:
 
-| Print(s)                  | Case                                   |
-| ------------------------- | -------------------------------------- |
-| `OP01-001`, `OP01-001_p1` | Leader and its parallel variant        |
-| `OP01-006`, `OP01-006_r1` | Reprint                                |
-| `OP01-037`                | Character with counter and trigger     |
-| `OP02-068`                | Event with cost 0 ("-" on the site)    |
-| `OP02-024`                | Stage                                  |
-| `EB01-023`, `_p1`, `_p2`  | Variant corrected by hand (`MANUAL`)   |
-| `ST11-005`                | Base card corrected by hand (`MANUAL`) |
-| `P-001`                   | Promo                                  |
+| Print(s)                  | Case                                |
+| ------------------------- | ----------------------------------- |
+| `OP01-001`, `OP01-001_p1` | Leader and its parallel variant     |
+| `OP01-006`, `OP01-006_r1` | Reprint                             |
+| `OP01-037`                | Character with counter and trigger  |
+| `OP02-068`                | Event with cost 0 ("-" on the site) |
+| `OP02-024`                | Stage                               |
+| `EB01-023`, `_p1`, `_p2`  | Variant corrected by hand           |
+| `ST11-005`                | Base card corrected by hand         |
+| `P-001`                   | Promo                               |
 
 The `db` tests ([`test/db/`](../test/db/)) load this dataset into a separate database, `TEST_DATABASE_URL` (see `.env.example`), never the development database: `loadFixtures()` runs the real seed, plus a test's own banlist or products. The database is created and migrated when the tests start; locally, only the Docker container needs to run. CI starts a PostgreSQL service for these tests.
 
