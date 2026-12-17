@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // The deck lives in the address only (?deck=, app/utils/decklist.ts): nothing is stored.
+import { cleanName } from '#shared/deck-name'
 import type { CardItem } from '#shared/schemas/card'
 import type { CardListResponse } from '#shared/schemas/card-list'
 
@@ -166,6 +167,7 @@ const heading = computed(
       ? t('deck.seo.titleLeader', { name: leader.value.name })
       : t('deck.title')),
 )
+const imageName = computed(() => name.value || leader.value?.name)
 usePageSeo(() => ({
   title: heading.value,
   description: known.value.length
@@ -176,9 +178,8 @@ usePageSeo(() => ({
         .map(({ card, count }) => `${count}× ${card.name}`)
         .join(', ')
     : t('deck.seo.description'),
-  image: known.value.length
-    ? cardImageUrl(leader.value ?? lines.value[0]!.card)
-    : null,
+  image: `/images/decklist.jpg${imageName.value ? `?${new URLSearchParams({ name: imageName.value })}` : ''}`,
+  imageSize: PREVIEW_SIZE,
 }))
 </script>
 

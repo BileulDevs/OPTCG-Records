@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { cleanName } from '../../shared/deck-name'
 import type { CardItem } from '../../shared/schemas/card'
 import {
-  cleanName,
   decodeDeck,
   deckStats,
   encodeDeck,
