@@ -17,8 +17,10 @@
     "cards": "Cartes",
     "sets": "Sets",
     "restrictions": "Restrictions",
+    "decklist": "Decklist",
     "sleeves": "Sleeves",
-    "api": "API"
+    "api": "API",
+    "menu": "Menu"
   },
   "footer": {
     "tagline": "L'archive des cartes du ONE PIECE Card Game : chaque carte, chaque effet, chaque set, ici ou par une API publique.",
@@ -390,6 +392,65 @@
     "seo": {
       "description": "Les blocs autorisés en tournoi Standard du ONE PIECE Card Game, jusqu’à quand chacun est jouable et les cartes encore jouables malgré la rotation."
     }
+  },
+  "deck": {
+    "eyebrow": "Deck",
+    "title": "Decklist",
+    "lead": "Composez un deck autour d’un Leader, ou une simple liste de cartes, celles qui vous manquent par exemple. Partagez-la avec un lien : rien n’est enregistré, tout est dans l’adresse de la page.",
+    "yours": "Votre liste",
+    "chooseLeader": "Choisissez un Leader",
+    "changeLeader": "Changer de Leader",
+    "addCards": "Ajouter des cartes",
+    "search": "Nom ou numéro de carte",
+    "allTypes": "Tous les types",
+    "allCosts": "Tous les coûts",
+    "cost": "Coût",
+    "scope": "Cartes proposées",
+    "more": "Voir plus",
+    "noMatch": "Aucune carte ne correspond",
+    "loadError": "Les cartes ne peuvent pas être chargées pour le moment",
+    "details": "Voir la carte et ses versions",
+    "versions": "Versions",
+    "cards": "Cartes du deck",
+    "empty": "Aucune carte pour l’instant. Le Leader n’est pas obligatoire.",
+    "addOne": "Ajouter {name}",
+    "removeOne": "Retirer {name}",
+    "chooseOne": "Choisir {name}",
+    "choose": "Choisir",
+    "chosen": "Choisi",
+    "close": "Fermer",
+    "cardPage": "Voir la fiche de la carte",
+    "counter2000": "Counter 2000",
+    "counter1000": "Counter 1000",
+    "bricks": "Briques",
+    "bricksHint": "Cartes sans counter ni effet [Counter]",
+    "curve": "Courbe de coût",
+    "costCount": "Coût {cost} :",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "export": "Copier pour le simulateur",
+    "copyByHand": "Votre navigateur a refusé la copie. Copiez ce texte :",
+    "preview": "Aperçu",
+    "edit": "Modifier",
+    "seeDeck": "Voir le deck",
+    "clear": "Vider le deck",
+    "clearAsk": "Vider tout le deck ?",
+    "clearYes": "Oui, vider",
+    "clearNo": "Annuler",
+    "unknown": "Cartes introuvables : {ids}",
+    "offColor": "Ces cartes n’ont pas la couleur du Leader : {names}",
+    "seo": {
+      "titleLeader": "Decklist {name}",
+      "description": "Créez une decklist ONE PIECE Card Game, ou une liste de cartes, et partagez-la avec un simple lien, sans compte."
+    },
+    "scopes": {
+      "suggested": "Suggestions",
+      "all": "Toutes les cartes",
+      "leaders": "Leaders"
+    },
+    "removeLeader": "Retirer",
+    "name": "Nom de la liste (facultatif)",
+    "cardUnit": "carte | carte | cartes"
   },
   "sleeves": {
     "eyebrow": "Accessoires",

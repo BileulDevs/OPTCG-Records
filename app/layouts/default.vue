@@ -4,6 +4,7 @@ const { t } = useI18n()
 const links = computed(() => [
   { to: '/cards', label: t('nav.cards') },
   { to: '/sets', label: t('nav.sets') },
+  { to: '/decklist', label: t('nav.decklist') },
   { to: '/sleeves', label: t('nav.sleeves') },
   { to: '/restrictions', label: t('nav.restrictions') },
   { to: '/api-docs', label: t('nav.api') },
@@ -13,6 +14,7 @@ const route = useRoute()
 const inSection = (to: string) => `${route.path}/`.startsWith(`${to}/`)
 const isHome = computed(() => route.path === '/')
 
+const menu = useTemplateRef('menu')
 const scrolled = ref(false)
 const solid = computed(() => !isHome.value || scrolled.value)
 function onScroll() {
@@ -43,36 +45,75 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       "
     >
       <nav
-        class="shell flex h-16 items-center justify-between gap-2 sm:gap-6"
+        class="shell flex h-16 items-center justify-between gap-6"
         :aria-label="t('nav.label')"
       >
         <NuxtLink
           to="/"
-          class="group flex items-center gap-2.5"
+          class="group flex shrink-0 items-center gap-2.5"
           :aria-label="t('nav.home', { siteName })"
         >
           <AppLogo
             class="h-9 w-auto transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-115"
           />
           <span
-            class="display hidden text-[0.95rem] tracking-[-0.02em] whitespace-nowrap sm:inline"
+            class="display text-[0.95rem] tracking-[-0.02em] whitespace-nowrap"
             >{{ siteName }}</span
           >
         </NuxtLink>
 
-        <div class="flex items-center gap-2 sm:gap-4">
-          <ul class="flex items-center text-[0.8125rem] sm:gap-2 sm:text-sm">
+        <div class="hidden items-center gap-4 lg:flex">
+          <ul class="flex items-center gap-2 text-sm">
             <li v-for="link in links" :key="link.to">
               <NuxtLink
                 :to="link.to"
-                class="rounded-full px-[1.25vw] py-1.5 text-shell/75 transition-colors hover:text-shell sm:px-3"
+                class="rounded-full px-3 py-1.5 text-shell/75 transition-colors hover:text-shell"
                 :class="{ '!text-shell': inSection(link.to) }"
               >
                 {{ link.label }}
               </NuxtLink>
             </li>
           </ul>
-          <div class="hidden sm:block"><LanguageSwitcher /></div>
+          <LanguageSwitcher />
+        </div>
+
+        <button
+          type="button"
+          popovertarget="site-menu"
+          class="-mr-2 grid size-11 cursor-pointer place-items-center lg:hidden"
+          :aria-label="t('nav.menu')"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="size-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <div
+          id="site-menu"
+          ref="menu"
+          popover
+          class="inset-x-0 top-16 bottom-auto m-0 w-full max-w-none border-b border-line bg-page text-shell backdrop:bg-black/60 lg:hidden"
+        >
+          <ul class="shell divide-y divide-line py-2">
+            <li v-for="link in links" :key="link.to">
+              <NuxtLink
+                :to="link.to"
+                class="display block py-4 text-xl"
+                :class="{ 'text-yolk': inSection(link.to) }"
+                @click="menu?.hidePopover()"
+              >
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+            <li class="py-4"><LanguageSwitcher /></li>
+          </ul>
         </div>
       </nav>
     </header>
