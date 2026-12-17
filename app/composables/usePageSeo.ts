@@ -7,11 +7,13 @@ export interface PageSeo {
   description: string
   /** Absolute or site-relative image for link previews. */
   image?: string | null
+  imageSize?: { width: number; height: number }
 }
 
 const DESCRIPTION_LENGTH = 160
 
-const DEFAULT_IMAGE = { src: '/og.jpg', width: 1200, height: 630 }
+export const PREVIEW_SIZE = { width: 1200, height: 630 }
+const DEFAULT_IMAGE = '/og.jpg'
 
 /** Public address of the site: NUXT_PUBLIC_SITE_URL, else the address of the request. */
 export function useSiteUrl(): string {
@@ -43,9 +45,13 @@ export function usePageSeo(seo: MaybeRefOrGetter<PageSeo>): void {
   const { t } = useI18n()
   const isDefault = computed(() => !meta.value.image)
   const image = computed(() => {
-    const src = meta.value.image || DEFAULT_IMAGE.src
+    const src = meta.value.image || DEFAULT_IMAGE
     return src.startsWith('/') ? `${site}${src}` : src
   })
+
+  const size = computed(() =>
+    isDefault.value ? PREVIEW_SIZE : meta.value.imageSize,
+  )
 
   useSeoMeta({
     title: () => meta.value.title,
@@ -54,8 +60,8 @@ export function usePageSeo(seo: MaybeRefOrGetter<PageSeo>): void {
     ogDescription: () => shorten(meta.value.description),
     ogUrl: () => url.value,
     ogImage: () => image.value,
-    ogImageWidth: () => (isDefault.value ? DEFAULT_IMAGE.width : undefined),
-    ogImageHeight: () => (isDefault.value ? DEFAULT_IMAGE.height : undefined),
+    ogImageWidth: () => size.value?.width,
+    ogImageHeight: () => size.value?.height,
     ogImageAlt: () =>
       isDefault.value ? t('common.ogImageAlt', { siteName }) : undefined,
     twitterCard: 'summary_large_image',

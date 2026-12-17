@@ -264,6 +264,27 @@ describe('SEO', () => {
     expect(image.headers.get('content-type')).toBe('image/jpeg')
   })
 
+  it('draws the name of a decklist on its link preview', async () => {
+    const page = await html('/decklist?deck=OP01-006&name=Zoro,+Nami')
+    const address = meta(page, 'og:image')
+    expect(address).toMatch(/\/images\/decklist\.jpg\?name=Zoro%2C\+Nami$/)
+    expect(meta(page, 'og:image:width')).toBe('1200')
+
+    const image = async (name: string) => {
+      const response = await fetch(
+        `/images/decklist.jpg?${new URLSearchParams({ name })}`,
+      )
+      expect(response.status, name).toBe(200)
+      expect(response.headers.get('content-type')).toBe('image/jpeg')
+      return Buffer.from(await response.arrayBuffer())
+    }
+    const plain = await image('')
+    expect((await image('Zoro & <b>Nami')).equals(plain)).toBe(false)
+    expect((await image('W'.repeat(60))).equals(plain)).toBe(false)
+    // Nothing the font can draw: the image without a name, not empty boxes.
+    expect((await image('ゾロ 🔥')).equals(plain)).toBe(true)
+  })
+
   it('describes the site and the breadcrumb trails as JSON-LD', async () => {
     const jsonLd = (page: string) =>
       [
