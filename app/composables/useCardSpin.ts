@@ -19,6 +19,8 @@ const KEY_STEP = 20
 const TOUCH_SLOP = 6
 /** It takes the card from this share of sideways movement: a slanted swipe still turns it. */
 const SIDEWAYS_RATIO = 0.6
+/** Resting this long (ms), it takes the card for any direction; a quicker swipe scrolls. */
+const HOLD_TIME = 120
 
 type Element = Readonly<ShallowRef<HTMLElement | null>>
 
@@ -49,6 +51,9 @@ export function useCardSpin(
   let dragging = false
   /** A finger is down, and has not yet chosen between the page and the card. */
   let undecided = false
+  /** A finger has the card: it stands out a little, to show that it is taken. */
+  let held = false
+  let holdTimer: ReturnType<typeof setTimeout> | undefined
   let lastX = 0
   let lastY = 0
   let lastT = 0
@@ -130,7 +135,8 @@ export function useCardSpin(
         springBack(dt)
       }
     }
-    const lifted = hovering && !dragging && !reduced ? HOVER_SCALE : 1
+    const raised = held || (hovering && !dragging)
+    const lifted = raised && !reduced ? HOVER_SCALE : 1
     scale += (lifted - scale) * Math.min(dt / 120, 1)
     if (Math.abs(lifted - scale) < 0.0005) scale = lifted
     render()
@@ -156,6 +162,7 @@ export function useCardSpin(
       undecided = true
       lastX = event.clientX
       lastY = event.clientY
+      holdTimer = setTimeout(takeCard, HOLD_TIME, event)
     } else {
       startDrag(event)
     }
@@ -178,17 +185,33 @@ export function useCardSpin(
     }
   }
 
+  function takeCard(event: PointerEvent) {
+    giveUpChoice()
+    held = true
+    startDrag(event)
+  }
+
+  function giveUpChoice() {
+    undecided = false
+    clearTimeout(holdTimer)
+  }
+
   function chooseGesture(event: PointerEvent) {
     const dx = Math.abs(event.clientX - lastX)
     const dy = Math.abs(event.clientY - lastY)
     if (Math.max(dx, dy) < TOUCH_SLOP) return
-    undecided = false
-    if (dx > dy * SIDEWAYS_RATIO) startDrag(event)
+    if (dx > dy * SIDEWAYS_RATIO) takeCard(event)
+    else giveUpChoice()
   }
 
   /** Once the finger has the card, the page stays still until it is lifted. */
   function onTouchMove(event: TouchEvent) {
     if (dragging && event.cancelable) event.preventDefault()
+  }
+
+  /** Holding the card must not open the menu of its image. */
+  function onContextMenu(event: MouseEvent) {
+    if (dragging) event.preventDefault()
   }
 
   function onPointerMove(event: PointerEvent) {
@@ -220,9 +243,9 @@ export function useCardSpin(
 
   function onPointerUp(event: PointerEvent) {
     if (!event.isPrimary) return
-    undecided = false
+    giveUpChoice()
     if (!dragging) return
-    dragging = false
+    dragging = held = false
     lastTouch = performance.now()
     // A pause before letting go means no fling.
     if (event.timeStamp - lastT > 80 || reduced) vx = vy = 0
@@ -256,7 +279,10 @@ export function useCardSpin(
     if (!reduced) ry = 360
     wake()
   })
-  onBeforeUnmount(() => cancelAnimationFrame(frame))
+  onBeforeUnmount(() => {
+    cancelAnimationFrame(frame)
+    clearTimeout(holdTimer)
+  })
 
   return {
     onPointerDown,
@@ -264,6 +290,7 @@ export function useCardSpin(
     onPointerUp,
     onPointerLeave,
     onTouchMove,
+    onContextMenu,
     onKey,
   }
 }

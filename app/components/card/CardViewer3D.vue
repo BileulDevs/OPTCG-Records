@@ -24,6 +24,7 @@ const {
   onPointerUp,
   onPointerLeave,
   onTouchMove,
+  onContextMenu,
   onKey,
 } = useCardSpin(
   {
@@ -41,7 +42,7 @@ const {
   <div class="relative select-none">
     <div
       ref="stage"
-      class="relative cursor-grab touch-pan-y [perspective:1600px] focus-visible:outline-offset-8 active:cursor-grabbing"
+      class="relative cursor-grab touch-pan-y [-webkit-touch-callout:none] [perspective:1600px] focus-visible:outline-offset-8 active:cursor-grabbing"
       tabindex="0"
       role="img"
       :aria-label="$t('card.viewerLabel', { alt })"
@@ -51,6 +52,7 @@ const {
       @pointercancel="onPointerUp"
       @pointerleave="onPointerLeave"
       @touchmove="onTouchMove"
+      @contextmenu="onContextMenu"
       @keydown="onKey"
       @dragstart.prevent
     >
