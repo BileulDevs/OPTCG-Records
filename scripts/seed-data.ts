@@ -57,6 +57,11 @@ export const EventsSchema = z
             /** Its own dates, for a stage of the event (a season, an anniversary). */
             startDate: z.iso.date().optional(),
             endDate: z.iso.date().optional(),
+            /** Release day of a pack that is a product (a box, a release event), or its month alone. */
+            releasedAt: z
+              .string()
+              .regex(/^\d{4}-\d{2}(-\d{2})?$/, 'expected 2024-06-28 or 2024-06')
+              .optional(),
           }),
         )
         .refine(

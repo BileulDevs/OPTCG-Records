@@ -277,6 +277,8 @@ export interface EventResponse {
     image: string | null
     startDate: string | null
     endDate: string | null
+    /** Release day of a pack that is a product, or its month alone ("2024-06"); null otherwise. */
+    releasedAt: string | null
     state: EventState | null
   }[]
 }

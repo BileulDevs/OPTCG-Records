@@ -31,7 +31,7 @@ const { number, date } = useFormat()
 const shown = computed(() => {
   const event = found.value
   const tab = event?.packs.find((p) => p.name === pack.value)
-  if (!event || !tab) return event
+  if (!event || !tab) return event && { ...event, releasedAt: null }
   const dated = Boolean(tab.startDate && tab.endDate)
   return {
     ...event,
@@ -40,6 +40,7 @@ const shown = computed(() => {
     startDate: dated ? tab.startDate : event.startDate,
     endDate: dated ? tab.endDate : event.endDate,
     state: dated ? tab.state : event.state,
+    releasedAt: tab.releasedAt,
   }
 })
 useNotFoundError(error, t('error.eventNotFound'))
@@ -165,6 +166,21 @@ usePageSeo(() => ({
                 </template>
                 <template #end>
                   <span class="text-shell">{{ date(shown.endDate) }}</span>
+                </template>
+              </i18n-t>
+            </template>
+            <template v-if="shown?.releasedAt">
+              <br />
+              <i18n-t
+                :keypath="
+                  shown.releasedAt.length > 7
+                    ? 'set.releasedOn'
+                    : 'event.releasedIn'
+                "
+                scope="global"
+              >
+                <template #date>
+                  <span class="text-shell">{{ date(shown.releasedAt) }}</span>
                 </template>
               </i18n-t>
             </template>

@@ -588,6 +588,7 @@
     "season": "Season {n}",
     "tournament": "Tournament",
     "product": "Box",
+    "releasedIn": "Released in {date}",
     "packsLabel": "Packs of the event",
     "allPacks": "All",
     "previousPacks": "Previous packs",
