@@ -250,6 +250,8 @@ export const SetInputSchema = z.strictObject({
 export interface EventResponse {
   /** "CS-2024", "CS-25-26". */
   code: string
+  /** A championship or tournament series, or promotion cards sold in boxes. */
+  kind: 'TOURNAMENT' | 'PRODUCT'
   /** As the official sets are named: "Championship -25-26 Season 1-". */
   name: string
   /** First and last day, "2026-08-01", both included; null while unknown. */
@@ -269,6 +271,8 @@ export interface EventResponse {
    */
   packs: {
     name: string
+    /** The "obtainedFrom" values of its prints: "English Version 3rd Anniversary Set". */
+    from: string[]
     cardCount: number
     image: string | null
     startDate: string | null

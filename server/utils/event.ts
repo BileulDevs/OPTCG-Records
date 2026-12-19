@@ -7,6 +7,7 @@ import type { H3Event } from 'h3'
 
 const EVENT_SELECT = {
   code: true,
+  kind: true,
   name: true,
   startDate: true,
   endDate: true,
@@ -52,6 +53,7 @@ export function packWhere(code: string, pack: EventPack) {
 
 async function toFoundEvent(row: {
   code: string
+  kind: EventResponse['kind']
   name: string
   startDate: Date | null
   endDate: Date | null
@@ -73,6 +75,7 @@ async function toFoundEvent(row: {
     packs,
     response: {
       code: row.code,
+      kind: row.kind,
       name: row.name,
       startDate,
       endDate,
@@ -82,6 +85,7 @@ async function toFoundEvent(row: {
       image: eventImage(row.code),
       packs: packs.map((pack, i) => ({
         name: pack.name,
+        from: pack.from,
         cardCount: counts[i]!,
         image: pack.image ? eventImage(pack.image) : null,
         startDate: pack.startDate ?? null,
