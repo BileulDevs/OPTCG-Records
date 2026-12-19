@@ -45,6 +45,7 @@ const CS_2023: EventResponse = {
       image: '/images/events/CS-2023-PARAMOUNT-WAR.webp',
       startDate: '2023-04-01',
       endDate: '2023-06-30',
+      releasedAt: null,
       state: 'ended',
     },
     {
@@ -54,6 +55,7 @@ const CS_2023: EventResponse = {
       image: null,
       startDate: null,
       endDate: null,
+      releasedAt: null,
       state: null,
     },
   ],

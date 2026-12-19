@@ -26,6 +26,7 @@ export interface EventPack {
   image?: string
   startDate?: string
   endDate?: string
+  releasedAt?: string
 }
 
 export interface FoundEvent {
@@ -90,6 +91,7 @@ async function toFoundEvent(row: {
         image: pack.image ? eventImage(pack.image) : null,
         startDate: pack.startDate ?? null,
         endDate: pack.endDate ?? null,
+        releasedAt: pack.releasedAt ?? null,
         state: eventState(pack.startDate ?? null, pack.endDate ?? null, today),
       })),
     },
