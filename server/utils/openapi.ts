@@ -742,6 +742,11 @@ export function openApiDocument(origin: string, siteName: string): Json {
                     description:
                       'Last day of that stage, included; null for a plain pack.',
                   },
+                  releasedAt: {
+                    type: ['string', 'null'],
+                    description:
+                      'Release day of a pack that is a product (a box, a release event), or its month alone (2024-06); null otherwise.',
+                  },
                   state: {
                     enum: [...EVENT_STATES, null],
                     description:
@@ -752,6 +757,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   'name',
                   'from',
                   'cardCount',
+                  'releasedAt',
                   'image',
                   'startDate',
                   'endDate',

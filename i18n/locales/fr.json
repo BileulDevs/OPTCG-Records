@@ -588,6 +588,7 @@
     "season": "Saison {n}",
     "tournament": "Tournoi",
     "product": "Coffret",
+    "releasedIn": "Sorti en {date}",
     "packsLabel": "Packs de l’événement",
     "allPacks": "Tous",
     "previousPacks": "Packs précédents",

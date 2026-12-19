@@ -7,10 +7,13 @@ export function useFormat() {
   /** 1234 → "1 234" in French, "1,234" in English. */
   const number = (value: number): string => value.toLocaleString(tag.value)
 
-  /** "2022-12-02" → "2 décembre 2022" / "December 2, 2022", read in UTC like the date it is. */
+  /**
+   * "2022-12-02" → "2 décembre 2022" / "December 2, 2022", read in UTC like the date it is;
+   * a month alone, "2024-06" → "juin 2024" / "June 2024".
+   */
   function date(iso: string): string {
     const text = new Date(iso).toLocaleDateString(tag.value, {
-      day: 'numeric',
+      ...(iso.length > 7 && { day: 'numeric' }),
       month: 'long',
       year: 'numeric',
       timeZone: 'UTC',
