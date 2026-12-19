@@ -1,14 +1,30 @@
 <script setup lang="ts">
-import type { CardItem, SetResponse } from '#shared/schemas/card'
+import type { CardItem, EventResponse, SetResponse } from '#shared/schemas/card'
 
 const props = defineProps<{ card: CardItem }>()
 
 // A product name can carry a code that is not a set ("GIFT COLLECTION 2023 [GC-01]",
-// "Set Sail Deck Set [SD-01]"): only the codes of known sets become links.
+// "Set Sail Deck Set [SD-01]"): only the codes of known sets become links, the others
+// are shown the same way as plain text.
 const { data: sets } = await useFetch<SetResponse[]>('/api/sets', {
   key: 'sets',
 })
 const setCodes = computed(() => new Set(sets.value?.map((s) => s.code)))
+const { data: events } = await useFetch<EventResponse[]>('/api/events', {
+  key: 'events',
+})
+
+/** The page of the card's event, on the tab of the pack holding this product. */
+function eventLink(text: string) {
+  const own = events.value?.filter((e) => props.card.events.includes(e.code))
+  for (const event of own ?? []) {
+    const pack = event.packs.find((p) => p.from.includes(text))
+    if (pack)
+      return { path: `/events/${event.code}`, query: { pack: pack.name } }
+  }
+  const code = props.card.events[0]
+  return code ? { path: `/events/${code}` } : null
+}
 
 const setName = useSetName()
 const traitName = useTraitName()
@@ -16,9 +32,10 @@ const products = computed(() =>
   props.card.obtainedFrom.map((text) => {
     const { code, title: productTitle } = productSet(text)
     const title = setName({ code, name: null }).title ?? productTitle
+    const label = code ? `${title} (${code})` : text
     return code && setCodes.value.has(code)
-      ? { text, code, title, event: null }
-      : { text, code: null, title, event: props.card.events[0] ?? null }
+      ? { text, label, code, title, event: null }
+      : { text, label, code: null, title, event: eventLink(text) }
   }),
 )
 </script>
@@ -57,15 +74,15 @@ const products = computed(() =>
             v-if="product.code"
             :to="`/sets/${product.code}`"
             class="link"
-            >{{ product.title }} ({{ product.code }})</NuxtLink
+            >{{ product.label }}</NuxtLink
           >
           <NuxtLink
             v-else-if="product.event"
-            :to="`/events/${product.event}`"
+            :to="product.event"
             class="link"
-            >{{ product.text }}</NuxtLink
+            >{{ product.label }}</NuxtLink
           >
-          <template v-else>{{ product.text }}</template>
+          <template v-else>{{ product.label }}</template>
         </li>
       </ul>
     </section>

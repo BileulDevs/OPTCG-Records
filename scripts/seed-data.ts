@@ -42,6 +42,7 @@ export const EventsSchema = z
   .array(
     z.object({
       code: EventCodeSchema,
+      kind: z.enum(['TOURNAMENT', 'PRODUCT']).default('TOURNAMENT'),
       name: z.string().min(1),
       startDate: z.iso.date().optional(),
       endDate: z.iso.date().optional(),
@@ -209,6 +210,7 @@ export async function restore(
         await tx.event.create({
           data: {
             code: e.code,
+            kind: e.kind,
             name: e.name,
             startDate: day(e.startDate),
             endDate: day(e.endDate),

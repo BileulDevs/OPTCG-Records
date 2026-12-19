@@ -55,7 +55,9 @@ const label = computed(() =>
   eventLabel(code.value, found.value?.name ?? code.value),
 )
 const kind = computed(() =>
-  label.value.championship ? name.value.kind : t('event.tournament'),
+  label.value.championship
+    ? name.value.kind
+    : t(found.value?.kind === 'PRODUCT' ? 'event.product' : 'event.tournament'),
 )
 const season = computed(() =>
   label.value.season ? t('event.season', { n: label.value.season }) : null,

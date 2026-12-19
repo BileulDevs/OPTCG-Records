@@ -106,9 +106,18 @@ model Card {
 
 /// An event whose prizes and packs are cards: a championship season (CS-2024, CS-25-26-S1).
 /// Linked to its cards (the events of a card in an export).
+enum EventKind {
+  /// A championship season or a tournament series.
+  TOURNAMENT
+  /// Promotion cards sold in a box or a collection: Gift Collections, Premium Card
+  /// Collections, Anniversary Sets.
+  PRODUCT
+}
+
 model Event {
   id        Int       @id @default(autoincrement())
   code      String    @unique
+  kind      EventKind @default(TOURNAMENT)
   /// As the official sets are named: "Championship -25-26 Season 1-".
   name      String
   /// First and last day, both included; null while unknown. Its state (upcoming, ongoing,
