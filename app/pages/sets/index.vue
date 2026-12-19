@@ -43,14 +43,20 @@ const families = computed(() => {
         to: undefined,
       })),
     }))
-  if (!events.value?.length) return setFamilies
-  return [
-    ...setFamilies,
-    {
-      prefix: 'CS',
-      label: t('sets.families.CS'),
-      cards: events.value.reduce((n, e) => n + e.cardCount, 0),
-      sets: events.value
+  const eventFamilies = [
+    { prefix: 'CS', kind: 'TOURNAMENT' },
+    { prefix: 'GIFT', kind: 'PRODUCT' },
+  ]
+    .map(({ prefix, kind }) => ({
+      prefix,
+      list: (events.value ?? []).filter((e) => e.kind === kind),
+    }))
+    .filter(({ list }) => list.length)
+    .map(({ prefix, list }) => ({
+      prefix,
+      label: t(`sets.families.${prefix}`),
+      cards: list.reduce((n, e) => n + e.cardCount, 0),
+      sets: list
         .toSorted(
           (a, b) =>
             Number(!a.code.startsWith('CS-')) -
@@ -62,7 +68,7 @@ const families = computed(() => {
             ...e,
             kind: championship
               ? splitSetName(e.name).kind
-              : t('event.tournament'),
+              : t(e.kind === 'PRODUCT' ? 'event.product' : 'event.tournament'),
             title: season ? t('event.season', { n: season }) : '',
             heading: title,
             releasedCount: e.cardCount,
@@ -71,7 +77,12 @@ const families = computed(() => {
             to: `/events/${e.code}`,
           }
         }),
-    },
+    }))
+  const isStarter = (f: { prefix: string }) => f.prefix === 'ST'
+  return [
+    ...setFamilies.filter((f) => !isStarter(f)),
+    ...eventFamilies,
+    ...setFamilies.filter(isStarter),
   ]
 })
 
@@ -179,7 +190,7 @@ usePageSeo(() => ({
         >
           <SetTile
             :set="set"
-            :poster="family.prefix === 'CS'"
+            :poster="family.prefix === 'CS' || family.prefix === 'GIFT'"
             :heading="set.heading"
             :to="set.to"
           />

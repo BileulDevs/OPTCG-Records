@@ -280,7 +280,8 @@
       "PRB": "Premium boosters",
       "ST": "Starter decks",
       "P": "Autres",
-      "CS": "Championnats & tournois"
+      "CS": "Championnats & tournois",
+      "GIFT": "Coffrets & collections"
     },
     "productCount": "{count} produit | {count} produits",
     "unnamed": "Nom inconnu",
@@ -586,6 +587,7 @@
     },
     "season": "Saison {n}",
     "tournament": "Tournoi",
+    "product": "Coffret",
     "packsLabel": "Packs de l’événement",
     "allPacks": "Tous",
     "previousPacks": "Packs précédents",

@@ -27,6 +27,7 @@ afterAll(() => prisma.$disconnect())
 
 const CS_2023: EventResponse = {
   code: 'CS-2023',
+  kind: 'TOURNAMENT',
   name: 'Championship -2023-',
   startDate: '2023-04-01',
   endDate: '2023-12-31',
@@ -39,6 +40,7 @@ const CS_2023: EventResponse = {
     // dates and state, a plain pack none.
     {
       name: 'Paramount War',
+      from: ['-PARAMOUNT WAR- [OP02]'],
       cardCount: 1,
       image: '/images/events/CS-2023-PARAMOUNT-WAR.webp',
       startDate: '2023-04-01',
@@ -47,6 +49,7 @@ const CS_2023: EventResponse = {
     },
     {
       name: 'Empty',
+      from: ['Nowhere'],
       cardCount: 0,
       image: null,
       startDate: null,

@@ -106,7 +106,7 @@ const CARD_FILTERS = [
   listQuery(
     'event',
     { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
-    'Event codes: the prizes and packs of a championship season (CS-2024) or a tournament series (SP). Known events: GET /api/events.',
+    'Event codes: the prizes and packs of a championship season (CS-2024) or a tournament series (TP), or promotion cards sold in boxes (GC). Known events: GET /api/events.',
   ),
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
@@ -192,7 +192,7 @@ const EVENT_PARAM = {
   name: 'code',
   in: 'path',
   required: true,
-  description: 'Event code, such as CS-2024, CS-25-26 or SP.',
+  description: 'Event code, such as CS-2024, CS-25-26 or TP.',
   schema: { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
 }
 
@@ -670,6 +670,11 @@ export function openApiDocument(origin: string, siteName: string): Json {
           type: 'object',
           properties: {
             code: { type: 'string' },
+            kind: {
+              enum: ['TOURNAMENT', 'PRODUCT'],
+              description:
+                'TOURNAMENT: a championship season or a tournament series. PRODUCT: promotion cards sold in boxes or collections.',
+            },
             name: {
               type: 'string',
               description:
@@ -713,6 +718,12 @@ export function openApiDocument(origin: string, siteName: string): Json {
                 type: 'object',
                 properties: {
                   name: { type: 'string' },
+                  from: {
+                    type: 'array',
+                    items: { type: 'string' },
+                    description:
+                      'The obtainedFrom values of its prints, as on the cards.',
+                  },
                   cardCount: { type: 'integer' },
                   image: {
                     type: ['string', 'null'],
@@ -739,6 +750,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
                 },
                 required: [
                   'name',
+                  'from',
                   'cardCount',
                   'image',
                   'startDate',
@@ -750,6 +762,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           },
           required: [
             'code',
+            'kind',
             'name',
             'startDate',
             'endDate',
