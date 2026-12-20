@@ -1,7 +1,8 @@
 // Export everything the site serves: the database as JSON and a copy of the image folders.
 // Usage: npm run export-all              (the database only)
 //        npm run export-all -- --images  (and the images)
-// Writes data/exported-data/<yyyymmdd>/ (-2, -3… for a second export the same day):
+// Writes data/exported-data/<yyyy-mm-dd_hh-mm>_database[-images]/ (-2, -3… for a second
+// export the same minute):
 //   cards-data/<SET>.json  the cards of each set (CardInputSchema)
 //   cards-data/sets.json, events.json, products.json, banlist.json, sleeves.json  the other
 //   tables; npm run seed -- <export folder> loads them all back
@@ -9,14 +10,15 @@
 //   --images only (about 2 GB)
 // The image folders are those of the server (NUXT_IMAGES_DIR…, defaults in data/images).
 import 'dotenv/config'
-import { cp, mkdir, stat, writeFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
+import { copyFile, mkdir, readdir, stat, writeFile } from 'node:fs/promises'
+import { dirname, join, relative, resolve } from 'node:path'
 import type { PrismaClient } from '../server/generated/prisma/client.ts'
 import { type CardInput, CardInputSchema } from '../shared/schemas/card.ts'
 import { cardId } from '../shared/card-data.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const EXPORT_DIR = join(ROOT, 'data', 'exported-data')
+const COPY_BATCH = 32
 
 /** Image folders by name in the export, from the same settings as nuxt.config.ts. */
 export function imageFolders(
@@ -34,11 +36,15 @@ export function imageFolders(
   }
 }
 
-/** Local date as yyyymmdd: 6 December 2026 → "20261206". */
-export function formatDate(date = new Date()): string {
-  const mm = String(date.getMonth() + 1).padStart(2, '0')
-  const dd = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}${mm}${dd}`
+/**
+ * Name of an export folder, by local time and content: 6 December 2026 at 9:05 →
+ * "2026-12-06_09-05_database", or "…_database-images" with the images.
+ */
+export function exportName(images: boolean, date = new Date()): string {
+  const two = (n: number) => String(n).padStart(2, '0')
+  const day = `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`
+  const time = `${two(date.getHours())}-${two(date.getMinutes())}`
+  return `${day}_${time}_database${images ? '-images' : ''}`
 }
 
 /** A @db.Date column as "2026-12-06", as in the data files; null stays null. */
@@ -88,9 +94,9 @@ async function exists(path: string): Promise<boolean> {
   )
 }
 
-/** data/exported-data/20261206, then -2, -3… when that folder already exists. */
-async function uniqueExportDir(): Promise<string> {
-  const base = join(EXPORT_DIR, formatDate())
+/** data/exported-data/<exportName>, then -2, -3… when that folder already exists. */
+async function uniqueExportDir(images: boolean): Promise<string> {
+  const base = join(EXPORT_DIR, exportName(images))
   let target = base
   for (let n = 2; await exists(target); n++) target = `${base}-${n}`
   return target
@@ -183,9 +189,41 @@ export function parseArgs(args: string[]): { images: boolean } {
   return { images: args.includes('--images') }
 }
 
+/** Copy the image folders file by file, saying "Images 1200/42000" at each percent. */
+async function copyImages(target: string): Promise<void> {
+  const files: { from: string; to: string }[] = []
+  for (const [name, source] of Object.entries(imageFolders())) {
+    if (!(await exists(source))) {
+      console.log(`images/${name}: ${source} not found, skipped`)
+      continue
+    }
+    for (const entry of await readdir(source, {
+      recursive: true,
+      withFileTypes: true,
+    }))
+      if (entry.isFile()) {
+        const from = join(entry.parentPath, entry.name)
+        files.push({ from, to: join(target, name, relative(source, from)) })
+      }
+  }
+  let shown = -1
+  for (let i = 0; i < files.length; i += COPY_BATCH) {
+    await Promise.all(
+      files.slice(i, i + COPY_BATCH).map(async ({ from, to }) => {
+        await mkdir(dirname(to), { recursive: true })
+        await copyFile(from, to)
+      }),
+    )
+    const done = Math.min(i + COPY_BATCH, files.length)
+    const percent = Math.floor((done * 100) / files.length)
+    if (percent !== shown) console.log(`Images ${done}/${files.length}`)
+    shown = percent
+  }
+}
+
 async function main(): Promise<void> {
   const { images } = parseArgs(process.argv.slice(2))
-  const target = await uniqueExportDir()
+  const target = await uniqueExportDir(images)
   const dataDir = join(target, 'cards-data')
   await mkdir(dataDir, { recursive: true })
   const { prisma } = await import('../server/utils/prisma.ts')
@@ -195,15 +233,8 @@ async function main(): Promise<void> {
   } finally {
     await prisma.$disconnect()
   }
-  if (!images) console.log('Images not exported (add --images)')
-  for (const [name, source] of Object.entries(images ? imageFolders() : {})) {
-    if (!(await exists(source))) {
-      console.log(`images/${name}: ${source} not found, skipped`)
-      continue
-    }
-    await cp(source, join(target, 'images', name), { recursive: true })
-    console.log(`images/${name} copied from ${source}`)
-  }
+  if (images) await copyImages(join(target, 'images'))
+  else console.log('Images not exported (add --images)')
   console.log(`Export created: ${target}`)
 }
 

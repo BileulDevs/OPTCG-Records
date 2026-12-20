@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   cardsBySet,
-  formatDate,
+  exportName,
   imageFolders,
   parseArgs,
 } from '../../scripts/export-all'
@@ -37,8 +37,10 @@ const row = (id: string, set: string, artVariant: string | null = null) => ({
 })
 
 describe('export-all', () => {
-  it('names the folder by local date', () => {
-    expect(formatDate(new Date(2026, 11, 6))).toBe('20261206')
+  it('names the folder by local time and content', () => {
+    const date = new Date(2026, 11, 6, 9, 5)
+    expect(exportName(false, date)).toBe('2026-12-06_09-05_database')
+    expect(exportName(true, date)).toBe('2026-12-06_09-05_database-images')
   })
 
   it('groups cards by set in the normalized format, sorted by print id', () => {
