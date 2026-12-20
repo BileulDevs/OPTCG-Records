@@ -54,7 +54,7 @@ npm run seed -- data/exported-data/20261215   # migrations, then every table and
 
 The seed reads and checks the whole export first, applies the migrations, then replaces every table with the export's in one transaction (a failed seed leaves the database as it was). It copies the export's `images/` folders into the served image folders, if the export has them, and clears the dev API cache.
 
-Back up regularly: `npm run export-all -- --images` writes the database and the images to `data/exported-data/<yyyymmdd>/`.
+Back up regularly: `npm run export-all -- --images` writes the database and the images to `data/exported-data/<yyyy-mm-dd_hh-mm>_database-images/`.
 
 Finally, start the site on http://localhost:3000, one way or the other:
 
@@ -71,15 +71,15 @@ The data format is described in [docs/card-data.md](docs/card-data.md).
 
 ## Scripts
 
-| Command                              | Purpose                                                                                                          |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                        | Development server                                                                                               |
-| `npm run build`, `npm run preview`   | Production build and local preview                                                                               |
-| `npm run lint`, `npm run format`     | ESLint, then Prettier on the whole project                                                                       |
-| `npm run typecheck`                  | Type checking (`vue-tsc`)                                                                                        |
-| `npm run test`                       | Unit, database, server, then e2e tests                                                                           |
-| `npm run seed -- <export folder>`    | Restore the database (and the images) from an export                                                             |
-| `npm run export-all` / `-- --images` | Database as JSON (one file per set), and a copy of the images with `--images` → `data/exported-data/<yyyymmdd>/` |
+| Command                              | Purpose                                                                                                                                  |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                        | Development server                                                                                                                       |
+| `npm run build`, `npm run preview`   | Production build and local preview                                                                                                       |
+| `npm run lint`, `npm run format`     | ESLint, then Prettier on the whole project                                                                                               |
+| `npm run typecheck`                  | Type checking (`vue-tsc`)                                                                                                                |
+| `npm run test`                       | Unit, database, server, then e2e tests                                                                                                   |
+| `npm run seed -- <export folder>`    | Restore the database (and the images) from an export                                                                                     |
+| `npm run export-all` / `-- --images` | Database as JSON (one file per set), and a copy of the images with `--images` → `data/exported-data/<yyyy-mm-dd_hh-mm>_database-images/` |
 
 ## Configuration
 

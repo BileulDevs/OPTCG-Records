@@ -7,7 +7,7 @@ Format fixed on 2026-11-28 from the official English card list. The counts below
 The database is the source of truth. Cards are no longer fetched from the web: a new card is entered by hand. The data was built from the official English list, TCGplayer, the French, Japanese and Chinese sites, and Cardmarket (DON!!); this document describes what it holds.
 
 ```text
-npm run export-all [-- --images]    backup of the database (and the images)   data/exported-data/<yyyymmdd>/
+npm run export-all [-- --images]    backup of the database (and the images)   data/exported-data/<yyyy-mm-dd_hh-mm>_database[-images]/
 npm run seed -- <export folder>     database emptied, then reloaded from an export
 ```
 
@@ -237,7 +237,7 @@ The official site serves its images with `Cross-Origin-Resource-Policy: same-sit
 
 ## Export and seed
 
-`npm run export-all` ([`scripts/export-all.ts`](../scripts/export-all.ts)) backs up the database, and the images if asked, to `data/exported-data/<yyyymmdd>/` (ignored by git; `-2`, `-3`… for another export the same day):
+`npm run export-all` ([`scripts/export-all.ts`](../scripts/export-all.ts)) backs up the database, and the images if asked, to `data/exported-data/<yyyy-mm-dd_hh-mm>_database[-images]/` (ignored by git; `-2`, `-3`… for another export the same minute):
 
 - `cards-data/<SET>.json`: the cards, one list per set, in the `CardInputSchema` format (without the database-only columns: `id`, `setId`, `searchName`, `releasedIn`, dates), sorted by id, with the codes of their events.
 - `cards-data/sets.json`, `events.json`, `products.json`, `banlist.json`, `sleeves.json`: the other tables, dates as `yyyy-mm-dd`, products with the codes of their sets.
