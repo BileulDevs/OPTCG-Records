@@ -296,6 +296,7 @@
     "tabProducts": "Products",
     "cardsWithVariants": "cards, variants included",
     "releasedOn": "Released {date}",
+    "releasesOn": "Releases {date}",
     "filterCards": "Filter these cards",
     "seo": {
       "description": "All {count} cards from the ONE PIECE Card Game set {name}, variants included."
@@ -589,6 +590,7 @@
     "tournament": "Tournament",
     "product": "Box",
     "releasedIn": "Released in {date}",
+    "releasesIn": "Releases in {date}",
     "packsLabel": "Packs of the event",
     "allPacks": "All",
     "previousPacks": "Previous packs",
