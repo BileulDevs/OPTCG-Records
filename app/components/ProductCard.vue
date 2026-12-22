@@ -3,6 +3,7 @@ import type { ProductResponse } from '#shared/schemas/product'
 
 const props = defineProps<{ product: ProductResponse; currentSet: string }>()
 
+const { locale } = useI18n()
 const { date } = useFormat()
 const releaseDate = computed(() =>
   props.product.releasedAt ? date(props.product.releasedAt) : null,
@@ -33,7 +34,9 @@ const otherSets = computed(() =>
     <div class="flex flex-1 flex-col gap-3 p-5">
       <p class="eyebrow text-yolk">{{ $t(`product.kind.${product.kind}`) }}</p>
       <h3 class="text-lg leading-snug font-medium">{{ product.name }}</h3>
-      <p class="text-sm leading-relaxed text-muted">{{ product.contents }}</p>
+      <p class="text-sm leading-relaxed text-muted">
+        {{ productContents(product.contents, locale) }}
+      </p>
       <p
         v-if="otherSets.length"
         class="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] text-muted"
