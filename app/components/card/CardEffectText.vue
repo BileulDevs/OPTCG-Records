@@ -15,6 +15,7 @@ const segments = computed(() => effectSegments(props.text))
       /><strong v-else-if="segment.bold" class="font-bold text-shell">{{
         segment.text
       }}</strong
+      ><em v-else-if="segment.italic" class="text-muted">{{ segment.text }}</em
       ><template v-else>{{ segment.text }}</template></template
     ></span
   >

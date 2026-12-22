@@ -51,15 +51,31 @@ describe('effectSegments', () => {
     ])
   })
 
-  it('leaves the reminder within a cost out of the bold', () => {
+  it('puts the reminder within a cost in italics, not in bold', () => {
     expect(
-      effectSegments('DON!! −1 (Return it.) You may rest this Stage: Draw 1.'),
+      effectSegments(
+        'DON!! −1 (You may return it.) You may rest this Stage: Draw 1.',
+      ),
     ).toEqual([
       { text: 'DON!! −1 ', bold: true },
-      { text: '(Return it.)' },
+      { text: '(You may return it.)', italic: true },
       { text: ' You may rest this Stage:', bold: true },
       { text: ' Draw 1.' },
     ])
+  })
+
+  it('puts a reminder in italics, not a name in parentheses', () => {
+    expect(
+      effectSegments('Gains [Rush].\n(This card can attack at once.)'),
+    ).toEqual([
+      { text: 'Gains ' },
+      { tag: 'Rush', keyword: true },
+      { text: '.\n' },
+      { text: '(This card can attack at once.)', italic: true },
+    ])
+    expect(
+      effectSegments('Play [Mr.3(Galdino)] or [Gloriosa (Grandma Nyon)].'),
+    ).toEqual([{ text: 'Play [Mr.3(Galdino)] or [Gloriosa (Grandma Nyon)].' }])
   })
 
   it('takes no list of choices nor colon within a tag for a cost', () => {

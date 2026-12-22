@@ -14,7 +14,7 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 - **Championships and tournaments**: the prizes and packs of each season or tournament series.
 - **Restrictions**: banned and restricted cards, banned pairs and their history, and the block rotation with its exceptions.
 - **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
-- **Languages**: English and French interface. The first visit follows the browser language (English otherwise), then the choice is kept in a cookie. Card data stays in English, as printed.
+- **Languages**: English, French and Japanese interface. The first visit follows the browser language (English otherwise), then the choice is kept in a cookie. Card data stays in English, as printed.
 
 **The API**
 

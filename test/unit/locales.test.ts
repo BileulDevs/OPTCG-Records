@@ -41,8 +41,9 @@ describe('interface translations', () => {
   })
 
   it.each(locales)('%s uses the same placeholders as en.json', (file) => {
+    // Counted once: Japanese has no plural, where English repeats {count} in each form.
     const placeholders = (text: string) =>
-      [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
+      [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort()
     const english = Object.fromEntries(read('en.json'))
     for (const [key, value] of read(file)) {
       expect(placeholders(value), key).toEqual(placeholders(english[key]!))

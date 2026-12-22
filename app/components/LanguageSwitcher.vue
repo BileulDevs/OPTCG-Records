@@ -4,6 +4,9 @@ const { t, locale, locales, setLocale } = useI18n()
 function onChange(event: Event) {
   setLocale((event.target as HTMLSelectElement).value as typeof locale.value)
 }
+
+/** "JP" like the Japanese prints, though the code of the language is "ja". */
+const shortName = (code: string) => (code === 'ja' ? 'JP' : code.toUpperCase())
 </script>
 
 <template>
@@ -20,7 +23,7 @@ function onChange(event: Event) {
         :key="option.code"
         :value="option.code"
         :lang="option.language"
-        :label="option.code.toUpperCase()"
+        :label="shortName(option.code)"
         class="bg-page text-shell"
       >
         {{ option.name }}
