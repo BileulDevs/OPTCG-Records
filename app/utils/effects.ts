@@ -2,7 +2,8 @@ import { KEYWORDS } from '#shared/card-values'
 import type { Effect, Timing } from '#shared/schemas/card'
 
 export type EffectSegment =
-  { text: string; bold?: true } | { tag: string; keyword: boolean }
+  | { text: string; bold?: true; italic?: true }
+  | { tag: string; keyword: boolean }
 
 export const TIMING_TAGS: Record<Timing, string | null> = {
   passive: null,
@@ -32,25 +33,28 @@ const BOXED = [
 const escape = (term: string) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const BOXED_PATTERN = new RegExp(`\\[(${BOXED.map(escape).join('|')})\\]`, 'g')
 
-// What comes before the colon of a line is the cost of the effect, in bold on the cards, except
-// its reminder in parentheses. A colon that ends the line ("Choose one:") opens a list instead.
+// What comes before the colon of a line is the cost of the effect, in bold on the cards. A colon
+// that ends the line ("Choose one:") opens a list instead.
 const COST_PATTERN = /^((?:\([^)\n]*\)|\[[^\]\n]*\]|[^:([\n])+:)(?=[^\S\n]*\S)/m
-const REMINDER_PATTERN = /(\([^)]*\))/
+// In italics on the cards. A reminder is a sentence; a name ("Mr.3(Galdino)") has two words at most.
+const REMINDER_PATTERN = /(\((?:[^\s)]+ ){2}[^)]*\))/
 
 export function effectSegments(text: string): EffectSegment[] {
   // A split on a captured group puts what it matches at the odd places.
   return text
     .split(COST_PATTERN)
     .flatMap((part, i) =>
-      i % 2
-        ? part
-            .split(REMINDER_PATTERN)
-            .flatMap((piece, j) => boxedSegments(piece, j % 2 === 0))
-        : boxedSegments(part),
+      part
+        .split(REMINDER_PATTERN)
+        .flatMap((piece, j) =>
+          j % 2
+            ? { text: piece, italic: true as const }
+            : boxedSegments(piece, i % 2 === 1),
+        ),
     )
 }
 
-function boxedSegments(text: string, bold = false): EffectSegment[] {
+function boxedSegments(text: string, bold: boolean): EffectSegment[] {
   const toText = (part: string): EffectSegment =>
     bold ? { text: part, bold } : { text: part }
   const segments: EffectSegment[] = []

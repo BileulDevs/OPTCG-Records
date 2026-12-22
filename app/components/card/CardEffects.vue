@@ -21,7 +21,7 @@ const reminderOf = (keyword: string) =>
             :label="keyword"
             keyword
             class="mr-1.5 align-[0.12em]"
-          /><span v-if="reminderOf(keyword)" class="text-muted"
+          /><span v-if="reminderOf(keyword)" class="text-muted italic"
             >({{ reminderOf(keyword) }})</span
           >
         </p>
