@@ -18,10 +18,6 @@ const name = computed(() =>
   setName({ code: set.value?.code ?? null, name: set.value?.name ?? null }),
 )
 
-const releaseDate = computed(() =>
-  set.value?.releasedAt ? date(set.value.releasedAt) : null,
-)
-
 const tabs = computed(() =>
   set.value
     ? [
@@ -76,11 +72,11 @@ const tabs = computed(() =>
           <p class="font-mono text-sm text-muted">
             <span class="text-shell">{{ number(set.releasedCount) }}</span>
             {{ $t('set.cardsWithVariants') }}
-            <template v-if="releaseDate">
+            <template v-if="set.releasedAt">
               <br />
-              <i18n-t keypath="set.releasedOn" scope="global">
+              <i18n-t :keypath="releaseKey(set.releasedAt)" scope="global">
                 <template #date>
-                  <span class="text-shell">{{ releaseDate }}</span>
+                  <span class="text-shell">{{ date(set.releasedAt) }}</span>
                 </template>
               </i18n-t>
             </template>
