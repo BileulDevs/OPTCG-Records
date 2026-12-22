@@ -12,7 +12,10 @@ const segments = computed(() => effectSegments(props.text))
         :label="segment.tag"
         :keyword="segment.keyword"
         class="mx-0.5 align-[0.12em]"
-      /><template v-else>{{ segment.text }}</template></template
+      /><strong v-else-if="segment.bold" class="font-bold text-shell">{{
+        segment.text
+      }}</strong
+      ><template v-else>{{ segment.text }}</template></template
     ></span
   >
 </template>

@@ -171,14 +171,7 @@ usePageSeo(() => ({
             </template>
             <template v-if="shown?.releasedAt">
               <br />
-              <i18n-t
-                :keypath="
-                  shown.releasedAt.length > 7
-                    ? 'set.releasedOn'
-                    : 'event.releasedIn'
-                "
-                scope="global"
-              >
+              <i18n-t :keypath="releaseKey(shown.releasedAt)" scope="global">
                 <template #date>
                   <span class="text-shell">{{ date(shown.releasedAt) }}</span>
                 </template>

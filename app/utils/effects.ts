@@ -1,7 +1,8 @@
 import { KEYWORDS } from '#shared/card-values'
 import type { Effect, Timing } from '#shared/schemas/card'
 
-export type EffectSegment = { text: string } | { tag: string; keyword: boolean }
+export type EffectSegment =
+  { text: string; bold?: true } | { tag: string; keyword: boolean }
 
 export const TIMING_TAGS: Record<Timing, string | null> = {
   passive: null,
@@ -31,17 +32,36 @@ const BOXED = [
 const escape = (term: string) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const BOXED_PATTERN = new RegExp(`\\[(${BOXED.map(escape).join('|')})\\]`, 'g')
 
+// What comes before the colon of a line is the cost of the effect, in bold on the cards, except
+// its reminder in parentheses. A colon that ends the line ("Choose one:") opens a list instead.
+const COST_PATTERN = /^((?:\([^)\n]*\)|\[[^\]\n]*\]|[^:([\n])+:)(?=[^\S\n]*\S)/m
+const REMINDER_PATTERN = /(\([^)]*\))/
+
 export function effectSegments(text: string): EffectSegment[] {
+  // A split on a captured group puts what it matches at the odd places.
+  return text
+    .split(COST_PATTERN)
+    .flatMap((part, i) =>
+      i % 2
+        ? part
+            .split(REMINDER_PATTERN)
+            .flatMap((piece, j) => boxedSegments(piece, j % 2 === 0))
+        : boxedSegments(part),
+    )
+}
+
+function boxedSegments(text: string, bold = false): EffectSegment[] {
+  const toText = (part: string): EffectSegment =>
+    bold ? { text: part, bold } : { text: part }
   const segments: EffectSegment[] = []
   let last = 0
   for (const match of text.matchAll(BOXED_PATTERN)) {
-    if (match.index > last)
-      segments.push({ text: text.slice(last, match.index) })
+    if (match.index > last) segments.push(toText(text.slice(last, match.index)))
     const tag = match[1]!
     segments.push({ tag, keyword: KEYWORD_SET.has(tag) })
     last = match.index + match[0].length
   }
-  if (last < text.length) segments.push({ text: text.slice(last) })
+  if (last < text.length) segments.push(toText(text.slice(last)))
   return segments
 }
 
