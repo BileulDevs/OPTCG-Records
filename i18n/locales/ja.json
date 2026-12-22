@@ -1,0 +1,667 @@
+{
+  "common": {
+    "retryLater": "しばらくしてからもう一度お試しください。",
+    "resetFilters": "条件をクリア",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "cardCount": "{count}枚",
+    "setCount": "{count}弾",
+    "versionCount": "{count}種類",
+    "language": "言語",
+    "ogImageAlt": "{siteName}：ONE PIECEカードゲームの全カード・全商品・全効果を収録、公開APIも提供"
+  },
+  "nav": {
+    "label": "メインナビゲーション",
+    "home": "{siteName} ホーム",
+    "skip": "本文へスキップ",
+    "cards": "カード",
+    "sets": "収録弾",
+    "restrictions": "禁止・制限",
+    "decklist": "デッキ",
+    "sleeves": "スリーブ",
+    "api": "API",
+    "menu": "メニュー"
+  },
+  "footer": {
+    "tagline": "ONE PIECEカードゲームのアーカイブ。すべてのカード、効果、収録弾を、このサイトと公開APIでご覧いただけます。",
+    "label": "フッター",
+    "explore": "コンテンツ",
+    "project": "プロジェクト",
+    "about": "このサイトについて・利用規約",
+    "source": "ソースコード ↗"
+  },
+  "error": {
+    "code": "エラー {code}",
+    "notFound": "ページが見つかりません",
+    "notFoundText": "このページは存在しないか、現在はご利用いただけません。",
+    "generic": "エラーが発生しました",
+    "browseCards": "カードを見る",
+    "home": "ホーム",
+    "cardNotFound": "カードが見つかりません",
+    "setNotFound": "収録弾が見つかりません",
+    "eventNotFound": "イベントが見つかりません"
+  },
+  "breadcrumb": "パンくずリスト",
+  "pagination": {
+    "label": "ページ送り",
+    "previous": "前へ",
+    "next": "次へ",
+    "page": "{page} / {pages}ページ"
+  },
+  "colors": {
+    "Red": "赤",
+    "Green": "緑",
+    "Blue": "青",
+    "Purple": "紫",
+    "Black": "黒",
+    "Yellow": "黄"
+  },
+  "cardValues": {
+    "type": {
+      "Leader": "リーダー",
+      "Character": "キャラクター",
+      "Event": "イベント",
+      "Stage": "ステージ",
+      "Trophy": "トロフィー"
+    },
+    "attribute": {
+      "Slash": "斬",
+      "Strike": "打",
+      "Special": "特",
+      "Wisdom": "知",
+      "Ranged": "射"
+    },
+    "keyword": {
+      "Blocker": "ブロッカー",
+      "Rush": "速攻",
+      "RushCharacter": "速攻：キャラ",
+      "DoubleAttack": "ダブルアタック",
+      "Banish": "バニッシュ",
+      "Unblockable": "ブロック不可"
+    },
+    "timing": {
+      "onPlay": "登場時",
+      "whenAttacking": "アタック時",
+      "activateMain": "起動メイン",
+      "main": "メイン",
+      "counter": "カウンター",
+      "onKO": "KO時",
+      "endOfYourTurn": "自分のターン終了時",
+      "onYourOpponentsAttack": "相手のアタック時",
+      "onBlock": "ブロック時",
+      "trigger": "トリガー"
+    },
+    "unknown": "不明"
+  },
+  "search": {
+    "label": "カードを検索",
+    "submit": "検索"
+  },
+  "filters": {
+    "toggle": "絞り込み・並べ替え",
+    "title": "絞り込み",
+    "close": "閉じる",
+    "name": "カード名・番号",
+    "set": "収録弾",
+    "allSets": "すべての収録弾",
+    "includeReleased": "この弾に収録された全カード",
+    "color": "色",
+    "type": "種類",
+    "rarity": "レアリティ",
+    "rarityCards": "通常",
+    "raritySpecial": "特別",
+    "attribute": "属性",
+    "timing": "効果",
+    "keyword": "キーワード",
+    "variants": "イラスト違い",
+    "baseOnly": "パラレルを表示しない",
+    "cost": "コスト",
+    "costMin": "コストの最小値",
+    "costMax": "コストの最大値",
+    "power": "パワー",
+    "powerMin": "パワーの最小値",
+    "powerMax": "パワーの最大値",
+    "min": "最小",
+    "max": "最大",
+    "trait": "特徴",
+    "traitPlaceholder": "特徴を追加…",
+    "removeTrait": "特徴「{value}」を外す",
+    "artist": "イラストレーター",
+    "artistPlaceholder": "イラストレーター名",
+    "sortBy": "並べ替え",
+    "order": "順序",
+    "asc": "昇順",
+    "desc": "降順",
+    "sort": {
+      "release": "発売日",
+      "id": "カード番号",
+      "name": "カード名",
+      "cost": "コスト",
+      "power": "パワー",
+      "set": "収録弾"
+    },
+    "apply": "適用",
+    "reset": "リセット",
+    "active": {
+      "search": "「{value}」",
+      "baseOnly": "パラレルなし",
+      "includeReleased": "この弾に収録された全カード",
+      "trait": "特徴：{value}",
+      "artist": "イラストレーター：{value}",
+      "costMin": "コスト{value}以上",
+      "costMax": "コスト{value}以下",
+      "powerMin": "パワー{value}以上",
+      "powerMax": "パワー{value}以下",
+      "remove": "（この条件を外す）",
+      "clearAll": "すべてクリア",
+      "event": "イベント：{value}"
+    },
+    "setFamilies": {
+      "OP": "ブースターパック",
+      "EB": "エクストラブースター",
+      "PRB": "プレミアムブースター",
+      "WT100": "ONE PIECE WORLD TOP 100",
+      "ST": "スタートデッキ",
+      "P": "プロモーションカード",
+      "TR": "トロフィーカード"
+    }
+  },
+  "results": {
+    "label": "検索結果",
+    "invalid": "正しくない条件が含まれています",
+    "loadError": "現在カードを読み込めません",
+    "empty": "条件に一致するカードがありません",
+    "emptyHint": "条件を減らすか、カード名の表記をご確認ください。"
+  },
+  "card": {
+    "back": "戻る",
+    "catalogue": "カード一覧",
+    "officialList": "公式カードリストで見る ↗",
+    "viewerLabel": "{alt}。ドラッグまたは矢印キーでカードを回せます。",
+    "imageUnavailable": "画像がありません",
+    "colors": "色",
+    "effect": "効果",
+    "traits": "特徴",
+    "artist": "イラストレーター",
+    "availableIn": "入手情報",
+    "allLanguages": "すべて",
+    "printLanguages": "カードの言語",
+    "versions": "このカードのバージョン",
+    "specs": {
+      "version": "バージョン",
+      "life": "ライフ",
+      "cost": "コスト",
+      "power": "パワー",
+      "counter": "カウンター",
+      "attribute": "属性",
+      "block": "ブロックアイコン",
+      "rarity": "レアリティ"
+    },
+    "seo": {
+      "title": "カード",
+      "description": "{name}（{id}）：{set}の{colors}の{type}カード。{effect}",
+      "noEffect": "効果なし。"
+    }
+  },
+  "cards": {
+    "eyebrow": "カード一覧",
+    "title": "カード",
+    "seo": {
+      "titlePage": "カード（{page}ページ目）",
+      "descriptionAll": "ONE PIECEカードゲームの全カードを、カード名で検索し、色・種類・コスト・パワー・収録弾・レアリティで絞り込めます。",
+      "description": "ONE PIECEカードゲームのカード{count}枚を、カード名で検索し、色・種類・コスト・パワー・収録弾・レアリティで絞り込めます。"
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "ONE PIECEカードゲーム 全カード一覧",
+      "description": "ONE PIECEカードゲームの全カードを収録。カード名検索、絞り込み、詳しいカードページ、収録弾、無料の公開API。"
+    },
+    "hero": {
+      "eyebrow": "アーカイブ · ONE PIECEカードゲーム",
+      "titleLine1": "すべてのカードを、",
+      "titleLine2": "{first}から{latest}まで",
+      "lead": "公式カードリストの効果、数値、パラレル、収録弾をひとつにまとめました。公開APIはどなたでもご利用いただけます。",
+      "try": "検索例：",
+      "examples": {
+        "purpleLeaders": "紫のリーダー",
+        "secretRares": "シークレットレア"
+      },
+      "stats": {
+        "cards": "カード",
+        "sets": "収録弾",
+        "latest": "最新弾"
+      },
+      "pause": "一時停止",
+      "play": "再生",
+      "video": "背景動画"
+    },
+    "entries": {
+      "eyebrow": "はじめに",
+      "title": "3つの楽しみ方。",
+      "cards": {
+        "title": "カード一覧",
+        "text": "全カードを、色・種類・コスト・パワー・レアリティで絞り込めます。"
+      },
+      "sets": {
+        "title": "収録弾",
+        "text": "ブースターパック、エクストラブースター、スタートデッキ、プロモーションカードを弾ごとに。"
+      },
+      "api": {
+        "title": "API",
+        "text": "REST・JSON形式、キー不要。ルート、パラメーター、使用例、制限をご案内します。"
+      }
+    },
+    "latest": {
+      "eyebrow": "最新弾 ·",
+      "seeAll": "全{count}枚を見る",
+      "previous": "前のカード",
+      "next": "次のカード",
+      "wholeSet": "この弾の全カード"
+    },
+    "api": {
+      "eyebrow": "公開API",
+      "title": "アーカイブのすべてを、JSONで。",
+      "text": "サイトと同じデータを、キーも登録も不要で利用できます。デッキ構築ツール、ボット、コレクション管理ツールなどにどうぞ。",
+      "cta": "ドキュメントを読む",
+      "noKey": "キー不要",
+      "openCors": "CORS対応"
+    }
+  },
+  "sets": {
+    "eyebrow": "コレクション",
+    "title": "収録弾",
+    "intro": "再録カードも含め、各カードはカード番号の弾に分類しています。",
+    "loadError": "現在収録弾を読み込めません",
+    "familiesLabel": "収録弾の種類",
+    "families": {
+      "OP": "ブースターパック",
+      "EB": "エクストラブースター",
+      "PRB": "プレミアムブースター",
+      "ST": "スタートデッキ",
+      "P": "その他",
+      "CS": "チャンピオンシップ・大会",
+      "GIFT": "ボックス・コレクション"
+    },
+    "productCount": "{count}商品",
+    "unnamed": "名称不明",
+    "seo": {
+      "description": "ONE PIECEカードゲームの全収録弾：ブースターパック、エクストラブースター、プレミアムブースター、スタートデッキ、プロモーションカード。"
+    }
+  },
+  "set": {
+    "fallbackTitle": "収録弾",
+    "contentsLabel": "収録内容",
+    "tabCards": "カード",
+    "tabProducts": "商品",
+    "cardsWithVariants": "枚（パラレルを含む）",
+    "releasedOn": "{date}発売",
+    "releasesOn": "{date}発売予定",
+    "filterCards": "この弾のカードを絞り込む",
+    "seo": {
+      "description": "ONE PIECEカードゲーム「{name}」の全{count}枚（パラレルを含む）。"
+    },
+    "products": {
+      "label": "この弾の商品",
+      "loadError": "現在商品を読み込めません",
+      "empty": "この弾の商品はありません",
+      "emptyHint": "この弾のパックが入ったダブルパックやボックスは販売されていません。",
+      "intro": "{code}のパックが入った商品を、公式商品リストから新しい順に掲載しています。",
+      "seo": {
+        "title": "{code}の商品 · {title}",
+        "description": "{code}のパックが入ったONE PIECEカードゲームの商品：ダブルパック、イラストレーションボックス、缶。"
+      }
+    }
+  },
+  "product": {
+    "kind": {
+      "DOUBLE_PACK": "ダブルパック",
+      "ILLUSTRATION_BOX": "イラストレーションボックス",
+      "TIN": "缶",
+      "BOOSTER_SET": "ブースターセット"
+    },
+    "noImage": "公式画像はまだありません",
+    "alsoIn": "他の収録弾：",
+    "officialPage": "公式ページ ↗"
+  },
+  "banlist": {
+    "eyebrow": "禁止・制限",
+    "title": "禁止・制限カード",
+    "lead": "公式リストに基づく、大会で使用できないカードと、同じデッキに入れられない組み合わせです。禁止・制限は、そのカードのすべてのバージョンに適用されます。",
+    "inForceSince": "{date}から適用",
+    "loadError": "現在禁止・制限カードを読み込めません",
+    "banned": "禁止カード",
+    "bannedHint": "デッキに1枚も入れることができません。",
+    "since": "{date}から",
+    "restricted": "制限カード",
+    "maxCopies": "{count}枚まで",
+    "pairs": "禁止ペア",
+    "pairsHint": "それぞれ単体では使用できますが、2枚を同じデッキに入れることはできません。",
+    "and": "と",
+    "history": "適用履歴",
+    "historyHint": "解除された禁止・制限です。これらのカードは再び使用できます。",
+    "table": {
+      "card": "カード",
+      "restriction": "区分",
+      "from": "開始",
+      "to": "終了"
+    },
+    "kind": {
+      "PAIR": "禁止ペア",
+      "BANNED": "禁止",
+      "RESTRICTED": "制限"
+    },
+    "source": "出典：",
+    "sourceLink": "公式の禁止・制限カードリスト ↗",
+    "seo": {
+      "description": "ONE PIECEカードゲームの禁止カードと禁止ペアを、公式リストに基づき適用履歴とともに掲載しています。"
+    },
+    "tabs": {
+      "label": "大会での使用可否",
+      "cards": "禁止・制限カード",
+      "blocks": "ブロックアイコン"
+    }
+  },
+  "blocks": {
+    "title": "ブロックアイコン制度",
+    "lead": "カードの右下にはブロックアイコンの数字が記載されています。毎年4月1日に最も古いブロックがスタンダードレギュレーションの大会で使用できなくなりますが、一部のカードは引き続き使用できます。",
+    "loadError": "現在ブロックアイコンの情報を読み込めません",
+    "season": "現在のシーズン",
+    "seasonHint": "スタンダードレギュレーション（{from}～{until}）",
+    "blockNumber": "ブロック{block}",
+    "until": "{date}まで",
+    "noLimit": "期限なし",
+    "xHint": "スーパーパラレルのカードと、その同一ナンバーのカードです。期限なく使用できます。",
+    "status": {
+      "out": "使用不可",
+      "last": "最終シーズン",
+      "legal": "使用可能"
+    },
+    "notes": {
+      "number": "基準となるのは収録弾ではなく、カードに記載された数字です。",
+      "reprint": "新しい数字で再録されると、過去のすべてのバージョンも再び使用できます。",
+      "extra": "エクストラレギュレーションにはブロックの制限がなく、すべてのブロックを使用できます。禁止・制限カードはどちらのレギュレーションにも適用されます。",
+      "dates": "公式に詳細が発表されているのは2028年3月までのシーズンです。それ以降の日付は、同じ間隔で続くものとして計算しています。"
+    },
+    "rescued": "引き続き使用可能",
+    "rescuedHint": "ブロックはスタンダードレギュレーションの対象外になりましたが、これらのカードはすべてのバージョンを引き続き使用できます。",
+    "safe": "今後も使用可能",
+    "safeHint": "現在使用できるブロックのカードで、ブロックが対象外になった後も引き続き使用できます。",
+    "treatedAsX": "ブロックX、期限なし",
+    "treatedAs": "ブロック{block}として扱い、{date}まで",
+    "rulesLink": "ブロックアイコン制度のお知らせ ↗",
+    "exceptionsLink": "公式の更新対象カード一覧 ↗",
+    "seo": {
+      "description": "ONE PIECEカードゲームのスタンダードレギュレーションで使用できるブロック、それぞれの期限、引き続き使用できるカードを掲載しています。"
+    }
+  },
+  "deck": {
+    "eyebrow": "デッキ",
+    "title": "デッキリスト",
+    "lead": "リーダーを選んでデッキを組んだり、足りないカードなどのリストを作ったりできます。リンクで共有でき、内容はすべてページのアドレスに含まれるため、サーバーには保存されません。",
+    "yours": "あなたのリスト",
+    "chooseLeader": "リーダーを選ぶ",
+    "changeLeader": "リーダーを変更",
+    "addCards": "カードを追加",
+    "search": "カード名・番号",
+    "allTypes": "すべての種類",
+    "allCosts": "すべてのコスト",
+    "cost": "コスト",
+    "scope": "表示するカード",
+    "more": "もっと見る",
+    "noMatch": "一致するカードがありません",
+    "loadError": "現在カードを読み込めません",
+    "details": "カードとバージョンを見る",
+    "versions": "バージョン",
+    "cards": "デッキのカード",
+    "empty": "カードがまだありません。リーダーなしでも作成できます。",
+    "addOne": "{name}を追加",
+    "removeOne": "{name}を1枚減らす",
+    "chooseOne": "{name}を選ぶ",
+    "choose": "選ぶ",
+    "chosen": "選択中",
+    "close": "閉じる",
+    "cardPage": "カードページを見る",
+    "counter2000": "カウンター2000",
+    "counter1000": "カウンター1000",
+    "bricks": "カウンターなし",
+    "bricksHint": "カウンターの数値も【カウンター】効果もないカード",
+    "curve": "コスト分布",
+    "costCount": "コスト{cost}：",
+    "copyLink": "リンクをコピー",
+    "linkCopied": "リンクをコピーしました",
+    "export": "シミュレーター用にコピー",
+    "copyByHand": "ブラウザでコピーできませんでした。以下のテキストをコピーしてください：",
+    "preview": "プレビュー",
+    "edit": "編集",
+    "seeDeck": "デッキを見る",
+    "clear": "デッキを空にする",
+    "clearAsk": "デッキをすべて空にしますか？",
+    "clearYes": "空にする",
+    "clearNo": "キャンセル",
+    "unknown": "見つからないカード：{ids}",
+    "offColor": "リーダーの色と異なるカード：{names}",
+    "seo": {
+      "titleLeader": "{name}のデッキリスト",
+      "description": "ONE PIECEカードゲームのデッキリストやカードリストを作成し、リンクで簡単に共有できます。アカウントは不要です。"
+    },
+    "scopes": {
+      "suggested": "おすすめ",
+      "all": "すべてのカード",
+      "leaders": "リーダー"
+    },
+    "removeLeader": "外す",
+    "name": "リスト名（任意）",
+    "cardUnit": "枚"
+  },
+  "sleeves": {
+    "eyebrow": "アクセサリー",
+    "title": "スリーブ",
+    "lead": "カードをスリーブに入れて回し、表と裏の見た目を確かめられます。",
+    "loadError": "現在スリーブを読み込めません",
+    "inSleeve": "{sleeve}のスリーブに入れた{card}",
+    "front": "表",
+    "back": "裏",
+    "character": "キャラクター",
+    "obtainedFrom": "入手方法",
+    "release": "発売日",
+    "sleeve": "スリーブ",
+    "card": "カード",
+    "name": "名前",
+    "noMatch": "その名前のスリーブは見つかりません。",
+    "seo": {
+      "description": "ONE PIECEカードゲームのスリーブシミュレーター。好きなカードを公式スリーブに入れて、3Dで回して見られます。"
+    }
+  },
+  "api": {
+    "eyebrow": "API",
+    "title": "公開API",
+    "lead": "サイトの全データを、読み取り専用のJSONで提供しています。キーも登録も不要です。以下のルートは{link}に基づいており、Postman、Insomnia、Scalar、クライアント生成ツールに読み込めます。",
+    "leadLink": "OpenAPI 3.1の定義",
+    "trySwagger": "Swagger UIで試す",
+    "baseUrl": "ベースURL",
+    "rulesTitle": "ご利用のルール",
+    "routesTitle": "ルート",
+    "routesLabel": "APIルート",
+    "loadError": "現在APIの定義を読み込めません",
+    "rules": {
+      "rateLimit": {
+        "title": "1分あたり120リクエスト",
+        "text": "IPアドレスごとの上限です。すべてのレスポンスにRateLimit-RemainingとRateLimit-Resetが含まれ、上限を超えるとRetry-After付きの429を返します。"
+      },
+      "cache": {
+        "title": "レスポンスのキャッシュ",
+        "text": "データはほとんど変わらないため、レスポンスはETag付きで1時間キャッシュされます（変更がなければ304）。お使いの環境でもキャッシュをお願いします。"
+      },
+      "errors": {
+        "title": "JSON形式のエラー",
+        "text": "エラーはすべて{shape}の形式で返します。400の場合は、正しくないパラメーターをすべて示します。"
+      },
+      "cors": {
+        "title": "CORS対応",
+        "text": "どのウェブサイトからでも、ブラウザから直接APIを呼び出せます。"
+      },
+      "data": {
+        "title": "データは英語",
+        "text": "カードのテキストは英語で、主に公式カードリストに基づいています。バンダイとは関係のないファンプロジェクトです。カードと画像の権利は、それぞれの権利者に帰属します。"
+      },
+      "readOnly": {
+        "title": "読み取り専用",
+        "text": "GETリクエストのみ受け付け、それ以外のメソッドには405を返します。サービスの状態は/api/healthで確認できます。"
+      }
+    },
+    "route": {
+      "parametersOf": "{path}のパラメーター",
+      "parameter": "パラメーター",
+      "values": "値",
+      "description": "説明",
+      "tryInBrowser": "ブラウザで試す ↗",
+      "listOf": "{type}のリスト",
+      "default": "初期値 {value}"
+    },
+    "seo": {
+      "title": "APIドキュメント",
+      "description": "ONE PIECEカードゲームのカードを扱う無料の公開REST API：ルート、パラメーター、curlの使用例、制限、OpenAPIの定義。"
+    },
+    "swagger": {
+      "lead": "すべてのAPIルートをブラウザから直接試せます。ルートを開いて「Execute」を押してください。リクエストはこのサーバーに送信され、APIと同じ制限が適用されます。",
+      "docs": "ドキュメント",
+      "loadError": "現在Swagger UIを読み込めません",
+      "fallback": "{link}は引き続きご覧いただけます。",
+      "fallbackLink": "ドキュメント",
+      "seo": {
+        "description": "{siteName}公開APIのSwagger UI。ONE PIECEカードゲームの全ルートをブラウザから試せます。"
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "プロジェクト",
+    "title": "このサイトについて",
+    "lead": "{siteName}はファンによるプロジェクトです。ONE PIECEカードゲームのカードデータベースを、このサイトと公開APIで提供しています。",
+    "rights": {
+      "title": "非公式である旨と権利について",
+      "intro": "{siteName}は、バンダイ、バンダイナムコ、集英社、東映アニメーション、尾田栄一郎氏とは一切関係がなく、承認や後援も受けていません。",
+      "content": "カード名、テキスト、イラスト、画像の権利は、それぞれの権利者に帰属します。これらは{link}に基づき、情報提供のみを目的として掲載しており、商用利用はしていません。",
+      "contentLink": "公式カードリスト",
+      "takedown": "掲載内容の削除を希望される権利者の方は、{link}からご連絡ください。できるだけ早く削除いたします。",
+      "takedownLink": "GitHubのIssue"
+    },
+    "terms": {
+      "title": "API利用規約",
+      "free": "APIは無料で、キーも不要です。常識的な範囲でご利用ください。上限はIPアドレスごとに1分あたり120リクエストです（{link}をご覧ください）。レスポンスはお使いの環境でもキャッシュをお願いします。",
+      "freeLink": "ドキュメント",
+      "abuse": "制限の回避やデータベース全体の繰り返し取得など、サービスを乱用するクライアントはブロックする場合があります。",
+      "asIs": "サービスは現状のまま提供され、可用性、正確性、継続性は保証しません。データやルートは変更される場合があります。",
+      "credit": "本データを公式のものとして紹介しないでください。{siteName}と公式カードリストへのリンクを掲載していただけると幸いです。"
+    },
+    "privacy": {
+      "title": "個人情報",
+      "noTracking": "アカウント、広告、第三者のトラッカーはありません。使用するCookieは、選択した言語を記憶するi18n_localeのみです。",
+      "statistics": "利用状況を把握するため、アクセスされたページとAPIルートを、検索内容や絞り込み条件とともにサーバーに記録しています。IPアドレス、Cookie、識別子は記録しません。",
+      "rateLimit": "リクエスト数を制限するため、サーバーはIPアドレスごとのリクエスト数を最長1分間メモリ上で数えます。この数値がディスクに書き込まれることはありません。",
+      "logs": "訪問者のIPアドレスは、アクセスを中継してサイトを保護する{cloudflare}と、サーバーを提供する{ovh}が確認できます。両社はそれぞれの方針に基づき、セキュリティと障害対応のためにIPアドレスをログに保存する場合があります。"
+    },
+    "source": {
+      "title": "ソースコード",
+      "text": "{siteName}のソースコードは{link}で公開しています。カードの誤りを見つけた場合やご提案がある場合は、Issueを作成してください。"
+    },
+    "legal": {
+      "title": "運営者情報",
+      "publisher": "運営者：BileulDevs（非営利の個人）",
+      "contact": "お問い合わせ：{link}を作成してください。",
+      "contactLink": "GitHubのIssue",
+      "host": "ホスティング：OVH SAS, 2 rue Kellermann, 59100 Roubaix, France（サーバーの所在地はスペインのマドリード）"
+    },
+    "seo": {
+      "description": "{siteName}はバンダイとは関係のないファンプロジェクトです。権利、API利用規約、個人情報、運営者情報について。"
+    }
+  },
+  "event": {
+    "seo": {
+      "description": "{name}：イベントの賞品とパックのカード{count}枚。"
+    },
+    "dates": "{start}～{end}",
+    "state": {
+      "upcoming": "開催予定",
+      "ongoing": "開催中",
+      "ended": "終了"
+    },
+    "season": "シーズン{n}",
+    "tournament": "大会",
+    "product": "ボックス",
+    "releasedIn": "{date}発売",
+    "releasesIn": "{date}発売予定",
+    "packsLabel": "イベントのパック",
+    "allPacks": "すべて",
+    "previousPacks": "前のパック",
+    "nextPacks": "次のパック"
+  },
+  "setKinds": {
+    "Booster pack": "ブースターパック",
+    "Extra booster": "エクストラブースター",
+    "Premium booster": "プレミアムブースター",
+    "Starter deck": "スタートデッキ",
+    "Starter deck ex": "スタートデッキEX",
+    "Ultra deck": "アルティメットデッキ"
+  },
+  "setNames": {
+    "OP-02": "頂上決戦",
+    "OP-03": "強大な敵",
+    "OP-04": "謀略の王国",
+    "OP-05": "新時代の主役",
+    "OP-06": "双璧の覇者",
+    "OP-07": "500年後の未来",
+    "OP-08": "二つの伝説",
+    "OP-09": "新たなる皇帝",
+    "OP-10": "王族の血統",
+    "OP-11": "神速の拳",
+    "OP-12": "師弟の絆",
+    "OP-13": "受け継がれる意志",
+    "OP-14": "蒼海の七傑",
+    "OP-15": "神の島の冒険",
+    "OP-16": "決戦の刻",
+    "OP-17": "世界最強の戦士",
+    "OP-18": "神の支配",
+    "OP-19": "応答せよ、世界",
+    "EB-01": "メモリアルコレクション",
+    "EB-04": "EGGHEAD CRISIS",
+    "P": "プロモーションカード",
+    "TR": "トロフィーカード",
+    "ST-01": "麦わらの一味",
+    "ST-02": "最悪の世代",
+    "ST-03": "王下七武海",
+    "ST-04": "百獣海賊団",
+    "ST-06": "海軍",
+    "ST-07": "ビッグ・マム海賊団",
+    "ST-08": "Side モンキー・D・ルフィ",
+    "ST-09": "Side ヤマト",
+    "ST-10": "“三船長”集結",
+    "ST-11": "Side ウタ",
+    "ST-12": "ゾロ&サンジ",
+    "ST-13": "3兄弟の絆",
+    "ST-15": "赤 エドワード・ニューゲート",
+    "ST-16": "緑 ウタ",
+    "ST-17": "青 ドンキホーテ・ドフラミンゴ",
+    "ST-18": "紫 モンキー・D・ルフィ",
+    "ST-19": "黒 スモーカー",
+    "ST-20": "黄 シャーロット・カタクリ",
+    "ST-21": "ギア5",
+    "ST-22": "エース&ニューゲート",
+    "ST-23": "赤 シャンクス",
+    "ST-24": "緑 ジュエリー・ボニー",
+    "ST-25": "青 バギー",
+    "ST-26": "紫黒 モンキー・D・ルフィ",
+    "ST-27": "黒 マーシャル・D・ティーチ",
+    "ST-28": "緑黄 ヤマト",
+    "ST-29": "EGGHEAD",
+    "ST-30": "ルフィ&エース",
+    "ST-31": "赤 モンキー・D・ルフィ",
+    "ST-32": "緑 ロロノア・ゾロ",
+    "ST-33": "青 クザン",
+    "ST-34": "紫 シャーロット・カタクリ",
+    "ST-35": "赤黒 サボ",
+    "ST-36": "黄 ユースタス・キッド",
+    "ST-37": "砂漠の王女と海賊たち",
+    "ST-38": "バロックワークス"
+  }
+}

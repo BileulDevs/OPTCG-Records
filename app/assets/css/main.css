@@ -73,6 +73,17 @@
     text-rendering: optimizeLegibility;
     font-feature-settings: 'ss01';
   }
+  /* The site's fonts have no Japanese: the one of the device (Apple, Windows, Linux; Android has
+     it as sans-serif), as a web font would weigh several megabytes. */
+  html:lang(ja) {
+    --font-japanese:
+      'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif;
+    --font-display: 'Unbounded', var(--font-japanese);
+    --font-sans: 'DM Sans', var(--font-japanese);
+    --font-mono: 'Geist Mono', var(--font-japanese);
+    /* Lines break between phrases, not inside words. */
+    word-break: auto-phrase;
+  }
   ::selection {
     @apply bg-yolk text-on-yolk;
   }
@@ -97,9 +108,16 @@
   .eyebrow {
     @apply font-mono text-[0.6875rem] tracking-[0.18em] text-muted uppercase;
   }
+  .eyebrow:lang(ja) {
+    @apply tracking-wider;
+  }
 
   .display {
     @apply font-display font-medium tracking-[-0.03em];
+  }
+  /* Japanese fonts often have no medium weight: it would show as regular. */
+  .display:lang(ja) {
+    @apply font-bold;
   }
 
   .btn {

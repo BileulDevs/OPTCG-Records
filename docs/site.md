@@ -1,6 +1,6 @@
 # Site
 
-Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/assets/css/main.css`](../app/assets/css/main.css)). Interface text in English and French ([`i18n/locales/`](../i18n/locales/)), card data in English.
+Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/assets/css/main.css`](../app/assets/css/main.css)). Interface text in English, French and Japanese ([`i18n/locales/`](../i18n/locales/)), card data in English.
 
 | Page                    | Contents                                                     |
 | ----------------------- | ------------------------------------------------------------ |
