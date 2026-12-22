@@ -207,7 +207,7 @@ The `Product` table lists the products that contain booster packs of existing se
 
 - `slug`: file name of the official page (`dp01`, `ib-ex01`);
 - `sets`: every set whose boosters the product contains; a box covering several appears on the page of each;
-- `contents`: contents in French; `price`: suggested price as published.
+- `contents`: contents in French, which the site translates (`app/utils/product-contents.ts`): a new phrase goes there too; `price`: suggested price as published.
 
 ## Test dataset
 
