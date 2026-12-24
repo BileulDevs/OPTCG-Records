@@ -114,6 +114,8 @@ async function deploy(host: string, ref: string): Promise<void> {
       fi
       sudo docker tag ${IMAGE}:next ${IMAGE}:latest
       sudo docker image rm ${IMAGE}:next
+      # The site runs as node (1000) in its container and writes its log there.
+      sudo install -d -o 1000 -g 1000 app-logs
       sudo docker compose up --detach --wait --remove-orphans
       sudo docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
       sudo docker image prune --force

@@ -26,6 +26,7 @@ describe('createRateLimiter', () => {
 
     expect(hit()).toEqual({
       allowed: true,
+      justBlocked: false,
       limit: 2,
       remaining: 1,
       resetSeconds: 60,
@@ -34,9 +35,11 @@ describe('createRateLimiter', () => {
     time = 45_500
     expect(hit()).toMatchObject({
       allowed: false,
+      justBlocked: true,
       remaining: 0,
       resetSeconds: 15,
     })
+    expect(hit()).toMatchObject({ allowed: false, justBlocked: false })
     time = 60_000
     expect(hit()).toMatchObject({ allowed: true, remaining: 1 })
   })
