@@ -16,12 +16,16 @@
 }
 
 {$SITE_DOMAIN} {
-	# Requests for the statistics: no address, no header (cookies, admin token).
+	# Requests for the statistics: no address, no header (cookies, admin token), only what the
+	# map blocks below draw from three of them.
 	log {
 		output file /var/log/caddy/requests.log {
+			# One file a day, so that a period can be deleted; the count keeps a flood of
+			# requests from filling the disk.
+			roll_at 00:00
 			roll_size 50MiB
-			roll_keep 10
-			roll_keep_for 2160h
+			roll_keep 1500
+			roll_keep_for 87600h
 		}
 		format filter {
 			request>remote_ip delete
@@ -34,6 +38,34 @@
 	}
 	@files path /images/* /_nuxt/* /_fonts/* /videos/*
 	log_skip @files
+
+	# The first match wins. Cubot is a brand of phones, not a robot.
+	map {header.User-Agent} {agent} {
+		~(?i)cubot browser:mobile
+		~(?i)(ChatGPT-User|Claude-User|Perplexity-User|GoogleOther|Google-InspectionTool|WhatsApp|CensysInspect|InternetMeasurement) bot:${1}
+		~(?i)([a-z0-9._-]*(?:bot|crawl|spider|slurp|externalhit|externalagent|externalfetcher|headless|lighthouse)[a-z0-9._-]*) bot:${1}
+		~(?i)^Mozilla/.*(?:Mobile|Android|iPhone|iPad) browser:mobile
+		~^Mozilla/ browser:desktop
+		~^([A-Za-z][A-Za-z0-9._-]{0,39})(?:[/;(]|$) tool:${1}
+		default unknown
+	}
+	map {header.Sec-Fetch-Site} {fetch_site} {
+		same-origin same-origin
+		same-site same-site
+		cross-site cross-site
+		none none
+		default ""
+	}
+	# Of another site, its name only: the full address could say who follows the link.
+	map {header.Referer} {referrer} {
+		~^https?://{$SITE_DOMAIN}/api-docs api-docs
+		~^https?://{$SITE_DOMAIN}(?:[:/]|$) site
+		~^https?://([A-Za-z0-9.-]+) ${1}
+		default ""
+	}
+	log_append agent {agent}
+	log_append fetch_site {fetch_site}
+	log_append referrer {referrer}
 
 	encode zstd gzip
 	reverse_proxy app:3000 {
