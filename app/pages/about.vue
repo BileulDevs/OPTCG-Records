@@ -91,17 +91,9 @@ usePageSeo(() => ({
         <ul :class="list">
           <li>{{ $t('about.privacy.noTracking') }}</li>
           <li>{{ $t('about.privacy.statistics') }}</li>
+          <li>{{ $t('about.privacy.errors') }}</li>
           <li>{{ $t('about.privacy.rateLimit') }}</li>
           <i18n-t keypath="about.privacy.logs" tag="li" scope="global">
-            <template #cloudflare>
-              <a
-                href="https://www.cloudflare.com/privacypolicy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link text-shell"
-                >Cloudflare</a
-              >
-            </template>
             <template #ovh>
               <a
                 href="https://www.ovhcloud.com/en/terms-and-conditions/privacy-policy/"

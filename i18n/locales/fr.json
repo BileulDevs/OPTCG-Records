@@ -556,10 +556,11 @@
     },
     "privacy": {
       "title": "Données personnelles",
-      "noTracking": "Pas de compte, pas de publicité ni de traceur tiers. Un seul cookie, i18n_locale, retient la langue choisie pour le site.",
-      "statistics": "Pour savoir ce qui est utilisé, le serveur note les pages et les routes de l'API demandées, avec leurs recherches et leurs filtres, sans adresse IP, cookie ni identifiant.",
-      "rateLimit": "Pour limiter le débit, le serveur compte les requêtes de chaque adresse IP en mémoire, pendant une minute au plus ; ce compteur n'est jamais écrit sur disque.",
-      "logs": "L'adresse IP des visiteurs est visible par {cloudflare}, par qui passent les visites et qui protège le site, et par {ovh}, qui héberge le serveur. Ils peuvent la conserver dans leurs journaux, pour la sécurité et le diagnostic, selon leurs propres règles."
+      "noTracking": "Pas de compte, pas de publicité ni de traceur tiers. Un seul cookie, i18n_locale, retient pendant un an la langue du site : celle de votre navigateur à la première visite, puis celle que vous choisissez.",
+      "statistics": "Pour savoir ce qui est utilisé, le serveur note chaque page et chaque route de l'API demandée : la date et l'heure, l'adresse demandée avec ses recherches et ses filtres, le résultat, sa taille et le temps de réponse, le type de client (navigateur sur ordinateur ou mobile, nom du robot ou de l'outil) et le nom du site d'où vient la demande. Ni adresse IP, ni contenu de cookie, ni identifiant n'est noté. Ces statistiques sont gardées sans limite de durée, sur le serveur et sur l'ordinateur du responsable du site.",
+      "errors": "Pour corriger les pannes, un journal séparé note les erreurs, les réponses trop lentes et les accès bloqués ou refusés : la date et l'heure, l'adresse demandée et la cause technique, sans adresse IP ni type de client. Sa taille est limitée : les lignes les plus anciennes sont effacées au fur et à mesure.",
+      "rateLimit": "Pour limiter le débit de l'API, le serveur compte les requêtes de chaque adresse IP par tranches d'une minute. Ce compteur reste en mémoire et n'est jamais écrit sur disque.",
+      "logs": "L'adresse IP des visiteurs est visible par {ovh}, qui héberge le serveur. Il peut la conserver dans ses journaux, pour la sécurité et le diagnostic, selon ses propres règles."
     },
     "source": {
       "title": "Code source",

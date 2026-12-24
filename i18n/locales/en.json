@@ -556,10 +556,11 @@
     },
     "privacy": {
       "title": "Personal data",
-      "noTracking": "No accounts, no ads and no third-party trackers. A single cookie, i18n_locale, remembers the language you picked for the site.",
-      "statistics": "To know what is used, the server records which pages and API routes are requested, with their searches and filters, without any IP address, cookie or identifier.",
-      "rateLimit": "To enforce rate limits, the server counts each IP address’s requests in memory for one minute at most; this counter is never written to disk.",
-      "logs": "Visitors’ IP addresses are visible to {cloudflare}, which visits go through and which protects the site, and to {ovh}, which hosts the server. They may keep them in their logs, for security and troubleshooting, under their own policies."
+      "noTracking": "No accounts, no ads and no third-party trackers. A single cookie, i18n_locale, remembers the language of the site for one year: your browser’s on the first visit, then the one you pick.",
+      "statistics": "To know what is used, the server records each page and API route requested: the date and time, the address requested with its searches and filters, the result, its size and the response time, the type of client (desktop or mobile browser, name of the bot or tool) and the name of the site the request comes from. No IP address, cookie content or identifier is recorded. These statistics are kept with no time limit, on the server and on the computer of the person who runs the site.",
+      "errors": "To fix failures, a separate log records errors, slow responses and blocked or refused requests: the date and time, the address requested and the technical cause, without any IP address or type of client. Its size is limited: the oldest lines are erased as new ones arrive.",
+      "rateLimit": "To enforce the API’s rate limits, the server counts each IP address’s requests over one-minute periods. This counter stays in memory and is never written to disk.",
+      "logs": "Visitors’ IP addresses are visible to {ovh}, which hosts the server. It may keep them in its logs, for security and troubleshooting, under its own policies."
     },
     "source": {
       "title": "Source code",

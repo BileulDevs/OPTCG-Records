@@ -58,7 +58,11 @@ npm run server:data
 
 The first deployment creates `~/optcg/.env` on the server with a random database password and admin token. Do not delete it: the database keeps the password it was created with. The first `server:data` sends all the images (about 2 GB).
 
-### 4. Domain, with Cloudflare
+### 4. Domain
+
+At the registrar, two `A` records to the address of the server, `@` and `www`. No `AAAA` record: Caddy listens on IPv4 only.
+
+Cloudflare is not in use. To put it in front of the site later, name it again in the privacy part of the About page, then:
 
 1. In Cloudflare, add two `A` records to the address of the server, `@` and `www`, as **DNS only** (grey cloud). No `AAAA` record: Caddy listens on IPv4 only.
 2. At the registrar, turn DNSSEC off if it is on (the domain stops answering otherwise), then replace the name servers with Cloudflare's.
@@ -75,6 +79,7 @@ After `ssh`, from `~/optcg`:
 | Need                        | Command                                                                                                                                                                              |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | State                       | `sudo docker compose ps`                                                                                                                                                             |
+| Last errors                 | `tail -n 20 app-logs/app.log`                                                                                                                                                        |
 | Last log lines              | `sudo docker compose logs --tail 50 app`                                                                                                                                             |
 | Restart the site            | `sudo docker compose restart app`                                                                                                                                                    |
 | Back to the previous code   | `sudo docker tag optcg-records:previous optcg-records:latest && sudo docker compose up -d --wait app`                                                                                |
@@ -84,12 +89,38 @@ After `ssh`, from `~/optcg`:
 
 Only the previous version is kept, for the code and for the data.
 
+### Application log
+
+The site writes its own errors and warnings with Winston, one JSON line each, in `~/optcg/app-logs/app.log` and in the container's output. The files outlive the container; past 5 MB a new one is started and the last 10 are kept. The "Erreurs" page of the back office reads them.
+
+| Level   | What                                                                                                                                                     |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `error` | Every 500 of the API and the pages with its route and stack, what fails outside a request, and the loss of the database                                  |
+| `warn`  | A successful answer that took 3 seconds or more, a client that reaches the rate limit (once per window), a call to the admin API without the right token |
+| `info`  | The start of the server, the return of the database                                                                                                      |
+
+Paths are cut at 300 characters. When the file cannot be written, the lines still go to the container's output.
+
+Never log an IP address, a token or another header; the About page tells visitors what this log holds: change both together. In server code, use `logger` ([`server/utils/logger.ts`](../server/utils/logger.ts)), not `console`. In development, the lines only go to the terminal unless `LOG_DIR` is set.
+
 ### Statistics
 
-Caddy writes one JSON line per request in `~/optcg/logs/requests.log` (path, query, status, duration). A file is closed at 50 MB and deleted 90 days later, with ten closed files at most. Addresses, cookies and other headers are never written; images and static files are left out. The most called API routes:
+Caddy writes one JSON line per request in `~/optcg/logs/requests.log` (time, path, query, status, duration, size). Images and static files are left out. Every day at midnight UTC the file is closed and compressed under the time it was closed; it is also closed past 50 MB. The last 1,500 files are kept, ten years at most. The back office copies the closed files to the PC, counts them and deletes those of a period from the server.
+
+Addresses, cookies and other headers are never written. Three fields say who asks, all declared by the client and so not proofs:
+
+| Field        | Values                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------ |
+| `agent`      | `browser:desktop`, `browser:mobile`, `bot:<name>`, `tool:<name>` (curl, python-requests…) or `unknown` |
+| `fetch_site` | `Sec-Fetch-Site`, sent by browsers: `same-origin` for the calls the site's own pages make to the API   |
+| `referrer`   | `site`, `api-docs`, or the domain of the other site the request comes from                             |
+
+Calls made by the server to itself while rendering a page do not go through Caddy and are not logged. The About page tells visitors what is recorded: change both together.
+
+The most called API routes, without the calls of the site's own pages:
 
 ```sh
-sudo cat logs/requests.log | grep -o '"uri":"/api/[^"?]*' | sort | uniq -c | sort -rn | head -20
+sudo cat logs/requests.log | grep -v '"fetch_site":"same-origin"' | grep -o '"uri":"/api/[^"?]*' | sort | uniq -c | sort -rn | head -20
 ```
 
 ## Backup and lost server
