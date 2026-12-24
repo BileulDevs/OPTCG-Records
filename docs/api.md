@@ -47,7 +47,7 @@ Requests are counted per IP address, over a fixed one-minute window ([`server/mi
 - Each response carries `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset` (seconds before the window ends). Responses served from the cache count too.
 - Beyond the limit: `429` (`RATE_LIMITED`) with `Retry-After` in seconds.
 - The calls the server makes to itself while rendering a page (`useFetch` in SSR) are not counted: they have no IP address. Under `nuxt dev`, no request has one (the development proxy hides it): the limit only applies to builds.
-- The counters are in memory: they hold for a single server process and reset on restart. With several instances, a shared store will be needed; the CDN will add its own limits (US-44).
+- The counters are in memory: they hold for a single server process and reset on restart. With several instances, a shared store will be needed.
 
 Settings (`runtimeConfig.rateLimit`): `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. By default the IP is the connection's; `NUXT_RATE_LIMIT_TRUST_PROXY=true` reads it from `X-Forwarded-For`, to enable only behind a proxy or CDN that sets this header (otherwise a client can change IP at will). Only the last entry counts, the one the proxy adds: the earlier ones come from the client. This assumes a single proxy in front of the application.
 
@@ -380,4 +380,4 @@ See [card-data.md](card-data.md#block-rotation).
 
 ## `GET /api/health`
 
-For monitoring and automatic restarts: `200` `{ "status": "ok", "database": "ok" }` if the application and the database respond, `503` `{ "status": "error", "database": "unreachable" }` if the database does not respond within 2 seconds. The cause is written only to the server logs, never to the response. This route is not cached (`Cache-Control: no-store`) but counts toward the rate limit.
+For monitoring and automatic restarts: `200` `{ "status": "ok", "database": "ok" }` if the application and the database respond, `503` `{ "status": "error", "database": "unreachable" }` if the database does not respond within 2 seconds. The loss of the database is written to the application log with its cause (see [deployment.md](deployment.md#application-log)), never to the response. This route is not cached (`Cache-Control: no-store`) but counts toward the rate limit.

@@ -4,6 +4,8 @@
 
 export interface RateLimitResult {
   allowed: boolean
+  /** The first request refused in this window. */
+  justBlocked: boolean
   limit: number
   remaining: number
   /** Seconds until the window resets. */
@@ -48,6 +50,7 @@ export function createRateLimiter(now: () => number = Date.now): RateLimiter {
       window.count++
       return {
         allowed: window.count <= limit,
+        justBlocked: window.count === limit + 1,
         limit,
         remaining: Math.max(0, limit - window.count),
         resetSeconds: Math.ceil((window.resetAt - time) / 1000),

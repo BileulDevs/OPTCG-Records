@@ -30,8 +30,11 @@ services:
       DATABASE_URL: postgresql://optcg:${POSTGRES_PASSWORD:?}@db:5432/optcg
       NUXT_ADMIN_TOKEN: ${NUXT_ADMIN_TOKEN:?}
       NUXT_RATE_LIMIT_TRUST_PROXY: 'true'
+      LOG_DIR: /app/logs
     volumes:
       - ./images:/app/data/images:ro
+      # app.log, read by the back office; it outlives the container.
+      - ./app-logs:/app/logs
     healthcheck:
       test:
         ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:3000/api/health']

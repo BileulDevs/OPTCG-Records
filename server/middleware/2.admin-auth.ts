@@ -5,6 +5,12 @@ export default defineEventHandler((event) => {
   if (!isAdminApiPath(event.path)) return
   const { adminToken } = useRuntimeConfig(event)
   if (!isAdminToken(getRequestHeader(event, 'authorization'), adminToken)) {
+    logger.warn({
+      message: 'Admin API refused: missing or wrong token',
+      method: event.method,
+      path: event.path,
+      status: 401,
+    })
     setResponseHeader(event, 'WWW-Authenticate', 'Bearer')
     throw createError({
       statusCode: 401,
