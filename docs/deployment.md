@@ -12,15 +12,17 @@ The PC stays the source of truth: the server only holds a copy of its database a
 
 From a checkout on the PC, with Docker running:
 
-| Command                          | What it does                                                                                         |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `npm run server:data`            | Sends the images that are new or changed, then replaces the server's database with the local one     |
-| `npm run server:deploy`          | Builds the code of `origin/main`, sends it and starts it. Uncommitted or unmerged work is never sent |
-| `npm run server:deploy -- <ref>` | The same with another branch or commit                                                               |
+| Command                           | What it does                                                                                         |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm run server:data`             | Sends the images that are new or changed, then replaces the server's database with the local one     |
+| `npm run server:data -- --remove` | The same, and removes the server's images that no longer exist on the PC                             |
+| `npm run server:data -- --list`   | Only lists those images; changes nothing                                                             |
+| `npm run server:deploy`           | Builds the code of `origin/main`, sends it and starts it. Uncommitted or unmerged work is never sent |
+| `npm run server:deploy -- <ref>`  | The same with another branch or commit                                                               |
 
 After a change made in the back office: send it to the local site, check it there, then run `npm run server:data`. A release that changes the database schema needs both, `server:deploy` then `server:data`, as the migrations travel with the data.
 
-Visitors see no error during either one: Caddy holds their requests for the few seconds the app takes to restart. The database is replaced in one transaction, so a transfer that fails leaves the online data as it was. Images deleted on the PC are only reported, not deleted on the server.
+Visitors see no error during either one: Caddy holds their requests for the few seconds the app takes to restart. The database is replaced in one transaction, so a transfer that fails leaves the online data as it was. Images deleted on the PC stay on the server unless `--remove` is given; they are then kept in `~/optcg/previous-images.tar` until the next `server:data`.
 
 ## First installation
 
@@ -76,16 +78,16 @@ Caddy reads the visitor's address from `CF-Connecting-IP`, only when the request
 
 After `ssh`, from `~/optcg`:
 
-| Need                        | Command                                                                                                                                                                              |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| State                       | `sudo docker compose ps`                                                                                                                                                             |
-| Last errors                 | `tail -n 20 app-logs/app.log`                                                                                                                                                        |
-| Last log lines              | `sudo docker compose logs --tail 50 app`                                                                                                                                             |
-| Restart the site            | `sudo docker compose restart app`                                                                                                                                                    |
-| Back to the previous code   | `sudo docker tag optcg-records:previous optcg-records:latest && sudo docker compose up -d --wait app`                                                                                |
-| Back to the previous data   | `sudo docker compose exec -T db pg_restore -U optcg -d optcg --clean --if-exists --no-owner --no-privileges --single-transaction < previous.dump && sudo docker compose restart app` |
-| Update Caddy and PostgreSQL | `sudo docker compose pull db caddy && sudo docker compose up -d --wait`                                                                                                              |
-| Does Ubuntu need a restart? | `ls /var/run/reboot-required`, then `sudo reboot`; the site starts again by itself                                                                                                   |
+| Need                        | Command                                                                                                                                                                                                                       |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| State                       | `sudo docker compose ps`                                                                                                                                                                                                      |
+| Last errors                 | `tail -n 20 app-logs/app.log`                                                                                                                                                                                                 |
+| Last log lines              | `sudo docker compose logs --tail 50 app`                                                                                                                                                                                      |
+| Restart the site            | `sudo docker compose restart app`                                                                                                                                                                                             |
+| Back to the previous code   | `sudo docker tag optcg-records:previous optcg-records:latest && sudo docker compose up -d --wait app`                                                                                                                         |
+| Back to the previous data   | `sudo docker compose exec -T db pg_restore -U optcg -d optcg --clean --if-exists --no-owner --no-privileges --single-transaction < previous.dump && tar -xf previous-images.tar -C images && sudo docker compose restart app` |
+| Update Caddy and PostgreSQL | `sudo docker compose pull db caddy && sudo docker compose up -d --wait`                                                                                                                                                       |
+| Does Ubuntu need a restart? | `ls /var/run/reboot-required`, then `sudo reboot`; the site starts again by itself                                                                                                                                            |
 
 Only the previous version is kept, for the code and for the data.
 

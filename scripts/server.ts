@@ -2,6 +2,8 @@
 // Usage: npm run server:deploy            build origin/main here and start it on the server
 //        npm run server:deploy -- <ref>   the same with another commit or branch
 //        npm run server:data              send the images that changed, then this PC's database
+//        npm run server:data -- --remove  the same, and remove the server's images that are gone here
+//        npm run server:data -- --list    only list those images, as JSON
 // Needs Docker running here and DEPLOY_HOST in .env (user@address).
 import 'dotenv/config'
 import { execFileSync, spawn } from 'node:child_process'
@@ -17,6 +19,10 @@ const IMAGE = 'optcg-records'
 /** Start of every command on the server: stop at the first error, work in the site's folder. */
 const REMOTE = 'set -eu; mkdir -p ~/optcg/images ~/optcg/logs; cd ~/optcg; '
 const SSH_OPTIONS = ['-o', 'ServerAliveInterval=30']
+/** The images named in the file removed-images: kept in an archive, then deleted. */
+const KEEP_REMOVED =
+  'tar -cf previous-images.tar -C images --null --verbatim-files-from -T removed-images'
+const DELETE_REMOVED = '(cd images; xargs -0 -r rm -f -- < ../removed-images)'
 
 export interface ImageFile {
   path: string
@@ -58,6 +64,13 @@ export function changedImages(
     const other = known.get(f.path)
     return other?.size !== f.size || other.mtime !== f.mtime
   })
+}
+
+/** Images of the server that are gone here. */
+export function extraImages(local: ImageFile[], remote: ImageFile[]): string[] {
+  if (!local.length) throw new Error(`no image in ${IMAGES_DIR}`)
+  const paths = new Set(local.map((f) => f.path))
+  return remote.map((f) => f.path).filter((path) => !paths.has(path))
 }
 
 /** Run a program to its end and return its output; throws when it fails. */
@@ -174,7 +187,10 @@ async function sendImages(host: string, files: ImageFile[]): Promise<void> {
   }
 }
 
-async function sendData(host: string): Promise<void> {
+const remoteImages = (host: string): ImageFile[] =>
+  parseListing(remote(host, "cd images; find . -type f -printf '%s %T@ %P\\n'"))
+
+async function sendData(host: string, isRemoving: boolean): Promise<void> {
   const db = (...args: string[]) =>
     run('docker', ['compose', 'exec', '-T', 'db', ...args])
   const query = 'SELECT count(*) FROM "Card"'
@@ -184,20 +200,22 @@ async function sendData(host: string): Promise<void> {
   if (!cards) throw new Error('no card in the local database, nothing sent')
 
   const local = await localImages()
-  const listing = parseListing(
-    remote(host, "cd images; find . -type f -printf '%s %T@ %P\\n'"),
-  )
+  const listing = remoteImages(host)
+  const extra = extraImages(local, listing)
   const changed = changedImages(local, listing)
   // Images first: a new card must not appear without its picture.
   if (changed.length) await sendImages(host, changed)
   else console.log('Images already up to date')
-  const paths = new Set(local.map((f) => f.path))
-  const extra = listing.filter((f) => !paths.has(f.path))
   if (extra.length) {
     console.log(
-      `${extra.length} images only on the server, left there: ${extra[0]!.path}…`,
+      isRemoving
+        ? `${extra.length} images to remove:\n${extra.join('\n')}`
+        : `${extra.length} images only on the server, left there (--list shows them)`,
     )
   }
+  // Written even when empty: going back to the previous data puts back those of this run only.
+  const removed = isRemoving ? extra.map((path) => `${path}\0`).join('') : ''
+  remote(host, 'cat > removed-images', Buffer.from(removed))
 
   console.log(`Sending the database (${cards} cards)`)
   // One transaction: the site keeps its data if anything fails. The restart empties its cache.
@@ -205,8 +223,10 @@ async function sendData(host: string): Promise<void> {
     host,
     `cat > incoming.dump
     sudo docker compose exec -T db pg_dump -U optcg -d optcg --format=custom > previous.dump
+    ${KEEP_REMOVED}
     sudo docker compose exec -T db pg_restore -U optcg -d optcg --clean --if-exists --no-owner --no-privileges --single-transaction < incoming.dump
     rm incoming.dump
+    ${DELETE_REMOVED}
     sudo docker compose restart app
     sudo docker compose up --detach --wait app`,
     db('pg_dump', '-U', 'punk', '-d', 'punk_records', '--format=custom'),
@@ -218,11 +238,18 @@ async function main(): Promise<void> {
   const [command, ref, ...rest] = process.argv.slice(2)
   if (command === 'deploy' && rest.length === 0) {
     await deploy(parseHost(process.env.DEPLOY_HOST), ref ?? 'origin/main')
-  } else if (command === 'data' && !ref) {
-    await sendData(parseHost(process.env.DEPLOY_HOST))
+  } else if (command === 'data' && ref === '--list' && !rest.length) {
+    const listing = remoteImages(parseHost(process.env.DEPLOY_HOST))
+    console.log(JSON.stringify(extraImages(await localImages(), listing)))
+  } else if (
+    command === 'data' &&
+    (!ref || ref === '--remove') &&
+    !rest.length
+  ) {
+    await sendData(parseHost(process.env.DEPLOY_HOST), ref === '--remove')
   } else {
     throw new Error(
-      'Usage: npm run server:deploy [-- <ref>] or npm run server:data',
+      'Usage: npm run server:deploy [-- <ref>] or npm run server:data [-- --remove | --list]',
     )
   }
 }
