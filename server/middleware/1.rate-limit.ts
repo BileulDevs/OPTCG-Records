@@ -28,6 +28,13 @@ export default defineEventHandler((event) => {
     'RateLimit-Remaining': String(result.remaining),
     'RateLimit-Reset': String(result.resetSeconds),
   })
+  if (result.justBlocked)
+    logger.warn({
+      message: `Rate limit reached: ${result.limit} requests in ${config.windowSeconds} s`,
+      method: event.method,
+      path: event.path,
+      status: 429,
+    })
   if (!result.allowed) {
     setResponseHeader(event, 'Retry-After', result.resetSeconds)
     throw createError({

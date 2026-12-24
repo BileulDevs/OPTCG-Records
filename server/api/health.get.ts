@@ -9,6 +9,9 @@ export interface HealthResponse {
   database: 'ok' | 'unreachable'
 }
 
+// Docker asks every few seconds: only the changes are logged.
+let isReachable = true
+
 export default defineEventHandler(async (event): Promise<HealthResponse> => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -22,10 +25,15 @@ export default defineEventHandler(async (event): Promise<HealthResponse> => {
         )
       }),
     ])
+    if (!isReachable) logger.info('Database reachable again')
+    isReachable = true
     return { status: 'ok', database: 'ok' }
   } catch (error) {
-    // The cause goes to the server log only.
-    console.error('Health check: database unreachable', error)
+    if (isReachable) {
+      const { message, stack } = describeError(error)
+      logger.error({ message: `Database unreachable: ${message}`, stack })
+    }
+    isReachable = false
     setResponseStatus(event, 503)
     return { status: 'error', database: 'unreachable' }
   } finally {
