@@ -163,6 +163,15 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
                   >{{ t('footer.source') }}</a
                 >
               </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/optcg.records/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link"
+                  >Instagram ↗</a
+                >
+              </li>
               <li class="pt-1"><LanguageSwitcher /></li>
             </ul>
           </div>
