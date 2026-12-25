@@ -88,7 +88,7 @@ export function imageLanguages(dir: string, id: string): Language[] {
   )
 }
 
-/** Name of a product or sleeve image: "dp01", "sleeve-15-enel". */
+/** Name of a sleeve image: "sleeve-15-enel". */
 export const isImageSlug = (name: string): boolean =>
   /^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)
 

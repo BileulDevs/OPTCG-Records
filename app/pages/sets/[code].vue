@@ -17,23 +17,6 @@ const setName = useSetName()
 const name = computed(() =>
   setName({ code: set.value?.code ?? null, name: set.value?.name ?? null }),
 )
-
-const tabs = computed(() =>
-  set.value
-    ? [
-        {
-          to: `/sets/${set.value.code}`,
-          label: t('set.tabCards'),
-          count: set.value.releasedCount,
-        },
-        {
-          to: `/sets/${set.value.code}/products`,
-          label: t('set.tabProducts'),
-          count: set.value.productCount,
-        },
-      ]
-    : [],
-)
 </script>
 
 <template>
@@ -92,27 +75,6 @@ const tabs = computed(() =>
           </NuxtLink>
         </div>
       </header>
-
-      <nav
-        v-if="set.productCount"
-        :aria-label="$t('set.contentsLabel')"
-        class="border-b border-line"
-      >
-        <ul class="flex gap-8 font-mono text-xs">
-          <li v-for="tab in tabs" :key="tab.to">
-            <!-- replace: switching tabs adds no history entry, so "back" leaves the set. -->
-            <NuxtLink
-              :to="tab.to"
-              replace
-              class="-mb-px flex items-center gap-2 border-b-2 border-transparent py-4 text-muted transition-colors hover:text-shell"
-              exact-active-class="!border-yolk !text-shell"
-            >
-              {{ tab.label }}
-              <span class="text-faint">{{ number(tab.count) }}</span>
-            </NuxtLink>
-          </li>
-        </ul>
-      </nav>
 
       <NuxtPage :set="set" />
     </div>

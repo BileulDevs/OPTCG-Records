@@ -10,12 +10,12 @@ npm run test           # unit, then db, then server, then e2e
 
 ## Vitest projects
 
-| Project  | Folder         | What it tests                                                                                                                                                                           |
-| -------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `unit`   | `test/unit/`   | Pure functions: schemas, export, block rotation, search, translations, errors, OpenAPI                                                                                                  |
-| `db`     | `test/db/`     | Seed and export against the test database (every table, round trip, old exports without events)                                                                                         |
-| `server` | `test/server/` | The real Nuxt server (production build) on the test database, called over HTTP                                                                                                          |
-| `e2e`    | `test/e2e/`    | Smoke journeys in Chromium (home, filters, card page, products tab, sleeves, banned pairs on a small screen, 404), each page run through axe (serious or critical WCAG A/AA violations) |
+| Project  | Folder         | What it tests                                                                                                                                                                       |
+| -------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unit`   | `test/unit/`   | Pure functions: schemas, export, block rotation, search, translations, errors, OpenAPI                                                                                              |
+| `db`     | `test/db/`     | Seed and export against the test database (every table, round trip, old exports without events)                                                                                     |
+| `server` | `test/server/` | The real Nuxt server (production build) on the test database, called over HTTP                                                                                                      |
+| `e2e`    | `test/e2e/`    | Smoke journeys in Chromium (home, filters, card page, set page, sleeves, banned pairs on a small screen, 404), each page run through axe (serious or critical WCAG A/AA violations) |
 
 The projects run one after the other, and the `db`, `server` and `e2e` files one at a time, since they share the test database. In CI, a PostgreSQL service provides this database ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)).
 
@@ -28,7 +28,6 @@ The projects run one after the other, and the `db`, `server` and `e2e` files one
 | `GET /api/sets`                       |    ✓    |     |     |  ✓  |
 | `GET /api/sets/:code`                 |    ✓    |  ✓  |  ✓  |     |
 | `GET /api/sets/:code/cards`           |    ✓    |  ✓  |  ✓  |     |
-| `GET /api/sets/:code/products`        |    ✓    |     |  ✓  |     |
 | `GET /api/events`                     |    ✓    |     |     |     |
 | `GET /api/events/:code`               |    ✓    |  ✓  |  ✓  |     |
 | `GET /api/events/:code/cards`         |    ✓    |  ✓  |  ✓  |     |

@@ -38,8 +38,6 @@ model CardSet {
   /// English release date; null if unknown, e.g. for promos.
   releasedAt DateTime? @db.Date
   cards      Card[]
-  /// Products that hold booster packs of the set.
-  products   Product[]
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
 }
@@ -161,40 +159,6 @@ model Restriction {
   createdAt     DateTime        @default(now())
 
   @@index([kind])
-}
-
-enum ProductKind {
-  /// Two booster packs of one set and a DON!! card.
-  DOUBLE_PACK
-  /// Booster packs of a few sets and promotion cards, in an illustrated box.
-  ILLUSTRATION_BOX
-  /// Booster packs in a tin or a case, with a bonus card.
-  TIN
-  /// Booster packs drawn from several sets, with a promotion card.
-  BOOSTER_SET
-}
-
-/// A product that packages booster packs of existing sets: double packs, illustration
-/// boxes, tins.
-model Product {
-  id         Int         @id @default(autoincrement())
-  /// Short id from the official page: "dp01", "ib-ex01", "treasure-boosters-set".
-  slug       String      @unique
-  /// Name as published on the official product list.
-  name       String
-  kind       ProductKind
-  /// English release date.
-  releasedAt DateTime?   @db.Date
-  /// Suggested retail price as published, e.g. "USD 9.99".
-  price      String?
-  /// What the box holds, in French: "2 boosters OP-04, 1 carte DON!!".
-  contents   String
-  /// Official product page.
-  sourceUrl  String
-  /// Sets whose booster packs it holds.
-  sets       CardSet[]
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
 }
 
 /// A card sleeve. Its art is

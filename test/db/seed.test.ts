@@ -115,11 +115,12 @@ describe('a seed over a changed database', () => {
 })
 
 describe('an old export', () => {
-  it('loads without events and with the source of each card', async () => {
+  it('loads without events, with the products of the sets and the source of each card', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'seed-'))
     try {
       await cp(FIXTURE_DIR, dir, { recursive: true })
       await rm(join(dir, 'events.json'))
+      await writeFile(join(dir, 'products.json'), '[{ "slug": "dp01" }]')
       // Those exports wrote no event on the cards either, and a source since removed.
       for (const name of [
         'OP-02.json',

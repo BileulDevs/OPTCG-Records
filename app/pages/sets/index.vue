@@ -72,7 +72,6 @@ const families = computed(() => {
             title: season ? t('event.season', { n: season }) : '',
             heading: title,
             releasedCount: e.cardCount,
-            productCount: 0,
             releasedAt: null,
             to: `/events/${e.code}`,
           }

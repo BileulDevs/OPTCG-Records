@@ -14,18 +14,13 @@ import {
   BanlistSchema,
   type RestrictionInput,
 } from '../shared/schemas/restrictions.ts'
-import { type ProductInput, ProductsSchema } from '../shared/schemas/product.ts'
 import { type SleeveInput, SleevesSchema } from '../shared/schemas/sleeve.ts'
 import { cardId, toCardData } from '../shared/card-data.ts'
 
 /** The files of cards-data/ that are not a set of cards. */
-const TABLE_FILES = [
-  'sets.json',
-  'events.json',
-  'products.json',
-  'banlist.json',
-  'sleeves.json',
-]
+const TABLE_FILES = ['sets.json', 'events.json', 'banlist.json', 'sleeves.json']
+/** Exports made before 2026-12-26 also hold the products of the sets, since removed. */
+const OLD_FILES = ['products.json']
 /** A restore runs as one transaction: on error the database keeps its data. */
 const RESTORE_TIMEOUT_MS = 10 * 60_000
 const CARD_BATCH = 1000
@@ -87,7 +82,6 @@ export interface SeedData {
   sets: z.infer<typeof SetsSchema>
   events: z.infer<typeof EventsSchema>
   cards: CardInput[]
-  products: ProductInput[]
   banlist: RestrictionInput[]
   sleeves: SleeveInput[]
 }
@@ -138,7 +132,7 @@ export async function readExport(dir: string): Promise<SeedData> {
   }
   const cards: CardInput[] = []
   for (const name of files.filter(
-    (f) => f.endsWith('.json') && !TABLE_FILES.includes(f),
+    (f) => f.endsWith('.json') && ![...TABLE_FILES, ...OLD_FILES].includes(f),
   )) {
     cards.push(...(await table(name, z.array(CardInputSchema), dropSource)))
   }
@@ -148,7 +142,6 @@ export async function readExport(dir: string): Promise<SeedData> {
       ? await table('events.json', EventsSchema)
       : [],
     cards,
-    products: await table('products.json', ProductsSchema),
     banlist: await table('banlist.json', BanlistSchema),
     sleeves: await table('sleeves.json', SleevesSchema),
   }
@@ -171,12 +164,6 @@ export function checkLinks(data: SeedData): void {
       throw new Error(`${id}: unknown events ${unknown.join(', ')}`)
     }
   }
-  for (const p of data.products) {
-    const unknown = p.sets.filter((code) => !sets.has(code))
-    if (unknown.length > 0) {
-      throw new Error(`product ${p.slug}: unknown sets ${unknown.join(', ')}`)
-    }
-  }
 }
 
 const day = (value: string | undefined) => (value ? new Date(value) : null)
@@ -189,7 +176,7 @@ export async function restore(
   await prisma.$transaction(
     async (tx) => {
       await tx.$executeRawUnsafe(
-        'TRUNCATE "Card", "CardSet", "Event", "Product", "Restriction", "Sleeve" RESTART IDENTITY CASCADE',
+        'TRUNCATE "Card", "CardSet", "Event", "Restriction", "Sleeve" RESTART IDENTITY CASCADE',
       )
       const setIds = new Map<string, number>()
       for (const s of data.sets) {
@@ -222,20 +209,6 @@ export async function restore(
             location: e.location ?? null,
             packs: e.packs,
             cards: { connect: ids },
-          },
-        })
-      }
-      for (const p of data.products) {
-        await tx.product.create({
-          data: {
-            slug: p.slug,
-            name: p.name,
-            kind: p.kind,
-            releasedAt: day(p.releasedAt),
-            price: p.price ?? null,
-            contents: p.contents,
-            sourceUrl: p.sourceUrl,
-            sets: { connect: p.sets.map((code) => ({ code })) },
           },
         })
       }

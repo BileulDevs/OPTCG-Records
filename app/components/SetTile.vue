@@ -73,9 +73,6 @@ defineProps<{
         class="mt-1 text-right font-mono text-[0.6875rem] text-muted tabular-nums transition-opacity duration-300 group-hover:opacity-0"
       >
         {{ set.releasedCount }}
-        <span v-if="set.productCount" class="block text-faint">{{
-          $t('sets.productCount', { count: set.productCount }, set.productCount)
-        }}</span>
       </span>
     </span>
     <span class="space-y-1">

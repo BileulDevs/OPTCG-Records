@@ -4,9 +4,9 @@
 // Writes data/exported-data/<yyyy-mm-dd_hh-mm>_database[-images]/ (-2, -3… for a second
 // export the same minute):
 //   cards-data/<SET>.json  the cards of each set (CardInputSchema)
-//   cards-data/sets.json, events.json, products.json, banlist.json, sleeves.json  the other
+//   cards-data/sets.json, events.json, banlist.json, sleeves.json  the other
 //   tables; npm run seed -- <export folder> loads them all back
-//   images/cards, don, sets, products, sleeves  the image folders, as in data/images, with
+//   images/cards, don, sets, events, sleeves  the image folders, as in data/images, with
 //   --images only (about 2 GB)
 // The image folders are those of the server (NUXT_IMAGES_DIR…, defaults in data/images).
 import 'dotenv/config'
@@ -31,7 +31,6 @@ export function imageFolders(
     don: dir(env.NUXT_DON_IMAGES_DIR, 'don'),
     sets: dir(env.NUXT_SET_IMAGES_DIR, 'sets'),
     events: dir(env.NUXT_EVENT_IMAGES_DIR, 'events'),
-    products: dir(env.NUXT_PRODUCT_IMAGES_DIR, 'products'),
     sleeves: dir(env.NUXT_SLEEVE_IMAGES_DIR, 'sleeves'),
   }
 }
@@ -109,25 +108,20 @@ export async function exportTables(
   prisma: PrismaClient,
   dir: string,
 ): Promise<number> {
-  const [cards, sets, events, products, restrictions, sleeves] =
-    await Promise.all([
-      prisma.card.findMany({
-        include: {
-          set: { select: { code: true } },
-          events: { select: { code: true } },
-        },
-      }),
-      prisma.cardSet.findMany({ orderBy: { code: 'asc' } }),
-      prisma.event.findMany({ orderBy: { code: 'asc' } }),
-      prisma.product.findMany({
-        include: { sets: { select: { code: true }, orderBy: { code: 'asc' } } },
-        orderBy: { slug: 'asc' },
-      }),
-      prisma.restriction.findMany({
-        orderBy: [{ effectiveFrom: 'asc' }, { id: 'asc' }],
-      }),
-      prisma.sleeve.findMany({ orderBy: { slug: 'asc' } }),
-    ])
+  const [cards, sets, events, restrictions, sleeves] = await Promise.all([
+    prisma.card.findMany({
+      include: {
+        set: { select: { code: true } },
+        events: { select: { code: true } },
+      },
+    }),
+    prisma.cardSet.findMany({ orderBy: { code: 'asc' } }),
+    prisma.event.findMany({ orderBy: { code: 'asc' } }),
+    prisma.restriction.findMany({
+      orderBy: [{ effectiveFrom: 'asc' }, { id: 'asc' }],
+    }),
+    prisma.sleeve.findMany({ orderBy: { slug: 'asc' } }),
+  ])
   for (const [set, list] of cardsBySet(cards)) {
     await writeJson(dir, `${set}.json`, list)
   }
@@ -147,15 +141,6 @@ export async function exportTables(
       ...e,
       startDate: day(e.startDate),
       endDate: day(e.endDate),
-    })),
-  )
-  await writeJson(
-    dir,
-    'products.json',
-    products.map(({ id: _i, createdAt: _c, updatedAt: _u, ...p }) => ({
-      ...p,
-      releasedAt: day(p.releasedAt),
-      sets: p.sets.map((s) => s.code),
     })),
   )
   await writeJson(

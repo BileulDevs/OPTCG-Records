@@ -10,7 +10,7 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 
 - **Catalog**: every print (base, alternate art, reprints, DON!!), with name search and filters by set, color, type, rarity, attribute, effect, keyword, trait, illustrator, cost and power.
 - **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
-- **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, with their cards and the products that contain them (double packs, illustration boxes, tins).
+- **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, with their cards.
 - **Championships and tournaments**: the prizes and packs of each season or tournament series.
 - **Restrictions**: banned and restricted cards, banned pairs and their history, and the block rotation with its exceptions.
 - **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
@@ -114,7 +114,7 @@ The [Dockerfile](Dockerfile) builds an image that holds only the built server (`
 
    Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
 
-3. **Start the container** with `DATABASE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, DON!!, sets, events, products, sleeves) as a persistent volume on `/app/data/images`, as [deploy/compose.yml](deploy/compose.yml) does.
+3. **Start the container** with `DATABASE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, DON!!, sets, events, sleeves) as a persistent volume on `/app/data/images`, as [deploy/compose.yml](deploy/compose.yml) does.
 4. **Clear the API cache** if the server was already running during the seed: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).
 
 ## Interface languages

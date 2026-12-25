@@ -14,18 +14,6 @@ await setup({
 const prisma = createTestClient()
 beforeAll(async () => {
   await loadFixtures(prisma, {
-    products: [
-      {
-        slug: 'dp01',
-        name: 'Double Pack Set Vol.1 [DP-01]',
-        kind: 'DOUBLE_PACK',
-        releasedAt: '2023-09-22',
-        price: 'USD 9.99',
-        contents: '2 boosters OP-02, 1 carte DON!!',
-        sets: ['OP-02'],
-        sourceUrl: 'https://en.onepiece-cardgame.com/products/other/dp01.php',
-      },
-    ],
     sleeves: [
       { slug: 'sleeve033-enel', name: 'Sleeves – Enel', obtainedFrom: [] },
     ],
@@ -144,11 +132,12 @@ describe('smoke journeys', () => {
     }
   })
 
-  it('opens the products tab of a set', async () => {
+  it('shows the cards of a set', async () => {
     const page = await createPage('/sets/OP-02', english)
-    await page.getByRole('link', { name: /^Products/ }).click()
-    await page.waitForURL(/\/sets\/OP-02\/products$/)
-    await page.getByText('Double Pack Set Vol.1').first().waitFor()
+    await page
+      .getByRole('link', { name: /OP02-068/ })
+      .first()
+      .waitFor()
     expect(await axeViolations(page)).toEqual([])
   })
 
