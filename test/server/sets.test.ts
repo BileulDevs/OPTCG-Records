@@ -311,11 +311,21 @@ describe('SEO', () => {
     expect(trail.itemListElement[2].item).toBeUndefined()
   })
 
+  it('keeps only the first page of the card list in search engines', async () => {
+    expect(meta(await html('/cards?page=2&limit=5'), 'robots')).toBe(
+      'noindex, follow',
+    )
+    expect(meta(await html('/cards'), 'robots')).toBeUndefined()
+  })
+
   it('gives every page a title and a description', async () => {
     for (const [path, title] of [
       ['/', 'All ONE PIECE Card Game Cards · Test site'],
-      ['/cards', 'Cards · Test site'],
-      ['/cards?page=2&limit=5', 'Cards, page 2 · Test site'],
+      ['/cards', 'ONE PIECE Card Game Card List · Test site'],
+      [
+        '/cards?page=2&limit=5',
+        'ONE PIECE Card Game Card List (Page 2) · Test site',
+      ],
       ['/sets', 'Sets · Test site'],
       ['/sets/OP-01', 'OP-01 · Set · Test site'],
       ['/restrictions', 'Banlist · Test site'],

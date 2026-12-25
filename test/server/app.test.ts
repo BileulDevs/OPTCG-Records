@@ -82,7 +82,9 @@ describe('interface language', () => {
     const html = await $fetch<string>('/cards', {
       headers: { 'accept-language': 'en-US', cookie: 'i18n_locale=fr' },
     })
-    expect(html).toContain('<title>Cartes · Test site</title>')
+    expect(html).toContain(
+      '<title>Liste des cartes ONE PIECE Card Game · Test site</title>',
+    )
   })
 })
 

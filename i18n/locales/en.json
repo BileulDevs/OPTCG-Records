@@ -207,7 +207,8 @@
     "eyebrow": "Catalog",
     "title": "Cards",
     "seo": {
-      "titlePage": "Cards, page {page}",
+      "title": "ONE PIECE Card Game Card List",
+      "titlePage": "ONE PIECE Card Game Card List (Page {page})",
       "descriptionAll": "Every ONE PIECE Card Game card, searchable by name and filterable by color, type, cost, power, set or rarity.",
       "description": "{count} ONE PIECE Card Game cards, searchable by name and filterable by color, type, cost, power, set or rarity."
     }
