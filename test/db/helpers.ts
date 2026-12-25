@@ -49,7 +49,6 @@ export function serverEnv(
     NUXT_DON_IMAGES_DIR: fixture('images-don'),
     NUXT_SET_IMAGES_DIR: fixture('images-sets'),
     NUXT_EVENT_IMAGES_DIR: fixture('images-events'),
-    NUXT_PRODUCT_IMAGES_DIR: fixture('images-products'),
     NUXT_SLEEVE_IMAGES_DIR: fixture('images-sleeves'),
     NUXT_PUBLIC_SITE_NAME: 'Test site',
     NUXT_PUBLIC_SITE_URL: 'http://site.test',

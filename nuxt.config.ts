@@ -84,8 +84,6 @@ export default defineNuxtConfig({
     setImagesDir: 'data/images/sets',
     // Poster of each event; NUXT_EVENT_IMAGES_DIR.
     eventImagesDir: 'data/images/events',
-    // Images of the products; NUXT_PRODUCT_IMAGES_DIR.
-    productImagesDir: 'data/images/products',
     // Sleeve art, put by hand; NUXT_SLEEVE_IMAGES_DIR.
     sleeveImagesDir: 'data/images/sleeves',
     public: {

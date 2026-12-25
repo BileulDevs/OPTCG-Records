@@ -284,7 +284,6 @@
       "CS": "Championships & tournaments",
       "GIFT": "Boxes & collections"
     },
-    "productCount": "{count} product | {count} products",
     "unnamed": "Unknown name",
     "seo": {
       "description": "Every ONE PIECE Card Game set: boosters, extra boosters, premium boosters, starter decks and promo cards."
@@ -292,38 +291,13 @@
   },
   "set": {
     "fallbackTitle": "Set",
-    "contentsLabel": "Set contents",
-    "tabCards": "Cards",
-    "tabProducts": "Products",
     "cardsWithVariants": "cards, variants included",
     "releasedOn": "Released {date}",
     "releasesOn": "Releases {date}",
     "filterCards": "Filter these cards",
     "seo": {
       "description": "All {count} cards from the ONE PIECE Card Game set {name}, variants included."
-    },
-    "products": {
-      "label": "Set products",
-      "loadError": "Products can’t be loaded right now",
-      "empty": "No products for this set",
-      "emptyHint": "Its booster packs aren’t sold in any double pack or box.",
-      "intro": "Products that contain {code} booster packs, newest first, from the official product list.",
-      "seo": {
-        "title": "{code} products · {title}",
-        "description": "Products with {code} booster packs for the ONE PIECE Card Game: double packs, illustration boxes and tins."
-      }
     }
-  },
-  "product": {
-    "kind": {
-      "DOUBLE_PACK": "Double Pack",
-      "ILLUSTRATION_BOX": "Illustration Box",
-      "TIN": "Tin",
-      "BOOSTER_SET": "Booster Set"
-    },
-    "noImage": "No official image yet",
-    "alsoIn": "Also in:",
-    "officialPage": "Official page ↗"
   },
   "banlist": {
     "eyebrow": "Restrictions",

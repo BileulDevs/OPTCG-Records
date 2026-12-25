@@ -284,7 +284,6 @@
       "CS": "チャンピオンシップ・大会",
       "GIFT": "ボックス・コレクション"
     },
-    "productCount": "{count}商品",
     "unnamed": "名称不明",
     "seo": {
       "description": "ONE PIECEカードゲームの全収録弾：ブースターパック、エクストラブースター、プレミアムブースター、スタートデッキ、プロモーションカード。"
@@ -292,38 +291,13 @@
   },
   "set": {
     "fallbackTitle": "収録弾",
-    "contentsLabel": "収録内容",
-    "tabCards": "カード",
-    "tabProducts": "商品",
     "cardsWithVariants": "枚（パラレルを含む）",
     "releasedOn": "{date}発売",
     "releasesOn": "{date}発売予定",
     "filterCards": "この弾のカードを絞り込む",
     "seo": {
       "description": "ONE PIECEカードゲーム「{name}」の全{count}枚（パラレルを含む）。"
-    },
-    "products": {
-      "label": "この弾の商品",
-      "loadError": "現在商品を読み込めません",
-      "empty": "この弾の商品はありません",
-      "emptyHint": "この弾のパックが入ったダブルパックやボックスは販売されていません。",
-      "intro": "{code}のパックが入った商品を、公式商品リストから新しい順に掲載しています。",
-      "seo": {
-        "title": "{code}の商品 · {title}",
-        "description": "{code}のパックが入ったONE PIECEカードゲームの商品：ダブルパック、イラストレーションボックス、缶。"
-      }
     }
-  },
-  "product": {
-    "kind": {
-      "DOUBLE_PACK": "ダブルパック",
-      "ILLUSTRATION_BOX": "イラストレーションボックス",
-      "TIN": "缶",
-      "BOOSTER_SET": "ブースターセット"
-    },
-    "noImage": "公式画像はまだありません",
-    "alsoIn": "他の収録弾：",
-    "officialPage": "公式ページ ↗"
   },
   "banlist": {
     "eyebrow": "禁止・制限",

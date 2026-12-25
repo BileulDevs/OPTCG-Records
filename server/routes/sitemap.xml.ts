@@ -20,11 +20,7 @@ export default defineEventHandler(async (event) => {
   const site = siteUrl(event)
   const [sets, events, cards] = await Promise.all([
     prisma.cardSet.findMany({
-      select: {
-        code: true,
-        updatedAt: true,
-        _count: { select: { products: true } },
-      },
+      select: { code: true, updatedAt: true },
       orderBy: { code: 'asc' },
     }),
     prisma.event.findMany({
@@ -38,13 +34,10 @@ export default defineEventHandler(async (event) => {
   ])
   const entries = [
     ...PAGES.map((path) => ({ path, updatedAt: null })),
-    ...sets.flatMap((s) => [
-      { path: `/sets/${s.code}`, updatedAt: s.updatedAt },
-      // The products tab exists only for a set with products.
-      ...(s._count.products
-        ? [{ path: `/sets/${s.code}/products`, updatedAt: null }]
-        : []),
-    ]),
+    ...sets.map((s) => ({
+      path: `/sets/${s.code}`,
+      updatedAt: s.updatedAt,
+    })),
     ...events.map((e) => ({
       path: `/events/${e.code}`,
       updatedAt: e.updatedAt,

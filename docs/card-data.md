@@ -42,7 +42,7 @@ The Prisma model ([`prisma/schema.prisma`](../prisma/schema.prisma)) has these t
 - **`CardSet`**: one set per code (`OP-01`, `P`, `TR`…), with its product name.
 - **`Card`**: one row per print, attached to its set. The fields are those of the Zod schema below; `type` and `colors` are PostgreSQL enums, `effects` is JSON.
 - **`Event`**: one event per code (`CS-2024`, `SP`), linked to its prints (many to many; see [Events](#events)).
-- **`Product`** ([Products](#products)), **`Restriction`** ([Banlist](#banlist)) and **`Sleeve`** (the official sleeves of the simulator).
+- **`Restriction`** ([Banlist](#banlist)) and **`Sleeve`** (the official sleeves of the simulator).
 
 The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the card number followed by our variant (see above). It can differ from the official site's, which skips numbers and differs by language (the manga Chopper is `EB01-006_p2` in English, `EB01-006_p1` in French). It sits next to `code` and `artVariant`: a unique constraint on `(code, artVariant)` would let two base prints through, since PostgreSQL treats two `null` as different. The `searchName` column serves the `q` search: the name in lower case, without accents or punctuation (`searchKey` in [`shared/search.ts`](../shared/search.ts)). The seed computes it; the API does not return it. There is no `verified` field: it was for reviewing OCR cards, dropped in v1.
 
@@ -201,14 +201,6 @@ Every April 1, the oldest block leaves the Standard Regulation ([announcement](h
 
 So `block` must be the number **printed on that image**, reprints included. The card list of the official site is not reliable for it: it says 1 for the OP-05 cards, which print 2, and gives a reprint the block of the original card. The result was compared with the [official list of exceptions](https://en.onepiece-cardgame.com/rules/blockicon-card/) on 2026-12-16: same 56 card numbers.
 
-## Products
-
-The `Product` table lists the products that contain booster packs of existing sets, from the [official product list](https://en.onepiece-cardgame.com/products/): double packs, illustration boxes, tins and booster sets (validated by `shared/schemas/product.ts`). The English site sells no separate display: so there is none. Their image is in `data/images/products/` (`NUXT_PRODUCT_IMAGES_DIR`), served at `/images/products/`, as WebP of at most 600 px.
-
-- `slug`: file name of the official page (`dp01`, `ib-ex01`);
-- `sets`: every set whose boosters the product contains; a box covering several appears on the page of each;
-- `contents`: contents in French, which the site translates (`app/utils/product-contents.ts`): a new phrase goes there too; `price`: suggested price as published.
-
 ## Test dataset
 
 [`test/fixtures/seed/`](../test/fixtures/seed/) is an export (in the `npm run export-all` format) of 12 real prints over 5 sets, and one event. They cover the special cases:
@@ -224,7 +216,7 @@ The `Product` table lists the products that contain booster packs of existing se
 | `ST11-005`                | Base card corrected by hand         |
 | `P-001`                   | Promo                               |
 
-The `db` tests ([`test/db/`](../test/db/)) load this dataset into a separate database, `TEST_DATABASE_URL` (see `.env.example`), never the development database: `loadFixtures()` runs the real seed, plus a test's own banlist or products. The database is created and migrated when the tests start; locally, only the Docker container needs to run. CI starts a PostgreSQL service for these tests.
+The `db` tests ([`test/db/`](../test/db/)) load this dataset into a separate database, `TEST_DATABASE_URL` (see `.env.example`), never the development database: `loadFixtures()` runs the real seed, plus a test's own banlist or sleeves. The database is created and migrated when the tests start; locally, only the Docker container needs to run. CI starts a PostgreSQL service for these tests.
 
 ## Images
 
@@ -240,15 +232,15 @@ The official site serves its images with `Cross-Origin-Resource-Policy: same-sit
 `npm run export-all` ([`scripts/export-all.ts`](../scripts/export-all.ts)) backs up the database, and the images if asked, to `data/exported-data/<yyyy-mm-dd_hh-mm>_database[-images]/` (ignored by git; `-2`, `-3`… for another export the same minute):
 
 - `cards-data/<SET>.json`: the cards, one list per set, in the `CardInputSchema` format (without the database-only columns: `id`, `setId`, `searchName`, `releasedIn`, dates), sorted by id, with the codes of their events.
-- `cards-data/sets.json`, `events.json`, `products.json`, `banlist.json`, `sleeves.json`: the other tables, dates as `yyyy-mm-dd`, products with the codes of their sets.
-- `images/cards`, `don`, `sets`, `events`, `products`, `sleeves`, with `npm run export-all -- --images` only: a copy of the server's image folders (`NUXT_IMAGES_DIR`… as in `nuxt.config.ts`, by default `data/images/*`); a missing folder is reported and skipped. With all the images, the export weighs a little under 2 GB.
+- `cards-data/sets.json`, `events.json`, `banlist.json`, `sleeves.json`: the other tables, dates as `yyyy-mm-dd`.
+- `images/cards`, `don`, `sets`, `events`, `sleeves`, with `npm run export-all -- --images` only: a copy of the server's image folders (`NUXT_IMAGES_DIR`… as in `nuxt.config.ts`, by default `data/images/*`); a missing folder is reported and skipped. With all the images, the export weighs a little under 2 GB.
 
 `npm run seed -- <export folder>` ([`scripts/seed.ts`](../scripts/seed.ts), [`scripts/seed-data.ts`](../scripts/seed-data.ts)) does the reverse, for a new or lost database:
 
 1. reads the whole export and validates it (shared schemas, each print once, every set and event it cites present): an invalid export touches nothing;
 2. applies the migrations;
-3. empties the `Card`, `CardSet`, `Event`, `Product`, `Restriction` and `Sleeve` tables, then loads the export's, in a single transaction: on error, the database stays as it was;
+3. empties the `Card`, `CardSet`, `Event`, `Restriction` and `Sleeve` tables, then loads the export's, in a single transaction: on error, the database stays as it was;
 4. copies the export's `images/` folders into the server's image folders, if it has any;
 5. clears the development API cache.
 
-An export made before 2026-12-15 has no `events.json`: it loads without events. An export followed by a seed gives back the same database (checked table by table, card ↔ event links included).
+An export made before 2026-12-15 has no `events.json`: it loads without events. One made before 2026-12-26 also holds the products of the sets, since removed: they are skipped. An export followed by a seed gives back the same database (checked table by table, card ↔ event links included).

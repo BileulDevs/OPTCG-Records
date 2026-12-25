@@ -177,7 +177,6 @@ Every set, sorted by code, without pagination:
     "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
     "cardCount": 142,
     "releasedCount": 142,
-    "productCount": 0,
     "releasedAt": "2024-05-03",
     "image": "/images/sets/EB-01.webp"
   }
@@ -187,7 +186,6 @@ Every set, sorted by code, without pagination:
 - `name`: product name on the official list, `null` if unknown;
 - `cardCount`: number of prints in the set, variants included. A card belongs to the set of its number (see [card-data.md](card-data.md));
 - `releasedCount`: prints released in the set: those of `cardCount` plus the new artworks and reprints of other numbers released in it (what `includeReleased=true` lists on `/api/sets/:code/cards`). PRB-01 has 66 prints of its own numbers and 383 released in it;
-- `productCount`: number of products containing boosters of the set (double packs, illustration boxes…), listed by `GET /api/sets/:code/products`;
 - `releasedAt`: English release date (`YYYY-MM-DD`), taken from the official site's product list; `null` if unknown (promos);
 - `image`: path of the product image (`/images/sets/EB-01.webp`), taken from the official site's product list. Promos and trophy cards, which have no product, use the image of one of their cards (`/images/cards/en/P-033.webp`, `/images/cards/en/TR-001.webp`); `null` if there is none.
 
@@ -198,34 +196,6 @@ One set in the same format, for example `/api/sets/OP-01`. 404 if the set does n
 ## `GET /api/sets/:code/cards`
 
 The prints of a set, with the pagination, filters, search and sorting of `GET /api/cards` (a `set` parameter is ignored). 404 if the set does not exist.
-
-## `GET /api/sets/:code/products`
-
-The products containing boosters of the set, newest first: double packs, illustration boxes, tins, booster sets. Empty list if the set has none, 404 if the set does not exist. For example `/api/sets/OP-08/products`:
-
-```json
-[
-  {
-    "slug": "ib03",
-    "name": "Illustration Box Vol.3",
-    "kind": "ILLUSTRATION_BOX",
-    "releasedAt": "2025-08-22",
-    "price": "USD 20.99",
-    "contents": "2 boosters OP-12, 1 booster OP-11, 1 booster OP-08, 2 cartes promo",
-    "sets": ["OP-08", "OP-11", "OP-12"],
-    "sourceUrl": "https://en.onepiece-cardgame.com/products/other/ib03.php",
-    "image": "/images/products/ib03.webp"
-  }
-]
-```
-
-- `slug`: id taken from the official page;
-- `kind`: `DOUBLE_PACK`, `ILLUSTRATION_BOX`, `TIN` or `BOOSTER_SET` (boosters drawn from several sets);
-- `price`: suggested price as published, `null` if unknown; `contents`: contents, in French;
-- `sets`: every set whose boosters the product contains;
-- `image`: path of the image (`/images/products/ib03.webp`); `null` if there is none yet.
-
-See [card-data.md](card-data.md#products).
 
 ## `GET /api/events`
 

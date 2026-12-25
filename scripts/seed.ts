@@ -71,7 +71,7 @@ async function main(): Promise<void> {
     await prisma.$disconnect()
   }
   console.log(
-    `${data.cards.length} cards, ${data.sets.length} sets, ${data.events.length} events, ${data.products.length} products, ${data.banlist.length} restrictions, ${data.sleeves.length} sleeves loaded`,
+    `${data.cards.length} cards, ${data.sets.length} sets, ${data.events.length} events, ${data.banlist.length} restrictions, ${data.sleeves.length} sleeves loaded`,
   )
   await copyImages(dir)
   await rm(DEV_API_CACHE, { recursive: true, force: true })

@@ -9,7 +9,7 @@ export const SET_SELECT = {
   code: true,
   name: true,
   releasedAt: true,
-  _count: { select: { cards: true, products: true } },
+  _count: { select: { cards: true } },
 } as const
 
 const SET_IMAGE_CARDS: Record<string, string> = {
@@ -39,7 +39,7 @@ export function toSetResponse(
     code: string
     name: string | null
     releasedAt: Date | null
-    _count: { cards: number; products: number }
+    _count: { cards: number }
   },
   releasedCount: number,
 ): SetResponse {
@@ -48,7 +48,6 @@ export function toSetResponse(
     name: row.name,
     cardCount: row._count.cards,
     releasedCount,
-    productCount: row._count.products,
     releasedAt: row.releasedAt?.toISOString().slice(0, 10) ?? null,
     image: setImage(row.code),
   }
