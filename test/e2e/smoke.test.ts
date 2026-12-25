@@ -200,6 +200,20 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
   })
 
+  it('scrolls the tables of the API documentation with the keyboard', async () => {
+    const page = await createPage('/api-docs', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    const table = page.getByRole('region', { name: /^Parameters for/ }).first()
+    await table.focus()
+    await page.keyboard.press('ArrowRight')
+    await page.waitForFunction(
+      () => (document.activeElement?.scrollLeft ?? 0) > 0,
+    )
+    expect(await axeViolations(page)).toEqual([])
+  })
+
   it('fits the banned pairs in a 320 px screen', async () => {
     const page = await createPage('/restrictions', {
       ...english,

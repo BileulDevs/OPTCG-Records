@@ -487,6 +487,7 @@
     },
     "route": {
       "parametersOf": "Parameters for {path}",
+      "exampleOf": "Example for {path}",
       "parameter": "Parameter",
       "values": "Values",
       "description": "Description",

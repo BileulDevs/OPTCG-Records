@@ -487,6 +487,7 @@
     },
     "route": {
       "parametersOf": "{path}のパラメーター",
+      "exampleOf": "{path} の例",
       "parameter": "パラメーター",
       "values": "値",
       "description": "説明",
