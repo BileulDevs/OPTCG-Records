@@ -59,7 +59,7 @@ The public API is read-only. One route needs the admin token: `DELETE /api/admin
 npm run seed -- data/exported-data/20261215 && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
 ```
 
-- The whole cache is cleared, not only one card's entries: a card appears on its page, in filtered lists, in its set and in the set counters. The cache is in memory, one per server process.
+- The whole cache is cleared, not only one card's entries: a card appears on its page, in filtered lists, in its set and in the set counters. The cache is in memory, one per server process, and holds 64 MB at most: beyond, the responses read the longest ago leave it.
 - The token is `NUXT_ADMIN_TOKEN` (`runtimeConfig.adminToken`, server side only, never sent to the browser); when empty, the admin API stays closed.
 - Without a valid token: `401` (`UNAUTHORIZED`) with `WWW-Authenticate: Bearer`. The comparison runs in constant time, on SHA-256 digests, so the response time gives nothing away about the token.
 - The admin rate limit (20 requests per minute) applies before the token check, which slows down guessing; responses are never cached.

@@ -34,7 +34,7 @@ describe('security headers', () => {
       )
       expect(headers.get('strict-transport-security')).toBe('max-age=31536000')
       expect(headers.get('permissions-policy')).toContain('camera=()')
-      expect(headers.get('content-security-policy-report-only')).toContain(
+      expect(headers.get('content-security-policy')).toContain(
         "frame-ancestors 'none'",
       )
     },

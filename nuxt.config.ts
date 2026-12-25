@@ -3,6 +3,11 @@ import tailwindcss from '@tailwindcss/vite'
 /** How long an API response is served from the cache before being refreshed (seconds). */
 const API_CACHE_SECONDS = 3600
 
+/** Memory of the cached responses: beyond, the least recently read leave. */
+const CACHE_MAX_BYTES = 64 * 1024 * 1024
+/** Above the number of cards and sets: the size is what limits the cache. */
+const CACHE_MAX_ENTRIES = 20_000
+
 /**
  * Browser cache of the fixed files in public/ (logo, link preview image, card backs,
  * attribute icons, hero video). Their names never change: a replaced file can take up to 7 days to show for a
@@ -11,10 +16,8 @@ const API_CACHE_SECONDS = 3600
 const STATIC_CACHE = { 'Cache-Control': 'public, max-age=604800' }
 
 /**
- * Security headers on every response. The CSP is report-only until the browser console
- * shows no violation in production: Nuxt's inline payload scripts need 'unsafe-inline'
- * (or nonces). X-Frame-Options enforces the no-framing rule meanwhile. HSTS is ignored
- * over plain HTTP, so it is safe locally.
+ * Security headers on every response. Nuxt's inline payload scripts need 'unsafe-inline' in the
+ * CSP (or nonces). HSTS is ignored over plain HTTP, so it is safe locally.
  */
 const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000',
@@ -22,7 +25,7 @@ const SECURITY_HEADERS = {
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy-Report-Only': [
+  'Content-Security-Policy': [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline'",
@@ -112,6 +115,15 @@ export default defineNuxtConfig({
     // Gzip and brotli copies of _nuxt/ and public/ files, built once and served by Nitro.
     // Pages and API responses are dynamic: the reverse proxy compresses them.
     compressPublicAssets: true,
+    // Every filter and search is an entry of its own, never removed by the default storage.
+    // Builds only: in development the cache is on disk (.nuxt/cache).
+    storage: {
+      cache: {
+        driver: 'lruCache',
+        max: CACHE_MAX_ENTRIES,
+        maxSize: CACHE_MAX_BYTES,
+      },
+    },
   },
   routeRules: {
     '/**': { headers: SECURITY_HEADERS },
