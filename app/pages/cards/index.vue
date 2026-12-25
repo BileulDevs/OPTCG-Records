@@ -24,11 +24,13 @@ usePageSeo(() => ({
   title:
     page.value > 1
       ? t('cards.seo.titlePage', { page: page.value })
-      : t('cards.title'),
+      : t('cards.seo.title'),
   description: data.value
     ? t('cards.seo.description', { count: number(data.value.meta.total) })
     : t('cards.seo.descriptionAll'),
 }))
+// The cards are all in the sitemap: in search results, the other pages only repeat the first.
+useSeoMeta({ robots: () => (page.value > 1 ? 'noindex, follow' : undefined) })
 </script>
 
 <template>
