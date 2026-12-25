@@ -219,13 +219,16 @@ async function sendData(host: string, isRemoving: boolean): Promise<void> {
 
   console.log(`Sending the database (${cards} cards)`)
   // One transaction: the site keeps its data if anything fails. The restart empties its cache.
+  // The schema is emptied first: pg_restore --clean stops on a table that this PC no longer has.
   remote(
     host,
     `cat > incoming.dump
     sudo docker compose exec -T db pg_dump -U optcg -d optcg --format=custom > previous.dump
     ${KEEP_REMOVED}
-    sudo docker compose exec -T db pg_restore -U optcg -d optcg --clean --if-exists --no-owner --no-privileges --single-transaction < incoming.dump
-    rm incoming.dump
+    sudo docker compose exec -T db pg_restore --no-owner --no-privileges --file=- < incoming.dump > incoming.sql
+    { echo 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'; cat incoming.sql; } |
+      sudo docker compose exec -T db psql -U optcg -d optcg --quiet --output=/dev/null --set=ON_ERROR_STOP=1 --single-transaction --file=-
+    rm incoming.dump incoming.sql
     ${DELETE_REMOVED}
     sudo docker compose restart app
     sudo docker compose up --detach --wait app`,
