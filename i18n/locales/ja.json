@@ -207,7 +207,8 @@
     "eyebrow": "カード一覧",
     "title": "カード",
     "seo": {
-      "titlePage": "カード（{page}ページ目）",
+      "title": "ONE PIECEカードゲーム カードリスト",
+      "titlePage": "ONE PIECEカードゲーム カードリスト（{page}ページ目）",
       "descriptionAll": "ONE PIECEカードゲームの全カードを、カード名で検索し、色・種類・コスト・パワー・収録弾・レアリティで絞り込めます。",
       "description": "ONE PIECEカードゲームのカード{count}枚を、カード名で検索し、色・種類・コスト・パワー・収録弾・レアリティで絞り込めます。"
     }
