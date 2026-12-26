@@ -1,18 +1,21 @@
 // GET /api/sets/:code/cards: the prints of a set, with the filters, sort and pagination of
-// GET /api/cards; the set parameter is replaced by the route's. A set's page keeps every
-// print of its numbers: with includeReleased, those released elsewhere stay, with the prints
-// of other numbers released in it.
+// GET /api/cards; the set parameter is replaced by the route's. ?all=true lists every print
+// of its numbers, those that came out elsewhere too, with what came out in it.
+import { z } from 'zod'
 import {
   type CardListResponse,
   CardListQuerySchema,
 } from '#shared/schemas/card-list'
 
+const AllQuerySchema = z.object({ all: z.enum(['true', 'false']).optional() })
+
 export default defineEventHandler(async (event): Promise<CardListResponse> => {
-  const set = await getSetOr404(event)
+  const { code } = await getSetOr404(event)
   const query = await getValidatedQuery(event, CardListQuerySchema.parse)
-  const own = { set: { code: set.code } }
-  const prints = query.includeReleased
-    ? { OR: [own, { releasedIn: { has: set.code } }] }
-    : own
-  return listSetCards({ ...query, set: undefined }, set.code, prints)
+  const { all } = await getValidatedQuery(event, AllQuerySchema.parse)
+  return all === 'true'
+    ? listSetCards({ ...query, set: undefined }, code, {
+        OR: [{ set: { code } }, { releasedIn: { has: code } }],
+      })
+    : listSetCards({ ...query, set: [code] }, code)
 })

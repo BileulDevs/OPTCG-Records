@@ -272,7 +272,7 @@
   "sets": {
     "eyebrow": "Collection",
     "title": "Sets",
-    "intro": "Each card belongs to the set of its card number, reprints included.",
+    "intro": "Each set shows the cards that came out in it, SP cards and reprints from other sets included.",
     "loadError": "Sets can’t be loaded right now",
     "familiesLabel": "Set families",
     "families": {
@@ -294,6 +294,7 @@
     "cardsWithVariants": "cards, variants included",
     "releasedOn": "Released {date}",
     "releasesOn": "Releases {date}",
+    "showAll": "Versions released elsewhere",
     "filterCards": "Filter these cards",
     "seo": {
       "description": "All {count} cards from the ONE PIECE Card Game set {name}, variants included."

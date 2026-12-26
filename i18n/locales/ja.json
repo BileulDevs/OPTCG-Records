@@ -272,7 +272,7 @@
   "sets": {
     "eyebrow": "コレクション",
     "title": "収録弾",
-    "intro": "再録カードも含め、各カードはカード番号の弾に分類しています。",
+    "intro": "各弾には、SPカードや他の弾からの再録も含め、その弾に収録されたカードを掲載しています。",
     "loadError": "現在収録弾を読み込めません",
     "familiesLabel": "収録弾の種類",
     "families": {
@@ -294,6 +294,7 @@
     "cardsWithVariants": "枚（パラレルを含む）",
     "releasedOn": "{date}発売",
     "releasesOn": "{date}発売予定",
+    "showAll": "他で登場したバージョン",
     "filterCards": "この弾のカードを絞り込む",
     "seo": {
       "description": "ONE PIECEカードゲーム「{name}」の全{count}枚（パラレルを含む）。"

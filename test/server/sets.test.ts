@@ -36,7 +36,8 @@ describe('GET /api/sets', () => {
         code: 'EB-01',
         name: null,
         cardCount: 3,
-        releasedCount: 3,
+        releasedCount: 1,
+        allCount: 3,
         releasedAt: '2024-05-03',
         image: null,
       },
@@ -44,7 +45,8 @@ describe('GET /api/sets', () => {
         code: 'OP-01',
         name: null,
         cardCount: 5,
-        releasedCount: 5,
+        releasedCount: 4,
+        allCount: 5,
         releasedAt: '2022-12-02',
         image: '/images/sets/OP-01.webp',
       },
@@ -53,6 +55,7 @@ describe('GET /api/sets', () => {
         name: null,
         cardCount: 2,
         releasedCount: 2,
+        allCount: 2,
         releasedAt: '2023-03-10',
         image: null,
       },
@@ -61,6 +64,7 @@ describe('GET /api/sets', () => {
         name: null,
         cardCount: 1,
         releasedCount: 1,
+        allCount: 1,
         releasedAt: null,
         image: '/images/cards/en/P-033.webp',
       },
@@ -69,6 +73,7 @@ describe('GET /api/sets', () => {
         name: null,
         cardCount: 1,
         releasedCount: 1,
+        allCount: 1,
         releasedAt: '2024-02-02',
         image: null,
       },
@@ -87,6 +92,7 @@ describe('prints released in another set', () => {
     expect(await $fetch<SetResponse>('/api/sets/ST-11')).toMatchObject({
       cardCount: 1,
       releasedCount: 2,
+      allCount: 2,
     })
     const cards = (query: string) =>
       $fetch<CardListResponse>(`/api/sets/ST-11/cards${query}`).then((r) =>
@@ -100,13 +106,40 @@ describe('prints released in another set', () => {
   })
 })
 
+describe('prints of a number that came out elsewhere', () => {
+  const cards = (path: string) =>
+    $fetch<CardListResponse>(path).then((r) => r.data.map((c) => c.id))
+
+  it('leaves them out of what came out in the set, and lists them with all', async () => {
+    // EB01-023_p1 came out in EB-04, EB01-023_p2 in a binder set.
+    expect(await cards('/api/sets/EB-01/cards?includeReleased=true')).toEqual([
+      'EB01-023',
+    ])
+    expect(await cards('/api/cards?set=EB-01&includeReleased=true')).toEqual([
+      'EB01-023',
+    ])
+    expect(await cards('/api/sets/EB-01/cards?all=true')).toEqual([
+      'EB01-023',
+      'EB01-023_p2',
+      'EB01-023_p1',
+    ])
+  })
+
+  it('keeps the promos, a set without a product', async () => {
+    expect(await cards('/api/sets/P/cards?includeReleased=true')).toEqual([
+      'P-001',
+    ])
+  })
+})
+
 describe('GET /api/sets/:code', () => {
   it('returns one set', async () => {
     expect(await $fetch<SetResponse>('/api/sets/OP-01')).toEqual({
       code: 'OP-01',
       name: null,
       cardCount: 5,
-      releasedCount: 5,
+      releasedCount: 4,
+      allCount: 5,
       releasedAt: '2022-12-02',
       image: '/images/sets/OP-01.webp',
     })
@@ -161,22 +194,20 @@ describe('GET /api/sets/:code/cards', () => {
       'OP01-001_p1',
     ]
     try {
-      expect(await ids('?includeReleased=true')).toEqual(expected)
+      expect(await ids('?all=true')).toEqual(expected)
       const pages = await Promise.all(
-        [1, 2, 3].map((p) => ids(`?includeReleased=true&limit=3&page=${p}`)),
+        [1, 2, 3].map((p) => ids(`?all=true&limit=3&page=${p}`)),
       )
       expect(pages.flat()).toEqual(expected)
-      // The card list filtered by one set too; OP01-006_r1 came out in PRB-01.
+      // What came out in the set: OP01-006_r1 did in PRB-01. The card list says the same.
+      const released = expected.filter((id) => id !== 'OP01-006_r1')
+      expect(await ids('?includeReleased=true')).toEqual(released)
       const { data } = await $fetch<CardListResponse>(
         '/api/cards?set=OP-01&includeReleased=true',
       )
-      expect(data.map((c) => c.id)).toEqual(
-        expected.filter((id) => id !== 'OP01-006_r1'),
-      )
+      expect(data.map((c) => c.id)).toEqual(released)
       // Another sort is that sort, without groups.
-      expect(await ids('?includeReleased=true&sort=id')).toEqual(
-        expected.toSorted(),
-      )
+      expect(await ids('?all=true&sort=id')).toEqual(expected.toSorted())
     } finally {
       await loadFixtures(prisma)
       await clearApiCache()
@@ -199,6 +230,7 @@ describe('GET /api/sets/:code/cards', () => {
       '/api/sets/op01/cards',
       '/api/sets/OP-01/cards?limit=0',
       '/api/sets/OP-01/cards?color=Pink',
+      '/api/sets/OP-01/cards?all=maybe',
     ]) {
       const response = await fetch(path)
       expect(response.status).toBe(400)
@@ -240,6 +272,17 @@ describe('pages /sets and /sets/:code', () => {
     // The filter link also lists the prints of other numbers released in the set.
     expect(html).toContain('href="/cards?set=OP-01&amp;includeReleased=true"')
     expect(html).not.toContain('Edward Weevil')
+  })
+
+  it('shows what came out in the set, and the rest on demand', async () => {
+    const reprint = 'href="/cards/OP01-006?variant=r1"'
+    const html = await page('/sets/OP-01')
+    expect(html).toContain('href="/cards/OP01-006"')
+    expect(html).not.toContain(reprint)
+    expect(html).toContain('Versions released elsewhere')
+    expect(await page('/sets/OP-01?all=true')).toContain(reprint)
+    // Nothing else to show: no switch.
+    expect(await page('/sets/OP-02')).not.toContain('Versions released')
   })
 
   it('shows the release date of a set', async () => {

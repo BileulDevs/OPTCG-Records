@@ -141,6 +141,24 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
   })
 
+  it('switches a set to the versions released elsewhere', async () => {
+    const page = await createPage('/sets/OP-01', english)
+    const reprint = page.getByRole('link', { name: /OP01-006_r1/ })
+    const toggle = page.getByRole('checkbox', { name: /released elsewhere/ })
+    await page
+      .getByRole('link', { name: /OP01-006/ })
+      .first()
+      .waitFor()
+    expect(await reprint.count()).toBe(0)
+    await toggle.focus()
+    await page.keyboard.press('Space')
+    await reprint.first().waitFor()
+    expect(await toggle.isChecked()).toBe(true)
+    expect(await axeViolations(page)).toEqual([])
+    await page.keyboard.press('Space')
+    await reprint.first().waitFor({ state: 'detached' })
+  })
+
   it('names the cards of the sleeve simulator', async () => {
     const page = await createPage('/sleeves', english)
     await page

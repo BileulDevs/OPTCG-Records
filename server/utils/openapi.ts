@@ -100,7 +100,7 @@ const CARD_FILTERS = [
   query(
     'includeReleased',
     { type: 'boolean', default: false },
-    'With set: what came out in those sets instead of their card numbers: the prints of other card numbers released in them (OP17-109_p1 in EB-05), without those of their numbers released in another set. On /api/sets/{code}/cards: every print of the set numbers plus those released in it.',
+    'With set: what came out in those sets instead of their card numbers: the prints of other card numbers released in them (OP17-109_p1 in EB-05), without the promos, prizes and later reprints of their numbers. P, TR and WT100, which have no product, keep their numbers released in no other set.',
   ),
   listQuery(
     'event',
@@ -346,6 +346,11 @@ export function openApiDocument(origin: string, siteName: string): Json {
             SET_PARAM,
             ...PAGINATION,
             ...CARD_FILTERS.filter((p) => p.name !== 'set'),
+            query(
+              'all',
+              { type: 'boolean', default: false },
+              'Every print of the set numbers, wherever it came out, plus those of other numbers released in the set.',
+            ),
           ],
           responses: {
             '200': {
@@ -618,7 +623,12 @@ export function openApiDocument(origin: string, siteName: string): Json {
             releasedCount: {
               type: 'integer',
               description:
-                'Prints that came out in the set: cardCount plus the alternate arts and reprints of other card numbers released in it (what includeReleased=true lists on /api/sets/{code}/cards).',
+                'Prints that came out in the set, those of other card numbers included, without the promos and later reprints of its numbers (what includeReleased=true lists).',
+            },
+            allCount: {
+              type: 'integer',
+              description:
+                'Prints of cardCount and releasedCount together (what all=true lists on /api/sets/{code}/cards).',
             },
             releasedAt: {
               type: ['string', 'null'],
@@ -636,6 +646,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             'name',
             'cardCount',
             'releasedCount',
+            'allCount',
             'releasedAt',
             'image',
           ],

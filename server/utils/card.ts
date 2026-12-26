@@ -59,17 +59,11 @@ export async function cardWhere(
 ): Promise<Prisma.CardWhereInput> {
   const range = (min?: number, max?: number) =>
     min === undefined && max === undefined ? undefined : { gte: min, lte: max }
-  // A set alone is the set of the card number; with includeReleased, what came out in it:
-  // its numbers not released in another set, plus the prints of other numbers released in it.
+  // A set alone is the set of the card number; with includeReleased, what came out in it.
   const set =
     query.set &&
     (query.includeReleased
-      ? {
-          OR: [
-            { set: { code: { in: query.set } }, releasedIn: { isEmpty: true } },
-            { releasedIn: { hasSome: query.set } },
-          ],
-        }
+      ? await releasedWhere(query.set)
       : { set: { code: { in: query.set } } })
   // Any of the timings. The [Trigger] of a card is its own column, not an effect.
   const timing = query.timing && {
@@ -145,6 +139,9 @@ const DISTINCT_VALUES = {
   artists: () =>
     prisma.$queryRaw<{ value: string }[]>`
       SELECT DISTINCT unnest(artists) AS value FROM "Card"`,
+  obtainedFrom: () =>
+    prisma.$queryRaw<{ value: string }[]>`
+      SELECT DISTINCT unnest("obtainedFrom") AS value FROM "Card"`,
 }
 
 export type SuggestedColumn = keyof typeof DISTINCT_VALUES

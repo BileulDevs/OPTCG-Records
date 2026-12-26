@@ -8,6 +8,7 @@ const props = defineProps<{ set: SetResponse }>()
 
 const route = useRoute()
 const page = computed(() => queryValue(route.query, 'page') || '1')
+const all = computed(() => queryValue(route.query, 'all') === 'true')
 
 const {
   data: cards,
@@ -16,7 +17,10 @@ const {
 } = await useFetch<CardListResponse, FetchError<ApiErrorBody>>(
   () => `/api/sets/${encodeURIComponent(props.set.code)}/cards`,
   {
-    query: computed(() => ({ page: page.value, includeReleased: 'true' })),
+    query: computed(() => ({
+      page: page.value,
+      [all.value ? 'all' : 'includeReleased']: 'true',
+    })),
   },
 )
 
