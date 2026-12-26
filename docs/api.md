@@ -56,7 +56,7 @@ Settings (`runtimeConfig.rateLimit`): `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_AD
 The public API is read-only. One route needs the admin token: `DELETE /api/admin/cache` clears every cached API response and answers `{ "cleared": <number of entries> }`. It is for after a write to the database made without the server, such as an `npm run seed`:
 
 ```sh
-npm run seed -- data/exported-data/20261215 && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
+npm run seed -- data/exported-data/2026-12-26_14-30_database-images && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
 ```
 
 - The whole cache is cleared, not only one card's entries: a card appears on its page, in filtered lists, in its set and in the set counters. The cache is in memory, one per server process, and holds 64 MB at most: beyond, the responses read the longest ago leave it.
@@ -84,7 +84,7 @@ Every API error returns JSON in the same format:
 | -----: | -------------------- | ---------------------------------------------------------------------------------------- |
 |    401 | `UNAUTHORIZED`       | Admin token missing or invalid (`/api/admin`)                                            |
 |    400 | `BAD_REQUEST`        | Invalid parameter; `details` lists each parameter at fault (`path` and `message`)        |
-|    404 | `NOT_FOUND`          | Unknown card, variant or set, or a `/api` route that does not exist                      |
+|    404 | `NOT_FOUND`          | Unknown card, variant, set, event or sleeve, or a `/api` route that does not exist       |
 |    405 | `METHOD_NOT_ALLOWED` | A method other than `GET`: the public API is read-only                                   |
 |    429 | `RATE_LIMITED`       | Too many requests                                                                        |
 |    500 | `INTERNAL_ERROR`     | Server error; the message is always "Internal server error", the cause stays in the logs |
@@ -126,7 +126,7 @@ Every print (bases and variants), page by page, from the oldest set to the newes
   "data": [
     { "id": "OP01-001", "code": "OP01-001", "artVariant": null, "…": "…" }
   ],
-  "meta": { "page": 1, "limit": 20, "total": 7901 }
+  "meta": { "page": 1, "limit": 20, "total": 8198 }
 }
 ```
 
@@ -144,7 +144,7 @@ All optional, combined with each other (AND) and with pagination; `meta.total` c
 | `set`                  | `set=OP-01,ST-11`         | Set codes of the card number (`OP17-109_p1` is in OP-17)                                                                                                                                                                                                                                                                                       |
 | `id`                   | `id=OP01-006,OP01-006_p1` | These prints only                                                                                                                                                                                                                                                                                                                              |
 | `includeReleased`      | `includeReleased=true`    | With `set`: what came out in those sets: adds the prints of other numbers released in them, like the SP and reprints of an extra or premium booster (`OP17-109_p1` in EB-05), and leaves out the promos, prizes and later reprints of their numbers. `P`, `TR` and `WT100`, which have no product, keep their numbers released in no other set |
-| `event`                | `event=CS-2024`           | Event codes: prizes and packs of a championship season; list of events: [`GET /api/events`](#get-apievents)                                                                                                                                                                                                                                    |
+| `event`                | `event=CS-2024`           | Event codes: prizes and packs of a championship season (`CS-2024`) or a tournament series (`TP`), promos sold in boxes (`GC`); list of events: [`GET /api/events`](#get-apievents)                                                                                                                                                             |
 | `type`                 | `type=Leader`             | `Leader`, `Character`, `Event`, `Stage`, `DON`, `Trophy`                                                                                                                                                                                                                                                                                       |
 | `rarity`               | `rarity=SR,SEC`           | Rarities of the schema, and special rarities (`SP`, `TR`, `MANGA`, `TROPHY`) a print has on top of its card's. Ordinary rarities are an OR; special ones an AND, among themselves and with the others: `rarity=SR,SP` gives the SP of SR cards                                                                                                 |
 | `color`                | `color=Red,Green`         | At least one of these colours. With type `Leader` in `type` (or rarity `L` in `rarity`), Leaders, the only multicolour cards, must have them all: `type=Leader,Character&color=Red,Green` gives the red and green Leaders, and the red or green Characters. A Leader is recognised by its type, whatever its rarity                            |
@@ -207,28 +207,33 @@ The events (championship seasons, tournament series, and the collections promos 
 [
   {
     "code": "CS-26-27",
+    "kind": "TOURNAMENT",
     "name": "Championship -26-27-",
     "startDate": "2026-03-21",
     "endDate": "2027-01-31",
     "state": "ongoing",
     "location": null,
-    "cardCount": 105,
+    "cardCount": 120,
     "image": "/images/events/CS-26-27.webp",
     "packs": [
       {
         "name": "Season 1",
+        "from": ["CS 26-27 Regionals Season 1", "Event Pack Vol.8", "…"],
         "cardCount": 84,
         "image": "/images/events/CS-26-27-S1.webp",
         "startDate": "2026-03-21",
         "endDate": "2026-09-19",
+        "releasedAt": null,
         "state": "ended"
       },
       {
         "name": "Season 2",
-        "cardCount": 56,
+        "from": ["CS 26-27 Regionals Season 2 Top 8", "Event Pack Vol.9", "…"],
+        "cardCount": 71,
         "image": "/images/events/CS-26-27.webp",
         "startDate": "2026-08-01",
         "endDate": "2027-01-31",
+        "releasedAt": null,
         "state": "ongoing"
       }
     ]
@@ -236,12 +241,13 @@ The events (championship seasons, tournament series, and the collections promos 
 ]
 ```
 
+- `kind`: `TOURNAMENT` for what is received by playing or by coming, `PRODUCT` for a box or a collection that is bought;
 - `startDate`, `endDate`: first and last day (`YYYY-MM-DD`, inclusive), regional finals included; `null` while unknown;
 - `state`: `upcoming`, `ongoing` (from `startDate` to `endDate` inclusive) or `ended`, computed on the day of the request, never stored; `null` if a date is missing;
 - `location`: where the event takes place; `null` for a season played in several places;
 - `cardCount`: prints linked to the event, variants included. They stay in the set of their number (see [card-data.md](card-data.md#events));
 - `image`: path of the official poster; `null` if missing;
-- `packs`: its packs, shown as tabs on its page (`[{ "name": "Tournament Pack Vol.1", "cardCount": 5, … }]`); empty for an event shown as one block. A stage of the event (a season, an anniversary) has its own `image`, `startDate`, `endDate` and `state`, shown in the page header when its tab is open; they are `null` for a plain pack.
+- `packs`: its packs, shown as tabs on its page; empty for an event shown as one block. `from` lists the `obtainedFrom` values of its prints, `releasedAt` is the release day (or month, `2024-06`) of a pack that is a product, `null` otherwise. A stage of the event (a season, an anniversary) has its own `image`, `startDate`, `endDate` and `state`, shown in the page header when its tab is open; they are `null` for a plain pack.
 
 `GET /api/events/:code` returns one event in the same format (404 if it does not exist, 400 if the code is malformed); `GET /api/events/:code/cards` its prints, with the pagination, filters, search and sorting of `GET /api/cards` (an `event` parameter is ignored); `pack=<name>` keeps only the prints of one of its packs (400 for a pack it does not have).
 

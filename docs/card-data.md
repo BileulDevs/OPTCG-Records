@@ -1,6 +1,6 @@
 # Card data
 
-Format fixed on 2026-11-28 from the official English card list. The counts below are those of the database on 2026-12-26: 8,199 prints in 68 sets. The reference schema is `CardInputSchema` in [`shared/schemas/card.ts`](../shared/schemas/card.ts); this document explains its choices.
+Format fixed on 2026-11-28 from the official English card list. The counts below are those of the database on 2026-12-26: 8,198 prints in 68 sets. The reference schema is `CardInputSchema` in [`shared/schemas/card.ts`](../shared/schemas/card.ts); this document explains its choices.
 
 ## Where the data comes from
 
@@ -19,7 +19,7 @@ A card is identified by `code` + `artVariant`. The same code (for example `OP01-
 
 | `artVariant` | Meaning                                       | Count |
 | ------------ | --------------------------------------------- | ----: |
-| `null`       | Base print                                    | 3,301 |
+| `null`       | Base print                                    | 3,300 |
 | `p1` … `p12` | Alternate art (parallel)                      | 2,795 |
 | `r1`, `r2`…  | Reprint in another product (same card number) | 2,103 |
 
@@ -55,7 +55,7 @@ In the order of the API and the files: the print, the card, its text, what is sp
 | `code`             | `OP01-001`, `P-001`, `OP17-DON01`                                                       | Promos have a number without a set (`P-001`). DON!! have no official number: `<set>-DON<nn>`.                                                                                                                                                                                                                                         |
 | `set`              | `OP-01`, `ST-15`, `PRB-01`, `P`, `TR`, `WT100`                                          | Taken from the card number. An OP-01 card reprinted in a PRB stays in `OP-01`.                                                                                                                                                                                                                                                        |
 | `type`             | `Leader`, `Character`, `Event`, `Stage`, `DON`, `Trophy`                                | `DON`: DON!! card, entered by hand (see below), shown as "DON!!" on the site. `Trophy`: tournament trophy card (see below).                                                                                                                                                                                                           |
-| `colors`           | List, at least one                                                                      | 80 two-colour cards, all Leaders. Empty for a DON!!.                                                                                                                                                                                                                                                                                  |
+| `colors`           | List, at least one                                                                      | 80 cards have several colours, all Leaders: 77 have two, 3 have six. Empty for a DON!!.                                                                                                                                                                                                                                               |
 | `cost`             | Integer ≥ 0                                                                             | Absent (`null`) for Leaders, required otherwise. The official site shows "-" for the Events with cost 0: they are **0**.                                                                                                                                                                                                              |
 | `life`             | Integer                                                                                 | Leaders only (the site puts it in the "Cost" box).                                                                                                                                                                                                                                                                                    |
 | `power`, `counter` | Integer or `null`                                                                       | No power for Events and Stages; some Characters have no counter.                                                                                                                                                                                                                                                                      |
@@ -67,7 +67,7 @@ In the order of the API and the files: the print, the card, its text, what is sp
 | `trigger`          | Text or `null`                                                                          | Without the `[Trigger]` prefix.                                                                                                                                                                                                                                                                                                       |
 | `rarity`           | `L C UC R SR SEC P`, for a DON!! `STANDARD GOLD FOIL PROMO`, for a trophy card `TROPHY` | Rarity of the card, the same on all its prints: an SP of an SR card is `SR`. A DON!!'s rarity is its version.                                                                                                                                                                                                                         |
 | `specialRarities`  | List of `SP TR MANGA TROPHY`, in that order                                             | Rarities of the print on top of the card's (shown "SR / SP"), possibly several (`OP05-119_p5` is SP and Manga). The official list gives `SP CARD` or `TR` as the rarity: those values go here, and the rarity is the base print's. `MANGA` and `TROPHY` (the trophy version of a card) are set by hand. API filter `rarity=SP` (AND). |
-| `block`            | `"1"` to `"9"` or `"X"`                                                                 | Text, since some cards show `X`. `null` for a DON!!, a trophy card and the `P-000` promos.                                                                                                                                                                                                                                            |
+| `block`            | `"1"` to `"9"` or `"X"`                                                                 | Text, since some cards show `X`. `null` for a DON!!, a trophy card and the `P-000` and `P-0000` promos.                                                                                                                                                                                                                               |
 | `artists`          | List                                                                                    | Illustrators credited on the print, in printed order; empty list while unknown. Read on the cards (see [Illustrators](#illustrators)). API filter `artist` (contains, case-insensitive).                                                                                                                                              |
 | `obtainedFrom`     | List of products                                                                        | Where the print came out, never empty; each entry leads to a page (see [Where a print comes from](#where-a-print-comes-from)).                                                                                                                                                                                                        |
 | `events`           | Event codes                                                                             | Events the print is a prize or a pack of (`CS-2024`); empty for most. See [Events](#events). API filter `event`.                                                                                                                                                                                                                      |
@@ -123,7 +123,7 @@ The official list has no DON!!. They come from a hand-made extraction of Cardmar
   "block": null,
   "imageUrl": null,
   "set": "PRB-01",
-  "obtainedFrom": ["PREMIUM BOOSTER -ONE PIECE CARD THE BEST- [PRB-01]"],
+  "obtainedFrom": ["-ONE PIECE CARD THE BEST- [PRB-01]"],
   "sourceUrl": null
 }
 ```
@@ -136,7 +136,7 @@ Rules:
 - **Set**: the Cardmarket code (`OP17` → `OP-17`, `PRB01-JP` → `PRB-01`, promos `OPPR`, `STP`, `UP`, `DEMO` → `P`), unless the name cites one (`EB04 - Egghead` → `EB-04`). So `/api/cards?set=OP-17` and `/sets/OP-17` include OP-17's DON!!; `type=DON` isolates them, `rarity=GOLD` filters one version.
 - **Name**: `DON!! (<subject>)`, without set codes (`DON!! (Lucci)`); a set DON!! carries the set's name (`DON!! (OP-16)`, `DON!! (Promo)`). The search `q=lucci` finds it.
 - **Text**: "Your Turn +1000", as printed (`effectText`, and a structured effect `Your Turn` / `+1000`). **Nothing else**: no colour, stat, attribute, trait, keyword, trigger or block; the schema checks it. Every field is still present in the API, empty (`null` or `[]`).
-- **Images**: `data/images/don/<lang>/<SET>/<id>.webp` (for example `en/OP01/OP01-DON01.webp`, `jp/OP01/OP01-DON01_p1.webp`), in WebP, served at `/images/don/<lang>/<id>` ([`server/routes/images/don/[lang]/[id].get.ts`](../server/routes/images/don/%5Blang%5D/%5Bid%5D.get.ts)). They are 251 × 351 and come from Cardmarket; some show a French print.
+- **Images**: `data/images/don/<lang>/<SET>/<id>.webp` (for example `en/OP01/OP01-DON01.webp`, `jp/OP01/OP01-DON01.webp`), in WebP, served at `/images/don/<lang>/<id>` ([`server/routes/images/don/[lang]/[id].get.ts`](../server/routes/images/don/%5Blang%5D/%5Bid%5D.get.ts)). Their size varies with their source: 251 × 351 from Cardmarket, larger from the others. Some pictures of the `en` folder show a Japanese or a French print.
 
 ## Prints in other languages
 
@@ -230,7 +230,7 @@ The `db` tests ([`test/db/`](../test/db/)) load this dataset into a separate dat
 
 The official site serves its images with `Cross-Origin-Resource-Policy: same-site`: browsers refuse to show them on another domain. So the site serves its own, without an external service.
 
-- The folder is `NUXT_IMAGES_DIR` (by default `data/images/cards`, ignored by git), sorted by language then set: `<lang>/<SET>/<id>.webp`, for example `en/OP01/OP01-001_p1.webp` or `fr/OP06/OP06-118_p1-FR.webp` (`imageFile` in [`shared/card-values.ts`](../shared/card-values.ts)). The language is the print's in the database (`language`). An image is 600 px wide in WebP (quality 80, ~115 KB); DON!! keep their size. In production it is a persistent volume: back it up with `npm run export-all -- --images`.
+- The folder is `NUXT_IMAGES_DIR` (by default `data/images/cards`, ignored by git), sorted by language then set: `<lang>/<SET>/<id>.webp`, for example `en/OP01/OP01-001_p1.webp` or `fr/OP06/OP06-118_p1-FR.webp` (`imageFile` in [`shared/card-values.ts`](../shared/card-values.ts)). A print has one image per language it is known in, listed in `imageLanguages` by the API; `language` in the database is the one shown first. An image is in WebP (quality 80, ~115 KB), 600 px wide or less when its source is smaller; DON!! keep their size. In production it is a persistent volume: back it up with `npm run export-all -- --images`.
 - The site serves only these WebP, at `/images/cards/<lang>/<id>.webp` ([`server/routes/images/cards/[lang]/[file].get.ts`](../server/routes/images/cards/%5Blang%5D/%5Bfile%5D.get.ts)), the language in lower case (`en`, `fr`, `jp`, `cn`), with a 30-day browser cache. A missing image answers 404 and the page shows "Image unavailable".
 - The images of the official list carry a "SAMPLE" watermark.
 - Sleeves are in `data/images/sleeves`, as 600×838 WebP.

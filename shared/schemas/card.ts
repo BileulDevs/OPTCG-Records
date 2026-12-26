@@ -239,7 +239,7 @@ export type CardResponse = CardItem & {
   > & { imageLanguages: Language[] })[]
 }
 
-/** A set entered by hand, in the back office (a separate repository). */
+/** A set entered by hand. */
 export const SetInputSchema = z.strictObject({
   code: SetCodeSchema,
   /** Product name; null if unknown. */

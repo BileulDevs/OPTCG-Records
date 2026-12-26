@@ -20,7 +20,7 @@ From a checkout on the PC, with Docker running:
 | `npm run server:deploy`           | Builds the code of `origin/main`, sends it and starts it. Uncommitted or unmerged work is never sent |
 | `npm run server:deploy -- <ref>`  | The same with another branch or commit                                                               |
 
-After a change made in the back office: send it to the local site, check it there, then run `npm run server:data`. A release that changes the database schema needs both, `server:deploy` then `server:data`, as the migrations travel with the data.
+After a change of the data: check it on the local site, then run `npm run server:data`. A release that changes the database schema needs both, `server:deploy` then `server:data`, as the migrations travel with the data.
 
 Visitors see no error during either one: Caddy holds their requests for the few seconds the app takes to restart. The database is replaced in one transaction, so a transfer that fails leaves the online data as it was. Images deleted on the PC stay on the server unless `--remove` is given; they are then kept in `~/optcg/previous-images.tar` until the next `server:data`.
 
@@ -43,7 +43,7 @@ Set the server in `.env`, which is not in git (the repository is public: never w
 DEPLOY_HOST=ubuntu@203.0.113.10
 ```
 
-Each command opens two or three SSH connections. To type the passphrase of the key once instead of each time, load the key in the SSH agent. On Windows, in a PowerShell opened as administrator:
+Each command opens up to four SSH connections. To type the passphrase of the key once instead of each time, load the key in the SSH agent. On Windows, in a PowerShell opened as administrator:
 
 ```powershell
 Set-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent
@@ -93,7 +93,7 @@ Only the previous version is kept, for the code and for the data.
 
 ### Application log
 
-The site writes its own errors and warnings with Winston, one JSON line each, in `~/optcg/app-logs/app.log` and in the container's output. The files outlive the container; past 5 MB a new one is started and the last 10 are kept. The "Erreurs" page of the back office reads them.
+The site writes its own errors and warnings with Winston, one JSON line each, in `~/optcg/app-logs/app.log` and in the container's output. The files outlive the container; past 5 MB a new one is started and the last 10 are kept.
 
 | Level   | What                                                                                                                                                     |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -107,7 +107,7 @@ Never log an IP address, a token or another header; the About page tells visitor
 
 ### Statistics
 
-Caddy writes one JSON line per request in `~/optcg/logs/requests.log` (time, path, query, status, duration, size). Images and static files are left out. Every day at midnight UTC the file is closed and compressed under the time it was closed; it is also closed past 50 MB. The last 1,500 files are kept, ten years at most. The back office copies the closed files to the PC, counts them and deletes those of a period from the server.
+Caddy writes one JSON line per request in `~/optcg/logs/requests.log` (time, path, query, status, duration, size). Images and static files are left out. Every day at midnight UTC the file is closed and compressed under the time it was closed; it is also closed past 50 MB. The last 1,500 files are kept, ten years at most.
 
 Addresses, cookies and other headers are never written. Three fields say who asks, all declared by the client and so not proofs:
 

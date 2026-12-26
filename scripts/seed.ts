@@ -1,6 +1,6 @@
 // Restore the database from an export of npm run export-all: migrations, then every table
 // replaced by the export's, then its images copied into the server's image folders.
-// Usage: npm run seed -- <export folder>   e.g. npm run seed -- data/exported-data/20261215
+// Usage: npm run seed -- <export folder>   e.g. npm run seed -- data/exported-data/2026-12-26_14-30_database-images
 // (PostgreSQL running, DATABASE_URL set). The tables are emptied first: the database ends up
 // as the export, in one transaction, so a failed seed leaves it as it was.
 import 'dotenv/config'

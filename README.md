@@ -10,8 +10,9 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 
 - **Catalog**: every print (base, alternate art, reprints, DON!!), with name search and filters by set, color, type, rarity, attribute, effect, keyword, trait, illustrator, cost and power.
 - **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
-- **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, with their cards.
-- **Championships and tournaments**: the prizes and packs of each season or tournament series.
+- **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, each with the cards that came out in it. A switch adds the versions of its cards released elsewhere.
+- **Events and collections**: the prizes and packs of each championship season or tournament series, and the promo cards sold in boxes and collections.
+- **Decklist**: a deck builder whose link carries the whole deck; nothing is stored.
 - **Restrictions**: banned and restricted cards, banned pairs and their history, and the block rotation with its exceptions.
 - **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
 - **Languages**: English, French and Japanese interface. The first visit follows the browser language (English otherwise), then the choice is kept in a cookie. Card data stays in English, as printed.
@@ -49,7 +50,7 @@ docker compose up -d db       # PostgreSQL on port 5432
 The data lives in the database. Cards are now added by hand; there is no scraping anymore. To fill an empty database, restore an export of `npm run export-all`:
 
 ```sh
-npm run seed -- data/exported-data/20261215   # migrations, then every table and the images of the export
+npm run seed -- data/exported-data/2026-12-26_14-30_database-images   # migrations, then every table and the images of the export
 ```
 
 The seed reads and checks the whole export first, applies the migrations, then replaces every table with the export's in one transaction (a failed seed leaves the database as it was). It copies the export's `images/` folders into the served image folders, if the export has them, and clears the dev API cache.
@@ -109,7 +110,7 @@ The [Dockerfile](Dockerfile) builds an image that holds only the built server (`
 2. **Load the database**, only for a new or lost database, from a checkout holding an export (see [Getting started](#getting-started)), pointed at the production database:
 
    ```sh
-   DATABASE_URL="postgresql://…" npm run seed -- data/exported-data/20261215
+   DATABASE_URL="postgresql://…" npm run seed -- data/exported-data/2026-12-26_14-30_database-images
    ```
 
    Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
