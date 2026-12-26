@@ -56,10 +56,10 @@ Settings (`runtimeConfig.rateLimit`): `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_AD
 The public API is read-only. One route needs the admin token: `DELETE /api/admin/cache` clears every cached API response and answers `{ "cleared": <number of entries> }`. It is for after a write to the database made without the server, such as an `npm run seed`:
 
 ```sh
-npm run seed -- data/exported-data/20261215 && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
+npm run seed -- data/exported-data/2026-12-26_14-30_database-images && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
 ```
 
-- The whole cache is cleared, not only one card's entries: a card appears on its page, in filtered lists, in its set and in the set counters. The cache is in memory, one per server process.
+- The whole cache is cleared, not only one card's entries: a card appears on its page, in filtered lists, in its set and in the set counters. The cache is in memory, one per server process, and holds 64 MB at most: beyond, the responses read the longest ago leave it.
 - The token is `NUXT_ADMIN_TOKEN` (`runtimeConfig.adminToken`, server side only, never sent to the browser); when empty, the admin API stays closed.
 - Without a valid token: `401` (`UNAUTHORIZED`) with `WWW-Authenticate: Bearer`. The comparison runs in constant time, on SHA-256 digests, so the response time gives nothing away about the token.
 - The admin rate limit (20 requests per minute) applies before the token check, which slows down guessing; responses are never cached.
@@ -84,7 +84,7 @@ Every API error returns JSON in the same format:
 | -----: | -------------------- | ---------------------------------------------------------------------------------------- |
 |    401 | `UNAUTHORIZED`       | Admin token missing or invalid (`/api/admin`)                                            |
 |    400 | `BAD_REQUEST`        | Invalid parameter; `details` lists each parameter at fault (`path` and `message`)        |
-|    404 | `NOT_FOUND`          | Unknown card, variant or set, or a `/api` route that does not exist                      |
+|    404 | `NOT_FOUND`          | Unknown card, variant, set, event or sleeve, or a `/api` route that does not exist       |
 |    405 | `METHOD_NOT_ALLOWED` | A method other than `GET`: the public API is read-only                                   |
 |    429 | `RATE_LIMITED`       | Too many requests                                                                        |
 |    500 | `INTERNAL_ERROR`     | Server error; the message is always "Internal server error", the cause stays in the logs |
@@ -126,7 +126,7 @@ Every print (bases and variants), page by page, from the oldest set to the newes
   "data": [
     { "id": "OP01-001", "code": "OP01-001", "artVariant": null, "…": "…" }
   ],
-  "meta": { "page": 1, "limit": 20, "total": 7901 }
+  "meta": { "page": 1, "limit": 20, "total": 8198 }
 }
 ```
 
@@ -138,29 +138,29 @@ Every print (bases and variants), page by page, from the oldest set to the newes
 
 All optional, combined with each other (AND) and with pagination; `meta.total` counts the filtered cards. A list is written `a,b` or by repeating the parameter (`color=Red&color=Green`); for `trait` and `artist`, only by repeating the parameter, since a comma is part of the name (`artist=Aidle Co., Ltd.`): for `attribute` and `trait`, the card must have every value (AND); for `color`, at least one, except for Leaders when rarity `L` is asked for (see `color`); for the others, at least one (OR).
 
-| Parameter              | Example                   | Rule                                                                                                                                                                                                                                                                                                                |
-| ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `q`                    | `q=monkey d luffy`        | Search in the name, ignoring case, accents and punctuation (`Monkey.D.Luffy`, `Don’t` → `dont`), or the start of the id (`q=OP01-006`: the card and its variants, `q=op01`: the whole set)                                                                                                                          |
-| `set`                  | `set=OP-01,ST-11`         | Set codes of the card number (`OP17-109_p1` is in OP-17)                                                                                                                                                                                                                                                            |
-| `id`                   | `id=OP01-006,OP01-006_p1` | These prints only                                                                                                                                                                                                                                                                                                   |
-| `includeReleased`      | `includeReleased=true`    | With `set`: what came out in those sets: adds the prints of other numbers released in them, like the SP and reprints of an extra or premium booster (`OP17-109_p1` in EB-05), and leaves out those of their numbers released in another set. On `/api/sets/:code/cards`, every print of the set numbers stays       |
-| `event`                | `event=CS-2024`           | Event codes: prizes and packs of a championship season; list of events: [`GET /api/events`](#get-apievents)                                                                                                                                                                                                         |
-| `type`                 | `type=Leader`             | `Leader`, `Character`, `Event`, `Stage`, `DON`, `Trophy`                                                                                                                                                                                                                                                            |
-| `rarity`               | `rarity=SR,SEC`           | Rarities of the schema, and special rarities (`SP`, `TR`, `MANGA`, `TROPHY`) a print has on top of its card's. Ordinary rarities are an OR; special ones an AND, among themselves and with the others: `rarity=SR,SP` gives the SP of SR cards                                                                      |
-| `color`                | `color=Red,Green`         | At least one of these colours. With type `Leader` in `type` (or rarity `L` in `rarity`), Leaders, the only multicolour cards, must have them all: `type=Leader,Character&color=Red,Green` gives the red and green Leaders, and the red or green Characters. A Leader is recognised by its type, whatever its rarity |
-| `attribute`            | `attribute=Slash`         | All these attributes (AND): `Slash,Strike` gives the cards that have both                                                                                                                                                                                                                                           |
-| `trait`                | `trait=Straw Hat Crew`    | All these traits, each matched as a trait containing the text, case-insensitive; list of traits: [`GET /api/traits`](#get-apitraits-and-get-apiartists)                                                                                                                                                             |
-| `traitMatch`           | `traitMatch=any`          | With `trait`: `any` for the cards with at least one of the traits, `all` (default) for those with every one                                                                                                                                                                                                         |
-| `artist`               | `artist=Oda`              | An illustrator of the card whose name contains this text, case-insensitive                                                                                                                                                                                                                                          |
-| `timing`               | `timing=onPlay`           | At least one effect with one of these timings (`onPlay`, `whenAttacking`, `activateMain`, `counter`…); `trigger` includes the card's [Trigger]                                                                                                                                                                      |
-| `keyword`              | `keyword=Blocker`         | At least one of these permanent keywords (`Blocker`, `Rush`, `Double Attack`…)                                                                                                                                                                                                                                      |
-| `costMin`, `costMax`   | `costMin=3&costMax=5`     | Inclusive bounds; cards without a cost (Leaders) are excluded as soon as a bound is given                                                                                                                                                                                                                           |
-| `powerMin`, `powerMax` | `powerMin=6000`           | Same for power                                                                                                                                                                                                                                                                                                      |
-| `variant`              | `variant=none`            | `none`: base prints only; `p1`, `r1`…: that variant                                                                                                                                                                                                                                                                 |
+| Parameter              | Example                   | Rule                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `q`                    | `q=monkey d luffy`        | Search in the name, ignoring case, accents and punctuation (`Monkey.D.Luffy`, `Don’t` → `dont`), or the start of the id (`q=OP01-006`: the card and its variants, `q=op01`: the whole set)                                                                                                                                                     |
+| `set`                  | `set=OP-01,ST-11`         | Set codes of the card number (`OP17-109_p1` is in OP-17)                                                                                                                                                                                                                                                                                       |
+| `id`                   | `id=OP01-006,OP01-006_p1` | These prints only                                                                                                                                                                                                                                                                                                                              |
+| `includeReleased`      | `includeReleased=true`    | With `set`: what came out in those sets: adds the prints of other numbers released in them, like the SP and reprints of an extra or premium booster (`OP17-109_p1` in EB-05), and leaves out the promos, prizes and later reprints of their numbers. `P`, `TR` and `WT100`, which have no product, keep their numbers released in no other set |
+| `event`                | `event=CS-2024`           | Event codes: prizes and packs of a championship season (`CS-2024`) or a tournament series (`TP`), promos sold in boxes (`GC`); list of events: [`GET /api/events`](#get-apievents)                                                                                                                                                             |
+| `type`                 | `type=Leader`             | `Leader`, `Character`, `Event`, `Stage`, `DON`, `Trophy`                                                                                                                                                                                                                                                                                       |
+| `rarity`               | `rarity=SR,SEC`           | Rarities of the schema, and special rarities (`SP`, `TR`, `MANGA`, `TROPHY`) a print has on top of its card's. Ordinary rarities are an OR; special ones an AND, among themselves and with the others: `rarity=SR,SP` gives the SP of SR cards                                                                                                 |
+| `color`                | `color=Red,Green`         | At least one of these colours. With type `Leader` in `type` (or rarity `L` in `rarity`), Leaders, the only multicolour cards, must have them all: `type=Leader,Character&color=Red,Green` gives the red and green Leaders, and the red or green Characters. A Leader is recognised by its type, whatever its rarity                            |
+| `attribute`            | `attribute=Slash`         | All these attributes (AND): `Slash,Strike` gives the cards that have both                                                                                                                                                                                                                                                                      |
+| `trait`                | `trait=Straw Hat Crew`    | All these traits, each matched as a trait containing the text, case-insensitive; list of traits: [`GET /api/traits`](#get-apitraits-and-get-apiartists)                                                                                                                                                                                        |
+| `traitMatch`           | `traitMatch=any`          | With `trait`: `any` for the cards with at least one of the traits, `all` (default) for those with every one                                                                                                                                                                                                                                    |
+| `artist`               | `artist=Oda`              | An illustrator of the card whose name contains this text, case-insensitive                                                                                                                                                                                                                                                                     |
+| `timing`               | `timing=onPlay`           | At least one effect with one of these timings (`onPlay`, `whenAttacking`, `activateMain`, `counter`…); `trigger` includes the card's [Trigger]                                                                                                                                                                                                 |
+| `keyword`              | `keyword=Blocker`         | At least one of these permanent keywords (`Blocker`, `Rush`, `Double Attack`…)                                                                                                                                                                                                                                                                 |
+| `costMin`, `costMax`   | `costMin=3&costMax=5`     | Inclusive bounds; cards without a cost (Leaders) are excluded as soon as a bound is given                                                                                                                                                                                                                                                      |
+| `powerMin`, `powerMax` | `powerMin=6000`           | Same for power                                                                                                                                                                                                                                                                                                                                 |
+| `variant`              | `variant=none`            | `none`: base prints only; `p1`, `r1`…: that variant                                                                                                                                                                                                                                                                                            |
 
 ### Sorting
 
-- `sort`: `release` (default), `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the set's release date (promos, without a date, last), then by number: OP-01 comes first, as in the site's catalogue. `id` sorts by number, alphabetically (EB01 before OP01). `firstSet=OP-05` puts the cards of that set before all the others, each part in the order asked for.
+- `sort`: `release` (default), `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the set's release date (promos, without a date, last), then by number: OP-01 comes first, as in the site's catalogue. With a single `set`, `release` lists its cards by number, then the other numbers released in it (TR, reprints), then the SP. `id` sorts by number, alphabetically (EB01 before OP01). `firstSet=OP-05` puts the cards of that set before all the others, each part in the order asked for.
 - Ties are broken by `id`, so pages stay stable.
 - With `cost` or `power`, cards without a value go to the end of the list.
 
@@ -176,7 +176,8 @@ Every set, sorted by code, without pagination:
     "code": "EB-01",
     "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
     "cardCount": 142,
-    "releasedCount": 142,
+    "releasedCount": 80,
+    "allCount": 142,
     "releasedAt": "2024-05-03",
     "image": "/images/sets/EB-01.webp"
   }
@@ -185,7 +186,8 @@ Every set, sorted by code, without pagination:
 
 - `name`: product name on the official list, `null` if unknown;
 - `cardCount`: number of prints in the set, variants included. A card belongs to the set of its number (see [card-data.md](card-data.md));
-- `releasedCount`: prints released in the set: those of `cardCount` plus the new artworks and reprints of other numbers released in it (what `includeReleased=true` lists on `/api/sets/:code/cards`). PRB-01 has 66 prints of its own numbers and 383 released in it;
+- `releasedCount`: prints that came out in the set, the new artworks and reprints of other numbers included, without the promos, prizes and later reprints of its numbers (what `includeReleased=true` lists);
+- `allCount`: prints of `cardCount` and `releasedCount` together (what `all=true` lists on `/api/sets/:code/cards`);
 - `releasedAt`: English release date (`YYYY-MM-DD`), taken from the official site's product list; `null` if unknown (promos);
 - `image`: path of the product image (`/images/sets/EB-01.webp`), taken from the official site's product list. Promos and trophy cards, which have no product, use the image of one of their cards (`/images/cards/en/P-033.webp`, `/images/cards/en/TR-001.webp`); `null` if there is none.
 
@@ -195,38 +197,43 @@ One set in the same format, for example `/api/sets/OP-01`. 404 if the set does n
 
 ## `GET /api/sets/:code/cards`
 
-The prints of a set, with the pagination, filters, search and sorting of `GET /api/cards` (a `set` parameter is ignored). 404 if the set does not exist.
+The prints of a set, with the pagination, filters, search and sorting of `GET /api/cards` (a `set` parameter is ignored). `includeReleased=true` keeps what came out in the set; `all=true` lists every print of its numbers, wherever it came out, plus those of other numbers released in it. 404 if the set does not exist.
 
 ## `GET /api/events`
 
-The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted by code, without pagination:
+The events (championship seasons, tournament series, and the collections promos are sold in: `CS-2024`, `TP`, `PCC`), sorted by code, without pagination:
 
 ```json
 [
   {
     "code": "CS-26-27",
+    "kind": "TOURNAMENT",
     "name": "Championship -26-27-",
     "startDate": "2026-03-21",
     "endDate": "2027-01-31",
     "state": "ongoing",
     "location": null,
-    "cardCount": 105,
+    "cardCount": 120,
     "image": "/images/events/CS-26-27.webp",
     "packs": [
       {
         "name": "Season 1",
+        "from": ["CS 26-27 Regionals Season 1", "Event Pack Vol.8", "…"],
         "cardCount": 84,
         "image": "/images/events/CS-26-27-S1.webp",
         "startDate": "2026-03-21",
         "endDate": "2026-09-19",
+        "releasedAt": null,
         "state": "ended"
       },
       {
         "name": "Season 2",
-        "cardCount": 56,
+        "from": ["CS 26-27 Regionals Season 2 Top 8", "Event Pack Vol.9", "…"],
+        "cardCount": 71,
         "image": "/images/events/CS-26-27.webp",
         "startDate": "2026-08-01",
         "endDate": "2027-01-31",
+        "releasedAt": null,
         "state": "ongoing"
       }
     ]
@@ -234,12 +241,13 @@ The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted
 ]
 ```
 
+- `kind`: `TOURNAMENT` for what is received by playing or by coming, `PRODUCT` for a box or a collection that is bought;
 - `startDate`, `endDate`: first and last day (`YYYY-MM-DD`, inclusive), regional finals included; `null` while unknown;
 - `state`: `upcoming`, `ongoing` (from `startDate` to `endDate` inclusive) or `ended`, computed on the day of the request, never stored; `null` if a date is missing;
 - `location`: where the event takes place; `null` for a season played in several places;
 - `cardCount`: prints linked to the event, variants included. They stay in the set of their number (see [card-data.md](card-data.md#events));
 - `image`: path of the official poster; `null` if missing;
-- `packs`: its packs, shown as tabs on its page (`[{ "name": "Tournament Pack Vol.1", "cardCount": 5, … }]`); empty for an event shown as one block. A stage of the event (a season, an anniversary) has its own `image`, `startDate`, `endDate` and `state`, shown in the page header when its tab is open; they are `null` for a plain pack.
+- `packs`: its packs, shown as tabs on its page; empty for an event shown as one block. `from` lists the `obtainedFrom` values of its prints, `releasedAt` is the release day (or month, `2024-06`) of a pack that is a product, `null` otherwise. A stage of the event (a season, an anniversary) has its own `image`, `startDate`, `endDate` and `state`, shown in the page header when its tab is open; they are `null` for a plain pack.
 
 `GET /api/events/:code` returns one event in the same format (404 if it does not exist, 400 if the code is malformed); `GET /api/events/:code/cards` its prints, with the pagination, filters, search and sorting of `GET /api/cards` (an `event` parameter is ignored); `pack=<name>` keeps only the prints of one of its packs (400 for a pack it does not have).
 

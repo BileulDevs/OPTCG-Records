@@ -160,7 +160,14 @@ usePageSeo(() => ({
             {{ $t('set.cardsWithVariants') }}
             <template v-if="shown?.startDate && shown.endDate">
               <br />
-              <i18n-t keypath="event.dates" scope="global">
+              <i18n-t
+                :keypath="
+                  shown.startDate === shown.endDate
+                    ? 'event.day'
+                    : 'event.dates'
+                "
+                scope="global"
+              >
                 <template #start>
                   <span class="text-shell">{{ date(shown.startDate) }}</span>
                 </template>

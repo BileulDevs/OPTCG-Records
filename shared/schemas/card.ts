@@ -239,7 +239,7 @@ export type CardResponse = CardItem & {
   > & { imageLanguages: Language[] })[]
 }
 
-/** A set entered by hand, in the back office (a separate repository). */
+/** A set entered by hand. */
 export const SetInputSchema = z.strictObject({
   code: SetCodeSchema,
   /** Product name; null if unknown. */
@@ -291,10 +291,12 @@ export interface SetResponse {
   /** Number of prints of the set's card numbers, variants included. */
   cardCount: number
   /**
-   * Prints that came out in the set: those of cardCount plus the alternate arts and reprints
-   * of other card numbers released in it (what ?includeReleased=true lists).
+   * Prints that came out in the set, those of other card numbers included, without the promos
+   * and later reprints of its numbers (what ?includeReleased=true lists).
    */
   releasedCount: number
+  /** Prints of cardCount and releasedCount together (what ?all=true lists). */
+  allCount: number
   /** English release date, "2022-12-02"; null if unknown (promos). */
   releasedAt: string | null
   /** Product image of the set, "/images/sets/OP-01.webp" (a card image for the promos); null if none. */

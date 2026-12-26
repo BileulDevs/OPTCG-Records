@@ -24,7 +24,10 @@ defineProps<{ route: ApiRoute }>()
       </p>
     </header>
 
-    <div v-if="route.parameters.length" class="overflow-x-auto">
+    <ScrollArea
+      v-if="route.parameters.length"
+      :label="$t('api.route.parametersOf', { path: route.path })"
+    >
       <table class="w-full min-w-[36rem] text-left text-sm">
         <caption class="sr-only">
           {{
@@ -59,10 +62,13 @@ defineProps<{ route: ApiRoute }>()
           </tr>
         </tbody>
       </table>
-    </div>
+    </ScrollArea>
 
     <div v-if="route.example" class="space-y-3">
-      <CodeBlock :code="route.example" />
+      <CodeBlock
+        :code="route.example"
+        :label="$t('api.route.exampleOf', { path: route.path })"
+      />
       <a
         :href="route.exampleUrl"
         target="_blank"

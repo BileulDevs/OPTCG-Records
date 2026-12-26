@@ -14,18 +14,6 @@ const { data: events } = await useFetch<EventResponse[]>('/api/events', {
   key: 'events',
 })
 
-/** The page of the card's event, on the tab of the pack holding this product. */
-function eventLink(text: string) {
-  const own = events.value?.filter((e) => props.card.events.includes(e.code))
-  for (const event of own ?? []) {
-    const pack = event.packs.find((p) => p.from.includes(text))
-    if (pack)
-      return { path: `/events/${event.code}`, query: { pack: pack.name } }
-  }
-  const code = props.card.events[0]
-  return code ? { path: `/events/${code}` } : null
-}
-
 const setName = useSetName()
 const traitName = useTraitName()
 const products = computed(() =>
@@ -35,7 +23,13 @@ const products = computed(() =>
     const label = code ? `${title} (${code})` : text
     return code && setCodes.value.has(code)
       ? { text, label, code, title, event: null }
-      : { text, label, code: null, title, event: eventLink(text) }
+      : {
+          text,
+          label,
+          code: null,
+          title,
+          event: eventLink(text, props.card.events, events.value ?? []),
+        }
   }),
 )
 </script>

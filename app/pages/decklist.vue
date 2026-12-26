@@ -232,7 +232,7 @@ usePageSeo(() => ({
 
     <div v-if="refused" class="pt-6">
       <p class="mb-2 text-sm text-muted">{{ $t('deck.copyByHand') }}</p>
-      <CodeBlock :code="refused" />
+      <CodeBlock :code="refused" :label="$t('deck.copyByHand')" />
     </div>
     <ul
       v-if="unknown.length || offColor.length"

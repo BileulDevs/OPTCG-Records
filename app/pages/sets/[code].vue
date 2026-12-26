@@ -6,6 +6,7 @@ import type { SetResponse } from '#shared/schemas/card'
 
 const route = useRoute()
 const code = computed(() => String(route.params.code))
+const all = computed(() => queryValue(route.query, 'all') === 'true')
 const { data: set, error } = await useFetch<SetResponse>(
   () => `/api/sets/${encodeURIComponent(code.value)}`,
 )
@@ -53,7 +54,9 @@ const name = computed(() =>
           class="relative flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-span-4 lg:justify-self-end"
         >
           <p class="font-mono text-sm text-muted">
-            <span class="text-shell">{{ number(set.releasedCount) }}</span>
+            <span class="text-shell">{{
+              number(all ? set.allCount : set.releasedCount)
+            }}</span>
             {{ $t('set.cardsWithVariants') }}
             <template v-if="set.releasedAt">
               <br />
@@ -64,15 +67,34 @@ const name = computed(() =>
               </i18n-t>
             </template>
           </p>
-          <NuxtLink
-            :to="{
-              path: '/cards',
-              query: { set: set.code, includeReleased: 'true' },
-            }"
-            class="btn btn-ghost"
-          >
-            {{ $t('set.filterCards') }} <span aria-hidden="true">→</span>
-          </NuxtLink>
+          <div class="flex flex-col items-start gap-3">
+            <NuxtLink
+              :to="{
+                path: '/cards',
+                query: { set: set.code, includeReleased: 'true' },
+              }"
+              class="btn btn-ghost"
+            >
+              {{ $t('set.filterCards') }} <span aria-hidden="true">→</span>
+            </NuxtLink>
+            <label v-if="set.allCount > set.releasedCount" class="chip">
+              <input
+                type="checkbox"
+                class="sr-only"
+                :checked="all"
+                @change="
+                  navigateTo(
+                    { query: all ? {} : { all: 'true' } },
+                    { replace: true },
+                  )
+                "
+              />
+              {{ $t('set.showAll') }}
+              <span class="font-mono tabular-nums"
+                >+{{ number(set.allCount - set.releasedCount) }}</span
+              >
+            </label>
+          </div>
         </div>
       </header>
 

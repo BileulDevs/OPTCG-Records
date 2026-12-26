@@ -272,7 +272,7 @@
   "sets": {
     "eyebrow": "コレクション",
     "title": "収録弾",
-    "intro": "再録カードも含め、各カードはカード番号の弾に分類しています。",
+    "intro": "各弾には、SPカードや他の弾からの再録も含め、その弾に収録されたカードを掲載しています。",
     "loadError": "現在収録弾を読み込めません",
     "familiesLabel": "収録弾の種類",
     "families": {
@@ -280,7 +280,7 @@
       "EB": "エクストラブースター",
       "PRB": "プレミアムブースター",
       "ST": "スタートデッキ",
-      "P": "その他",
+      "P": "プロモ・賞品カード",
       "CS": "チャンピオンシップ・大会",
       "GIFT": "ボックス・コレクション"
     },
@@ -294,6 +294,7 @@
     "cardsWithVariants": "枚（パラレルを含む）",
     "releasedOn": "{date}発売",
     "releasesOn": "{date}発売予定",
+    "showAll": "他で登場したバージョン",
     "filterCards": "この弾のカードを絞り込む",
     "seo": {
       "description": "ONE PIECEカードゲーム「{name}」の全{count}枚（パラレルを含む）。"
@@ -487,6 +488,7 @@
     },
     "route": {
       "parametersOf": "{path}のパラメーター",
+      "exampleOf": "{path} の例",
       "parameter": "パラメーター",
       "values": "値",
       "description": "説明",
@@ -557,14 +559,15 @@
       "description": "{name}：イベントの賞品とパックのカード{count}枚。"
     },
     "dates": "{start}～{end}",
+    "day": "{start}",
     "state": {
       "upcoming": "開催予定",
       "ongoing": "開催中",
       "ended": "終了"
     },
     "season": "シーズン{n}",
-    "tournament": "大会",
-    "product": "ボックス",
+    "tournament": "イベント",
+    "product": "コレクション",
     "releasedIn": "{date}発売",
     "releasesIn": "{date}発売予定",
     "packsLabel": "イベントのパック",

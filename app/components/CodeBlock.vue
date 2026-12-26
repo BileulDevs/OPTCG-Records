@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ code: string }>()
+const props = defineProps<{ code: string; label: string }>()
 
 const copied = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -22,9 +22,11 @@ onBeforeUnmount(() => clearTimeout(timer))
   <div
     class="group relative overflow-hidden rounded-lg border border-line bg-page"
   >
-    <pre
-      class="overflow-x-auto p-4 pr-24 font-mono text-[0.8125rem] leading-relaxed text-shell/90"
-    ><code>{{ code }}</code></pre>
+    <ScrollArea :label="label">
+      <pre
+        class="w-max p-4 pr-24 font-mono text-[0.8125rem] leading-relaxed text-shell/90"
+      ><code>{{ code }}</code></pre>
+    </ScrollArea>
     <button
       type="button"
       class="absolute top-2.5 right-2.5 rounded-full border border-line-strong bg-raised px-3 py-1 font-mono text-[0.6875rem] text-muted transition-colors hover:border-shell hover:text-shell"

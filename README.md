@@ -10,8 +10,9 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 
 - **Catalog**: every print (base, alternate art, reprints, DON!!), with name search and filters by set, color, type, rarity, attribute, effect, keyword, trait, illustrator, cost and power.
 - **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
-- **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, with their cards.
-- **Championships and tournaments**: the prizes and packs of each season or tournament series.
+- **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, each with the cards that came out in it. A switch adds the versions of its cards released elsewhere.
+- **Events and collections**: the prizes and packs of each championship season or tournament series, and the promo cards sold in boxes and collections.
+- **Decklist**: a deck builder whose link carries the whole deck; nothing is stored.
 - **Restrictions**: banned and restricted cards, banned pairs and their history, and the block rotation with its exceptions.
 - **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
 - **Languages**: English, French and Japanese interface. The first visit follows the browser language (English otherwise), then the choice is kept in a cookie. Card data stays in English, as printed.
@@ -49,7 +50,7 @@ docker compose up -d db       # PostgreSQL on port 5432
 The data lives in the database. Cards are now added by hand; there is no scraping anymore. To fill an empty database, restore an export of `npm run export-all`:
 
 ```sh
-npm run seed -- data/exported-data/20261215   # migrations, then every table and the images of the export
+npm run seed -- data/exported-data/2026-12-26_14-30_database-images   # migrations, then every table and the images of the export
 ```
 
 The seed reads and checks the whole export first, applies the migrations, then replaces every table with the export's in one transaction (a failed seed leaves the database as it was). It copies the export's `images/` folders into the served image folders, if the export has them, and clears the dev API cache.
@@ -85,17 +86,17 @@ The data format is described in [docs/card-data.md](docs/card-data.md).
 
 Everything is set through environment variables (see [.env.example](.env.example)).
 
-| Variable                                                                                                                                      | Purpose                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                                                                                                                | The site's PostgreSQL database                                                                                                                  |
-| `TEST_DATABASE_URL`                                                                                                                           | Database for the tests, emptied and reloaded on every run                                                                                       |
-| `NUXT_PUBLIC_SITE_NAME`, `NUXT_PUBLIC_REPO_URL`                                                                                               | Name of the site (pages, titles, API documentation) and link to its source code                                                                 |
-| `NUXT_PUBLIC_SITE_URL`                                                                                                                        | Public address (canonical URLs, link previews, sitemap): `https://optcgrecords.com` in a production build, the request's address in development |
-| `NUXT_ADMIN_TOKEN`                                                                                                                            | Token to clear the API cache (`/api/admin/cache`); when empty, the admin API stays closed                                                       |
-| `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                                          | Rate limiting (120 and 20 requests per 60 s by default)                                                                                         |
-| `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                                                 | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                                                                        |
-| `LOG_DIR`                                                                                                                                     | Folder of `app.log`, the errors and warnings of the server; when empty, they only go to its output                                              |
-| `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_EVENT_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume                                              |
+| Variable                                                                                                           | Purpose                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                                                                     | The site's PostgreSQL database                                                                                                                  |
+| `TEST_DATABASE_URL`                                                                                                | Database for the tests, emptied and reloaded on every run                                                                                       |
+| `NUXT_PUBLIC_SITE_NAME`, `NUXT_PUBLIC_REPO_URL`                                                                    | Name of the site (pages, titles, API documentation) and link to its source code                                                                 |
+| `NUXT_PUBLIC_SITE_URL`                                                                                             | Public address (canonical URLs, link previews, sitemap): `https://optcgrecords.com` in a production build, the request's address in development |
+| `NUXT_ADMIN_TOKEN`                                                                                                 | Token to clear the API cache (`/api/admin/cache`); when empty, the admin API stays closed                                                       |
+| `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                               | Rate limiting (120 and 20 requests per 60 s by default)                                                                                         |
+| `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                      | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                                                                        |
+| `LOG_DIR`                                                                                                          | Folder of `app.log`, the errors and warnings of the server; when empty, they only go to its output                                              |
+| `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_EVENT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume                                              |
 
 In production, the server serves the built JS, CSS and `public/` files already compressed (gzip and brotli). Pages and API responses are not: put a reverse proxy that compresses them (Caddy `encode zstd gzip`, nginx `gzip on`) in front of it.
 
@@ -109,7 +110,7 @@ The [Dockerfile](Dockerfile) builds an image that holds only the built server (`
 2. **Load the database**, only for a new or lost database, from a checkout holding an export (see [Getting started](#getting-started)), pointed at the production database:
 
    ```sh
-   DATABASE_URL="postgresql://…" npm run seed -- data/exported-data/20261215
+   DATABASE_URL="postgresql://…" npm run seed -- data/exported-data/2026-12-26_14-30_database-images
    ```
 
    Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.

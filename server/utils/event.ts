@@ -13,7 +13,7 @@ const EVENT_SELECT = {
   endDate: true,
   location: true,
   packs: true,
-  _count: { select: { cards: true } },
+  cards: { select: { obtainedFrom: true } },
 } as const
 
 /**
@@ -52,7 +52,7 @@ export function packWhere(code: string, pack: EventPack) {
   }
 }
 
-async function toFoundEvent(row: {
+function toFoundEvent(row: {
   code: string
   kind: EventResponse['kind']
   name: string
@@ -60,18 +60,13 @@ async function toFoundEvent(row: {
   endDate: Date | null
   location: string | null
   packs: unknown
-  _count: { cards: number }
-}): Promise<FoundEvent> {
+  cards: { obtainedFrom: string[] }[]
+}): FoundEvent {
   const startDate = day(row.startDate)
   const endDate = day(row.endDate)
   const today = day(new Date())!
   // Written by npm run seed from an export, validated there.
   const packs = row.packs as EventPack[]
-  const counts = await Promise.all(
-    packs.map((pack) =>
-      prisma.card.count({ where: packWhere(row.code, pack) }),
-    ),
-  )
   return {
     packs,
     response: {
@@ -82,12 +77,14 @@ async function toFoundEvent(row: {
       endDate,
       state: eventState(startDate, endDate, today),
       location: row.location,
-      cardCount: row._count.cards,
+      cardCount: row.cards.length,
       image: eventImage(row.code),
-      packs: packs.map((pack, i) => ({
+      packs: packs.map((pack) => ({
         name: pack.name,
         from: pack.from,
-        cardCount: counts[i]!,
+        cardCount: row.cards.filter((card) =>
+          card.obtainedFrom.some((text) => pack.from.includes(text)),
+        ).length,
         image: pack.image ? eventImage(pack.image) : null,
         startDate: pack.startDate ?? null,
         endDate: pack.endDate ?? null,
@@ -103,7 +100,7 @@ export async function listEvents(): Promise<EventResponse[]> {
     select: EVENT_SELECT,
     orderBy: { code: 'asc' },
   })
-  return (await Promise.all(rows.map(toFoundEvent))).map((e) => e.response)
+  return rows.map((row) => toFoundEvent(row).response)
 }
 
 export async function getEventOr404(event: H3Event): Promise<FoundEvent> {

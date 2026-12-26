@@ -2,7 +2,9 @@ import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { z } from 'zod'
 import { imageFile } from '#shared/card-values'
+import { productSetCodes } from '#shared/released-in'
 import { SetCodeSchema, type SetResponse } from '#shared/schemas/card'
+import type { Prisma } from '../generated/prisma/client.ts'
 import type { H3Event } from 'h3'
 
 export const SET_SELECT = {
@@ -34,6 +36,8 @@ function setImage(code: string): string | null {
     : null
 }
 
+type PrintCounts = Pick<SetResponse, 'releasedCount' | 'allCount'>
+
 export function toSetResponse(
   row: {
     code: string
@@ -41,39 +45,83 @@ export function toSetResponse(
     releasedAt: Date | null
     _count: { cards: number }
   },
-  releasedCount: number,
+  counts: PrintCounts = { releasedCount: 0, allCount: 0 },
 ): SetResponse {
   return {
     code: row.code,
     name: row.name,
     cardCount: row._count.cards,
-    releasedCount,
+    ...counts,
     releasedAt: row.releasedAt?.toISOString().slice(0, 10) ?? null,
     image: setImage(row.code),
   }
 }
 
 /**
- * Prints that came out in each set: those of its card numbers and those released in it from
- * another number (releasedIn), by set code; one set only when a code is given.
+ * The prints that came out in these sets: those of other numbers released in them, and those
+ * of their numbers found in their products, so not the promos, prizes and later reprints. A
+ * set without a product (promos, trophies) keeps its numbers released in no other set.
+ * printCounts counts by the same rule.
  */
-async function releasedCounts(code?: string): Promise<Map<string, number>> {
+export async function releasedWhere(
+  codes: string[],
+): Promise<Prisma.CardWhereInput> {
+  const names = await distinctValues('obtainedFrom')
+  return {
+    OR: [
+      { releasedIn: { hasSome: codes } },
+      ...codes.map((code) => {
+        const products = names.filter((n) => productSetCodes(n).includes(code))
+        return {
+          set: { code },
+          ...(products.length
+            ? { obtainedFrom: { hasSome: products } }
+            : { releasedIn: { isEmpty: true } }),
+        }
+      }),
+    ],
+  }
+}
+
+/** The counts of each set, by code; one set only when a code is given. */
+async function printCounts(code?: string): Promise<Map<string, PrintCounts>> {
   const only = code ?? null
-  const rows = await prisma.$queryRaw<{ code: string; count: number }[]>`
-    SELECT s.code, count(c.id)::int AS count
+  const rows = await prisma.$queryRaw<
+    {
+      code: string
+      own: boolean
+      elsewhere: boolean
+      obtainedFrom: string[]
+      count: number
+    }[]
+  >`
+    SELECT s.code, c."setId" = s.id AS own, c."releasedIn" <> '{}' AS elsewhere,
+      c."obtainedFrom", count(*)::int AS count
     FROM "CardSet" AS s
     JOIN "Card" AS c ON c."setId" = s.id OR s.code = ANY(c."releasedIn")
     WHERE ${only}::text IS NULL OR s.code = ${only}
-    GROUP BY s.code`
-  return new Map(rows.map((r) => [r.code, r.count]))
+    GROUP BY 1, 2, 3, 4`
+  const sum = (list: { count: number }[]) =>
+    list.reduce((n, r) => n + r.count, 0)
+  return new Map(
+    [...Map.groupBy(rows, (r) => r.code)].map(([code, prints]) => {
+      const inProduct = (r: { obtainedFrom: string[] }) =>
+        r.obtainedFrom.some((name) => productSetCodes(name).includes(code))
+      const hasProduct = prints.some(inProduct)
+      const released = prints.filter(
+        (r) => !r.own || (hasProduct ? inProduct(r) : !r.elsewhere),
+      )
+      return [code, { releasedCount: sum(released), allCount: sum(prints) }]
+    }),
+  )
 }
 
 export async function listSets(): Promise<SetResponse[]> {
   const [rows, counts] = await Promise.all([
     prisma.cardSet.findMany({ select: SET_SELECT, orderBy: { code: 'asc' } }),
-    releasedCounts(),
+    printCounts(),
   ])
-  return rows.map((row) => toSetResponse(row, counts.get(row.code) ?? 0))
+  return rows.map((row) => toSetResponse(row, counts.get(row.code)))
 }
 
 export async function readSetCode(event: H3Event): Promise<string> {
@@ -97,8 +145,8 @@ export async function getSetOr404(event: H3Event): Promise<SetResponse> {
 export async function describeSet(
   row: Parameters<typeof toSetResponse>[0],
 ): Promise<SetResponse> {
-  const counts = await releasedCounts(row.code)
-  return toSetResponse(row, counts.get(row.code) ?? 0)
+  const counts = await printCounts(row.code)
+  return toSetResponse(row, counts.get(row.code))
 }
 
 export function setNotFound(code: string): Error {

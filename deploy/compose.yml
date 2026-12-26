@@ -33,7 +33,7 @@ services:
       LOG_DIR: /app/logs
     volumes:
       - ./images:/app/data/images:ro
-      # app.log, read by the back office; it outlives the container.
+      # app.log; it outlives the container.
       - ./app-logs:/app/logs
     healthcheck:
       test:

@@ -272,7 +272,7 @@
   "sets": {
     "eyebrow": "Collection",
     "title": "Sets",
-    "intro": "Each card belongs to the set of its card number, reprints included.",
+    "intro": "Each set shows the cards that came out in it, SP cards and reprints from other sets included.",
     "loadError": "Sets can’t be loaded right now",
     "familiesLabel": "Set families",
     "families": {
@@ -280,7 +280,7 @@
       "EB": "Extra Boosters",
       "PRB": "Premium Boosters",
       "ST": "Starter Decks",
-      "P": "Others",
+      "P": "Promos & rewards",
       "CS": "Championships & tournaments",
       "GIFT": "Boxes & collections"
     },
@@ -294,6 +294,7 @@
     "cardsWithVariants": "cards, variants included",
     "releasedOn": "Released {date}",
     "releasesOn": "Releases {date}",
+    "showAll": "Versions released elsewhere",
     "filterCards": "Filter these cards",
     "seo": {
       "description": "All {count} cards from the ONE PIECE Card Game set {name}, variants included."
@@ -487,6 +488,7 @@
     },
     "route": {
       "parametersOf": "Parameters for {path}",
+      "exampleOf": "Example for {path}",
       "parameter": "Parameter",
       "values": "Values",
       "description": "Description",
@@ -557,14 +559,15 @@
       "description": "{name}: {count} cards, the prizes and packs of the event."
     },
     "dates": "From {start} to {end}",
+    "day": "On {start}",
     "state": {
       "upcoming": "Upcoming",
       "ongoing": "Ongoing",
       "ended": "Ended"
     },
     "season": "Season {n}",
-    "tournament": "Tournament",
-    "product": "Box",
+    "tournament": "Event",
+    "product": "Collection",
     "releasedIn": "Released in {date}",
     "releasesIn": "Releases in {date}",
     "packsLabel": "Packs of the event",

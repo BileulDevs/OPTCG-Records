@@ -272,7 +272,7 @@
   "sets": {
     "eyebrow": "Collection",
     "title": "Sets",
-    "intro": "Chaque carte appartient au set de son numéro, réimpressions comprises.",
+    "intro": "Chaque set montre les cartes sorties dedans, SP et réimpressions d’autres sets comprises.",
     "loadError": "Les sets ne peuvent pas être chargés pour le moment",
     "familiesLabel": "Familles de sets",
     "families": {
@@ -280,7 +280,7 @@
       "EB": "Extra boosters",
       "PRB": "Premium boosters",
       "ST": "Starter decks",
-      "P": "Autres",
+      "P": "Promos & récompenses",
       "CS": "Championnats & tournois",
       "GIFT": "Coffrets & collections"
     },
@@ -294,6 +294,7 @@
     "cardsWithVariants": "cartes, variantes comprises",
     "releasedOn": "Sorti le {date}",
     "releasesOn": "Sortie le {date}",
+    "showAll": "Versions sorties ailleurs",
     "filterCards": "Filtrer ces cartes",
     "seo": {
       "description": "Les {count} cartes du set {name} du ONE PIECE Card Game, variantes comprises."
@@ -487,6 +488,7 @@
     },
     "route": {
       "parametersOf": "Paramètres de {path}",
+      "exampleOf": "Exemple pour {path}",
       "parameter": "Paramètre",
       "values": "Valeurs",
       "description": "Description",
@@ -557,14 +559,15 @@
       "description": "{name} : {count} cartes, récompenses et packs de l’événement."
     },
     "dates": "Du {start} au {end}",
+    "day": "Le {start}",
     "state": {
       "upcoming": "À venir",
       "ongoing": "En cours",
       "ended": "Terminé"
     },
     "season": "Saison {n}",
-    "tournament": "Tournoi",
-    "product": "Coffret",
+    "tournament": "Événement",
+    "product": "Collection",
     "releasedIn": "Sorti en {date}",
     "releasesIn": "Sortie en {date}",
     "packsLabel": "Packs de l’événement",

@@ -15,7 +15,7 @@ defineProps<{
 <template>
   <NuxtLink
     :to="to ?? `/sets/${set.code}`"
-    class="tile group relative isolate flex h-full min-h-40 flex-col justify-between gap-6 overflow-hidden p-5 transition-colors hover:bg-raised focus-visible:-outline-offset-2"
+    class="tile group relative isolate flex h-full min-h-40 flex-col justify-between gap-6 overflow-hidden p-4 transition-colors sm:p-5 hover:bg-raised focus-visible:-outline-offset-2"
   >
     <template v-if="set.image && poster">
       <img
@@ -57,20 +57,26 @@ defineProps<{
       <span class="fade pointer-events-none absolute inset-0 -z-10" />
     </template>
     <span class="flex items-start justify-between gap-3">
+      <!-- The names of the products and events are in English in every language. -->
       <span
-        class="display transition-colors group-hover:text-yolk"
+        lang="en"
+        class="display min-w-0 wrap-break-word hyphens-auto transition-colors group-hover:text-yolk"
         :class="
           // A code or years on one line; a long one (CS-25-26) smaller. A name may wrap.
-          heading && heading.length > 9
-            ? 'text-xl leading-tight sm:text-2xl'
+          heading && !/^\d/.test(heading)
+            ? 'text-[0.9375rem] leading-tight max-[359px]:text-[0.8125rem] sm:text-lg'
             : (heading ?? set.code).length > 7
-              ? 'text-xl whitespace-nowrap sm:text-2xl'
+              ? 'text-lg whitespace-nowrap sm:text-2xl'
               : 'text-2xl whitespace-nowrap sm:text-3xl'
         "
         >{{ heading ?? set.code }}</span
       >
       <span
-        class="mt-1 text-right font-mono text-[0.6875rem] text-muted tabular-nums transition-opacity duration-300 group-hover:opacity-0"
+        class="mt-1 shrink-0 text-right font-mono text-[0.6875rem] text-muted tabular-nums transition-opacity duration-300 group-hover:opacity-0"
+        :class="
+          heading &&
+          'max-sm:absolute max-sm:right-4 max-sm:bottom-9 min-[360px]:max-sm:bottom-4'
+        "
       >
         {{ set.releasedCount }}
       </span>
