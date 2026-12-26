@@ -199,7 +199,7 @@ The prints of a set, with the pagination, filters, search and sorting of `GET /a
 
 ## `GET /api/events`
 
-The events (championship seasons and tournament series: `CS-2024`, `SP`), sorted by code, without pagination:
+The events (championship seasons, tournament series, and the collections promos are sold in: `CS-2024`, `TP`, `PCC`), sorted by code, without pagination:
 
 ```json
 [

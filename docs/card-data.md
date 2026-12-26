@@ -1,6 +1,6 @@
 # Card data
 
-Format fixed on 2026-11-28 from the official English card list. The counts below are those of the database on 2026-12-16: 7,901 prints in 68 sets. The reference schema is `CardInputSchema` in [`shared/schemas/card.ts`](../shared/schemas/card.ts); this document explains its choices.
+Format fixed on 2026-11-28 from the official English card list. The counts below are those of the database on 2026-12-26: 8,199 prints in 68 sets. The reference schema is `CardInputSchema` in [`shared/schemas/card.ts`](../shared/schemas/card.ts); this document explains its choices.
 
 ## Where the data comes from
 
@@ -19,9 +19,9 @@ A card is identified by `code` + `artVariant`. The same code (for example `OP01-
 
 | `artVariant` | Meaning                                       | Count |
 | ------------ | --------------------------------------------- | ----: |
-| `null`       | Base print                                    | 3,290 |
-| `p1` … `p12` | Alternate art (parallel)                      | 2,711 |
-| `r1`, `r2`…  | Reprint in another product (same card number) | 1,900 |
+| `null`       | Base print                                    | 3,301 |
+| `p1` … `p12` | Alternate art (parallel)                      | 2,795 |
+| `r1`, `r2`…  | Reprint in another product (same card number) | 2,103 |
 
 Variants follow our own numbering: for each card number, the `p` on one side and the `r` on the other are counted 1, 2, 3… without gaps, first the prints of the official list in its order, then those added from outside the list ([Prints outside the list](#prints-outside-the-list)) in theirs. Some prints in another language have their own series (`OP06-118_p1-FR`), see [Prints in other languages](#prints-in-other-languages). The English site skips numbers (`p3` then `p5`) and the images come from several sources: following its numbers no longer makes sense. Every variant has its base print.
 
@@ -41,7 +41,7 @@ The Prisma model ([`prisma/schema.prisma`](../prisma/schema.prisma)) has these t
 
 - **`CardSet`**: one set per code (`OP-01`, `P`, `TR`…), with its product name.
 - **`Card`**: one row per print, attached to its set. The fields are those of the Zod schema below; `type` and `colors` are PostgreSQL enums, `effects` is JSON.
-- **`Event`**: one event per code (`CS-2024`, `SP`), linked to its prints (many to many; see [Events](#events)).
+- **`Event`**: one event or collection per code (`CS-2024`, `PCC`), linked to its prints (many to many; see [Events](#events)).
 - **`Restriction`** ([Banlist](#banlist)) and **`Sleeve`** (the official sleeves of the simulator).
 
 The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the card number followed by our variant (see above). It can differ from the official site's, which skips numbers and differs by language (the manga Chopper is `EB01-006_p2` in English, `EB01-006_p1` in French). It sits next to `code` and `artVariant`: a unique constraint on `(code, artVariant)` would let two base prints through, since PostgreSQL treats two `null` as different. The `searchName` column serves the `q` search: the name in lower case, without accents or punctuation (`searchKey` in [`shared/search.ts`](../shared/search.ts)). The seed computes it; the API does not return it. There is no `verified` field: it was for reviewing OCR cards, dropped in v1.
@@ -69,7 +69,7 @@ In the order of the API and the files: the print, the card, its text, what is sp
 | `specialRarities`  | List of `SP TR MANGA TROPHY`, in that order                                             | Rarities of the print on top of the card's (shown "SR / SP"), possibly several (`OP05-119_p5` is SP and Manga). The official list gives `SP CARD` or `TR` as the rarity: those values go here, and the rarity is the base print's. `MANGA` and `TROPHY` (the trophy version of a card) are set by hand. API filter `rarity=SP` (AND). |
 | `block`            | `"1"` to `"9"` or `"X"`                                                                 | Text, since some cards show `X`. `null` for a DON!!, a trophy card and the `P-000` promos.                                                                                                                                                                                                                                            |
 | `artists`          | List                                                                                    | Illustrators credited on the print, in printed order; empty list while unknown. Read on the cards (see [Illustrators](#illustrators)). API filter `artist` (contains, case-insensitive).                                                                                                                                              |
-| `obtainedFrom`     | List of products                                                                        | A print can come from several products; only `ST14-010_r1` names none.                                                                                                                                                                                                                                                                |
+| `obtainedFrom`     | List of products                                                                        | Where the print came out, never empty; each entry leads to a page (see [Where a print comes from](#where-a-print-comes-from)).                                                                                                                                                                                                        |
 | `events`           | Event codes                                                                             | Events the print is a prize or a pack of (`CS-2024`); empty for most. See [Events](#events). API filter `event`.                                                                                                                                                                                                                      |
 | `releasedIn`       | Set codes (computed)                                                                    | Sets the print came out in other than the set of its number, read at the end of the `obtainedFrom` products (`[EB-05]`, and both sets of a combined booster `[OP14-EB04]`). Computed when the card is written, not returned by the API: it serves the `includeReleased` filter.                                                       |
 | `sourceUrl`        | https URL or `null`                                                                     | Link to the card on the official list. The site has no page per card: it is a search by number (`/cardlist/?freewords=OP01-001`), which shows the print and its variants. `null` for a card entered by hand and absent from the site.                                                                                                 |
@@ -140,7 +140,7 @@ Rules:
 
 ## Prints in other languages
 
-Some prints came out in one language only: the French, Japanese and Chinese sites list some that the English list lacks. They are in the database like the other prints, with their language: 20 French, 208 Japanese and 117 Chinese ones, DON!! aside.
+Some prints came out in one language only: the French, Japanese and Chinese sites list some that the English list lacks. They are in the database like the other prints, with their language: 49 French, 269 Japanese and 117 Chinese ones, DON!! aside.
 
 - **Id**: `language` tells the language, not the id. Most of these prints follow the common numbering (`OP01-001_p3` is Japanese); the first ones entered carry the language as a suffix (`-FR`, `-JP`, `-CN`). Each site numbers its prints its own way: `OP06-118_p2` is the manga Zoro in English and a TR in French, hence that suffix, which can never meet an English id.
 - **The rest** (English name, effect, stats, traits…) follows the base print of the same number. A number that exists only in Japanese (`P-087`, `WTL-001`) has its Japanese print as its base. The print joins the set of its number, and `obtainedFrom` (the English name of the booster it comes out in, Chinese `OPC-11` → `OP-11`) gives `releasedIn`.
@@ -158,14 +158,22 @@ A card the list has no print of (a new number, like the Event Pack Vol. 9 promos
 
 ## Events
 
-A championship season is an **event**, not a set: its prizes (regionals, finals, trophies) and its packs (Event Pack, Celebration Pack…) stay in the set of their number (`OP07-109_p6` is in `OP-07`), and are also linked to the event. A tournament series is one too: its Tournament Packs, its store prizes… Current events:
+A championship season is an **event**, not a set: its prizes (regionals, finals, trophies) and its packs (Event Pack, Celebration Pack…) stay in the set of their number (`OP07-109_p6` is in `OP-07`), and are also linked to the event. The other places a promo comes from are events too. Their `kind` gives their group on the sets page:
 
-- championship seasons: `CS-2023`, `CS-2024`, `CS-25-26`, `CS-26-27`, shown by their years ("2025-2026"), a tab per season or per stage;
-- tournament series: `SP` (Store Prizes: Tournament Packs, Store Championships, Store Tournaments), `FFC` (Flame-Flame Fruit Coliseum), `AT` (Anniversary Tournaments, a tab per anniversary), `TC` (Treasure Cups), shown by their name.
+- `TOURNAMENT`, "Championships & tournaments": what is received by playing or by coming. The championship seasons (`CS-2023`, `CS-2024`, `CS-25-26`, `CS-26-27`, shown by their years, a tab per season or per stage), the tournament and event packs (`TP`, `EP`), the release events (`RE`, `PR`), the store events (`SE`, `JE` in Japan and Asia, `CNE` in China), the conventions and collaborations (`CV`)…
+- `PRODUCT`, "Boxes & collections": what is bought. The Premium Card Collections (`PCC`), the anniversary sets (`ANS`), the promotion packs (`PP`), the magazines (`MAG`), the deck sets (`DS`), the tins (`TINS`)…
 
-The sets page groups them under "Championships & tournaments", seasons first.
+The sets page shows the championship seasons first, newest first, then the pages with the most cards.
 
-An event has a code (`CS-YYYY` or `CS-YY-YY`, capitals for a series: `SP`, `AT`), a name (`Championship -25-26-`, in the format of the official names), dates (`startDate`, `endDate`, regional finals included), a location (`location`, absent for a season played in several places), its poster in `data/images/events/` (`/images/events/CS-2024.webp`) and optional `packs`: `{ "name", "from", "image", "startDate", "endDate" }`, one tab per pack on its page, grouping its cards whose `obtainedFrom` cites one of the names in `from`; a stage of the event (a season, an anniversary) has its own visual and dates, which the page header shows while its tab is open. Its state (upcoming, ongoing, over) is not stored: the API computes it from the dates. A card is linked to the events it is a prize or a pack of; an added print does not inherit those of its base print.
+An event has a code (`CS-YYYY` or `CS-YY-YY`, capitals for the others: `TP`, `PCC`), a name (`Championship -25-26-`, in the format of the official names), dates (`startDate`, `endDate`, regional finals included), a location (`location`, absent for a season played in several places), its poster in `data/images/events/` (`/images/events/CS-2024.webp`) and optional `packs`: `{ "name", "from", "image", "startDate", "endDate", "releasedAt" }`, one tab per pack on its page, grouping its cards whose `obtainedFrom` cites one of the names in `from`; a stage of the event (a season, an anniversary) has its own visual and dates, which the page header shows while its tab is open; a product has its release day or month (`releasedAt`) instead. Its state (upcoming, ongoing, over) is not stored: the API computes it from the dates. A card is linked to the events it is a prize or a pack of; an added print does not inherit those of its base print.
+
+### Where a print comes from
+
+`obtainedFrom` is free text, with one rule: **every entry leads to a page**. Either it ends with the code of a known set (`-ROMANCE DAWN- [OP01]`), or it is in the `from` of a pack of one of the print's events. A vague entry ("Promotion card") is not allowed: the product or the event is looked up first.
+
+An entry can be in several packs: an Event Pack was also given at the regionals. The link of the card page opens the pack with the fewest entries, which says the most ([`event-link.ts`](../app/utils/event-link.ts)).
+
+A product that reprints a card without any change adds its name to `obtainedFrom` of the existing print, not a new print.
 
 ## Manual corrections
 
