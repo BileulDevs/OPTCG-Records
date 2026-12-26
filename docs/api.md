@@ -160,7 +160,7 @@ All optional, combined with each other (AND) and with pagination; `meta.total` c
 
 ### Sorting
 
-- `sort`: `release` (default), `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the set's release date (promos, without a date, last), then by number: OP-01 comes first, as in the site's catalogue. `id` sorts by number, alphabetically (EB01 before OP01). `firstSet=OP-05` puts the cards of that set before all the others, each part in the order asked for.
+- `sort`: `release` (default), `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the set's release date (promos, without a date, last), then by number: OP-01 comes first, as in the site's catalogue. With a single `set`, `release` lists its cards by number, then the other numbers released in it (TR, reprints), then the SP. `id` sorts by number, alphabetically (EB01 before OP01). `firstSet=OP-05` puts the cards of that set before all the others, each part in the order asked for.
 - Ties are broken by `id`, so pages stay stable.
 - With `cost` or `power`, cards without a value go to the end of the list.
 

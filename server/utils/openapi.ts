@@ -162,7 +162,7 @@ const CARD_FILTERS = [
   query(
     'sort',
     { enum: [...SORT_FIELDS], default: DEFAULT_SORT },
-    'Sort field; ties are broken by id, cards without the value come last.',
+    'Sort field; ties are broken by id, cards without the value come last. With a single set, release lists its cards by number, then the other numbers released in it, then the SP.',
   ),
   query('order', { enum: ['asc', 'desc'], default: 'asc' }, 'Sort order.'),
   query(

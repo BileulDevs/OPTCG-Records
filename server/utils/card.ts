@@ -1,5 +1,6 @@
 import type { Prisma } from '../generated/prisma/client.ts'
 import type { CardListQuery, CardListResponse } from '#shared/schemas/card-list'
+import { DEFAULT_SORT } from '#shared/card-values'
 import { idPrefix } from '#shared/search'
 import {
   type CardItem,
@@ -202,46 +203,59 @@ export function cardOrderBy(
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 
+/**
+ * One page of the prints matching the query, and `extra` when given. `groups` lists them in
+ * several parts end to end, each sorted alike: the parts must cover every print, once.
+ */
 export async function listCards(
   query: CardListQuery,
-  extra?: Prisma.CardWhereInput,
+  extra: Prisma.CardWhereInput = {},
+  groups: Prisma.CardWhereInput[] = [{}],
 ): Promise<CardListResponse> {
   const base = await cardWhere(query)
-  const where = extra ? { AND: [base, extra] } : base
-  const find = (
-    tx: Prisma.TransactionClient,
-    part: Prisma.CardWhereInput,
-    skip: number,
-    take: number,
-  ) =>
-    tx.card.findMany({
-      where: part,
-      include: CARD_INCLUDE,
-      orderBy: cardOrderBy(query),
-      skip,
-      take,
-    })
-  const skip = (query.page - 1) * query.limit
+  const set = { code: query.firstSet }
+  const parts = query.firstSet ? [{ set }, { NOT: { set } }] : groups
   const { rows, total } = await prisma.$transaction(async (tx) => {
-    const total = await tx.card.count({ where })
-    if (!query.firstSet)
-      return { rows: await find(tx, where, skip, query.limit), total }
-    // Two lists end to end: the cards of the set, then the others.
-    const set = { code: query.firstSet }
-    const inSet = { AND: [where, { set }] }
-    const others = { AND: [where, { NOT: { set } }] }
-    const setTotal = await tx.card.count({ where: inSet })
-    const start = await find(tx, inSet, skip, query.limit)
-    const rest = await find(
-      tx,
-      others,
-      Math.max(skip - setTotal, 0),
-      query.limit - start.length,
-    )
-    return { rows: [...start, ...rest], total }
+    const rows: CardRow[] = []
+    let total = 0
+    for (const part of parts) {
+      const where = { AND: [base, extra, part] }
+      const skip = Math.max((query.page - 1) * query.limit - total, 0)
+      rows.push(
+        ...(await tx.card.findMany({
+          where,
+          include: CARD_INCLUDE,
+          orderBy: cardOrderBy(query),
+          skip,
+          take: query.limit - rows.length,
+        })),
+      )
+      total += await tx.card.count({ where })
+    }
+    return { rows, total }
   })
   return {
     data: rows.map(toCardItem),
     meta: { page: query.page, limit: query.limit, total },
   }
+}
+
+/**
+ * The prints of one set. The default sort is close to Bandai's card list: by number, the SP
+ * last. Bandai mixes the other numbers in; here they follow the set's own cards.
+ */
+export function listSetCards(
+  query: CardListQuery,
+  code: string,
+  extra?: Prisma.CardWhereInput,
+): Promise<CardListResponse> {
+  if (query.sort !== DEFAULT_SORT || query.firstSet)
+    return listCards(query, extra)
+  const own = { set: { code } }
+  const sp = { specialRarities: { has: 'SP' } }
+  return listCards({ ...query, sort: 'id' }, extra, [
+    { AND: [own, { NOT: sp }] },
+    { NOT: { OR: [own, sp] } },
+    sp,
+  ])
 }

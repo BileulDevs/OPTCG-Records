@@ -10,9 +10,9 @@ import {
 export default defineEventHandler(async (event): Promise<CardListResponse> => {
   const set = await getSetOr404(event)
   const query = await getValidatedQuery(event, CardListQuerySchema.parse)
-  if (!query.includeReleased) return listCards({ ...query, set: [set.code] })
-  return listCards(
-    { ...query, set: undefined },
-    { OR: [{ set: { code: set.code } }, { releasedIn: { has: set.code } }] },
-  )
+  const own = { set: { code: set.code } }
+  const prints = query.includeReleased
+    ? { OR: [own, { releasedIn: { has: set.code } }] }
+    : own
+  return listSetCards({ ...query, set: undefined }, set.code, prints)
 })

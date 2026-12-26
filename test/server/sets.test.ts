@@ -94,8 +94,8 @@ describe('prints released in another set', () => {
       )
     expect(await cards('')).toEqual(['ST11-005'])
     expect(await cards('?includeReleased=true')).toEqual([
-      'OP01-006_r1',
       'ST11-005',
+      'OP01-006_r1',
     ])
   })
 })
@@ -133,6 +133,54 @@ describe('GET /api/sets/:code/cards', () => {
     )
     expect(meta).toEqual({ page: 2, limit: 2, total: 5 })
     expect(data.map((c) => c.id)).toEqual(['OP01-006', 'OP01-006_r1'])
+  })
+
+  it('lists the cards of the set, then the other numbers, then the SP', async () => {
+    const releasedIn = (id: string, codes: string[]) =>
+      prisma.card.update({ where: { id }, data: { releasedIn: codes } })
+    const special = (id: string, rarities: string[]) =>
+      prisma.card.update({ where: { id }, data: { specialRarities: rarities } })
+    await releasedIn('ST11-005', ['OP-01'])
+    await releasedIn('EB01-023_p1', ['OP-01'])
+    await releasedIn('EB01-023_p2', ['OP-01'])
+    await special('OP01-001_p1', ['SP'])
+    await special('EB01-023_p2', ['TR'])
+    await clearApiCache()
+    const ids = (query: string) =>
+      $fetch<CardListResponse>(`/api/sets/OP-01/cards${query}`).then((r) =>
+        r.data.map((c) => c.id),
+      )
+    const expected = [
+      'OP01-001',
+      'OP01-006',
+      'OP01-006_r1',
+      'OP01-037',
+      'EB01-023_p2',
+      'ST11-005',
+      'EB01-023_p1',
+      'OP01-001_p1',
+    ]
+    try {
+      expect(await ids('?includeReleased=true')).toEqual(expected)
+      const pages = await Promise.all(
+        [1, 2, 3].map((p) => ids(`?includeReleased=true&limit=3&page=${p}`)),
+      )
+      expect(pages.flat()).toEqual(expected)
+      // The card list filtered by one set too; OP01-006_r1 came out in PRB-01.
+      const { data } = await $fetch<CardListResponse>(
+        '/api/cards?set=OP-01&includeReleased=true',
+      )
+      expect(data.map((c) => c.id)).toEqual(
+        expected.filter((id) => id !== 'OP01-006_r1'),
+      )
+      // Another sort is that sort, without groups.
+      expect(await ids('?includeReleased=true&sort=id')).toEqual(
+        expected.toSorted(),
+      )
+    } finally {
+      await loadFixtures(prisma)
+      await clearApiCache()
+    }
   })
 
   it('applies the card filters, but not a set parameter', async () => {
