@@ -95,7 +95,7 @@ In the order of the API and the files: the print, the card, its text, what is sp
 
 ## Trophy cards
 
-The trophy cards given to tournament winners (the Flame-Flame Fruit Coliseum fruit…) are not playable and have no official number. They are entered by hand, with type `Trophy`, rarity `TROPHY` and no stats (no cost, power, counter, trigger or block). They form their own set, `TR` ("Trophy Cards"), numbered `TR-001`, `TR-002`… apart from the promos (the sets page lists it with them, under "Promos & trophies"), so as not to take a number Bandai might later give a promo. The versions of one trophy (one per region) are variants: `TR-001_p1`.
+The trophy cards given to tournament winners (the Flame-Flame Fruit Coliseum fruit…) are not playable and have no official number. They are entered by hand, with type `Trophy`, rarity `TROPHY` and no stats (no cost, power, counter, trigger or block). They form their own set, `TR` ("Trophy Cards"), numbered `TR-001`, `TR-002`… apart from the promos (the sets page lists it with them, under "Promos & rewards"), so as not to take a number Bandai might later give a promo. The versions of one trophy (one per region) are variants: `TR-001_p1`.
 
 ## DON!! cards
 

@@ -12,11 +12,11 @@ const { number } = useFormat()
 
 /** Product families, by the prefix of the set code; unknown prefixes go last. */
 const FAMILIES = ['OP', 'EB', 'PRB', 'P', 'ST']
-const OTHERS = ['P', 'WT100', 'TR']
+const PROMOS = ['P', 'WT100', 'TR']
 
 const families = computed(() => {
   const byPrefix = Map.groupBy(sets.value ?? [], (s) =>
-    OTHERS.includes(s.code) ? 'P' : s.code.split('-')[0]!,
+    PROMOS.includes(s.code) ? 'P' : s.code.split('-')[0]!,
   )
   const order = FAMILIES
   const setFamilies = [...byPrefix]
@@ -33,7 +33,7 @@ const families = computed(() => {
       cards: list.reduce((n, s) => n + s.cardCount, 0),
       sets: (prefix === 'P'
         ? list.toSorted(
-            (a, b) => OTHERS.indexOf(a.code) - OTHERS.indexOf(b.code),
+            (a, b) => PROMOS.indexOf(a.code) - PROMOS.indexOf(b.code),
           )
         : list
       ).map((s) => ({

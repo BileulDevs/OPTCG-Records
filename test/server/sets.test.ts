@@ -174,7 +174,12 @@ describe('pages /sets and /sets/:code', () => {
 
   it('lists the sets by product family, each linking to its page', async () => {
     const html = await page('/sets')
-    const families = ['Boosters', 'Extra Boosters', 'Others', 'Starter Decks']
+    const families = [
+      'Boosters',
+      'Extra Boosters',
+      'Promos &amp; rewards',
+      'Starter Decks',
+    ]
     const positions = families.map((f) => html.indexOf(`>${f}`))
     expect(positions.every((p) => p > 0)).toBe(true)
     expect(positions).toEqual([...positions].sort((a, b) => a - b))
