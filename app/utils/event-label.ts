@@ -20,3 +20,17 @@ export function eventLabel(
   }
   return { title: name, season: null, championship: false }
 }
+
+/** Order of the event pages: the championships, newest first, then the most cards first. */
+export function compareEvents(
+  a: { code: string; cardCount: number },
+  b: { code: string; cardCount: number },
+): number {
+  const isChampionship = (code: string) => code.startsWith('CS-')
+  if (isChampionship(a.code) && isChampionship(b.code))
+    return b.code.localeCompare(a.code)
+  return (
+    Number(isChampionship(b.code)) - Number(isChampionship(a.code)) ||
+    b.cardCount - a.cardCount
+  )
+}

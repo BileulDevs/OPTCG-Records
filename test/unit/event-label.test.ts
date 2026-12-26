@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { eventLabel } from '../../app/utils/event-label'
+import { compareEvents, eventLabel } from '../../app/utils/event-label'
 
 describe('eventLabel', () => {
   it('reads the years and season of a championship code', () => {
@@ -27,5 +27,31 @@ describe('eventLabel', () => {
       season: null,
       championship: false,
     })
+  })
+})
+
+describe('compareEvents', () => {
+  it('puts the championships first, newest first, then the most cards', () => {
+    const pages = [
+      ['CS-2023', 209],
+      ['CS-2024', 203],
+      ['CS-25-26', 159],
+      ['CS-26-27', 120],
+      ['GAO', 9],
+      ['RE', 989],
+      ['TP', 150],
+    ].map(([code, cardCount]) => ({
+      code: String(code),
+      cardCount: Number(cardCount),
+    }))
+    expect(pages.toSorted(compareEvents).map((e) => e.code)).toEqual([
+      'CS-26-27',
+      'CS-25-26',
+      'CS-2024',
+      'CS-2023',
+      'RE',
+      'TP',
+      'GAO',
+    ])
   })
 })

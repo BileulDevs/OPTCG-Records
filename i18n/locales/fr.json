@@ -558,14 +558,15 @@
       "description": "{name} : {count} cartes, récompenses et packs de l’événement."
     },
     "dates": "Du {start} au {end}",
+    "day": "Le {start}",
     "state": {
       "upcoming": "À venir",
       "ongoing": "En cours",
       "ended": "Terminé"
     },
     "season": "Saison {n}",
-    "tournament": "Tournoi",
-    "product": "Coffret",
+    "tournament": "Événement",
+    "product": "Collection",
     "releasedIn": "Sorti en {date}",
     "releasesIn": "Sortie en {date}",
     "packsLabel": "Packs de l’événement",

@@ -558,14 +558,15 @@
       "description": "{name}: {count} cards, the prizes and packs of the event."
     },
     "dates": "From {start} to {end}",
+    "day": "On {start}",
     "state": {
       "upcoming": "Upcoming",
       "ongoing": "Ongoing",
       "ended": "Ended"
     },
     "season": "Season {n}",
-    "tournament": "Tournament",
-    "product": "Box",
+    "tournament": "Event",
+    "product": "Collection",
     "releasedIn": "Released in {date}",
     "releasesIn": "Releases in {date}",
     "packsLabel": "Packs of the event",

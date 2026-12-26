@@ -558,14 +558,15 @@
       "description": "{name}：イベントの賞品とパックのカード{count}枚。"
     },
     "dates": "{start}～{end}",
+    "day": "{start}",
     "state": {
       "upcoming": "開催予定",
       "ongoing": "開催中",
       "ended": "終了"
     },
     "season": "シーズン{n}",
-    "tournament": "大会",
-    "product": "ボックス",
+    "tournament": "イベント",
+    "product": "コレクション",
     "releasedIn": "{date}発売",
     "releasesIn": "{date}発売予定",
     "packsLabel": "イベントのパック",

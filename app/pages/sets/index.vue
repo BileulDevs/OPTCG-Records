@@ -56,26 +56,20 @@ const families = computed(() => {
       prefix,
       label: t(`sets.families.${prefix}`),
       cards: list.reduce((n, e) => n + e.cardCount, 0),
-      sets: list
-        .toSorted(
-          (a, b) =>
-            Number(!a.code.startsWith('CS-')) -
-            Number(!b.code.startsWith('CS-')),
-        )
-        .map((e) => {
-          const { title, season, championship } = eventLabel(e.code, e.name)
-          return {
-            ...e,
-            kind: championship
-              ? splitSetName(e.name).kind
-              : t(e.kind === 'PRODUCT' ? 'event.product' : 'event.tournament'),
-            title: season ? t('event.season', { n: season }) : '',
-            heading: title,
-            releasedCount: e.cardCount,
-            releasedAt: null,
-            to: `/events/${e.code}`,
-          }
-        }),
+      sets: list.toSorted(compareEvents).map((e) => {
+        const { title, season, championship } = eventLabel(e.code, e.name)
+        return {
+          ...e,
+          kind: championship
+            ? splitSetName(e.name).kind
+            : t(e.kind === 'PRODUCT' ? 'event.product' : 'event.tournament'),
+          title: season ? t('event.season', { n: season }) : '',
+          heading: title,
+          releasedCount: e.cardCount,
+          releasedAt: null,
+          to: `/events/${e.code}`,
+        }
+      }),
     }))
   const isStarter = (f: { prefix: string }) => f.prefix === 'ST'
   return [
