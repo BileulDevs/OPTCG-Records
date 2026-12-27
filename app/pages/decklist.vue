@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // The deck lives in the address only (?deck=, app/utils/decklist.ts): nothing is stored.
+import type { DeckView } from '~/components/deck/DeckTabs.vue'
 import { cleanName } from '#shared/deck-name'
 import type { CardItem } from '#shared/schemas/card'
 import type { CardListResponse } from '#shared/schemas/card-list'
@@ -118,6 +119,9 @@ const typedName = computed({
   get: () => name.value,
   set: (value: string) => (name.value = cleanName(value)),
 })
+function show(view: DeckView) {
+  isEditing.value = view === 'edit'
+}
 function clear() {
   entries.value = []
   name.value = ''
@@ -199,36 +203,27 @@ usePageSeo(() => ({
           @keydown.enter="($event.target as HTMLInputElement).blur()"
         />
       </template>
-      <template v-if="entries.length" #aside>
-        <div class="flex flex-wrap gap-2 lg:justify-end">
-          <button
-            type="button"
-            class="btn btn-primary cursor-pointer"
-            @click="copyLink"
-          >
-            <span aria-live="polite">{{
-              $t(copied === 'link' ? 'deck.linkCopied' : 'deck.copyLink')
-            }}</span>
-          </button>
-          <button
-            type="button"
-            class="btn btn-ghost cursor-pointer"
-            @click="copyExport"
-          >
-            <span aria-live="polite">{{
-              $t(copied === 'export' ? 'common.copied' : 'deck.export')
-            }}</span>
-          </button>
-          <button
-            type="button"
-            class="btn btn-ghost cursor-pointer"
-            @click="isEditing = !isEditing"
-          >
-            {{ $t(isEditing ? 'deck.preview' : 'deck.edit') }}
-          </button>
-        </div>
-      </template>
     </PageHeader>
+    <DeckTabs
+      :current="isEditing ? 'edit' : 'preview'"
+      :query="address"
+      @show="show"
+    >
+      <template v-if="entries.length" #default>
+        <button type="button" class="tool" @click="copyExport">
+          <DeckIcon :name="copied === 'export' ? 'check' : 'copy'" />
+          <span aria-live="polite">{{
+            $t(copied === 'export' ? 'common.copied' : 'deck.export')
+          }}</span>
+        </button>
+        <button type="button" class="tool tool-main" @click="copyLink">
+          <DeckIcon :name="copied === 'link' ? 'check' : 'link'" />
+          <span aria-live="polite">{{
+            $t(copied === 'link' ? 'deck.linkCopied' : 'deck.copyLink')
+          }}</span>
+        </button>
+      </template>
+    </DeckTabs>
 
     <div v-if="refused" class="pt-6">
       <p class="mb-2 text-sm text-muted">{{ $t('deck.copyByHand') }}</p>

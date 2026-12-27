@@ -213,7 +213,7 @@ describe('smoke journeys', () => {
     await page.getByRole('button', { name: 'All cards' }).click()
     await page.getByRole('button', { name: /^Add .*OP01-006\)/ }).click()
     await page.waitForURL(/\?deck=OP01-006$/)
-    await page.getByRole('button', { name: 'Preview' }).click()
+    await page.getByRole('link', { name: 'Preview' }).click()
     await page.getByText('×1').waitFor()
     expect(await axeViolations(page)).toEqual([])
   })

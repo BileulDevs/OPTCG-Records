@@ -408,8 +408,6 @@
     "linkCopied": "Lien copié",
     "export": "Copier pour le simulateur",
     "copyByHand": "Votre navigateur a refusé la copie. Copiez ce texte :",
-    "preview": "Aperçu",
-    "edit": "Modifier",
     "seeDeck": "Voir le deck",
     "clear": "Vider le deck",
     "clearAsk": "Vider tout le deck ?",
@@ -428,7 +426,12 @@
     },
     "removeLeader": "Retirer",
     "name": "Nom de la liste (facultatif)",
-    "cardUnit": "carte | carte | cartes"
+    "cardUnit": "carte | carte | cartes",
+    "tabs": {
+      "label": "Vues du deck",
+      "preview": "Aperçu",
+      "edit": "Modifier"
+    }
   },
   "sleeves": {
     "eyebrow": "Accessoires",

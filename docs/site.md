@@ -12,7 +12,7 @@ Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/ass
 | `/events/[code]`       | Cards of an event or a collection, one tab per pack (`?pack=`)                                         |
 | `/restrictions`        | Restrictions in force, then the lifted ones                                                            |
 | `/restrictions/blocks` | Block rotation of the Standard Regulation and its exceptions                                           |
-| `/decklist`            | Deck builder; the URL carries the deck (`?deck=`)                                                      |
+| `/decklist`            | Deck builder and its preview; the URL carries the deck (`?deck=`)                                      |
 | `/sleeves`             | Sleeve simulator                                                                                       |
 | `/api-docs`            | API documentation, generated from `/api/openapi.json`                                                  |
 | `/api-docs/swagger`    | Swagger UI, to try the API                                                                             |

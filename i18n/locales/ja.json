@@ -408,8 +408,6 @@
     "linkCopied": "リンクをコピーしました",
     "export": "シミュレーター用にコピー",
     "copyByHand": "ブラウザでコピーできませんでした。以下のテキストをコピーしてください：",
-    "preview": "プレビュー",
-    "edit": "編集",
     "seeDeck": "デッキを見る",
     "clear": "デッキを空にする",
     "clearAsk": "デッキをすべて空にしますか？",
@@ -428,7 +426,12 @@
     },
     "removeLeader": "外す",
     "name": "リスト名（任意）",
-    "cardUnit": "枚"
+    "cardUnit": "枚",
+    "tabs": {
+      "label": "デッキの表示",
+      "preview": "プレビュー",
+      "edit": "編集"
+    }
   },
   "sleeves": {
     "eyebrow": "アクセサリー",

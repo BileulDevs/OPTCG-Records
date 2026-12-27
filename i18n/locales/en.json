@@ -408,8 +408,6 @@
     "linkCopied": "Link copied",
     "export": "Copy for the simulator",
     "copyByHand": "Your browser refused to copy. Copy this text:",
-    "preview": "Preview",
-    "edit": "Edit",
     "seeDeck": "See the deck",
     "clear": "Clear the deck",
     "clearAsk": "Clear the whole deck?",
@@ -428,7 +426,12 @@
     },
     "removeLeader": "Remove",
     "name": "List name (optional)",
-    "cardUnit": "cards | card | cards"
+    "cardUnit": "cards | card | cards",
+    "tabs": {
+      "label": "Views of the deck",
+      "preview": "Preview",
+      "edit": "Edit"
+    }
   },
   "sleeves": {
     "eyebrow": "Accessories",
