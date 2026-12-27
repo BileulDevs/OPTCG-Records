@@ -187,6 +187,26 @@ describe('smoke journeys', () => {
     ).toBe(320)
     expect(await axeViolations(page)).toEqual([])
 
+    const charts = page.getByRole('list', { name: 'Charts of the deck' })
+    for (const title of ['Power curve', 'Type', 'Rarity', 'Attribute']) {
+      await page.getByRole('button', { name: 'Next chart' }).click()
+      await page.waitForFunction(
+        ([rail, chart]) =>
+          rail!.getBoundingClientRect().left ===
+          chart!.parentElement!.getBoundingClientRect().left,
+        [
+          await charts.elementHandle(),
+          await charts
+            .locator('> li > div', { hasText: title })
+            .elementHandle(),
+        ] as const,
+      )
+    }
+    expect(
+      await page.getByRole('button', { name: 'Next chart' }).isDisabled(),
+    ).toBe(true)
+    expect(await axeViolations(page)).toEqual([])
+
     await page.getByRole('button', { name: 'Versions' }).click()
     await page.getByRole('dialog').getByText('Picked').waitFor()
     expect(await axeViolations(page)).toEqual([])
@@ -197,6 +217,9 @@ describe('smoke journeys', () => {
     await page.waitForURL(/name=/)
     await page.reload()
     await page.getByText('×1').waitFor()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
     expect(
       await page.locator('meta[property="og:title"]').getAttribute('content'),
     ).toBe('Zoro, Nami & <friends>')

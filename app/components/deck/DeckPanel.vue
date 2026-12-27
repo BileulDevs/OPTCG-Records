@@ -73,7 +73,7 @@ const emit = defineEmits<{
       class="divide-y divide-line overflow-y-auto border-t border-line"
       :class="
         leader
-          ? 'lg:max-h-[max(14rem,calc(100dvh-32rem))]'
+          ? 'lg:max-h-[max(14rem,calc(100dvh-35rem))]'
           : 'lg:max-h-[max(14rem,calc(100dvh-18rem))]'
       "
       tabindex="0"

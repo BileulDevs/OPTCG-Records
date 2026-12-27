@@ -16,6 +16,9 @@ const card = (id: string, fields: Partial<CardItem> = {}) =>
     type: 'Character',
     cost: 1,
     counter: null,
+    power: null,
+    rarity: 'C',
+    attribute: [],
     effects: [],
     effectText: null,
     ...fields,
@@ -64,11 +67,26 @@ describe('exportDeck', () => {
 })
 
 describe('deckStats', () => {
-  it('counts copies by counter and by cost', () => {
+  it('counts copies by counter, cost, power, type, rarity and attribute', () => {
     const stats = deckStats([
-      { card: card('OP01-016', { counter: 1000 }), count: 4 },
-      { card: card('OP01-025', { counter: 2000, cost: 2 }), count: 3 },
-      { card: card('OP01-120', { cost: 12 }), count: 2 },
+      {
+        card: card('OP01-016', { counter: 1000, attribute: ['Special'] }),
+        count: 4,
+      },
+      {
+        card: card('OP01-025', {
+          counter: 2000,
+          cost: 2,
+          power: 5000,
+          rarity: 'SR',
+          attribute: ['Slash', 'Special'],
+        }),
+        count: 3,
+      },
+      {
+        card: card('OP01-120', { cost: 12, power: 12000, rarity: 'SEC' }),
+        count: 2,
+      },
       {
         card: card('OP01-029', {
           type: 'Event',
@@ -82,7 +100,13 @@ describe('deckStats', () => {
       counter2000: 3,
       counter1000: 4,
       bricks: 2,
-      curve: [0, 5, 3, 0, 0, 0, 0, 0, 0, 0, 2],
+      cost: [0, 5, 3, 0, 0, 0, 0, 0, 0, 0, 2],
+      // The Event has no power; a Character without one has 0.
+      power: [4, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2],
+      type: { Character: 9, Event: 1, Stage: 0 },
+      rarity: { C: 5, UC: 0, R: 0, SR: 3, SEC: 2, P: 0 },
+      // A card with two attributes counts in both.
+      attribute: { Slash: 3, Strike: 0, Special: 7, Wisdom: 0, Ranged: 0 },
     })
   })
 })
