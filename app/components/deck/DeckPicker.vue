@@ -280,8 +280,11 @@ const countOf = (card: CardItem) => props.counts.get(card.code) ?? 0
           >
           <span
             class="flex items-center justify-between font-mono text-[0.625rem] text-muted"
-            >{{ card.id }} <span aria-hidden="true">ⓘ</span></span
-          >
+            >{{ card.id }}
+            <DeckIcon
+              name="cards"
+              class="transition-colors group-hover:text-yolk"
+          /></span>
         </button>
       </li>
     </ul>
