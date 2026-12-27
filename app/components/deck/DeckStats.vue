@@ -72,7 +72,7 @@ const arrows = computed(() => [
     <ul
       :id="railId"
       ref="rail"
-      class="relative -mx-1 flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="relative -mx-1 flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       tabindex="0"
       :aria-label="$t('deck.charts')"
       @scroll.passive="onScroll"
