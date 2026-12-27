@@ -37,7 +37,12 @@ watch(search, (value) => {
 })
 onBeforeUnmount(() => clearTimeout(timer))
 
-const color = ref('')
+const colors = ref<string[]>([])
+function toggleColor(value: string) {
+  colors.value = colors.value.includes(value)
+    ? colors.value.filter((c) => c !== value)
+    : [...colors.value, value]
+}
 const type = ref('')
 const cost = ref('')
 const traits = computed(() => props.leader?.traits ?? [])
@@ -65,7 +70,7 @@ const filters = computed(() =>
     ? {
         q: q.value || undefined,
         type: type.value || DECK_TYPES.join(','),
-        color: props.leader?.colors.join(',') || color.value || undefined,
+        color: (props.leader?.colors ?? colors.value).join(',') || undefined,
         trait: isSuggested.value ? traits.value : undefined,
         traitMatch: isSuggested.value ? 'any' : undefined,
         costMin: cost.value || undefined,
@@ -78,7 +83,7 @@ const filters = computed(() =>
     : {
         q: q.value || undefined,
         type: 'Leader',
-        color: color.value || undefined,
+        color: colors.value.join(',') || undefined,
         sort: 'release',
         order: 'desc',
       },
@@ -199,9 +204,9 @@ const countOf = (card: CardItem) => props.counts.get(card.code) ?? 0
         :key="value"
         type="button"
         class="chip"
-        :class="color === value && PRESSED"
-        :aria-pressed="color === value"
-        @click="color = color === value ? '' : value"
+        :class="colors.includes(value) && PRESSED"
+        :aria-pressed="colors.includes(value)"
+        @click="toggleColor(value)"
       >
         <span
           class="size-2 rounded-full ring-1 ring-white/15 ring-inset"

@@ -173,6 +173,10 @@ describe('smoke journeys', () => {
       ...english,
       viewport: { width: 320, height: 800 },
     })
+    for (const name of ['Red', 'Green'])
+      await page.getByRole('button', { name, exact: true }).click()
+    await page.getByText('No card matches').waitFor()
+    await page.getByRole('button', { name: 'Green', exact: true }).click()
     await page.getByRole('button', { name: /^Pick .*OP01-001/ }).click()
     await page.getByRole('button', { name: 'All cards' }).click()
     await page.getByRole('button', { name: /^Add .*OP01-006\)/ }).click()
