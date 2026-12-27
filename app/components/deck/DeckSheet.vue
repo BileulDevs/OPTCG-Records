@@ -34,13 +34,13 @@ const emit = defineEmits<{ open: [card: CardItem] }>()
               {{ leader.name }}
             </h2>
           </div>
-          <DeckTotal :total="total" />
+          <DeckTotal :total="total" :colors="leader.colors" />
         </div>
       </div>
       <DeckStats v-if="lines.length" :lines="lines" class="mt-6" />
     </aside>
 
-    <DeckTotal v-else :total="total" is-list />
+    <DeckTotal v-else :total="total" />
 
     <ul
       v-if="lines.length"

@@ -61,7 +61,7 @@ const emit = defineEmits<{
     </div>
 
     <div class="space-y-5 p-4">
-      <DeckTotal :total="total" :is-list="!leader" />
+      <DeckTotal :total="total" :colors="leader?.colors" />
       <DeckStats v-if="leader" :lines="lines" />
     </div>
 
