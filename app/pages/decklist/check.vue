@@ -2,6 +2,7 @@
 // The deck lives in the address, as in the other views: ?deck=, ?name= and ?format=.
 import { cleanName } from '#shared/deck-name'
 import { standardSeason } from '#shared/block-rotation'
+import type { SetResponse } from '#shared/schemas/card'
 import type { CardListResponse } from '#shared/schemas/card-list'
 import type {
   RestrictionResponse,
@@ -11,6 +12,7 @@ import type {
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
+const { date } = useFormat()
 
 const today = new Date().toISOString().slice(0, 10)
 const { blocks } = standardSeason(today)
@@ -36,25 +38,27 @@ const {
   async () => {
     const copies = copiesByCode(parseDeck(deck.value))
     if (!copies.size) return null
-    const [cards, banlist, rotation] = await Promise.all([
+    const [cards, banlist, rotation, sets] = await Promise.all([
       $fetch<CardListResponse>('/api/cards', {
         query: { id: [...copies.keys()].join(','), limit: copies.size },
       }),
       $fetch<RestrictionResponse[]>('/api/restrictions/banlist'),
       $fetch<RotationResponse>('/api/restrictions/blocks'),
+      $fetch<SetResponse[]>('/api/sets'),
     ])
-    return { copies, cards: cards.data, banlist, rotation }
+    return { copies, cards: cards.data, banlist, rotation, sets }
   },
   { watch: [deck] },
 )
 
 const result = computed(() => {
   if (!loaded.value) return null
-  const { copies, cards, banlist, rotation } = loaded.value
+  const { copies, cards, banlist, rotation, sets } = loaded.value
   const problems = checkDeck(copies, cards, {
     format: format.value,
     banlist,
     rotation,
+    sets,
     today,
   })
   const leader = cards.find((c) => c.type === 'Leader') ?? null
@@ -82,6 +86,7 @@ function reasons(code: string): string[] {
       max: problem.max,
       block: cards.find((c) => c.code === code)?.block,
       name: cards.find((c) => c.code === problem.pairedWith)?.name,
+      date: problem.from && date(problem.from),
     }),
   )
 }

@@ -13,7 +13,7 @@ Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/ass
 | `/restrictions`        | Restrictions in force, then the lifted ones                                                            |
 | `/restrictions/blocks` | Block rotation of the Standard Regulation and its exceptions                                           |
 | `/decklist`            | Deck builder and its preview; the URL carries the deck (`?deck=`)                                      |
-| `/decklist/check`      | Deck check for Standard or Extra (`?deck=`, `?format=`): outlines what breaks a rule                   |
+| `/decklist/check`      | Deck check for Standard or Extra (`?deck=`, `?format=`): outlines what breaks a rule or is too recent  |
 | `/sleeves`             | Sleeve simulator                                                                                       |
 | `/api-docs`            | API documentation, generated from `/api/openapi.json`                                                  |
 | `/api-docs/swagger`    | Swagger UI, to try the API                                                                             |

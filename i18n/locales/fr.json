@@ -469,7 +469,8 @@
       "banned": "Bannie",
       "restricted": "Restreinte",
       "pair": "Paire interdite",
-      "rotated": "Hors rotation"
+      "rotated": "Hors rotation",
+      "tooRecent": "Trop récente"
     },
     "problems": {
       "unknown": "Numéro inconnu du site",
@@ -481,7 +482,8 @@
       "banned": "Carte bannie",
       "restricted": "Carte restreinte, maximum : {max}",
       "pair": "Interdite avec {name}",
-      "rotated": "Bloc {block} sorti du Standard"
+      "rotated": "Bloc {block} sorti du Standard",
+      "tooRecent": "Jouable en compétition dès le {date} (en boutique : dès sa sortie)"
     },
     "seo": {
       "description": "Vérifiez si votre deck ONE PIECE Card Game est valide en Standard ou en Extra : banlist, paires interdites, rotation des blocs et règles de construction."

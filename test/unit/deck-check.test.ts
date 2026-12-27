@@ -65,6 +65,7 @@ const rules = (fields: Partial<DeckRules> = {}): DeckRules => ({
   format: 'standard',
   banlist: [],
   rotation,
+  sets: [],
   today: TODAY,
   ...fields,
 })
@@ -283,6 +284,20 @@ describe('checkDeck', () => {
       { kind: 'pair', code: 'OP13-001', pairedWith: 'OP14-020' },
       { kind: 'pair', code: 'OP14-020', pairedWith: 'OP13-001' },
     ])
+  })
+
+  it.each<[string, string | null, string | null]>([
+    ['not out yet', '2027-01-29', '2027-02-05'],
+    ['out today', '2026-12-27', '2027-01-03'],
+    ['out for 6 days', '2026-12-21', '2026-12-28'],
+    ['out for 7 days', '2026-12-20', null],
+    ['of a set without a date', null, null],
+  ])('waits 7 days after the release, in both formats: %s', (_, day, from) => {
+    const last = card('EB06-001', { set: 'EB-06' })
+    const sets = [{ code: 'EB-06', releasedAt: day }]
+    const expected = from ? [{ kind: 'tooRecent', code: 'EB06-001', from }] : []
+    expect(check({ last }, { sets })).toEqual(expected)
+    expect(check({ last }, { sets, format: 'extra' })).toEqual(expected)
   })
 
   it('refuses in Standard only the cards that left it, but the exempt ones', () => {

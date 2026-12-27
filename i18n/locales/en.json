@@ -469,7 +469,8 @@
       "banned": "Banned",
       "restricted": "Restricted",
       "pair": "Banned pair",
-      "rotated": "Out of rotation"
+      "rotated": "Out of rotation",
+      "tooRecent": "Too recent"
     },
     "problems": {
       "unknown": "Number not on this site",
@@ -481,7 +482,8 @@
       "banned": "Banned card",
       "restricted": "Restricted card, maximum: {max}",
       "pair": "Can’t be played with {name}",
-      "rotated": "Block {block} has left Standard"
+      "rotated": "Block {block} has left Standard",
+      "tooRecent": "Legal in competitive events from {date} (in stores: from its release)"
     },
     "seo": {
       "description": "Check if your ONE PIECE Card Game deck is legal in Standard or Extra: banlist, banned pairs, block rotation and deck building rules."

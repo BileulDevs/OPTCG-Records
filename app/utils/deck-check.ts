@@ -1,4 +1,4 @@
-import type { CardItem } from '#shared/schemas/card'
+import type { CardItem, SetResponse } from '#shared/schemas/card'
 import type {
   RestrictionResponse,
   RotationResponse,
@@ -30,19 +30,23 @@ export interface DeckProblem {
     | 'restricted'
     | 'pair'
     | 'rotated'
+    | 'tooRecent'
   /** Card number; none when the whole deck is concerned. */
   code?: string
   /** Copies allowed. */
   max?: number
   /** The card it cannot share a deck with. */
   pairedWith?: string
+  /** First day it can be played: "2027-02-05". */
+  from?: string
 }
 
 export interface DeckRules {
   format: DeckFormat
   banlist: RestrictionResponse[]
   rotation: RotationResponse
-  /** Day of the banlist: "2026-12-27". */
+  sets: Pick<SetResponse, 'code' | 'releasedAt'>[]
+  /** Day of the banlist and of the releases: "2026-12-27". */
   today: string
 }
 
@@ -50,6 +54,8 @@ export interface DeckRules {
 const LIST_LINE = /^\s*(?:(\d{1,2})\s*[x×]?\s*)?.*?([A-Z]+\d*-\d{3,4})/i
 /** The most copies a line or a link can write. */
 const MAX_COUNT = 99
+/** A new card number waits this long after its release, in every format but not in casual store events. */
+const DAYS_BEFORE_PLAY = 7
 
 /**
  * The prints of a pasted deck: the link of a decklist (or its value alone), else a list with
@@ -188,6 +194,25 @@ function rotatedOut(cards: CardItem[], { rotation }: DeckRules): CardItem[] {
   )
 }
 
+/**
+ * The cards released too recently, or not yet.
+ * shortcut: the promos have no release date and go unchecked, give them one to include them.
+ */
+function tooRecent(
+  cards: CardItem[],
+  { sets, today }: DeckRules,
+): DeckProblem[] {
+  const releases = new Map(sets.map((s) => [s.code, s.releasedAt]))
+  return cards.flatMap(({ code, set }) => {
+    const day = releases.get(set)
+    if (!day) return []
+    const first = new Date(day)
+    first.setUTCDate(first.getUTCDate() + DAYS_BEFORE_PLAY)
+    const from = first.toISOString().slice(0, 10)
+    return from > today ? [{ kind: 'tooRecent' as const, code, from }] : []
+  })
+}
+
 /** What keeps a deck out of a format. `cards` are the base prints of its card numbers. */
 export function checkDeck(
   copies: Map<string, number>,
@@ -211,6 +236,7 @@ export function checkDeck(
       'rotated',
       rules.format === 'standard' ? rotatedOut(cards, rules) : [],
     ),
+    ...tooRecent(cards, rules),
   ]
 }
 
