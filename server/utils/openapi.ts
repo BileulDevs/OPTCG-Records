@@ -134,6 +134,11 @@ const CARD_FILTERS = [
     { enum: ['all', 'any'], default: 'all' },
     'With trait: "any" for the cards with at least one of the traits.',
   ),
+  query(
+    'suggestedFor',
+    { type: 'string', pattern: '^[A-Z]+\\d*-\\d{3,4}$' },
+    'Number of a Leader, such as OP18-060: the cards of its colors that share one of its traits or a trait its text names, and the cards that its text, or theirs, looks for by name; without the cards whose effects all ask for another Leader. Nothing for another card.',
+  ),
   listQuery(
     'artist',
     { type: 'string', maxLength: 100 },

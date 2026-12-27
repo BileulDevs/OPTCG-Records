@@ -110,6 +110,7 @@ export async function cardWhere(
       search || undefined,
       leaderColors || undefined,
       ...traits,
+      query.suggestedFor ? await suggestedWhere(query.suggestedFor) : undefined,
     ].filter((c) => c !== undefined),
     id: query.id && { in: query.id },
     type: query.type && { in: query.type },

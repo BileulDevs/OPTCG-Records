@@ -305,7 +305,46 @@ describe('GET /api/cards filters and sort', () => {
     expect(pages.flat()).toEqual(expected)
   })
 
+  async function copyCard(from: string, id: string, fields: object) {
+    const { effects: _e, ...card } = await prisma.card.findUniqueOrThrow({
+      where: { id: from },
+    })
+    await prisma.card.create({
+      data: { ...card, effects: [], ...fields, id, code: id },
+    })
+    return id
+  }
+
+  it('suggests the cards that go with a Leader, down to those their texts look for', async () => {
+    const holy = { colors: ['Black'], traits: ['Holy Knights of God'] }
+    const sleeptids = { name: 'Sleeptids', traits: ['Elbaph'] }
+    const text = '[On Play] Play up to 1 [Sleeptids] from your trash.'
+    const added = [
+      await copyCard('OP01-001', 'OP01-901', holy),
+      await copyCard('EB01-023', 'OP01-902', { ...holy, effectText: text }),
+      await copyCard('EB01-023', 'OP01-903', {
+        ...sleeptids,
+        colors: ['Black'],
+      }),
+      await copyCard('EB01-023', 'OP01-904', { ...sleeptids, colors: ['Red'] }),
+      await copyCard('EB01-023', 'OP01-905', {
+        ...holy,
+        effectText: '[On Play] If your Leader is [Imu], draw 1 card.',
+      }),
+    ]
+    try {
+      expect(await ids('suggestedFor=OP01-901&sort=id')).toEqual([
+        'OP01-902',
+        'OP01-903',
+      ])
+      expect(await ids('suggestedFor=OP01-902')).toEqual([])
+    } finally {
+      await prisma.card.deleteMany({ where: { id: { in: added } } })
+    }
+  })
+
   it.each([
+    'suggestedFor=luffy',
     'color=Pink',
     'type=leader',
     'set=OP01',

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-// Every card, or the Leaders. With a Leader: the cards of its colors, or only those that share
-// one of its traits, its own set first.
+// Every card, or the Leaders. With a Leader: the cards of its colors, or only those that go
+// with it, its own set first.
 import { COLORS } from '#shared/card-values'
+import { leaderTraits } from '#shared/leader-traits'
 import type { CardItem } from '#shared/schemas/card'
 import type { CardListResponse } from '#shared/schemas/card-list'
 
@@ -45,7 +46,7 @@ function toggleColor(value: string) {
 }
 const type = ref('')
 const cost = ref('')
-const traits = computed(() => props.leader?.traits ?? [])
+const traits = computed(() => (props.leader ? leaderTraits(props.leader) : []))
 const scopes = computed<DeckScope[]>(() =>
   traits.value.length > 0
     ? ['suggested', 'all', 'leaders']
@@ -71,8 +72,7 @@ const filters = computed(() =>
         q: q.value || undefined,
         type: type.value || DECK_TYPES.join(','),
         color: (props.leader?.colors ?? colors.value).join(',') || undefined,
-        trait: isSuggested.value ? traits.value : undefined,
-        traitMatch: isSuggested.value ? 'any' : undefined,
+        suggestedFor: isSuggested.value ? props.leader?.code : undefined,
         costMin: cost.value || undefined,
         costMax:
           Number(cost.value) < LAST_COST ? cost.value || undefined : undefined,
