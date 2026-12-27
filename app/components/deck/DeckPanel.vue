@@ -22,22 +22,7 @@ const emit = defineEmits<{
     aria-labelledby="deck-panel-title"
     class="overflow-hidden rounded-2xl border border-line bg-raised"
   >
-    <div v-if="leader" class="relative isolate overflow-hidden p-4">
-      <img
-        :src="cardImageUrl(leader)"
-        alt=""
-        class="absolute inset-y-0 right-0 -z-10 h-full w-3/5 object-cover object-[50%_18%]"
-      />
-      <div
-        class="absolute inset-0 -z-10 bg-gradient-to-r from-raised from-40% via-raised/80 via-65% to-raised/10"
-        aria-hidden="true"
-      />
-      <p class="flex items-center gap-2 font-mono text-xs text-muted">
-        <ColorDots :colors="leader.colors" />{{ leader.id }}
-      </p>
-      <h2 id="deck-panel-title" class="display mt-1 max-w-[70%] text-lg">
-        {{ leader.name }}
-      </h2>
+    <DeckLeader v-if="leader" :leader="leader" title-id="deck-panel-title">
       <p class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
         <button
           type="button"
@@ -61,7 +46,7 @@ const emit = defineEmits<{
           {{ $t('deck.removeLeader') }}
         </button>
       </p>
-    </div>
+    </DeckLeader>
     <div v-else class="p-4 pb-0">
       <h2 id="deck-panel-title" class="display text-lg">
         {{ $t('deck.yours') }}
@@ -94,27 +79,7 @@ const emit = defineEmits<{
       tabindex="0"
       :aria-label="$t('deck.cards')"
     >
-      <li
-        v-for="{ card, count } in lines"
-        :key="card.id"
-        class="relative isolate flex items-center gap-3 overflow-hidden py-2 pr-3 pl-4"
-      >
-        <img
-          :src="cardImageUrl(card)"
-          alt=""
-          loading="lazy"
-          class="absolute inset-y-0 right-0 -z-10 h-full w-3/5 object-cover object-[50%_22%] opacity-50"
-        />
-        <span
-          class="absolute inset-0 -z-10 bg-gradient-to-r from-raised from-45% to-raised/40"
-          aria-hidden="true"
-        />
-        <span
-          class="grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs"
-          :class="costClass(card)"
-          ><span class="sr-only">{{ $t('deck.cost') }}</span
-          >{{ card.cost }}</span
-        >
+      <DeckRow v-for="{ card, count } in lines" :key="card.id" :card="card">
         <button
           type="button"
           class="group min-w-0 flex-1 cursor-pointer text-left"
@@ -135,7 +100,7 @@ const emit = defineEmits<{
           @add="emit('add', card)"
           @remove="emit('remove', card)"
         />
-      </li>
+      </DeckRow>
     </ul>
   </section>
 </template>

@@ -336,7 +336,8 @@
       "label": "Tournament legality",
       "cards": "Banned cards",
       "blocks": "Block rotation"
-    }
+    },
+    "checkDeck": "Check my deck"
   },
   "blocks": {
     "title": "Block rotation",
@@ -430,7 +431,60 @@
     "tabs": {
       "label": "Views of the deck",
       "preview": "Preview",
-      "edit": "Edit"
+      "edit": "Edit",
+      "check": "Check"
+    }
+  },
+  "deckCheck": {
+    "title": "Check a deck",
+    "lead": "Choose a format and paste your deck: the cards with a problem are outlined in red.",
+    "format": "Format",
+    "standard": {
+      "name": "Standard",
+      "text": "Blocks {from} to {until}. The format of the Championship and of almost every tournament."
+    },
+    "extra": {
+      "name": "Extra",
+      "text": "Every block, with the same banlist. The format of the Extra Grand Battle tournaments."
+    },
+    "limited": "Sealed and Draft can’t be checked here: the deck is built on site, with the cards of the boosters opened there.",
+    "list": "Your deck",
+    "hint": "The list from the simulator, or the link of a decklist from this site.",
+    "unreadable": "No card found. Write one card number per line, like 4xOP01-016.",
+    "submit": "Check",
+    "waiting": "Your deck will show here",
+    "legal": "Legal in {format}",
+    "notLegal": "Not legal in {format}",
+    "toFix": "Nothing to fix | {count} thing to fix | {count} things to fix",
+    "unreadRule": "The text of this Leader has a deck rule this site can’t read: check it yourself.",
+    "reasons": {
+      "noLeader": "Leader",
+      "total": "cards instead of {size}",
+      "unknown": "Unknown number",
+      "leaders": "Several Leaders",
+      "eventOnly": "Kept for events",
+      "copies": "Too many copies",
+      "color": "Off color",
+      "leaderRule": "Not allowed by the Leader",
+      "banned": "Banned",
+      "restricted": "Restricted",
+      "pair": "Banned pair",
+      "rotated": "Out of rotation"
+    },
+    "problems": {
+      "unknown": "Number not on this site",
+      "leaders": "Only one Leader per deck",
+      "eventOnly": "Kept for some events",
+      "copies": "{max} copies at most",
+      "color": "Not a color of the Leader",
+      "leaderRule": "Not allowed by the text of the Leader",
+      "banned": "Banned card",
+      "restricted": "Restricted card, maximum: {max}",
+      "pair": "Can’t be played with {name}",
+      "rotated": "Block {block} has left Standard"
+    },
+    "seo": {
+      "description": "Check if your ONE PIECE Card Game deck is legal in Standard or Extra: banlist, banned pairs, block rotation and deck building rules."
     }
   },
   "sleeves": {

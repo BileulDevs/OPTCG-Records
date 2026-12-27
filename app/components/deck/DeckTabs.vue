@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The views of a deck, the deck going from one to the other in the address. The slot holds what
 // can be done with it.
-export type DeckView = 'preview' | 'edit'
+export type DeckView = 'preview' | 'edit' | 'check'
 
 const props = defineProps<{
   current: DeckView
@@ -9,9 +9,21 @@ const props = defineProps<{
 }>()
 defineEmits<{ show: [view: DeckView] }>()
 
-const tabs = computed<DeckView[]>(() =>
-  props.query.deck ? ['preview', 'edit'] : ['edit'],
-)
+const route = useRoute()
+const tabs = computed(() => {
+  // The format is kept from one check to the next.
+  const query = { ...props.query, format: route.query.format }
+  return [
+    ...(props.query.deck
+      ? [{ view: 'preview' as const, to: { path: '/decklist', query } }]
+      : []),
+    {
+      view: 'edit' as const,
+      to: { path: '/decklist', query, state: { isEditing: true } },
+    },
+    { view: 'check' as const, to: { path: '/decklist/check', query } },
+  ]
+})
 </script>
 
 <template>
@@ -20,9 +32,9 @@ const tabs = computed<DeckView[]>(() =>
   >
     <nav :aria-label="$t('deck.tabs.label')" class="-mb-px">
       <ul class="flex gap-6 font-mono text-xs sm:gap-8">
-        <li v-for="view in tabs" :key="view">
+        <li v-for="{ view, to } in tabs" :key="view">
           <NuxtLink
-            :to="{ path: '/decklist', query }"
+            :to="to"
             class="flex border-b-2 py-4 transition-colors hover:text-shell"
             :class="
               view === current

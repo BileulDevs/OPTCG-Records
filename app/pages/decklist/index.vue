@@ -13,8 +13,14 @@ const entries = ref(decodeDeck(queryValue(route.query, 'deck')))
 /** As written: queryValue() would cut a name at its first comma. */
 const linkName = () => String([route.query.name].flat()[0] ?? '')
 const name = ref(cleanName(linkName()))
-/** A shared deck opens as a sheet, an empty one ready to be filled. */
-const isEditing = ref(entries.value.length === 0)
+/** A shared deck opens as a sheet; an empty one, or the Edit tab of another page, ready to be
+ *  filled. */
+const isEditing = ref(
+  entries.value.length === 0 ||
+    (import.meta.client &&
+      !useNuxtApp().isHydrating &&
+      history.state?.isEditing === true),
+)
 const scope = ref<DeckScope>('leaders')
 const isAskingClear = ref(false)
 const opened = shallowRef<CardItem | null>(null)
@@ -119,8 +125,9 @@ const typedName = computed({
   get: () => name.value,
   set: (value: string) => (name.value = cleanName(value)),
 })
+/** The check is another page: this one stays as it is while it leaves. */
 function show(view: DeckView) {
-  isEditing.value = view === 'edit'
+  if (view !== 'check') isEditing.value = view === 'edit'
 }
 function clear() {
   entries.value = []
@@ -144,7 +151,7 @@ watch(address, (query) => {
 watch(
   () => [queryValue(route.query, 'deck'), linkName()],
   async ([deck = '', title = '']) => {
-    if (!route.path.startsWith('/decklist') || isShown()) return
+    if (route.path !== '/decklist' || isShown()) return
     isLoading.value = true
     entries.value = decodeDeck(deck)
     name.value = cleanName(title)

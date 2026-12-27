@@ -44,7 +44,7 @@ export function encodeDeck(entries: DeckEntry[]): string {
 }
 
 /** The deck of a link; what is not a print id, or not a card to play, is left out. */
-export function decodeDeck(value: string): DeckEntry[] {
+export function decodeDeck(value: string, max = DECK_SIZE): DeckEntry[] {
   const counts = new Map<string, number>()
   for (const group of value.split('~')) {
     const dash = group.indexOf('-')
@@ -54,7 +54,7 @@ export function decodeDeck(value: string): DeckEntry[] {
       const id = `${group.slice(0, dash)}-${number}`
       if (!PRINT_ID.test(id) || id.includes('-DON')) continue
       const count = (counts.get(id) ?? 0) + Number(copies ?? 1)
-      if (count > 0) counts.set(id, Math.min(count, DECK_SIZE))
+      if (count > 0) counts.set(id, Math.min(count, max))
     }
   }
   return [...counts].slice(0, MAX_ENTRIES).map(([id, count]) => ({ id, count }))

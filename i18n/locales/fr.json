@@ -336,7 +336,8 @@
       "label": "Cartes jouables en tournoi",
       "cards": "Cartes bannies",
       "blocks": "Rotation des blocs"
-    }
+    },
+    "checkDeck": "Vérifier mon deck"
   },
   "blocks": {
     "title": "Rotation des blocs",
@@ -430,7 +431,60 @@
     "tabs": {
       "label": "Vues du deck",
       "preview": "Aperçu",
-      "edit": "Modifier"
+      "edit": "Modifier",
+      "check": "Vérifier"
+    }
+  },
+  "deckCheck": {
+    "title": "Vérifier un deck",
+    "lead": "Choisissez un format et collez votre deck : les cartes qui posent problème sont entourées en rouge.",
+    "format": "Format",
+    "standard": {
+      "name": "Standard",
+      "text": "Blocs {from} à {until}. Le format du Championship et de presque tous les tournois."
+    },
+    "extra": {
+      "name": "Extra",
+      "text": "Tous les blocs, avec la même banlist. Le format des tournois Extra Grand Battle."
+    },
+    "limited": "Les formats Sealed et Draft ne se vérifient pas ici : le deck se construit sur place, avec les cartes des boosters ouverts.",
+    "list": "Votre deck",
+    "hint": "La liste du simulateur, ou le lien d’une decklist du site.",
+    "unreadable": "Aucune carte reconnue. Il faut un numéro de carte par ligne, comme 4xOP01-016.",
+    "submit": "Vérifier",
+    "waiting": "Votre deck s’affichera ici",
+    "legal": "Valide en {format}",
+    "notLegal": "Non valide en {format}",
+    "toFix": "Rien à corriger | {count} point à corriger | {count} points à corriger",
+    "unreadRule": "Le texte de ce Leader contient une règle de deck que le site ne reconnaît pas : vérifiez-la vous-même.",
+    "reasons": {
+      "noLeader": "Leader",
+      "total": "cartes au lieu de {size}",
+      "unknown": "Numéro inconnu",
+      "leaders": "Plusieurs Leaders",
+      "eventOnly": "Réservée à des événements",
+      "copies": "Trop d’exemplaires",
+      "color": "Hors couleur",
+      "leaderRule": "Interdite par le Leader",
+      "banned": "Bannie",
+      "restricted": "Restreinte",
+      "pair": "Paire interdite",
+      "rotated": "Hors rotation"
+    },
+    "problems": {
+      "unknown": "Numéro inconnu du site",
+      "leaders": "Un seul Leader par deck",
+      "eventOnly": "Réservée à certains événements",
+      "copies": "{max} exemplaires au maximum",
+      "color": "Pas de la couleur du Leader",
+      "leaderRule": "Interdite par le texte du Leader",
+      "banned": "Carte bannie",
+      "restricted": "Carte restreinte, maximum : {max}",
+      "pair": "Interdite avec {name}",
+      "rotated": "Bloc {block} sorti du Standard"
+    },
+    "seo": {
+      "description": "Vérifiez si votre deck ONE PIECE Card Game est valide en Standard ou en Extra : banlist, paires interdites, rotation des blocs et règles de construction."
     }
   },
   "sleeves": {

@@ -244,6 +244,36 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
   })
 
+  it('checks a pasted deck in a 320 px screen', async () => {
+    const page = await createPage('/restrictions', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    await page.getByRole('link', { name: 'Check my deck' }).click()
+    await page.waitForURL(/decklist\/check/)
+    await page
+      .getByRole('textbox', { name: 'Your deck' })
+      .fill('1xOP01-001\n4xST11-005')
+    await page.getByRole('button', { name: 'Check', exact: true }).click()
+    await page.getByRole('heading', { name: 'Not legal in Standard' }).waitFor()
+    expect(await page.getByText('Can’t be played with').count()).toBe(2)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+    const reason = page.getByRole('button', { name: /Banned pair/ })
+    await reason.click()
+    expect(await reason.getAttribute('aria-pressed')).toBe('true')
+
+    await page.getByText('Extra', { exact: true }).click()
+    await page.getByRole('heading', { name: 'Not legal in Extra' }).waitFor()
+    const views = page.getByRole('navigation', { name: 'Views of the deck' })
+    await views.getByRole('link', { name: 'Edit' }).click()
+    await page.getByLabel(/List name/).waitFor()
+    await views.getByRole('link', { name: 'Check' }).click()
+    await page.getByRole('heading', { name: 'Not legal in Extra' }).waitFor()
+  })
+
   it('answers an unknown page with the 404 page', async () => {
     const page = await createPage(undefined, english)
     const response = await page.goto(url('/nope'))
