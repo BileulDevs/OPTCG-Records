@@ -130,6 +130,14 @@
     @apply border border-line-strong text-shell hover:border-shell;
   }
 
+  /* An action next to the tabs of a page: quieter than a button. */
+  .tool {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-[0.8125rem] font-medium whitespace-nowrap text-muted transition-colors hover:bg-raised-2 hover:text-shell;
+  }
+  .tool-main {
+    @apply bg-raised-2 text-shell hover:bg-yolk hover:text-on-yolk;
+  }
+
   .field {
     @apply w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-shell transition-colors placeholder:text-faint hover:border-line-strong focus:border-yolk;
   }

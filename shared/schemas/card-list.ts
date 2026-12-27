@@ -2,6 +2,7 @@
 import { z } from 'zod'
 import {
   ArtVariantSchema,
+  CardCodeSchema,
   CardIdSchema,
   ATTRIBUTES,
   CARD_TYPES,
@@ -75,6 +76,8 @@ export const CardListQuerySchema = PaginationSchema.extend({
   trait: list(z.string().min(1), { commas: false }),
   /** "any": a card with one of the traits is enough. */
   traitMatch: z.enum(['all', 'any']).default('all'),
+  /** Cards that go with this Leader: its colors, and its traits or a card their texts look for. */
+  suggestedFor: CardCodeSchema.optional(),
   /** Cards by an illustrator whose name contains one of these texts, ignoring case. */
   artist: list(z.string().trim().min(1).max(100), { commas: false }),
   /** Cards with an effect of one of these timings ("onPlay"…); "trigger" includes [Trigger]. */

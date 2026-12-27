@@ -11,7 +11,7 @@ const emit = defineEmits<{ open: [card: CardItem] }>()
     class="grid gap-10"
     :class="{ 'lg:grid-cols-[18rem_1fr] xl:gap-14': leader }"
   >
-    <aside v-if="leader" class="lg:sticky lg:top-24 lg:self-start">
+    <aside v-if="leader" class="min-w-0 lg:sticky lg:top-24 lg:self-start">
       <div
         class="grid grid-cols-[2fr_3fr] items-start gap-5 lg:grid-cols-1 lg:gap-6"
       >
@@ -34,13 +34,13 @@ const emit = defineEmits<{ open: [card: CardItem] }>()
               {{ leader.name }}
             </h2>
           </div>
-          <DeckTotal :total="total" />
+          <DeckTotal :total="total" :colors="leader.colors" />
         </div>
       </div>
       <DeckStats v-if="lines.length" :lines="lines" class="mt-6" />
     </aside>
 
-    <DeckTotal v-else :total="total" is-list />
+    <DeckTotal v-else :total="total" />
 
     <ul
       v-if="lines.length"

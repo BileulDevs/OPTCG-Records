@@ -6,6 +6,7 @@ const PAGES = [
   '/cards',
   '/sets',
   '/decklist',
+  '/decklist/check',
   '/sleeves',
   '/restrictions',
   '/restrictions/blocks',

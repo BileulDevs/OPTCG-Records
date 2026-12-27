@@ -1,7 +1,8 @@
 <script setup lang="ts">
-// Every card, or the Leaders. With a Leader: the cards of its colors, or only those that share
-// one of its traits, its own set first.
+// Every card, or the Leaders. With a Leader: the cards of its colors, or only those that go
+// with it, its own set first.
 import { COLORS } from '#shared/card-values'
+import { leaderTraits } from '#shared/leader-traits'
 import type { CardItem } from '#shared/schemas/card'
 import type { CardListResponse } from '#shared/schemas/card-list'
 
@@ -37,10 +38,15 @@ watch(search, (value) => {
 })
 onBeforeUnmount(() => clearTimeout(timer))
 
-const color = ref('')
+const colors = ref<string[]>([])
+function toggleColor(value: string) {
+  colors.value = colors.value.includes(value)
+    ? colors.value.filter((c) => c !== value)
+    : [...colors.value, value]
+}
 const type = ref('')
 const cost = ref('')
-const traits = computed(() => props.leader?.traits ?? [])
+const traits = computed(() => (props.leader ? leaderTraits(props.leader) : []))
 const scopes = computed<DeckScope[]>(() =>
   traits.value.length > 0
     ? ['suggested', 'all', 'leaders']
@@ -65,9 +71,8 @@ const filters = computed(() =>
     ? {
         q: q.value || undefined,
         type: type.value || DECK_TYPES.join(','),
-        color: props.leader?.colors.join(',') || color.value || undefined,
-        trait: isSuggested.value ? traits.value : undefined,
-        traitMatch: isSuggested.value ? 'any' : undefined,
+        color: (props.leader?.colors ?? colors.value).join(',') || undefined,
+        suggestedFor: isSuggested.value ? props.leader?.code : undefined,
         costMin: cost.value || undefined,
         costMax:
           Number(cost.value) < LAST_COST ? cost.value || undefined : undefined,
@@ -78,7 +83,7 @@ const filters = computed(() =>
     : {
         q: q.value || undefined,
         type: 'Leader',
-        color: color.value || undefined,
+        color: colors.value.join(',') || undefined,
         sort: 'release',
         order: 'desc',
       },
@@ -199,9 +204,9 @@ const countOf = (card: CardItem) => props.counts.get(card.code) ?? 0
         :key="value"
         type="button"
         class="chip"
-        :class="color === value && PRESSED"
-        :aria-pressed="color === value"
-        @click="color = color === value ? '' : value"
+        :class="colors.includes(value) && PRESSED"
+        :aria-pressed="colors.includes(value)"
+        @click="toggleColor(value)"
       >
         <span
           class="size-2 rounded-full ring-1 ring-white/15 ring-inset"
@@ -275,8 +280,11 @@ const countOf = (card: CardItem) => props.counts.get(card.code) ?? 0
           >
           <span
             class="flex items-center justify-between font-mono text-[0.625rem] text-muted"
-            >{{ card.id }} <span aria-hidden="true">ⓘ</span></span
-          >
+            >{{ card.id }}
+            <DeckIcon
+              name="cards"
+              class="transition-colors group-hover:text-yolk"
+          /></span>
         </button>
       </li>
     </ul>

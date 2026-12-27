@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // The deck lives in the address only (?deck=, app/utils/decklist.ts): nothing is stored.
+import type { DeckView } from '~/components/deck/DeckTabs.vue'
 import { cleanName } from '#shared/deck-name'
 import type { CardItem } from '#shared/schemas/card'
 import type { CardListResponse } from '#shared/schemas/card-list'
@@ -12,8 +13,14 @@ const entries = ref(decodeDeck(queryValue(route.query, 'deck')))
 /** As written: queryValue() would cut a name at its first comma. */
 const linkName = () => String([route.query.name].flat()[0] ?? '')
 const name = ref(cleanName(linkName()))
-/** A shared deck opens as a sheet, an empty one ready to be filled. */
-const isEditing = ref(entries.value.length === 0)
+/** A shared deck opens as a sheet; an empty one, or the Edit tab of another page, ready to be
+ *  filled. */
+const isEditing = ref(
+  entries.value.length === 0 ||
+    (import.meta.client &&
+      !useNuxtApp().isHydrating &&
+      history.state?.isEditing === true),
+)
 const scope = ref<DeckScope>('leaders')
 const isAskingClear = ref(false)
 const opened = shallowRef<CardItem | null>(null)
@@ -118,6 +125,10 @@ const typedName = computed({
   get: () => name.value,
   set: (value: string) => (name.value = cleanName(value)),
 })
+/** The check is another page: this one stays as it is while it leaves. */
+function show(view: DeckView) {
+  if (view !== 'check') isEditing.value = view === 'edit'
+}
 function clear() {
   entries.value = []
   name.value = ''
@@ -136,18 +147,22 @@ const isShown = () =>
 watch(address, (query) => {
   if (!isShown()) router.replace({ query: { ...route.query, ...query } })
 })
+async function load(deck: DeckEntry[]) {
+  isLoading.value = true
+  entries.value = deck
+  await refresh()
+  scope.value = defaultScope()
+  isLoading.value = false
+}
 // Another deck opened on the same page: a link, or back and forward.
 watch(
   () => [queryValue(route.query, 'deck'), linkName()],
   async ([deck = '', title = '']) => {
-    if (!route.path.startsWith('/decklist') || isShown()) return
-    isLoading.value = true
-    entries.value = decodeDeck(deck)
+    if (route.path !== '/decklist' || isShown()) return
+    const next = decodeDeck(deck)
     name.value = cleanName(title)
-    isEditing.value = entries.value.length === 0
-    await refresh()
-    scope.value = defaultScope()
-    isLoading.value = false
+    isEditing.value = next.length === 0
+    await load(next)
   },
 )
 
@@ -199,36 +214,30 @@ usePageSeo(() => ({
           @keydown.enter="($event.target as HTMLInputElement).blur()"
         />
       </template>
-      <template v-if="entries.length" #aside>
-        <div class="flex flex-wrap gap-2 lg:justify-end">
-          <button
-            type="button"
-            class="btn btn-primary cursor-pointer"
-            @click="copyLink"
-          >
-            <span aria-live="polite">{{
-              $t(copied === 'link' ? 'deck.linkCopied' : 'deck.copyLink')
-            }}</span>
-          </button>
-          <button
-            type="button"
-            class="btn btn-ghost cursor-pointer"
-            @click="copyExport"
-          >
+    </PageHeader>
+    <DeckTabs
+      :current="isEditing ? 'edit' : 'preview'"
+      :query="address"
+      @show="show"
+    >
+      <template v-if="isEditing || entries.length" #default>
+        <DeckPasteButton v-if="isEditing" :entries="entries" @paste="load" />
+        <template v-if="entries.length">
+          <button type="button" class="tool" @click="copyExport">
+            <DeckIcon :name="copied === 'export' ? 'check' : 'copy'" />
             <span aria-live="polite">{{
               $t(copied === 'export' ? 'common.copied' : 'deck.export')
             }}</span>
           </button>
-          <button
-            type="button"
-            class="btn btn-ghost cursor-pointer"
-            @click="isEditing = !isEditing"
-          >
-            {{ $t(isEditing ? 'deck.preview' : 'deck.edit') }}
+          <button type="button" class="tool tool-main" @click="copyLink">
+            <DeckIcon :name="copied === 'link' ? 'check' : 'link'" />
+            <span aria-live="polite">{{
+              $t(copied === 'link' ? 'deck.linkCopied' : 'deck.copyLink')
+            }}</span>
           </button>
-        </div>
+        </template>
       </template>
-    </PageHeader>
+    </DeckTabs>
 
     <div v-if="refused" class="pt-6">
       <p class="mb-2 text-sm text-muted">{{ $t('deck.copyByHand') }}</p>

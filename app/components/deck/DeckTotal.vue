@@ -1,6 +1,22 @@
 <script setup lang="ts">
-/** `isList`: cards without a Leader, not a deck of a given size. */
-defineProps<{ total: number; isList?: boolean }>()
+import type { CardItem } from '#shared/schemas/card'
+
+const props = defineProps<{
+  total: number
+  /** Colors of the Leader. Without one it is a list of cards, not a deck of a given size. */
+  colors?: CardItem['colors']
+}>()
+
+const isOver = computed(() => !!props.colors && props.total > DECK_SIZE)
+/** From one color of the Leader to the next. The black of the cards is lost on the dark page. */
+const fill = computed(() => {
+  const stops = (props.colors ?? []).map((color) =>
+    color === 'Black' ? 'var(--color-faint)' : COLOR_VALUES[color],
+  )
+  return stops.length > 1
+    ? `linear-gradient(90deg, ${stops.join(', ')})`
+    : stops[0]
+})
 </script>
 
 <template>
@@ -8,23 +24,22 @@ defineProps<{ total: number; isList?: boolean }>()
     <p class="flex items-baseline gap-1.5" aria-live="polite">
       <span
         class="display text-3xl tabular-nums"
-        :class="{
-          'text-yolk': !isList && total === DECK_SIZE,
-          'text-danger': !isList && total > DECK_SIZE,
-        }"
+        :class="{ 'text-danger': isOver }"
         >{{ total }}</span
       >
       <span class="font-mono text-sm text-muted">{{
-        isList
-          ? $t('deck.cardUnit', total)
-          : `/ ${$t('common.cardCount', { count: DECK_SIZE }, DECK_SIZE)}`
+        colors
+          ? `/ ${$t('common.cardCount', { count: DECK_SIZE }, DECK_SIZE)}`
+          : $t('deck.cardUnit', total)
       }}</span>
     </p>
-    <div v-if="!isList" class="mt-2 h-1 overflow-hidden rounded-full bg-line">
+    <div v-if="colors" class="mt-2 h-1 overflow-hidden rounded-full bg-line">
       <div
         class="h-full rounded-full transition-[width] duration-500 ease-[var(--ease-out-expo)]"
-        :class="total > DECK_SIZE ? 'bg-danger' : 'bg-yolk'"
-        :style="{ width: `${Math.min(total / DECK_SIZE, 1) * 100}%` }"
+        :style="{
+          width: `${Math.min(total / DECK_SIZE, 1) * 100}%`,
+          background: isOver ? 'var(--color-danger)' : fill,
+        }"
       />
     </div>
   </div>

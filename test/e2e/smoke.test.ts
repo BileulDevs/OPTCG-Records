@@ -173,6 +173,10 @@ describe('smoke journeys', () => {
       ...english,
       viewport: { width: 320, height: 800 },
     })
+    for (const name of ['Red', 'Green'])
+      await page.getByRole('button', { name, exact: true }).click()
+    await page.getByText('No card matches').waitFor()
+    await page.getByRole('button', { name: 'Green', exact: true }).click()
     await page.getByRole('button', { name: /^Pick .*OP01-001/ }).click()
     await page.getByRole('button', { name: 'All cards' }).click()
     await page.getByRole('button', { name: /^Add .*OP01-006\)/ }).click()
@@ -181,6 +185,26 @@ describe('smoke journeys', () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+
+    const charts = page.getByRole('list', { name: 'Charts of the deck' })
+    for (const title of ['Power curve', 'Type', 'Rarity', 'Attribute']) {
+      await page.getByRole('button', { name: 'Next chart' }).click()
+      await page.waitForFunction(
+        ([rail, chart]) =>
+          rail!.getBoundingClientRect().left ===
+          chart!.parentElement!.getBoundingClientRect().left,
+        [
+          await charts.elementHandle(),
+          await charts
+            .locator('> li > div', { hasText: title })
+            .elementHandle(),
+        ] as const,
+      )
+    }
+    expect(
+      await page.getByRole('button', { name: 'Next chart' }).isDisabled(),
+    ).toBe(true)
     expect(await axeViolations(page)).toEqual([])
 
     await page.getByRole('button', { name: 'Versions' }).click()
@@ -194,9 +218,51 @@ describe('smoke journeys', () => {
     await page.reload()
     await page.getByText('×1').waitFor()
     expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(
       await page.locator('meta[property="og:title"]').getAttribute('content'),
     ).toBe('Zoro, Nami & <friends>')
     expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('pastes the deck of the clipboard, and asks before it replaces another', async () => {
+    const page = await createPage('/decklist?deck=OP01-006', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+      permissions: ['clipboard-read', 'clipboard-write'],
+    })
+    const paste = async (text: string) => {
+      await page.evaluate((t) => navigator.clipboard.writeText(t), text)
+      await page.getByRole('button', { name: /^Paste/ }).click()
+    }
+    await page.getByRole('link', { name: 'Edit' }).click()
+    await paste('hello')
+    await page.getByText('No deck copied').waitFor()
+
+    const list = '1xOP01-001\n4xOP01-006\n4xOP99-001'
+    await paste(list)
+    await page.getByRole('dialog', { name: 'Replace your deck?' }).waitFor()
+    expect(await axeViolations(page)).toEqual([])
+    await page.getByRole('button', { name: 'Cancel' }).click()
+    expect(page.url()).toMatch(/deck=OP01-006$/)
+
+    await paste(list)
+    await page.getByRole('button', { name: 'Replace' }).click()
+    await page.waitForURL(/deck=OP01-001\.4x006~OP99-4x001$/)
+    await page.getByText('Cards not found: OP99-001').waitFor()
+    // The picker is dimmed while it loads, and the sticky link covers a part of it.
+    await page.locator('#picker .opacity-50').waitFor({ state: 'detached' })
+    await page.getByRole('link', { name: /See the deck/ }).click()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+
+    // The same list again: nothing to replace, nothing to ask.
+    await paste(list)
+    await page.getByText('Deck pasted').waitFor()
+    expect(await page.getByRole('dialog').count()).toBe(0)
   })
 
   it('lists cards without a Leader, reached from the phone menu', async () => {
@@ -213,7 +279,7 @@ describe('smoke journeys', () => {
     await page.getByRole('button', { name: 'All cards' }).click()
     await page.getByRole('button', { name: /^Add .*OP01-006\)/ }).click()
     await page.waitForURL(/\?deck=OP01-006$/)
-    await page.getByRole('button', { name: 'Preview' }).click()
+    await page.getByRole('link', { name: 'Preview' }).click()
     await page.getByText('×1').waitFor()
     expect(await axeViolations(page)).toEqual([])
   })
@@ -242,6 +308,36 @@ describe('smoke journeys', () => {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320)
     expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('checks a pasted deck in a 320 px screen', async () => {
+    const page = await createPage('/restrictions', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    await page.getByRole('link', { name: 'Check my deck' }).click()
+    await page.waitForURL(/decklist\/check/)
+    await page
+      .getByRole('textbox', { name: 'Your deck' })
+      .fill('1xOP01-001\n4xST11-005')
+    await page.getByRole('button', { name: 'Check', exact: true }).click()
+    await page.getByRole('heading', { name: 'Not legal in Standard' }).waitFor()
+    expect(await page.getByText('Can’t be played with').count()).toBe(2)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+    const reason = page.getByRole('button', { name: /Banned pair/ })
+    await reason.click()
+    expect(await reason.getAttribute('aria-pressed')).toBe('true')
+
+    await page.getByText('Extra', { exact: true }).click()
+    await page.getByRole('heading', { name: 'Not legal in Extra' }).waitFor()
+    const views = page.getByRole('navigation', { name: 'Views of the deck' })
+    await views.getByRole('link', { name: 'Edit' }).click()
+    await page.getByLabel(/List name/).waitFor()
+    await views.getByRole('link', { name: 'Check' }).click()
+    await page.getByRole('heading', { name: 'Not legal in Extra' }).waitFor()
   })
 
   it('answers an unknown page with the 404 page', async () => {
