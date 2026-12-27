@@ -1,6 +1,6 @@
 # Card data
 
-Format fixed on 2026-11-28 from the official English card list. The counts below are those of the database on 2026-12-26: 8,198 prints in 68 sets. The reference schema is `CardInputSchema` in [`shared/schemas/card.ts`](../shared/schemas/card.ts); this document explains its choices.
+Format fixed on 2026-11-28 from the official English card list. The counts below are those of the database on 2026-12-27: 8,236 prints in 68 sets. The reference schema is `CardInputSchema` in [`shared/schemas/card.ts`](../shared/schemas/card.ts); this document explains its choices.
 
 ## Where the data comes from
 
@@ -19,8 +19,8 @@ A card is identified by `code` + `artVariant`. The same code (for example `OP01-
 
 | `artVariant` | Meaning                                       | Count |
 | ------------ | --------------------------------------------- | ----: |
-| `null`       | Base print                                    | 3,300 |
-| `p1` … `p12` | Alternate art (parallel)                      | 2,795 |
+| `null`       | Base print                                    | 3,301 |
+| `p1` … `p12` | Alternate art (parallel)                      | 2,832 |
 | `r1`, `r2`…  | Reprint in another product (same card number) | 2,103 |
 
 Variants follow our own numbering: for each card number, the `p` on one side and the `r` on the other are counted 1, 2, 3… without gaps, first the prints of the official list in its order, then those added from outside the list ([Prints outside the list](#prints-outside-the-list)) in theirs. Some prints in another language have their own series (`OP06-118_p1-FR`), see [Prints in other languages](#prints-in-other-languages). The English site skips numbers (`p3` then `p5`) and the images come from several sources: following its numbers no longer makes sense. Every variant has its base print.
@@ -131,12 +131,12 @@ The official list has no DON!!. They come from a hand-made extraction of Cardmar
 Rules:
 
 - **One card per artwork**: entries with the same name (without "(V.n)") and the same set are the prints of one DON!!, numbered `<set>-DON<nn>` in alphabetical order (`OP17-DON01`…). Its prints are variants: the English one first, then the Japanese and Chinese ones (`PRB01-DON15`, `_p1`, `_p2`). An artwork that exists only in Japanese has its Japanese version as its base.
-- **Language** (`language`, a field of every card, `EN` by default): `JP` for Cardmarket's "-JP" sets and "Japan" names, `CN` for "Chinese" names; `FR`, `JP` or `CN` for [prints in other languages](#prints-in-other-languages). The list shows every print, each as a tile (with a language badge when not English); a card's page lists its prints with their version and language.
-- **Version** (`rarity`): per language, the first print is `STANDARD` (`PROMO` for promos), the next `GOLD` (gold border) or `FOIL` in premium boosters. A new version is added to `DON_RARITIES` in [`shared/card-values.ts`](../shared/card-values.ts).
+- **Language** (`language`, a field of every card, `EN` by default): the one printed on the card, `JP` or `CN` when there is no English picture; `FR`, `JP` or `CN` for [prints in other languages](#prints-in-other-languages). The list shows every print, each as a tile (with a language badge when not English); a card's page lists its prints with their version and language.
+- **Version** (`rarity`): the base print is `STANDARD` (`PROMO` for promos), its other prints `FOIL` or `GOLD` (gold border). Each of the 30 DON!! of PRB-01 and of PRB-02 has the three. A new version is added to `DON_RARITIES` in [`shared/card-values.ts`](../shared/card-values.ts).
 - **Set**: the Cardmarket code (`OP17` → `OP-17`, `PRB01-JP` → `PRB-01`, promos `OPPR`, `STP`, `UP`, `DEMO` → `P`), unless the name cites one (`EB04 - Egghead` → `EB-04`). So `/api/cards?set=OP-17` and `/sets/OP-17` include OP-17's DON!!; `type=DON` isolates them, `rarity=GOLD` filters one version.
 - **Name**: `DON!! (<subject>)`, without set codes (`DON!! (Lucci)`); a set DON!! carries the set's name (`DON!! (OP-16)`, `DON!! (Promo)`). The search `q=lucci` finds it.
-- **Text**: "Your Turn +1000", as printed (`effectText`, and a structured effect `Your Turn` / `+1000`). **Nothing else**: no colour, stat, attribute, trait, keyword, trigger or block; the schema checks it. Every field is still present in the API, empty (`null` or `[]`).
-- **Images**: `data/images/don/<lang>/<SET>/<id>.webp` (for example `en/OP01/OP01-DON01.webp`, `jp/OP01/OP01-DON01.webp`), in WebP, served at `/images/don/<lang>/<id>` ([`server/routes/images/don/[lang]/[id].get.ts`](../server/routes/images/don/%5Blang%5D/%5Bid%5D.get.ts)). Their size varies with their source: 251 × 351 from Cardmarket, larger from the others. Some pictures of the `en` folder show a Japanese or a French print.
+- **Text**: "Your Turn +1000", as printed (`effectText`, and a structured effect `Your Turn` / `+1000`); "+2000" on `P-DON54`. **Nothing else**: no colour, stat, attribute, trait, keyword, trigger or block; the schema checks it. Every field is still present in the API, empty (`null` or `[]`).
+- **Images**: `data/images/don/<lang>/<SET>/<id>.webp` (for example `en/OP01/OP01-DON01.webp`, `jp/OP01/OP01-DON01.webp`), in WebP, served at `/images/don/<lang>/<id>` ([`server/routes/images/don/[lang]/[id].get.ts`](../server/routes/images/don/%5Blang%5D/%5Bid%5D.get.ts)). Their size varies with their source: 251 × 351 from Cardmarket, larger from the others.
 
 ## Prints in other languages
 

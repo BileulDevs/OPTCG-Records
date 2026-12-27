@@ -126,7 +126,7 @@ Every print (bases and variants), page by page, from the oldest set to the newes
   "data": [
     { "id": "OP01-001", "code": "OP01-001", "artVariant": null, "…": "…" }
   ],
-  "meta": { "page": 1, "limit": 20, "total": 8198 }
+  "meta": { "page": 1, "limit": 20, "total": 8236 }
 }
 ```
 
