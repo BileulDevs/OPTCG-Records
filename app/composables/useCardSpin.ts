@@ -150,8 +150,25 @@ export function useCardSpin(
     frame = resting ? 0 : requestAnimationFrame(tick)
   }
 
+  /**
+   * The browser forgets the fraction of a pixel in the place of a turning card, and counts it
+   * again once straight: a stage at 95.5px would jump aside as it comes to rest. Moved with
+   * left and top: a translate would keep the fraction.
+   */
+  function alignToPixels() {
+    const stage = els.stage.value
+    if (!stage) return
+    stage.style.left = stage.style.top = '0px'
+    const { left, top } = stage.getBoundingClientRect()
+    const gap = (at: number) =>
+      Math.round(at * devicePixelRatio) / devicePixelRatio - at
+    stage.style.left = `${gap(left)}px`
+    stage.style.top = `${gap(top)}px`
+  }
+
   function wake() {
     if (frame) return
+    alignToPixels()
     previous = performance.now()
     frame = requestAnimationFrame(tick)
   }
@@ -217,16 +234,16 @@ export function useCardSpin(
   function onPointerMove(event: PointerEvent) {
     if (!event.isPrimary) return
     if (undecided) return chooseGesture(event)
-    if (!dragging) {
-      const stage = els.stage.value
-      if (event.pointerType !== 'mouse' || !stage) return
+    const stage = els.stage.value
+    if (event.pointerType === 'mouse' && stage) {
+      // Also while dragging: once released, the card leans toward where the mouse is now.
       const box = stage.getBoundingClientRect()
       px = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1)
       py = Math.min(Math.max((event.clientY - box.top) / box.height, 0), 1)
       hovering = true
       wake()
-      return
     }
+    if (!dragging) return
     const dx = event.clientX - lastX
     const dy = event.clientY - lastY
     const dt = Math.max(event.timeStamp - lastT, 1)
