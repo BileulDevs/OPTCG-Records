@@ -147,18 +147,22 @@ const isShown = () =>
 watch(address, (query) => {
   if (!isShown()) router.replace({ query: { ...route.query, ...query } })
 })
+async function load(deck: DeckEntry[]) {
+  isLoading.value = true
+  entries.value = deck
+  await refresh()
+  scope.value = defaultScope()
+  isLoading.value = false
+}
 // Another deck opened on the same page: a link, or back and forward.
 watch(
   () => [queryValue(route.query, 'deck'), linkName()],
   async ([deck = '', title = '']) => {
     if (route.path !== '/decklist' || isShown()) return
-    isLoading.value = true
-    entries.value = decodeDeck(deck)
+    const next = decodeDeck(deck)
     name.value = cleanName(title)
-    isEditing.value = entries.value.length === 0
-    await refresh()
-    scope.value = defaultScope()
-    isLoading.value = false
+    isEditing.value = next.length === 0
+    await load(next)
   },
 )
 
@@ -216,19 +220,22 @@ usePageSeo(() => ({
       :query="address"
       @show="show"
     >
-      <template v-if="entries.length" #default>
-        <button type="button" class="tool" @click="copyExport">
-          <DeckIcon :name="copied === 'export' ? 'check' : 'copy'" />
-          <span aria-live="polite">{{
-            $t(copied === 'export' ? 'common.copied' : 'deck.export')
-          }}</span>
-        </button>
-        <button type="button" class="tool tool-main" @click="copyLink">
-          <DeckIcon :name="copied === 'link' ? 'check' : 'link'" />
-          <span aria-live="polite">{{
-            $t(copied === 'link' ? 'deck.linkCopied' : 'deck.copyLink')
-          }}</span>
-        </button>
+      <template v-if="isEditing || entries.length" #default>
+        <DeckPasteButton v-if="isEditing" :entries="entries" @paste="load" />
+        <template v-if="entries.length">
+          <button type="button" class="tool" @click="copyExport">
+            <DeckIcon :name="copied === 'export' ? 'check' : 'copy'" />
+            <span aria-live="polite">{{
+              $t(copied === 'export' ? 'common.copied' : 'deck.export')
+            }}</span>
+          </button>
+          <button type="button" class="tool tool-main" @click="copyLink">
+            <DeckIcon :name="copied === 'link' ? 'check' : 'link'" />
+            <span aria-live="polite">{{
+              $t(copied === 'link' ? 'deck.linkCopied' : 'deck.copyLink')
+            }}</span>
+          </button>
+        </template>
       </template>
     </DeckTabs>
 

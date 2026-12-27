@@ -408,6 +408,17 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
     "export": "Copy for the simulator",
+    "paste": {
+      "label": "Paste from the simulator",
+      "done": "Deck pasted",
+      "none": "No deck copied",
+      "replace": "Replace your deck?",
+      "replaceHint": "The copied list takes the place of the current one. To keep it, copy its link first.",
+      "replaceYes": "Replace",
+      "refused": "Clipboard blocked",
+      "refusedHint": "Your browser did not let the site read what you copied. You can paste your list by hand in the Check tab, then come back to Edit.",
+      "byHand": "Paste by hand"
+    },
     "copyByHand": "Your browser refused to copy. Copy this text:",
     "seeDeck": "See the deck",
     "clear": "Clear the deck",

@@ -408,6 +408,17 @@
     "copyLink": "Copier le lien",
     "linkCopied": "Lien copié",
     "export": "Copier pour le simulateur",
+    "paste": {
+      "label": "Coller depuis le simulateur",
+      "done": "Deck collé",
+      "none": "Aucun deck copié",
+      "replace": "Remplacer votre deck ?",
+      "replaceHint": "La liste copiée prend la place de l’actuelle. Pour la garder, copiez d’abord son lien.",
+      "replaceYes": "Remplacer",
+      "refused": "Presse-papiers bloqué",
+      "refusedHint": "Votre navigateur n’a pas laissé le site lire ce que vous avez copié. Vous pouvez coller votre liste à la main dans l’onglet Vérifier, puis revenir sur Modifier.",
+      "byHand": "Coller à la main"
+    },
     "copyByHand": "Votre navigateur a refusé la copie. Copiez ce texte :",
     "seeDeck": "Voir le deck",
     "clear": "Vider le deck",

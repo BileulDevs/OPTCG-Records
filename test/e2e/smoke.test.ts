@@ -203,6 +203,45 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
   })
 
+  it('pastes the deck of the clipboard, and asks before it replaces another', async () => {
+    const page = await createPage('/decklist?deck=OP01-006', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+      permissions: ['clipboard-read', 'clipboard-write'],
+    })
+    const paste = async (text: string) => {
+      await page.evaluate((t) => navigator.clipboard.writeText(t), text)
+      await page.getByRole('button', { name: /^Paste/ }).click()
+    }
+    await page.getByRole('link', { name: 'Edit' }).click()
+    await paste('hello')
+    await page.getByText('No deck copied').waitFor()
+
+    const list = '1xOP01-001\n4xOP01-006\n4xOP99-001'
+    await paste(list)
+    await page.getByRole('dialog', { name: 'Replace your deck?' }).waitFor()
+    expect(await axeViolations(page)).toEqual([])
+    await page.getByRole('button', { name: 'Cancel' }).click()
+    expect(page.url()).toMatch(/deck=OP01-006$/)
+
+    await paste(list)
+    await page.getByRole('button', { name: 'Replace' }).click()
+    await page.waitForURL(/deck=OP01-001\.4x006~OP99-4x001$/)
+    await page.getByText('Cards not found: OP99-001').waitFor()
+    // The picker is dimmed while it loads, and the sticky link covers a part of it.
+    await page.locator('#picker .opacity-50').waitFor({ state: 'detached' })
+    await page.getByRole('link', { name: /See the deck/ }).click()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+
+    // The same list again: nothing to replace, nothing to ask.
+    await paste(list)
+    await page.getByText('Deck pasted').waitFor()
+    expect(await page.getByRole('dialog').count()).toBe(0)
+  })
+
   it('lists cards without a Leader, reached from the phone menu', async () => {
     const page = await createPage('/about', {
       ...english,
