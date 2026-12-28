@@ -72,7 +72,10 @@ export default defineNuxtConfig({
       // Pages set their own title and description (app/composables/usePageSeo.ts); the site name,
       // lang attribute and og:locale come from app/composables/useSiteHead.ts.
       meta: [{ property: 'og:type', content: 'website' }],
-      link: [{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+      link: [
+        { rel: 'icon', href: '/favicon.ico?v=2', sizes: '16x16 32x32 48x48' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' },
+      ],
     },
   },
   runtimeConfig: {
@@ -127,7 +130,7 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/**': { headers: SECURITY_HEADERS },
-    '/app-logo.webp': { headers: STATIC_CACHE },
+    '/logo.svg': { headers: STATIC_CACHE },
     '/favicon.ico': { headers: STATIC_CACHE },
     '/apple-touch-icon.png': { headers: STATIC_CACHE },
     '/og.jpg': { headers: STATIC_CACHE },
