@@ -8,7 +8,7 @@
     "setCount": "{count}弾",
     "versionCount": "{count}種類",
     "language": "言語",
-    "ogImageAlt": "{siteName}：ONE PIECEカードゲームの全カード・全商品・全効果を収録、公開APIも提供"
+    "ogImageAlt": "{siteName}：ONE PIECEカードゲームのカードデータベース"
   },
   "nav": {
     "label": "メインナビゲーション",
@@ -217,7 +217,7 @@
   "home": {
     "seo": {
       "title": "ONE PIECEカードゲーム 全カード一覧",
-      "description": "ONE PIECEカードゲームの全カードを収録。カード名検索、絞り込み、詳しいカードページ、収録弾、無料の公開API。"
+      "description": "ONE PIECEカードゲームのカードデータベースです。すべてのカードとパラレルを調べたり、デッキを組んだり、スリーブを試したり、禁止・制限カードを確認したりできます。"
     },
     "hero": {
       "eyebrow": "アーカイブ · ONE PIECEカードゲーム",

@@ -342,14 +342,25 @@ describe('SEO', () => {
     )
   })
 
+  it('gives an address that ends with a slash the canonical URL without it', async () => {
+    for (const [path, canonical] of [
+      ['/cards/OP01-001/', '/cards/OP01-001'],
+      ['/sets/', '/sets'],
+      ['/', '/'],
+    ] as const)
+      expect(await html(path), path).toContain(
+        `<link rel="canonical" href="http://site.test${canonical}">`,
+      )
+  })
+
   it('gives the pages without an image of their own the default link preview', async () => {
     const page = await html('/')
-    expect(meta(page, 'og:image')).toMatch(/^http:\/\/[^"]+\/og\.jpg$/)
+    expect(meta(page, 'og:image')).toMatch(/^http:\/\/[^"]+\/og\.jpg\?v=\d+$/)
     expect(meta(page, 'og:image:width')).toBe('1200')
     expect(meta(page, 'og:image:height')).toBe('630')
     expect(meta(page, 'og:image:alt')).toMatch(/^Test site: /)
     expect(meta(page, 'twitter:card')).toBe('summary_large_image')
-    const image = await fetch('/og.jpg')
+    const image = await fetch('/og.jpg?v=2')
     expect(image.status).toBe(200)
     expect(image.headers.get('content-type')).toBe('image/jpeg')
   })

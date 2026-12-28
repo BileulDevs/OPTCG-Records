@@ -581,6 +581,19 @@ describe('card images', () => {
     )
   })
 
+  it('answers a HEAD request like a GET one, without the body', async () => {
+    for (const [path, status] of [
+      ['/images/cards/en/OP01-001.webp', 200],
+      ['/images/cards/en/OP01-006.webp', 404],
+      ['/api/cards/OP01-001', 200],
+      ['/cards/OP01-001', 200],
+    ] as const) {
+      const response = await fetch(path, { method: 'HEAD' })
+      expect(response.status, path).toBe(status)
+      expect(await response.text(), path).toBe('')
+    }
+  })
+
   it('answers 404 for a missing image, another language or a name outside the id format', async () => {
     for (const path of [
       'en/OP01-006.webp',

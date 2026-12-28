@@ -100,7 +100,7 @@ usePageSeo(() => ({
   title: pageName.value,
   description: t('event.seo.description', {
     count: found.value?.cardCount ?? 0,
-    name: found.value?.name ?? code.value,
+    name: pageName.value,
   }),
 }))
 </script>

@@ -8,7 +8,7 @@
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
     "language": "Langue",
-    "ogImageAlt": "{siteName} : toutes les cartes, sets et effets du ONE PIECE Card Game, avec une API publique"
+    "ogImageAlt": "{siteName} : la base de données des cartes du ONE PIECE Card Game"
   },
   "nav": {
     "label": "Navigation principale",
@@ -217,7 +217,7 @@
   "home": {
     "seo": {
       "title": "Toutes les cartes ONE PIECE Card Game",
-      "description": "Toutes les cartes du ONE PIECE Card Game : recherche par nom, filtres, fiches détaillées, sets et API publique gratuite."
+      "description": "La base de données du ONE PIECE Card Game. Retrouvez toutes les cartes et leurs alternatives, montez vos decks, essayez vos sleeves et suivez la banlist."
     },
     "hero": {
       "eyebrow": "Archive · ONE PIECE Card Game",

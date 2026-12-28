@@ -1,7 +1,12 @@
 import { fileURLToPath } from 'node:url'
 import { fetch, setup } from '@nuxt/test-utils/e2e'
 import { describe, expect, it } from 'vitest'
-import { serverEnv } from '../db/helpers'
+import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+
+// Before the server starts: its first answer about the sets is cached.
+const prisma = createTestClient()
+await loadFixtures(prisma)
+await prisma.$disconnect()
 
 // Low limits so the test can exceed them.
 await setup({
