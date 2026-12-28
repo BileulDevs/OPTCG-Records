@@ -1,9 +1,9 @@
 <template>
   <img
-    src="/app-logo.webp"
+    src="/logo.svg"
     alt=""
-    width="123"
-    height="120"
+    width="724"
+    height="426"
     decoding="async"
     class="shrink-0 object-contain"
   />

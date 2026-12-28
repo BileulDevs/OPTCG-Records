@@ -20,9 +20,17 @@ const { data: showcase } = await useFetch<CardListResponse>('/api/cards', {
   immediate: !!latest.value,
 })
 
-const { data: added } = await useFetch<CardListResponse>('/api/cards', {
-  query: { sort: 'added', order: 'desc', variant: 'none', limit: 9 },
-})
+const NEW_CARDS = 9
+const lastAdded = { sort: 'added', order: 'desc', limit: NEW_CARDS }
+const [{ data: prints }, { data: bases }] = await Promise.all([
+  useFetch<CardListResponse>('/api/cards', { query: lastAdded }),
+  useFetch<CardListResponse>('/api/cards', {
+    query: { ...lastAdded, variant: 'none' },
+  }),
+])
+const added = computed(() =>
+  newCards(prints.value?.data ?? [], bases.value?.data ?? [], NEW_CARDS),
+)
 
 const { t } = useI18n()
 usePageSeo(() => ({
@@ -51,7 +59,7 @@ useJsonLd({
   <div>
     <HomeHero :sets="sets" :latest="latest" :card-count="cardCount" />
     <HomeEntries class="pt-24 sm:pt-32">
-      <HomeNewCards v-if="added?.data.length" :cards="added.data" />
+      <HomeNewCards v-if="added.length" :cards="added" />
     </HomeEntries>
     <HomeLatestBooster
       v-if="latest && showcase?.data.length"
