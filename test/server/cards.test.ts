@@ -603,6 +603,15 @@ describe('card images', () => {
   })
 })
 
+describe('filters of the page /cards', () => {
+  it('shows the choices of the address before the page is hydrated', async () => {
+    const html = await $fetch<string>('/cards?sort=name&order=desc')
+    const chosen = html.match(/<option value="[^"]*" selected/g)
+    for (const value of ['name', 'desc'])
+      expect(chosen).toContain(`<option value="${value}" selected`)
+  })
+})
+
 describe('GET /api/traits and /api/artists', () => {
   it('lists every trait once, sorted ignoring case', async () => {
     expect(await $fetch<string[]>('/api/traits')).toEqual([

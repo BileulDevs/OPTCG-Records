@@ -68,6 +68,7 @@ describe('interface language', () => {
     expect(html).toMatch(/<html\s+lang="fr-FR"/)
     expect(html).toContain('aria-label="Navigation principale"')
     expect(html).toContain('content="fr_FR"')
+    expect(html).toMatch(/<option value="fr" selected/)
   })
 
   it('falls back to English for a language the site does not have', async () => {

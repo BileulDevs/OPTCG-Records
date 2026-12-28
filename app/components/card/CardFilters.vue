@@ -249,7 +249,12 @@ async function pickArtist() {
             :key="group.family"
             :label="group.label"
           >
-            <option v-for="set in group.sets" :key="set.code" :value="set.code">
+            <option
+              v-for="set in group.sets"
+              :key="set.code"
+              :value="set.code"
+              :selected="set.code === queryValue(query, 'set')"
+            >
               {{ set.code }}{{ setTitle(set) ? ` · ${setTitle(set)}` : '' }}
             </option>
           </optgroup>
@@ -428,7 +433,12 @@ async function pickArtist() {
           :value="queryValue(query, 'sort') || DEFAULT_SORT"
           class="field"
         >
-          <option v-for="field in SORT_ORDER" :key="field" :value="field">
+          <option
+            v-for="field in SORT_ORDER"
+            :key="field"
+            :value="field"
+            :selected="field === (queryValue(query, 'sort') || DEFAULT_SORT)"
+          >
             {{ $t(`filters.sort.${field}`) }}
           </option>
         </select>
@@ -444,7 +454,12 @@ async function pickArtist() {
           class="field"
         >
           <option value="asc">{{ $t('filters.asc') }}</option>
-          <option value="desc">{{ $t('filters.desc') }}</option>
+          <option
+            value="desc"
+            :selected="queryValue(query, 'order') === 'desc'"
+          >
+            {{ $t('filters.desc') }}
+          </option>
         </select>
       </div>
     </div>
