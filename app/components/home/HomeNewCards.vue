@@ -171,7 +171,13 @@ const arrows = computed(() => [
         :style="styles[index]"
         @click.capture="onClick($event, index)"
       >
-        <NuxtLink :to="`/cards/${card.code}`" class="block rounded-[6px]">
+        <NuxtLink
+          :to="{
+            path: `/cards/${card.code}`,
+            query: card.artVariant ? { variant: card.artVariant } : {},
+          }"
+          class="block rounded-[6px]"
+        >
           <span class="sr-only">{{ card.name }}</span>
           <CardImage
             :src="cardImageUrl(card)"
@@ -188,7 +194,7 @@ const arrows = computed(() => [
             ring[front]?.name
           }}</span>
           <span class="block font-mono text-[0.6875rem] text-muted">{{
-            ring[front]?.code
+            ring[front]?.id
           }}</span>
         </p>
         <button
@@ -204,7 +210,7 @@ const arrows = computed(() => [
     </div>
     <p class="mt-3 flex items-center justify-between gap-4 text-sm">
       <span class="eyebrow">{{ $t('home.added.eyebrow') }}</span>
-      <NuxtLink to="/cards?sort=added&order=desc&variant=none" class="link">
+      <NuxtLink to="/cards?sort=added&order=desc" class="link">
         {{ $t('home.added.seeAll') }} <span aria-hidden="true">→</span>
       </NuxtLink>
     </p>
