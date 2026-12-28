@@ -375,7 +375,7 @@
   "deck": {
     "eyebrow": "Deck",
     "title": "Decklist",
-    "lead": "Build a deck around a Leader, or a plain list of cards, such as the ones you are missing. Share it with a link: nothing is stored, everything is in the page address.",
+    "lead": "Build a deck around a Leader, or a plain list of cards, such as the ones you are missing. It is kept in this browser as you go, and a link is enough to share it.",
     "yours": "Your list",
     "chooseLeader": "Pick a Leader",
     "changeLeader": "Change Leader",
@@ -446,7 +446,23 @@
       "label": "Views of the deck",
       "preview": "Preview",
       "edit": "Edit",
-      "check": "Check"
+      "check": "Check",
+      "mine": "My decks"
+    },
+    "mine": {
+      "title": "My decks",
+      "lead": "The decks you build are kept in this browser, with no account. They do not follow you to another device, and are lost if you clear the data of the site: copy the link of a deck to keep it elsewhere.",
+      "new": "New deck",
+      "keep": "Keep this deck",
+      "list": "List of cards",
+      "empty": "No decks yet",
+      "emptyHint": "Build a deck: it is kept here as you go.",
+      "duplicate": "Duplicate",
+      "copyOf": "{name} (copy)",
+      "remove": "Delete",
+      "removeAsk": "Delete this deck?",
+      "removeYes": "Yes, delete",
+      "blocked": "Your browser does not let the site keep your decks. Copy the link of a deck to find it again."
     }
   },
   "deckCheck": {
@@ -607,6 +623,7 @@
     "privacy": {
       "title": "Personal data",
       "noTracking": "No accounts, no ads and no third-party trackers. A single cookie, i18n_locale, remembers the language of the site for one year: your browser’s on the first visit, then the one you pick.",
+      "decks": "The decks you build are kept in your browser only, so that you find them again under “My decks”. You can delete them there.",
       "statistics": "To know what is used, the server records each page and API route requested: the date and time, the address requested with its searches and filters, the result, its size and the response time, the type of client (desktop or mobile browser, name of the bot or tool) and the name of the site the request comes from. No IP address, cookie content or identifier is recorded. These statistics are kept with no time limit, on the server and on the computer of the person who runs the site.",
       "errors": "To fix failures, a separate log records errors, slow responses and blocked or refused requests: the date and time, the address requested and the technical cause, without any IP address or type of client. Its size is limited: the oldest lines are erased as new ones arrive.",
       "rateLimit": "To enforce the API’s rate limits, the server counts each IP address’s requests over one-minute periods. This counter stays in memory and is never written to disk.",

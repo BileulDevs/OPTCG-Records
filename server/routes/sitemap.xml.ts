@@ -1,6 +1,6 @@
 // GET /sitemap.xml: the site pages, every set, event and print (about 8,000 URLs, well
 // under the 50,000 a sitemap may hold). Built from the database, then cached (nuxt.config.ts).
-// Not /api-docs/swagger: its content is only rendered in the browser.
+// Not /api-docs/swagger nor /decklist/mine: their content is only rendered in the browser.
 const PAGES = [
   '/',
   '/cards',

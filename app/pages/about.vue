@@ -90,6 +90,7 @@ usePageSeo(() => ({
       <div :class="body">
         <ul :class="list">
           <li>{{ $t('about.privacy.noTracking') }}</li>
+          <li>{{ $t('about.privacy.decks') }}</li>
           <li>{{ $t('about.privacy.statistics') }}</li>
           <li>{{ $t('about.privacy.errors') }}</li>
           <li>{{ $t('about.privacy.rateLimit') }}</li>

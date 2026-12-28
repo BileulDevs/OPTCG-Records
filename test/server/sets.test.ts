@@ -421,6 +421,7 @@ describe('SEO', () => {
       ['/restrictions', 'Banlist · Test site'],
       ['/restrictions/blocks', 'Block rotation · Test site'],
       ['/decklist/check', 'Check a deck · Test site'],
+      ['/decklist/mine', 'My decks · Test site'],
       ['/api-docs', 'API documentation · Test site'],
     ] as const) {
       const page = await html(path)

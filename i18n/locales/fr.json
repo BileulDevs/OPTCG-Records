@@ -375,7 +375,7 @@
   "deck": {
     "eyebrow": "Deck",
     "title": "Decklist",
-    "lead": "Composez un deck autour d’un Leader, ou une simple liste de cartes, celles qui vous manquent par exemple. Partagez-la avec un lien : rien n’est enregistré, tout est dans l’adresse de la page.",
+    "lead": "Composez un deck autour d’un Leader, ou une simple liste de cartes, celles qui vous manquent par exemple. Il est gardé dans ce navigateur au fur et à mesure, et un lien suffit pour le partager.",
     "yours": "Votre liste",
     "chooseLeader": "Choisissez un Leader",
     "changeLeader": "Changer de Leader",
@@ -446,7 +446,23 @@
       "label": "Vues du deck",
       "preview": "Aperçu",
       "edit": "Modifier",
-      "check": "Vérifier"
+      "check": "Vérifier",
+      "mine": "Mes decks"
+    },
+    "mine": {
+      "title": "Mes decks",
+      "lead": "Les decks que vous composez sont gardés dans ce navigateur, sans compte. Ils ne vous suivent pas sur un autre appareil, et sont perdus si vous effacez les données du site : copiez le lien d’un deck pour le garder ailleurs.",
+      "new": "Nouveau deck",
+      "keep": "Garder ce deck",
+      "list": "Liste de cartes",
+      "empty": "Aucun deck pour l’instant",
+      "emptyHint": "Composez un deck : il est gardé ici au fur et à mesure.",
+      "duplicate": "Dupliquer",
+      "copyOf": "{name} (copie)",
+      "remove": "Supprimer",
+      "removeAsk": "Supprimer ce deck ?",
+      "removeYes": "Oui, supprimer",
+      "blocked": "Votre navigateur ne laisse pas le site garder vos decks. Copiez le lien d’un deck pour le retrouver."
     }
   },
   "deckCheck": {
@@ -607,6 +623,7 @@
     "privacy": {
       "title": "Données personnelles",
       "noTracking": "Pas de compte, pas de publicité ni de traceur tiers. Un seul cookie, i18n_locale, retient pendant un an la langue du site : celle de votre navigateur à la première visite, puis celle que vous choisissez.",
+      "decks": "Les decks que vous composez sont gardés dans votre navigateur seulement, pour que vous les retrouviez dans « Mes decks ». Vous pouvez les y supprimer.",
       "statistics": "Pour savoir ce qui est utilisé, le serveur note chaque page et chaque route de l'API demandée : la date et l'heure, l'adresse demandée avec ses recherches et ses filtres, le résultat, sa taille et le temps de réponse, le type de client (navigateur sur ordinateur ou mobile, nom du robot ou de l'outil) et le nom du site d'où vient la demande. Ni adresse IP, ni contenu de cookie, ni identifiant n'est noté. Ces statistiques sont gardées sans limite de durée, sur le serveur et sur l'ordinateur du responsable du site.",
       "errors": "Pour corriger les pannes, un journal séparé note les erreurs, les réponses trop lentes et les accès bloqués ou refusés : la date et l'heure, l'adresse demandée et la cause technique, sans adresse IP ni type de client. Sa taille est limitée : les lignes les plus anciennes sont effacées au fur et à mesure.",
       "rateLimit": "Pour limiter le débit de l'API, le serveur compte les requêtes de chaque adresse IP par tranches d'une minute. Ce compteur reste en mémoire et n'est jamais écrit sur disque.",

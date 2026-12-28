@@ -265,6 +265,39 @@ describe('smoke journeys', () => {
     expect(await page.getByRole('dialog').count()).toBe(0)
   })
 
+  it('keeps the decks in the browser, to open, copy and delete them', async () => {
+    const page = await createPage('/decklist?deck=OP01-001.4x006&name=Zoro', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    const mine = page.getByRole('link', { name: /^My decks/ })
+    // A deck that is only looked at is kept when asked to.
+    await page.getByRole('button', { name: 'Keep this deck' }).click()
+    await page.getByRole('link', { name: 'My decks 1' }).waitFor()
+    // Then it follows its changes.
+    await page.getByRole('link', { name: 'Edit' }).click()
+    await page.getByRole('button', { name: /^Remove Otama/ }).click()
+    await page.waitForURL(/deck=OP01-001\.3x006/)
+    await mine.click()
+    await page.getByText('3 / 50 cards').waitFor()
+    expect(await page.getByRole('heading', { level: 2 }).count()).toBe(1)
+
+    await page.getByRole('button', { name: 'Duplicate Zoro' }).click()
+    await page.getByRole('heading', { name: 'Zoro (copy)' }).waitFor()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+    await page.getByRole('button', { name: 'Delete Zoro (copy)' }).click()
+    await page.getByRole('button', { name: 'Yes, delete' }).click()
+    await page.getByText('Zoro (copy)').waitFor({ state: 'detached' })
+
+    await page.reload()
+    await page.getByRole('link', { name: 'Zoro', exact: true }).click()
+    await page.waitForURL(/\/decklist\?deck=OP01-001\.3x006&name=Zoro$/)
+    await page.getByText('×3').waitFor()
+  })
+
   it('lists cards without a Leader, reached from the phone menu', async () => {
     const page = await createPage('/about', {
       ...english,
