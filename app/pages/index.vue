@@ -20,6 +20,10 @@ const { data: showcase } = await useFetch<CardListResponse>('/api/cards', {
   immediate: !!latest.value,
 })
 
+const { data: added } = await useFetch<CardListResponse>('/api/cards', {
+  query: { sort: 'added', order: 'desc', variant: 'none', limit: 9 },
+})
+
 const { t } = useI18n()
 usePageSeo(() => ({
   title: t('home.seo.title'),
@@ -46,7 +50,9 @@ useJsonLd({
 <template>
   <div>
     <HomeHero :sets="sets" :latest="latest" :card-count="cardCount" />
-    <HomeEntries class="pt-24 sm:pt-32" />
+    <HomeEntries class="pt-24 sm:pt-32">
+      <HomeNewCards v-if="added?.data.length" :cards="added.data" />
+    </HomeEntries>
     <HomeLatestBooster
       v-if="latest && showcase?.data.length"
       :set="latest"

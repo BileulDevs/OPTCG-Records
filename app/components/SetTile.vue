@@ -25,13 +25,13 @@ defineProps<{
         height="364"
         loading="lazy"
         decoding="async"
-        class="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-35 grayscale-[35%] transition-[opacity,filter,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-70 group-hover:grayscale-0"
+        class="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-75 max-md:object-[88%] transition-[opacity,filter,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105 md:opacity-35 md:grayscale-[35%] md:group-hover:opacity-70 md:group-hover:grayscale-0"
       />
       <span class="fade pointer-events-none absolute inset-0 -z-10" />
     </template>
     <template v-else-if="set.image">
       <span
-        class="pointer-events-none absolute -right-6 -bottom-8 -z-10 flex aspect-square h-[130%] items-center justify-center opacity-35 grayscale-[35%] transition-[opacity,filter,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-70 group-hover:grayscale-0"
+        class="pointer-events-none absolute -z-10 flex aspect-square items-center justify-center max-md:top-[44%] max-md:left-1/2 max-md:h-[108%] max-md:-translate-1/2 md:-right-6 md:-bottom-8 md:h-[130%] opacity-75 transition-[opacity,filter,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105 md:opacity-35 md:grayscale-[35%] md:group-hover:opacity-70 md:group-hover:grayscale-0"
       >
         <img
           v-if="set.image.startsWith('/images/cards/')"
@@ -56,7 +56,7 @@ defineProps<{
       </span>
       <span class="fade pointer-events-none absolute inset-0 -z-10" />
     </template>
-    <span class="flex items-start justify-between gap-3">
+    <span class="shade-top flex items-start justify-between gap-3">
       <!-- The names of the products and events are in English in every language. -->
       <span
         lang="en"
@@ -64,10 +64,10 @@ defineProps<{
         :class="
           // A code or years on one line; a long one (CS-25-26) smaller. A name may wrap.
           heading && !/^\d/.test(heading)
-            ? 'text-[0.9375rem] leading-tight max-[359px]:text-[0.8125rem] sm:text-lg'
+            ? 'text-sm leading-tight max-[359px]:text-xs md:text-lg'
             : (heading ?? set.code).length > 7
-              ? 'text-lg whitespace-nowrap sm:text-2xl'
-              : 'text-2xl whitespace-nowrap sm:text-3xl'
+              ? 'text-lg whitespace-nowrap max-[359px]:text-[0.9375rem] md:text-2xl'
+              : 'text-2xl whitespace-nowrap max-[374px]:text-lg md:text-3xl'
         "
         >{{ heading ?? set.code }}</span
       >
@@ -75,16 +75,18 @@ defineProps<{
         class="mt-1 shrink-0 text-right font-mono text-[0.6875rem] text-muted tabular-nums transition-opacity duration-300 group-hover:opacity-0"
         :class="
           heading &&
-          'max-sm:absolute max-sm:right-4 max-sm:bottom-9 min-[360px]:max-sm:bottom-4'
+          'max-md:absolute max-md:right-4 max-md:bottom-9 min-[360px]:max-md:bottom-4 sm:max-md:right-5 sm:max-md:bottom-5'
         "
       >
         {{ set.releasedCount }}
       </span>
     </span>
-    <span class="space-y-1">
-      <span v-if="set.kind" class="eyebrow block text-[0.625rem] text-faint">{{
-        set.kind
-      }}</span>
+    <span class="shade-bottom space-y-1">
+      <span
+        v-if="set.kind"
+        class="eyebrow block text-[0.625rem] text-muted md:text-faint"
+        >{{ set.kind }}</span
+      >
       <span class="line-clamp-2 block text-sm leading-snug text-shell/85">
         {{ set.title ?? $t('sets.unnamed') }}
       </span>
@@ -105,5 +107,56 @@ defineProps<{
   background:
     linear-gradient(90deg, var(--tile) 30%, transparent 85%),
     linear-gradient(0deg, var(--tile) 0%, transparent 55%);
+}
+
+/* On a phone the picture fills the tile, so the shade is behind the texts only. */
+@media (width < 48rem) {
+  .fade {
+    background: color-mix(in srgb, var(--tile) 20%, transparent);
+  }
+
+  .shade-top,
+  .shade-bottom {
+    --pad: 1rem;
+    margin: calc(-1 * var(--pad));
+    padding: var(--pad);
+  }
+
+  .shade-top {
+    padding-bottom: 1.375rem;
+    margin-bottom: -1.375rem;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--tile) 85%, transparent),
+      color-mix(in srgb, var(--tile) 62%, transparent) 72%,
+      transparent
+    );
+  }
+
+  .shade-bottom {
+    --rise: 1.625rem;
+    padding-top: var(--rise);
+    margin-top: calc(-1 * var(--rise));
+    background: linear-gradient(
+      0deg,
+      var(--tile),
+      color-mix(in srgb, var(--tile) 86%, transparent) calc(100% - 1.625rem),
+      transparent
+    );
+  }
+}
+
+/* The card count is above the label there. */
+@media (width < 22.5rem) {
+  .shade-bottom {
+    --rise: 3rem;
+  }
+}
+
+@media (40rem <= width < 48rem) {
+  .shade-top,
+  .shade-bottom {
+    --pad: 1.25rem;
+  }
 }
 </style>

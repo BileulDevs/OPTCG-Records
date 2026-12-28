@@ -1,9 +1,20 @@
 import { fileURLToPath } from 'node:url'
 import AxeBuilder from '@axe-core/playwright'
-import { createPage, setup, url, type NuxtPage } from '@nuxt/test-utils/e2e'
+import {
+  createPage,
+  fetch,
+  setup,
+  url,
+  type NuxtPage,
+} from '@nuxt/test-utils/e2e'
 import type { Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+import {
+  createTestClient,
+  loadFixtures,
+  serverEnv,
+  TEST_ADMIN_TOKEN,
+} from '../db/helpers'
 
 await setup({
   rootDir: fileURLToPath(new URL('../..', import.meta.url)),
@@ -24,6 +35,11 @@ beforeAll(async () => {
         effectiveFrom: '2026-11-27',
       },
     ],
+  })
+  // The server was started, and its home page read, on an empty database.
+  await fetch('/api/admin/cache', {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
   })
 })
 afterAll(() => prisma.$disconnect())
@@ -50,6 +66,35 @@ describe('smoke journeys', () => {
       1,
     )
     expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('turns the latest cards of the home page by dragging, without opening one', async () => {
+    const page = await createPage('/', english)
+    const fan = page.locator('#new-cards')
+    const front = page.locator('#new-cards + div p')
+    const first = await front.innerText()
+    await fan.scrollIntoViewIfNeeded()
+    const { x, y, width, height } = (await fan.boundingBox())!
+    const [centerX, centerY] = [x + width / 2, y + height / 2]
+    await page.mouse.move(centerX, centerY)
+    await page.mouse.down()
+    await page.mouse.move(centerX - width * 0.4, centerY, { steps: 5 })
+    await page.mouse.up()
+    await expect.poll(() => front.innerText()).not.toBe(first)
+    expect(new URL(page.url()).pathname).toBe('/')
+    await page
+      .getByRole('button', { name: 'Previous card', exact: true })
+      .click()
+    await expect.poll(() => front.innerText()).toBe(first)
+    // With reduced motion, the site draws a change one frame late: the click would hit the old card.
+    await page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(done)),
+        ),
+    )
+    await fan.click()
+    await page.waitForURL(/\/cards\//)
   })
 
   it('filters the cards by color and rarity', async () => {
@@ -220,9 +265,12 @@ describe('smoke journeys', () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320)
+    expect(await page.locator('h1').textContent()).toContain(
+      'Zoro, Nami & <friends>',
+    )
     expect(
       await page.locator('meta[property="og:title"]').getAttribute('content'),
-    ).toBe('Zoro, Nami & <friends>')
+    ).toBe('Decklist')
     expect(await axeViolations(page)).toEqual([])
   })
 
@@ -263,6 +311,91 @@ describe('smoke journeys', () => {
     await paste(list)
     await page.getByText('Deck pasted').waitFor()
     expect(await page.getByRole('dialog').count()).toBe(0)
+  })
+
+  it('keeps the decks in the browser, to open, copy and delete them', async () => {
+    const page = await createPage('/decklist?deck=OP01-001.4x006&name=Zoro', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    const mine = page.getByRole('link', { name: /^My decks/ })
+    // A deck that is only looked at is kept when asked to.
+    await page.getByRole('button', { name: 'Keep this deck' }).click()
+    await page.getByRole('link', { name: 'My decks 1' }).waitFor()
+    // Then it follows its changes.
+    await page.getByRole('link', { name: 'Edit' }).click()
+    await page.getByRole('button', { name: /^Remove Otama/ }).click()
+    await page.waitForURL(/deck=OP01-001\.3x006/)
+    await mine.click()
+    await page.getByText('3 / 50 cards').waitFor()
+    expect(await page.getByRole('heading', { level: 2 }).count()).toBe(1)
+
+    await page.getByRole('button', { name: 'Duplicate Zoro' }).click()
+    await page.getByRole('heading', { name: 'Zoro (copy)' }).waitFor()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+    await page.getByRole('button', { name: 'Delete Zoro (copy)' }).click()
+    await page.getByRole('button', { name: 'Yes, delete' }).click()
+    await page.getByText('Zoro (copy)').waitFor({ state: 'detached' })
+
+    await page.reload()
+    await page.getByRole('link', { name: 'Zoro', exact: true }).click()
+    await page.waitForURL(/\/decklist\?deck=OP01-001\.3x006&name=Zoro$/)
+    await page.getByText('×3').waitFor()
+  })
+
+  it('turns the Leader of a deck, and opens its details with a click', async () => {
+    const page = await createPage('/decklist?deck=OP01-001.4x006', english)
+    const leader = page.getByRole('img', { name: /Roronoa Zoro/ })
+    await page.waitForFunction(() =>
+      document
+        .querySelector<HTMLElement>('[role=img] > div')
+        ?.style.transform.startsWith('rotateX(0deg) rotateY(0deg)'),
+    )
+    const box = (await leader.boundingBox())!
+    const x = box.x + box.width / 2
+    const y = box.y + box.height / 2
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x + 200, y, { steps: 5 })
+    const transform = await leader
+      .locator('> div')
+      .evaluate((el) => el.style.transform)
+    await page.mouse.up()
+    expect(Number(transform.match(/rotateY\((.+?)deg/)![1])).toBeGreaterThan(30)
+    expect(await page.getByRole('dialog').count()).toBe(0)
+    expect(await axeViolations(page)).toEqual([])
+
+    await page.mouse.click(x, y)
+    await page.getByRole('dialog', { name: 'Roronoa Zoro' }).waitFor()
+    await page.keyboard.press('Escape')
+    await page.getByRole('dialog').waitFor({ state: 'detached' })
+    await page.getByRole('button', { name: 'Roronoa Zoro' }).press('Enter')
+    await page.getByRole('dialog', { name: 'Roronoa Zoro' }).waitFor()
+  })
+
+  it('makes a picture of the deck, to download', async () => {
+    const page = await createPage('/decklist?deck=OP01-001.4x006&name=Zoro', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    await page.getByRole('button', { name: 'Deck picture' }).click()
+    const picture = page.getByRole('dialog').getByRole('img', { name: 'Zoro' })
+    await picture.waitFor()
+    expect(
+      await picture.evaluate(async (img: HTMLImageElement) => {
+        await img.decode()
+        return [img.naturalWidth, img.naturalHeight]
+      }),
+    ).toEqual([1920, 1080])
+    expect(await axeViolations(page)).toEqual([])
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', { name: 'Download' }).click(),
+    ])
+    expect(file.suggestedFilename()).toBe('Zoro.jpg')
   })
 
   it('lists cards without a Leader, reached from the phone menu', async () => {

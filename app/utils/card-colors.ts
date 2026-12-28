@@ -18,6 +18,10 @@ export const COLOR_VALUES: Record<(typeof COLORS)[number], string> = {
   Yellow: 'var(--color-op-yellow)',
 }
 
+/** For a mark on the page: the black of the cards is lost on a dark background. */
+export const lightColor = (color: (typeof COLORS)[number]): string =>
+  color === 'Black' ? 'var(--color-faint)' : COLOR_VALUES[color]
+
 /** Background and text of the cost of a card, in its color. */
 export function costClass(card: { colors: (typeof COLORS)[number][] }): string {
   const color = card.colors[0]

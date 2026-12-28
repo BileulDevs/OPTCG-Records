@@ -7,6 +7,7 @@ import {
   encodeDeck,
   exportDeck,
   maxCopies,
+  previewCards,
 } from '../../app/utils/decklist'
 
 const card = (id: string, fields: Partial<CardItem> = {}) =>
@@ -108,6 +109,48 @@ describe('deckStats', () => {
       // A card with two attributes counts in both.
       attribute: { Slash: 3, Strike: 0, Special: 7, Wisdom: 0, Ranged: 0 },
     })
+  })
+})
+
+describe('previewCards', () => {
+  const lines = (...cards: CardItem[]) =>
+    cards.map((c) => ({ card: c, count: 4 }))
+  const leader = card('OP01-001', { type: 'Leader', power: 5000 })
+  const event = card('OP01-030', { type: 'Event', cost: 9 })
+  const weak = card('OP01-010', { power: 0 })
+  const strong = card('OP01-020', { power: 9000 })
+  const strongArt = card('OP01-020_p1', { power: 9000 })
+  const stronger = card('OP02-001', { power: 12000 })
+
+  it('shows the Leader in the middle of the two strongest cards', () => {
+    expect(previewCards(leader, lines(weak, strong, event, stronger))).toEqual([
+      'OP01-001',
+      'OP02-001',
+      'OP01-020',
+    ])
+  })
+
+  it('shows the three strongest cards without a Leader', () => {
+    expect(previewCards(null, lines(event, weak, strong, stronger))).toEqual([
+      'OP02-001',
+      'OP01-020',
+      'OP01-010',
+    ])
+  })
+
+  it('shows a card once, by its alternate art', () => {
+    const deck = lines(strong, strongArt, weak)
+    expect(previewCards(leader, deck)).toEqual([
+      'OP01-001',
+      'OP01-020_p1',
+      'OP01-010',
+    ])
+    expect(previewCards(null, deck)).toEqual([])
+  })
+
+  it('shows none of a deck of less than three cards', () => {
+    expect(previewCards(leader, lines(strong))).toEqual([])
+    expect(previewCards(null, [])).toEqual([])
   })
 })
 

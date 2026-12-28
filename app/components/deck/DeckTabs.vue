@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The views of a deck, the deck going from one to the other in the address. The slot holds what
 // can be done with it.
-export type DeckView = 'preview' | 'edit' | 'check'
+export type DeckView = 'preview' | 'edit' | 'check' | 'mine'
 
 const props = defineProps<{
   current: DeckView
@@ -10,6 +10,7 @@ const props = defineProps<{
 defineEmits<{ show: [view: DeckView] }>()
 
 const route = useRoute()
+const { decks } = useMyDecks()
 const tabs = computed(() => {
   // The format is kept from one check to the next.
   const query = { ...props.query, format: route.query.format }
@@ -22,6 +23,7 @@ const tabs = computed(() => {
       to: { path: '/decklist', query, state: { isEditing: true } },
     },
     { view: 'check' as const, to: { path: '/decklist/check', query } },
+    { view: 'mine' as const, to: { path: '/decklist/mine', query } },
   ]
 })
 </script>
@@ -31,7 +33,7 @@ const tabs = computed(() => {
     class="flex flex-wrap-reverse items-center justify-between gap-x-8 border-b border-line"
   >
     <nav :aria-label="$t('deck.tabs.label')" class="-mb-px">
-      <ul class="flex gap-6 font-mono text-xs sm:gap-8">
+      <ul class="flex gap-4 font-mono text-xs sm:gap-8">
         <li v-for="{ view, to } in tabs" :key="view">
           <NuxtLink
             :to="to"
@@ -44,7 +46,12 @@ const tabs = computed(() => {
             :aria-current="view === current ? 'page' : undefined"
             @click="$emit('show', view)"
           >
-            {{ $t(`deck.tabs.${view}`) }}
+            {{ $t(`deck.tabs.${view}`)
+            }}<span
+              v-if="view === 'mine' && decks.length"
+              class="ml-1.5 text-faint"
+              >{{ decks.length }}</span
+            >
           </NuxtLink>
         </li>
       </ul>

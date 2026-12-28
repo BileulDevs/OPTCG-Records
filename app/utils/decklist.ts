@@ -80,6 +80,32 @@ export function sortLines(lines: DeckLine[]): DeckLine[] {
   )
 }
 
+const PREVIEW_CARDS = 3
+
+/**
+ * The cards of the link preview, the middle one first: the Leader, if any, then the strongest
+ * cards, each number once. None for a deck that has fewer than three.
+ */
+export function previewCards(
+  leader: CardItem | null,
+  lines: DeckLine[],
+): string[] {
+  const strongest = lines
+    .map((line) => line.card)
+    .toSorted(
+      (a, b) =>
+        (b.power ?? -1) - (a.power ?? -1) ||
+        (b.cost ?? 0) - (a.cost ?? 0) ||
+        // An alternate art before the base one.
+        b.id.localeCompare(a.id, 'en'),
+    )
+  const cards = [...(leader ? [leader] : []), ...strongest]
+  const shown = cards
+    .filter((card, i) => cards.findIndex((c) => c.code === card.code) === i)
+    .slice(0, PREVIEW_CARDS)
+  return shown.length === PREVIEW_CARDS ? shown.map((card) => card.id) : []
+}
+
 /**
  * The deck for the simulator, one card number per line ("4xOP01-016"), the Leader first. Its
  * prints do not matter there: the alternate arts are counted with the base one.

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// The deck lives in the address only (?deck=, app/utils/decklist.ts): nothing is stored.
+// The deck lives in the address (?deck=, app/utils/decklist.ts). One that is changed here is also
+// kept in the browser, for the My decks tab.
 import type { DeckView } from '~/components/deck/DeckTabs.vue'
 import { cleanName } from '#shared/deck-name'
 import type { CardItem } from '#shared/schemas/card'
@@ -125,9 +126,9 @@ const typedName = computed({
   get: () => name.value,
   set: (value: string) => (name.value = cleanName(value)),
 })
-/** The check is another page: this one stays as it is while it leaves. */
+/** The other tabs are pages of their own: this one stays as it is while it leaves. */
 function show(view: DeckView) {
-  if (view !== 'check') isEditing.value = view === 'edit'
+  if (view === 'preview' || view === 'edit') isEditing.value = view === 'edit'
 }
 function clear() {
   entries.value = []
@@ -144,8 +145,27 @@ const address = computed(() => ({
 const isShown = () =>
   queryValue(route.query, 'deck') === (address.value.deck ?? '') &&
   linkName() === (address.value.name ?? '')
-watch(address, (query) => {
-  if (!isShown()) router.replace({ query: { ...route.query, ...query } })
+const { decks, isReady, isBlocked, change } = useMyDecks()
+const isKept = computed(() =>
+  decks.value.some((deck) => isSameDeck(deck, address.value)),
+)
+/** In place of the deck it was before a change; a deck without cards is not kept. */
+function keep(before?: DeckAddress) {
+  const { deck, name = '' } = address.value
+  if (!deck || error.value) return
+  const kept = {
+    deck,
+    name,
+    leader: leader.value?.id ?? null,
+    total: total.value,
+  }
+  change((all) => keepDeck(all, kept, before))
+}
+watch(address, (query, before) => {
+  if (isShown()) return
+  router.replace({ query: { ...route.query, ...query } })
+  // Its cards are not known yet.
+  if (!isLoading.value) keep(before)
 })
 async function load(deck: DeckEntry[]) {
   isLoading.value = true
@@ -153,6 +173,11 @@ async function load(deck: DeckEntry[]) {
   await refresh()
   scope.value = defaultScope()
   isLoading.value = false
+}
+async function paste(deck: DeckEntry[]) {
+  const before = address.value
+  await load(deck)
+  keep(before)
 }
 // Another deck opened on the same page: a link, or back and forward.
 watch(
@@ -175,27 +200,18 @@ const copyLink = () =>
   )
 const copyExport = () => copy('export', exportDeck(leader.value, lines.value))
 
-const heading = computed(
-  () =>
-    name.value ||
-    (leader.value
-      ? t('deck.seo.titleLeader', { name: leader.value.name })
-      : t('deck.title')),
-)
-const imageName = computed(() => name.value || leader.value?.name)
-usePageSeo(() => ({
-  title: heading.value,
-  description: known.value.length
-    ? [
-        ...(leader.value ? [{ card: leader.value, count: 1 }] : []),
-        ...lines.value,
-      ]
-        .map(({ card, count }) => `${count}× ${card.name}`)
-        .join(', ')
-    : t('deck.seo.description'),
-  image: `/images/decklist.jpg${imageName.value ? `?${new URLSearchParams({ name: imageName.value })}` : ''}`,
-  imageSize: PREVIEW_SIZE,
-}))
+// Never the name of the deck, which anyone can write in a link.
+usePageSeo(() => {
+  const preview = previewCards(leader.value, lines.value)
+  return {
+    title: t('deck.title'),
+    description: t(
+      known.value.length ? 'deck.seo.shared' : 'deck.seo.description',
+    ),
+    image: `/images/decklist.jpg${preview.length ? `?cards=${preview}` : ''}`,
+    imageSize: PREVIEW_SIZE,
+  }
+})
 </script>
 
 <template>
@@ -221,14 +237,29 @@ usePageSeo(() => ({
       @show="show"
     >
       <template v-if="isEditing || entries.length" #default>
-        <DeckPasteButton v-if="isEditing" :entries="entries" @paste="load" />
+        <DeckPasteButton v-if="isEditing" :entries="entries" @paste="paste" />
         <template v-if="entries.length">
+          <button
+            v-if="isReady && !isKept && !isBlocked"
+            type="button"
+            class="tool"
+            @click="keep()"
+          >
+            <DeckIcon name="keep" />{{ $t('deck.mine.keep') }}
+          </button>
           <button type="button" class="tool" @click="copyExport">
             <DeckIcon :name="copied === 'export' ? 'check' : 'copy'" />
             <span aria-live="polite">{{
               $t(copied === 'export' ? 'common.copied' : 'deck.export')
             }}</span>
           </button>
+          <DeckPictureButton
+            v-if="known.length"
+            :title="name || leader?.name || $t('deck.mine.list')"
+            :leader="leader"
+            :lines="lines"
+            :total="total"
+          />
           <button type="button" class="tool tool-main" @click="copyLink">
             <DeckIcon :name="copied === 'link' ? 'check' : 'link'" />
             <span aria-live="polite">{{
@@ -243,6 +274,9 @@ usePageSeo(() => ({
       <p class="mb-2 text-sm text-muted">{{ $t('deck.copyByHand') }}</p>
       <CodeBlock :code="refused" :label="$t('deck.copyByHand')" />
     </div>
+    <p v-if="isBlocked && isEditing" class="pt-6 text-sm text-danger">
+      {{ $t('deck.mine.blocked') }}
+    </p>
     <ul
       v-if="unknown.length || offColor.length"
       class="space-y-1 pt-6 text-sm text-danger"

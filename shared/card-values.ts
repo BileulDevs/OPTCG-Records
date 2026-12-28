@@ -121,6 +121,7 @@ export const TIMINGS = [
 export const SORT_FIELDS = [
   'id',
   'release',
+  'added',
   'name',
   'cost',
   'power',
