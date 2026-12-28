@@ -158,10 +158,10 @@ export async function drawDeck(deck: DeckPicture): Promise<Blob> {
   }
 
   fill({ x: 0, y: 0, width, height }, color('--color-page'))
-  const colors = (deck.leader?.colors ?? []).map((c) => color(lightColor(c)))
-  if (colors.length) {
+  const tint = deck.leader?.colors[0]
+  if (tint) {
     const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, height)
-    glow.addColorStop(0, colors[0]!)
+    glow.addColorStop(0, color(lightColor(tint)))
     glow.addColorStop(1, 'transparent')
     ctx.globalAlpha = 0.28
     fill({ x: 0, y: 0, width, height }, glow)
@@ -172,12 +172,7 @@ export async function drawDeck(deck: DeckPicture): Promise<Blob> {
   if (deck.leader) {
     const box = { x: MARGIN, y, width: SIDE, height: SIDE * CARD_RATIO }
     drawCard(box, deck.leader, leaderImage)
-    y += box.height + 32
-    const bar = ctx.createLinearGradient(MARGIN, 0, MARGIN + SIDE, 0)
-    for (const [i, stop] of colors.entries())
-      bar.addColorStop(i / Math.max(1, colors.length - 1), stop)
-    fill({ x: MARGIN, y, width: SIDE, height: 6 }, bar, 3)
-    y += 24
+    y += box.height + GAP
   }
   const titles = TITLE_SIZES.map((size) => {
     ctx.font = display(size)
