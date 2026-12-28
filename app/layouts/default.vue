@@ -118,7 +118,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       </nav>
     </header>
 
-    <main id="main" class="flex-1" :class="{ 'pt-16': !isHome }">
+    <main id="main" class="flex-1 pt-16">
       <slot />
     </main>
 

@@ -509,6 +509,25 @@ describe('smoke journeys', () => {
     await page.getByRole('heading', { name: 'Not legal in Extra' }).waitFor()
   })
 
+  it.each([['/', '#main h1']])(
+    'keeps %s still while it fades out',
+    async (path, selector) => {
+      const page = await createPage(path, { locale: 'en-US' })
+      const places = await page.locator(selector).evaluate(async (element) => {
+        await document.fonts.ready
+        const seen = new Set<string>()
+        document.querySelector<HTMLElement>('header a[href="/sets"]')!.click()
+        while (element.isConnected) {
+          const { left, top } = element.getBoundingClientRect()
+          seen.add(`${left}, ${top}`)
+          await new Promise(requestAnimationFrame)
+        }
+        return [...seen]
+      })
+      expect(places).toHaveLength(1)
+    },
+  )
+
   it('answers an unknown page with the 404 page', async () => {
     const page = await createPage(undefined, english)
     const response = await page.goto(url('/nope'))

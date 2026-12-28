@@ -39,9 +39,11 @@ const examples = computed(() => [
 </script>
 
 <template>
+  <!-- Up under the menu: the space above the pages is the same on all of them, or the page left
+       would jump during the transition. -->
   <section
     aria-labelledby="hero-title"
-    class="relative isolate flex min-h-[max(40rem,100svh)] flex-col overflow-hidden"
+    class="relative isolate -mt-16 flex min-h-[max(40rem,100svh)] flex-col overflow-hidden"
   >
     <HomeHeroVideo v-model:playing="playing" />
 
