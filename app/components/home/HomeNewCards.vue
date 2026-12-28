@@ -30,6 +30,7 @@ let last = 0
 let moved = false
 let drag: {
   startX: number
+  startY: number
   startPosition: number
   x: number
   time: number
@@ -89,6 +90,7 @@ function onPointerDown(event: PointerEvent) {
   moved = false
   drag = {
     startX: event.clientX,
+    startY: event.clientY,
     startPosition: position.value,
     x: event.clientX,
     time: event.timeStamp,
@@ -99,15 +101,27 @@ function onPointerDown(event: PointerEvent) {
 function onPointerMove(event: PointerEvent) {
   if (!drag || !event.isPrimary || !event.buttons) return
   const distance = event.clientX - drag.startX
-  if (!moved && Math.abs(distance) < DRAG_THRESHOLD) return
-  if (!moved) stage.value?.setPointerCapture(event.pointerId)
-  moved = true
+  if (!moved) {
+    const height = Math.abs(event.clientY - drag.startY)
+    const isScroll =
+      event.pointerType !== 'mouse' &&
+      Math.abs(distance) < height * SIDEWAYS_RATIO
+    if (isScroll || Math.abs(distance) < DRAG_THRESHOLD) return
+    stage.value?.setPointerCapture(event.pointerId)
+    moved = true
+  }
   position.value = drag.startPosition - distance / cardWidth()
   const elapsed = event.timeStamp - drag.time
   if (elapsed <= 0) return
   drag.speed = (drag.speed + (event.clientX - drag.x) / elapsed) / 2
   drag.x = event.clientX
   drag.time = event.timeStamp
+}
+
+/** Once the finger turns the ring, the page stays still; two fingers still zoom. */
+function onTouchMove(event: TouchEvent) {
+  if (drag && moved && event.touches.length === 1 && event.cancelable)
+    event.preventDefault()
 }
 
 function onPointerUp(event: PointerEvent) {
@@ -147,6 +161,7 @@ const arrows = computed(() => [
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
       @pointercancel="onPointerUp"
+      @touchmove="onTouchMove"
       @dragstart.prevent
     >
       <li

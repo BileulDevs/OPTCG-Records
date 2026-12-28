@@ -7,7 +7,7 @@ import {
   url,
   type NuxtPage,
 } from '@nuxt/test-utils/e2e'
-import type { Page } from 'playwright-core'
+import type { Locator, Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   createTestClient,
@@ -59,6 +59,39 @@ async function axeViolations(page: NuxtPage): Promise<string[]> {
 
 const english = { locale: 'en-US', reducedMotion: 'reduce' as const }
 
+const phone = {
+  ...english,
+  viewport: { width: 390, height: 700 },
+  hasTouch: true,
+  isMobile: true,
+}
+
+/** Moves a finger from the middle of an element, and leaves it on the screen. */
+async function swipe(
+  page: NuxtPage,
+  element: Locator,
+  { dx, dy, hold }: { dx: number; dy: number; hold?: number },
+) {
+  const box = (await element.boundingBox())!
+  const touch = await (page as Page).context().newCDPSession(page as Page)
+  const send = (type: 'touchStart' | 'touchMove', share: number) =>
+    touch.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: [
+        {
+          x: box.x + box.width / 2 + dx * share,
+          y: box.y + box.height / 2 + dy * share,
+        },
+      ],
+    })
+  // Sent together unless held: a slow machine must not turn a swipe into a hold.
+  const start = send('touchStart', 0)
+  if (hold) await start.then(() => page.waitForTimeout(hold))
+  await Promise.all([start, send('touchMove', 0.1)])
+  for (let i = 2; i <= 10; i++) await send('touchMove', i / 10)
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)))
+}
+
 describe('smoke journeys', () => {
   it('home page', async () => {
     const page = await createPage('/', english)
@@ -97,6 +130,30 @@ describe('smoke journeys', () => {
     await page.waitForURL(/\/cards\//)
   })
 
+  it.each([
+    { gesture: 'scrolls past them', dx: -60, dy: -200, turns: false },
+    { gesture: 'turns them at a slant', dx: -120, dy: -150, turns: true },
+  ])(
+    'the latest cards of the home page: a finger $gesture',
+    async ({ dx, dy, turns }) => {
+      const page = await createPage('/', phone)
+      const fan = page.locator('#new-cards')
+      const front = page.locator('#new-cards + div p')
+      const first = await front.innerText()
+      await fan.scrollIntoViewIfNeeded()
+      const start = await page.evaluate(() => scrollY)
+      await swipe(page, fan, { dx, dy })
+      const scrolled = (await page.evaluate(() => scrollY)) - start
+      if (turns) {
+        expect(scrolled).toBe(0)
+        expect(await front.innerText()).not.toBe(first)
+      } else {
+        expect(scrolled).toBeGreaterThan(100)
+        expect(await front.innerText()).toBe(first)
+      }
+    },
+  )
+
   it('filters the cards by color and rarity', async () => {
     const page = await createPage('/cards', english)
     await page.getByRole('checkbox', { name: 'Red' }).check({ force: true })
@@ -129,36 +186,14 @@ describe('smoke journeys', () => {
     { gesture: 'turns the card at a slant', dx: -120, dy: -150, turns: true },
     { gesture: 'tilts the held card', dx: 0, dy: -150, hold: 250, turns: true },
   ])('a finger $gesture', async ({ dx, dy, hold, turns }) => {
-    const page = await createPage('/cards/OP01-001', {
-      ...english,
-      viewport: { width: 390, height: 700 },
-      hasTouch: true,
-      isMobile: true,
-    })
+    const page = await createPage('/cards/OP01-001', phone)
     const stage = page.getByRole('img', { name: /Roronoa Zoro/ }).first()
     await page.waitForFunction(() =>
       document
         .querySelector<HTMLElement>('[role=img] > div')
         ?.style.transform.startsWith('rotateX(0deg) rotateY(0deg)'),
     )
-    const box = (await stage.boundingBox())!
-    const touch = await (page as Page).context().newCDPSession(page as Page)
-    const send = (type: 'touchStart' | 'touchMove', share: number) =>
-      touch.send('Input.dispatchTouchEvent', {
-        type,
-        touchPoints: [
-          {
-            x: box.x + box.width / 2 + dx * share,
-            y: box.y + box.height / 2 + dy * share,
-          },
-        ],
-      })
-    // Sent together unless held: a slow machine must not turn a swipe into a hold.
-    const start = send('touchStart', 0)
-    if (hold) await start.then(() => page.waitForTimeout(hold))
-    await Promise.all([start, send('touchMove', 0.1)])
-    for (let i = 2; i <= 10; i++) await send('touchMove', i / 10)
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)))
+    await swipe(page, stage, { dx, dy, hold })
 
     const transform = await stage
       .locator('> div')
