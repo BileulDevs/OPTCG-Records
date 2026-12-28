@@ -289,6 +289,31 @@ describe('pages /sets and /sets/:code', () => {
     expect(await page('/sets/OP-01')).toContain('December 2, 2022')
   })
 
+  it('shows the cards of a set that is not out yet as they are revealed', async () => {
+    const { id: setId } = await prisma.cardSet.create({
+      data: { code: 'OP-98', releasedAt: new Date('2099-01-29') },
+    })
+    try {
+      const announced = await page('/sets/OP-98')
+      expect(announced).toContain('No cards revealed yet')
+      expect(announced).toContain('Release date: January 29, 2099.')
+      expect(announced).not.toContain('No cards match your filters')
+      expect(announced).not.toContain('href="/cards?set=OP-98')
+
+      await prisma.card.update({ where: { id: 'OP01-037' }, data: { setId } })
+      await clearApiCache()
+      const started = await page('/sets/OP-98')
+      expect(started).toContain('href="/cards/OP01-037"')
+      expect(started).toContain('revealed so far')
+      expect(started).not.toContain('No cards revealed yet')
+      expect(started).toContain('Release date: January 29, 2099.')
+      expect(started).toContain('href="/cards?set=OP-98')
+    } finally {
+      await loadFixtures(prisma)
+      await clearApiCache()
+    }
+  })
+
   it('answers the 404 page for an unknown set', async () => {
     const response = await fetch('/sets/OP-99')
     expect(response.status).toBe(404)

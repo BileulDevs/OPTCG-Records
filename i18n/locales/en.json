@@ -300,12 +300,16 @@
   "set": {
     "fallbackTitle": "Set",
     "cardsWithVariants": "cards, variants included",
+    "cardsRevealed": "cards revealed so far, variants included",
     "releasedOn": "Released {date}",
     "releasesOn": "Releases {date}",
     "showAll": "Versions released elsewhere",
     "filterCards": "Filter these cards",
+    "empty": "No cards revealed yet",
+    "emptyHint": "They are added here as they are revealed.",
     "seo": {
-      "description": "All {count} cards from the ONE PIECE Card Game set {name}, variants included."
+      "description": "All {count} cards from the ONE PIECE Card Game set {name}, variants included.",
+      "upcoming": "ONE PIECE Card Game set {name}. Release date: {date}. See its cards and their alt arts as they are revealed."
     }
   },
   "banlist": {

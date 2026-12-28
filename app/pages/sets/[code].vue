@@ -14,6 +14,10 @@ const { t } = useI18n()
 const { number, date } = useFormat()
 useNotFoundError(error, t('error.setNotFound'))
 
+const count = computed(() =>
+  all.value ? set.value?.allCount : set.value?.releasedCount,
+)
+
 const setName = useSetName()
 const name = computed(() =>
   setName({ code: set.value?.code ?? null, name: set.value?.name ?? null }),
@@ -54,12 +58,16 @@ const name = computed(() =>
           class="relative flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-span-4 lg:justify-self-end"
         >
           <p class="font-mono text-sm text-muted">
-            <span class="text-shell">{{
-              number(all ? set.allCount : set.releasedCount)
-            }}</span>
-            {{ $t('set.cardsWithVariants') }}
-            <template v-if="set.releasedAt">
+            <template v-if="count">
+              <span class="text-shell">{{ number(count) }}</span>
+              {{
+                set.releasedAt && isUpcoming(set.releasedAt)
+                  ? $t('set.cardsRevealed')
+                  : $t('set.cardsWithVariants')
+              }}
               <br />
+            </template>
+            <template v-if="set.releasedAt">
               <i18n-t :keypath="releaseKey(set.releasedAt)" scope="global">
                 <template #date>
                   <span class="text-shell">{{ date(set.releasedAt) }}</span>
@@ -69,6 +77,7 @@ const name = computed(() =>
           </p>
           <div class="flex flex-col items-start gap-3">
             <NuxtLink
+              v-if="set.releasedCount"
               :to="{
                 path: '/cards',
                 query: { set: set.code, includeReleased: 'true' },
