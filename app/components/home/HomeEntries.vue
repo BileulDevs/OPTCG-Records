@@ -8,19 +8,17 @@ const entries = [
 
 <template>
   <section aria-labelledby="index-title" class="shell">
-    <div class="grid gap-6 lg:grid-cols-12">
-      <div
-        class="flex flex-col gap-6 sm:flex-row sm:justify-between lg:col-span-4 lg:flex-col lg:justify-start"
-      >
+    <div class="grid gap-6 md:grid-cols-12">
+      <div class="flex flex-col gap-6 md:col-span-5 lg:col-span-4">
         <div>
           <p class="eyebrow">{{ $t('home.entries.eyebrow') }}</p>
-          <h2 id="index-title" class="display mt-4 text-3xl sm:text-4xl">
+          <h2 id="index-title" class="display mt-4 text-3xl lg:text-4xl">
             {{ $t('home.entries.title') }}
           </h2>
         </div>
         <slot />
       </div>
-      <ol class="border-t border-line lg:col-span-8">
+      <ol class="border-t border-line md:col-span-7 lg:col-span-8">
         <li v-for="(entry, index) in entries" :key="entry.to">
           <NuxtLink
             :to="entry.to"
