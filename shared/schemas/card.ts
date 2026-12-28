@@ -88,7 +88,7 @@ function donRules(
     code: string
     rarity: string
     colors: unknown[]
-    attribute: unknown[]
+    attributes: unknown[]
     traits: unknown[]
     keywords: unknown[]
     specialRarities: unknown[]
@@ -109,7 +109,7 @@ function donRules(
   }
   for (const field of [
     'colors',
-    'attribute',
+    'attributes',
     'traits',
     'keywords',
     'specialRarities',
@@ -136,7 +136,7 @@ export const CardInputSchema = z
     life: amount,
     power: amount,
     counter: amount,
-    attribute: z.array(z.enum(ATTRIBUTES)),
+    attributes: z.array(z.enum(ATTRIBUTES)),
     traits: z.array(text),
     effectText: text.nullable(),
     effects: z.array(EffectSchema),

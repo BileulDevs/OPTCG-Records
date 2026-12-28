@@ -109,8 +109,11 @@ const {
           </div>
         </template>
         <template v-else>
-          <div class="face-front [backface-visibility:hidden]">
-            <CardImage :src="src" alt="" eager />
+          <div
+            class="face-front [backface-visibility:hidden]"
+            aria-hidden="true"
+          >
+            <CardImage :src="src" :alt="alt" eager />
           </div>
           <div class="face-back absolute inset-0 [backface-visibility:hidden]">
             <img

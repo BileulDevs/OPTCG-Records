@@ -406,7 +406,8 @@ describe('smoke journeys', () => {
     await page.mouse.click(x, y)
     await page.getByRole('dialog', { name: 'Roronoa Zoro' }).waitFor()
     await page.keyboard.press('Escape')
-    await page.getByRole('dialog').waitFor({ state: 'detached' })
+    // Its role goes as soon as it is hidden, but it only opens again once off the page.
+    await page.locator('#deck-card-title').waitFor({ state: 'detached' })
     await page.getByRole('button', { name: 'Roronoa Zoro' }).press('Enter')
     await page.getByRole('dialog', { name: 'Roronoa Zoro' }).waitFor()
   })
@@ -506,6 +507,25 @@ describe('smoke journeys', () => {
     await page.getByLabel(/List name/).waitFor()
     await views.getByRole('link', { name: 'Check' }).click()
     await page.getByRole('heading', { name: 'Not legal in Extra' }).waitFor()
+  })
+
+  it.each([
+    ['/', '#main h1'],
+    ['/cards/OP01-001', '#main nav'],
+  ])('keeps %s still while it fades out', async (path, selector) => {
+    const page = await createPage(path, { locale: 'en-US' })
+    const places = await page.locator(selector).evaluate(async (element) => {
+      await document.fonts.ready
+      const seen = new Set<string>()
+      document.querySelector<HTMLElement>('header a[href="/sets"]')!.click()
+      while (element.isConnected) {
+        const { left, top } = element.getBoundingClientRect()
+        seen.add(`${left}, ${top}`)
+        await new Promise(requestAnimationFrame)
+      }
+      return [...seen]
+    })
+    expect(places).toHaveLength(1)
   })
 
   it('answers an unknown page with the 404 page', async () => {

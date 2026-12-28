@@ -8,7 +8,7 @@ export type LinkCard = Pick<
   | 'name'
   | 'colors'
   | 'traits'
-  | 'attribute'
+  | 'attributes'
   | 'effectText'
   | 'trigger'
   | 'setId'
@@ -79,7 +79,7 @@ function isUsableWith(leader: LinkCard, line: string): boolean {
           name === leader.name ||
           (trait && leader.traits.includes(trait)) ||
           (partOfTrait && leader.traits.some((t) => t.includes(partOfTrait))) ||
-          (attribute && leader.attribute.includes(attribute)),
+          (attribute && leader.attributes.includes(attribute)),
       )
     )
   })

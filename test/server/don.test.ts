@@ -26,7 +26,7 @@ const luffyDon = {
   life: null,
   power: null,
   counter: null,
-  attribute: [],
+  attributes: [],
   traits: [],
   keywords: [],
   effects: [],

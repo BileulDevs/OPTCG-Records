@@ -13,7 +13,7 @@ const leader: CardInput = {
   life: 5,
   power: 5000,
   counter: null,
-  attribute: ['Slash'],
+  attributes: ['Slash'],
   traits: ['Supernovas', 'Straw Hat Crew'],
   keywords: [],
   effects: [
@@ -43,7 +43,7 @@ const event: CardInput = {
   cost: 0,
   life: null,
   power: null,
-  attribute: [],
+  attributes: [],
   traits: ['Straw Hat Crew'],
   effects: [{ timing: 'counter', text: 'Draw 1 card.' }],
   effectText: '[Counter] Draw 1 card.',

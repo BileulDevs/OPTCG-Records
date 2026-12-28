@@ -115,13 +115,14 @@ describe('a seed over a changed database', () => {
 })
 
 describe('an old export', () => {
-  it('loads without events, with the products of the sets and the source of each card', async () => {
+  it('loads without events, with the products of the sets, the source of each card and its "attribute"', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'seed-'))
     try {
       await cp(FIXTURE_DIR, dir, { recursive: true })
       await rm(join(dir, 'events.json'))
       await writeFile(join(dir, 'products.json'), '[{ "slug": "dp01" }]')
-      // Those exports wrote no event on the cards either, and a source since removed.
+      // Those exports wrote no event on the cards either, a source since removed, and the
+      // attributes in the singular.
       for (const name of [
         'OP-02.json',
         'OP-01.json',
@@ -130,17 +131,28 @@ describe('an old export', () => {
         'ST-11.json',
       ]) {
         const file = join(dir, name)
-        const cards = JSON.parse(await readFile(file, 'utf8')) as object[]
+        const cards = JSON.parse(await readFile(file, 'utf8')) as {
+          attributes: string[]
+        }[]
         await writeFile(
           file,
           JSON.stringify(
-            cards.map((c) => ({ ...c, events: [], source: 'MANUAL' })),
+            cards.map(({ attributes, ...c }) => ({
+              ...c,
+              attribute: attributes,
+              events: [],
+              source: 'MANUAL',
+            })),
           ),
         )
       }
       const data = await readExport(dir)
       expect(data.events).toEqual([])
       expect(data.cards.every((c) => c.events.length === 0)).toBe(true)
+      const now = await readExport(FIXTURE_DIR)
+      expect(data.cards.map((c) => c.attributes)).toEqual(
+        now.cards.map((c) => c.attributes),
+      )
     } finally {
       await rm(dir, { recursive: true, force: true })
     }

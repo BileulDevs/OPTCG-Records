@@ -1,10 +1,11 @@
 <script setup lang="ts">
 const router = useRouter()
-const entry = useState<PageEntry | null>('page-entry', () => null)
+// Read once: while this page fades out, the state is already the one of the next page.
+const entry = useState<PageEntry | null>('page-entry', () => null).value
 
 function back() {
   const position = Number(window.history.state?.position ?? 0)
-  router.go((entry.value?.pageStart ?? position) - position - 1)
+  router.go((entry?.pageStart ?? position) - position - 1)
 }
 </script>
 

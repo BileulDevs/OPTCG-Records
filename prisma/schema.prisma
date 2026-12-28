@@ -62,7 +62,7 @@ model Card {
   life            Int?
   power           Int?
   counter         Int?
-  attribute       String[]
+  attributes      String[]
   traits          String[]
   keywords        String[]
   /// Structured effects: [{ timing, don?, turn?, oncePerTurn?, text }].

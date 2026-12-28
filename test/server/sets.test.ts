@@ -494,6 +494,17 @@ describe('SEO', () => {
     expect(xml).toMatch(/<loc>http:\/\/[^<]+\/sets\/ST-11<\/loc>/)
   })
 
+  it('gives search engines the picture of each print, and its name', async () => {
+    const xml = await html('/sitemap.xml')
+    expect(xml.match(/<image:loc>/g)).toHaveLength(12)
+    expect(xml).toMatch(
+      /\/cards\/OP01-006\?variant=r1<\/loc><lastmod>[^<]+<\/lastmod><image:image><image:loc>http:\/\/[^<]+\/images\/cards\/en\/OP01-006_r1\.webp<\/image:loc><\/image:image><\/url>/,
+    )
+    expect(await html('/cards/OP01-001?variant=p1')).toMatch(
+      /<img[^>]*src="\/images\/cards\/en\/OP01-001_p1\.webp" alt="Roronoa Zoro \(OP01-001_p1\)"/,
+    )
+  })
+
   it('points robots.txt to the sitemap and away from the API', async () => {
     const robots = await html('/robots.txt')
     expect(robots).toContain('Disallow: /api/')

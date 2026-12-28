@@ -13,7 +13,7 @@
     "life": null,
     "power": 7000,
     "counter": null,
-    "attribute": [
+    "attributes": [
       "Strike",
       "Special"
     ],

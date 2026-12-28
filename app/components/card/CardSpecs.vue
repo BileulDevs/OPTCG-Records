@@ -25,10 +25,11 @@ const specs = computed(() => {
     {
       label: t('card.specs.attribute'),
       value:
-        c.attribute.map((a) => cardValueLabel(t, 'attribute', a)).join(' / ') ||
-        '—',
+        c.attributes
+          .map((a) => cardValueLabel(t, 'attribute', a))
+          .join(' / ') || '—',
       big: false,
-      icon: attributesIcon(c.attribute),
+      icon: attributesIcon(c.attributes),
     },
     {
       label: t('card.specs.block'),
