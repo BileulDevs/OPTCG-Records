@@ -123,6 +123,7 @@ const ranges = [
 ] as const
 const SORT_ORDER: (typeof SORT_FIELDS)[number][] = [
   'release',
+  'added',
   'id',
   'name',
   'cost',

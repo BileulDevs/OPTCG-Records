@@ -290,6 +290,16 @@ describe('GET /api/cards filters and sort', () => {
     expect(newest.at(-1)).toBe('P-001')
   })
 
+  it('sorts by the date a card was added', async () => {
+    await prisma.card.update({
+      where: { id: 'OP01-037' },
+      data: { createdAt: new Date('2100-01-01') },
+    })
+    const newest = await ids('sort=added&order=desc&variant=none')
+    expect(newest[0]).toBe('OP01-037')
+    expect((await ids('sort=added&variant=none')).at(-1)).toBe('OP01-037')
+  })
+
   it('puts the cards of a set first, across pages', async () => {
     const query = 'sort=release&order=desc&variant=none&firstSet=OP-01'
     const newest = await ids('sort=release&order=desc&variant=none')

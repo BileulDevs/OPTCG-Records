@@ -1,9 +1,20 @@
 import { fileURLToPath } from 'node:url'
 import AxeBuilder from '@axe-core/playwright'
-import { createPage, setup, url, type NuxtPage } from '@nuxt/test-utils/e2e'
+import {
+  createPage,
+  fetch,
+  setup,
+  url,
+  type NuxtPage,
+} from '@nuxt/test-utils/e2e'
 import type { Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+import {
+  createTestClient,
+  loadFixtures,
+  serverEnv,
+  TEST_ADMIN_TOKEN,
+} from '../db/helpers'
 
 await setup({
   rootDir: fileURLToPath(new URL('../..', import.meta.url)),
@@ -24,6 +35,11 @@ beforeAll(async () => {
         effectiveFrom: '2026-11-27',
       },
     ],
+  })
+  // The server was started, and its home page read, on an empty database.
+  await fetch('/api/admin/cache', {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
   })
 })
 afterAll(() => prisma.$disconnect())
@@ -50,6 +66,35 @@ describe('smoke journeys', () => {
       1,
     )
     expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('turns the latest cards of the home page by dragging, without opening one', async () => {
+    const page = await createPage('/', english)
+    const fan = page.locator('#new-cards')
+    const front = page.locator('#new-cards + div p')
+    const first = await front.innerText()
+    await fan.scrollIntoViewIfNeeded()
+    const { x, y, width, height } = (await fan.boundingBox())!
+    const [centerX, centerY] = [x + width / 2, y + height / 2]
+    await page.mouse.move(centerX, centerY)
+    await page.mouse.down()
+    await page.mouse.move(centerX - width * 0.4, centerY, { steps: 5 })
+    await page.mouse.up()
+    await expect.poll(() => front.innerText()).not.toBe(first)
+    expect(new URL(page.url()).pathname).toBe('/')
+    await page
+      .getByRole('button', { name: 'Previous card', exact: true })
+      .click()
+    await expect.poll(() => front.innerText()).toBe(first)
+    // With reduced motion, the site draws a change one frame late: the click would hit the old card.
+    await page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(done)),
+        ),
+    )
+    await fan.click()
+    await page.waitForURL(/\/cards\//)
   })
 
   it('filters the cards by color and rarity', async () => {

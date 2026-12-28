@@ -197,7 +197,9 @@ export function cardOrderBy(
         ? { set: { code: order } }
         : sort === 'release'
           ? { set: { releasedAt: { sort: order, nulls: 'last' } } }
-          : { [sort]: order }
+          : sort === 'added'
+            ? { createdAt: order }
+            : { [sort]: order }
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 

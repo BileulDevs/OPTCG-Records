@@ -134,6 +134,7 @@
     "desc": "Descending",
     "sort": {
       "release": "Release date",
+      "added": "Date added",
       "id": "Card number",
       "name": "Name",
       "cost": "Cost",
@@ -252,6 +253,13 @@
         "title": "The API",
         "text": "REST and JSON, no key needed: routes, parameters, examples and limits."
       }
+    },
+    "added": {
+      "eyebrow": "Just added",
+      "title": "Latest cards",
+      "seeAll": "See all new cards",
+      "previous": "Previous card",
+      "next": "Next card"
     },
     "latest": {
       "eyebrow": "Latest set ·",

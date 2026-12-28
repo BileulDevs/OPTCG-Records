@@ -134,6 +134,7 @@
     "desc": "Décroissant",
     "sort": {
       "release": "Date de sortie",
+      "added": "Date d’ajout",
       "id": "Numéro",
       "name": "Nom",
       "cost": "Coût",
@@ -252,6 +253,13 @@
         "title": "L'API",
         "text": "REST et JSON, sans clé : routes, paramètres, exemples et limites."
       }
+    },
+    "added": {
+      "eyebrow": "Nouveautés",
+      "title": "Dernières cartes",
+      "seeAll": "Voir les nouvelles cartes",
+      "previous": "Carte précédente",
+      "next": "Carte suivante"
     },
     "latest": {
       "eyebrow": "Dernier set ·",
