@@ -28,7 +28,10 @@ export function shorten(text: string, max = DESCRIPTION_LENGTH): string {
   return `${flat.slice(0, max - 1).replace(/\s+\S*$/, '')}…`
 }
 
-/** The canonical URL keeps only the query parameters that change the content. */
+/**
+ * The canonical URL keeps only the query parameters that change the content, and no slash at the
+ * end: the site answers with and without it.
+ */
 export function usePageSeo(seo: MaybeRefOrGetter<PageSeo>): void {
   const site = useSiteUrl()
   const route = useRoute()
@@ -40,7 +43,8 @@ export function usePageSeo(seo: MaybeRefOrGetter<PageSeo>): void {
       if (value && !(key === 'page' && value === '1')) kept.set(key, value)
     }
     const query = kept.toString()
-    return `${site}${route.path}${query ? `?${query}` : ''}`
+    const path = route.path.replace(/(.)\/$/, '$1')
+    return `${site}${path}${query ? `?${query}` : ''}`
   })
   const { siteName } = useRuntimeConfig().public
   const { t } = useI18n()

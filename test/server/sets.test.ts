@@ -342,6 +342,17 @@ describe('SEO', () => {
     )
   })
 
+  it('gives an address that ends with a slash the canonical URL without it', async () => {
+    for (const [path, canonical] of [
+      ['/cards/OP01-001/', '/cards/OP01-001'],
+      ['/sets/', '/sets'],
+      ['/', '/'],
+    ] as const)
+      expect(await html(path), path).toContain(
+        `<link rel="canonical" href="http://site.test${canonical}">`,
+      )
+  })
+
   it('gives the pages without an image of their own the default link preview', async () => {
     const page = await html('/')
     expect(meta(page, 'og:image')).toMatch(/^http:\/\/[^"]+\/og\.jpg\?v=\d+$/)
