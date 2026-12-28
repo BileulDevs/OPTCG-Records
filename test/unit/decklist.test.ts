@@ -19,7 +19,7 @@ const card = (id: string, fields: Partial<CardItem> = {}) =>
     counter: null,
     power: null,
     rarity: 'C',
-    attribute: [],
+    attributes: [],
     effects: [],
     effectText: null,
     ...fields,
@@ -71,7 +71,7 @@ describe('deckStats', () => {
   it('counts copies by counter, cost, power, type, rarity and attribute', () => {
     const stats = deckStats([
       {
-        card: card('OP01-016', { counter: 1000, attribute: ['Special'] }),
+        card: card('OP01-016', { counter: 1000, attributes: ['Special'] }),
         count: 4,
       },
       {
@@ -80,7 +80,7 @@ describe('deckStats', () => {
           cost: 2,
           power: 5000,
           rarity: 'SR',
-          attribute: ['Slash', 'Special'],
+          attributes: ['Slash', 'Special'],
         }),
         count: 3,
       },

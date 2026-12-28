@@ -13,7 +13,7 @@
     "life": 5,
     "power": 5000,
     "counter": null,
-    "attribute": [
+    "attributes": [
       "Slash"
     ],
     "traits": [
@@ -56,7 +56,7 @@
     "life": 5,
     "power": 5000,
     "counter": null,
-    "attribute": [
+    "attributes": [
       "Slash"
     ],
     "traits": [
@@ -99,7 +99,7 @@
     "life": null,
     "power": null,
     "counter": 2000,
-    "attribute": [
+    "attributes": [
       "Special"
     ],
     "traits": [
@@ -139,7 +139,7 @@
     "life": null,
     "power": null,
     "counter": 2000,
-    "attribute": [
+    "attributes": [
       "Special"
     ],
     "traits": [
@@ -179,7 +179,7 @@
     "life": null,
     "power": 3000,
     "counter": 1000,
-    "attribute": [
+    "attributes": [
       "Slash"
     ],
     "traits": [

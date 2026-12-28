@@ -11,7 +11,7 @@ const card = (fields: Partial<LinkCard>): LinkCard => ({
   name: 'Saint Killingham',
   colors: ['Purple', 'Black'],
   traits: ['Celestial Dragons'],
-  attribute: [],
+  attributes: [],
   effectText: null,
   trigger: null,
   setId: 18,

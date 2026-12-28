@@ -115,7 +115,7 @@ export async function cardWhere(
     id: query.id && { in: query.id },
     type: query.type && { in: query.type },
     colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,
-    attribute: query.attribute && { hasEvery: query.attribute },
+    attributes: query.attribute && { hasEvery: query.attribute },
     keywords: query.keyword && { hasSome: query.keyword },
     events: query.event && { some: { code: { in: query.event } } },
     artists: query.artist && {

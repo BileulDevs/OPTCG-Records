@@ -150,7 +150,7 @@ export function deckStats(lines: DeckLine[]): DeckStats {
     values: readonly T[],
     has: (card: CardItem, value: T) => boolean,
   ) => Object.fromEntries(values.map((v) => [v, copies((c) => has(c, v))]))
-  const attribute = tally(ATTRIBUTES, (c, v) => c.attribute.includes(v))
+  const attribute = tally(ATTRIBUTES, (c, v) => c.attributes.includes(v))
   return {
     total: copies(() => true),
     counter2000: copies((c) => c.counter === 2000),

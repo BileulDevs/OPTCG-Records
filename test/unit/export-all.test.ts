@@ -18,7 +18,7 @@ const row = (id: string, set: string, artVariant: string | null = null) => ({
   life: null,
   power: 2000,
   counter: 1000,
-  attribute: ['Special'],
+  attributes: ['Special'],
   traits: [],
   keywords: [],
   effects: [],

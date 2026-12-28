@@ -13,7 +13,7 @@
     "life": null,
     "power": 6000,
     "counter": null,
-    "attribute": [
+    "attributes": [
       "Slash"
     ],
     "traits": [
@@ -53,7 +53,7 @@
     "life": null,
     "power": 6000,
     "counter": null,
-    "attribute": [
+    "attributes": [
       "Slash"
     ],
     "traits": [
@@ -95,7 +95,7 @@
     "life": null,
     "power": 6000,
     "counter": null,
-    "attribute": [
+    "attributes": [
       "Slash"
     ],
     "traits": [
