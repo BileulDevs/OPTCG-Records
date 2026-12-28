@@ -28,17 +28,32 @@ const setName = useSetName()
 const name = computed(() => setName(props.set))
 
 const { t } = useI18n()
+const { date } = useFormat()
 usePageSeo(() => ({
   title: `${props.set.code} · ${name.value.title ?? t('set.fallbackTitle')}`,
-  description: t('set.seo.description', {
-    count: props.set.releasedCount,
-    name: props.set.name ?? props.set.code,
-  }),
+  description:
+    props.set.releasedAt && isUpcoming(props.set.releasedAt)
+      ? t('set.seo.upcoming', {
+          date: date(props.set.releasedAt),
+          name: props.set.name ?? props.set.code,
+        })
+      : t('set.seo.description', {
+          count: props.set.releasedCount,
+          name: props.set.name ?? props.set.code,
+        }),
 }))
 </script>
 
 <template>
+  <StatePanel
+    v-if="cards?.meta.total === 0"
+    :title="$t('set.empty')"
+    class="mt-10"
+  >
+    <p>{{ $t('set.emptyHint') }}</p>
+  </StatePanel>
   <CardResults
+    v-else
     :list="cards"
     :pending="status === 'pending'"
     :error="error"

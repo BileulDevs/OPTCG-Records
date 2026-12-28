@@ -300,12 +300,16 @@
   "set": {
     "fallbackTitle": "収録弾",
     "cardsWithVariants": "枚（パラレルを含む）",
+    "cardsRevealed": "枚公開済み（パラレルを含む）",
     "releasedOn": "{date}発売",
     "releasesOn": "{date}発売予定",
     "showAll": "他で登場したバージョン",
     "filterCards": "この弾のカードを絞り込む",
+    "empty": "カードはまだ公開されていません",
+    "emptyHint": "公開され次第、こちらに追加します。",
     "seo": {
-      "description": "ONE PIECEカードゲーム「{name}」の全{count}枚（パラレルを含む）。"
+      "description": "ONE PIECEカードゲーム「{name}」の全{count}枚（パラレルを含む）。",
+      "upcoming": "ONE PIECEカードゲーム「{name}」。発売日：{date}。公開されたカードとパラレルを順次掲載します。"
     }
   },
   "banlist": {

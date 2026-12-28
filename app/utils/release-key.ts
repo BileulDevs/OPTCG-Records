@@ -1,10 +1,13 @@
-/** Text for a release date ("2027-01-29", or "2027-01" when only the month is known). */
-export function releaseKey(
-  releasedAt: string,
-  today = new Date().toISOString().slice(0, 10),
-) {
-  const isUpcoming = releasedAt > today.slice(0, releasedAt.length)
+const utcToday = () => new Date().toISOString().slice(0, 10)
+
+/** A release date is a day ("2027-01-29"), or a month alone ("2027-01"). */
+export const isUpcoming = (releasedAt: string, today = utcToday()) =>
+  releasedAt > today.slice(0, releasedAt.length)
+
+/** Text for a release date. */
+export function releaseKey(releasedAt: string, today = utcToday()) {
+  const upcoming = isUpcoming(releasedAt, today)
   if (releasedAt.length > 7)
-    return isUpcoming ? 'set.releasesOn' : 'set.releasedOn'
-  return isUpcoming ? 'event.releasesIn' : 'event.releasedIn'
+    return upcoming ? 'set.releasesOn' : 'set.releasedOn'
+  return upcoming ? 'event.releasesIn' : 'event.releasedIn'
 }
