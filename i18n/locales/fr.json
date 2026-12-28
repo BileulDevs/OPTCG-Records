@@ -431,7 +431,7 @@
     "unknown": "Cartes introuvables : {ids}",
     "offColor": "Ces cartes n’ont pas la couleur du Leader : {names}",
     "seo": {
-      "titleLeader": "Decklist {name}",
+      "shared": "Une decklist ONE PIECE Card Game à découvrir : ses cartes, sa courbe de coût et ses statistiques, à copier ou à modifier librement.",
       "description": "Créez une decklist ONE PIECE Card Game, ou une liste de cartes, et partagez-la avec un simple lien, sans compte."
     },
     "scopes": {

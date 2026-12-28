@@ -22,6 +22,8 @@ Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/ass
 
 Search and filters are `GET` forms: they also work without JavaScript.
 
+The link preview of a deck shows its Leader and its two strongest cards, never its name, which anyone can write in a link.
+
 ## Accessibility
 
 Checked on 2026-12-16 with axe (WCAG 2.1 A and AA rules) on these pages and the error page. One has violations left: `/api-docs/swagger`, inside Swagger UI itself.

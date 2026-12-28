@@ -200,27 +200,18 @@ const copyLink = () =>
   )
 const copyExport = () => copy('export', exportDeck(leader.value, lines.value))
 
-const heading = computed(
-  () =>
-    name.value ||
-    (leader.value
-      ? t('deck.seo.titleLeader', { name: leader.value.name })
-      : t('deck.title')),
-)
-const imageName = computed(() => name.value || leader.value?.name)
-usePageSeo(() => ({
-  title: heading.value,
-  description: known.value.length
-    ? [
-        ...(leader.value ? [{ card: leader.value, count: 1 }] : []),
-        ...lines.value,
-      ]
-        .map(({ card, count }) => `${count}× ${card.name}`)
-        .join(', ')
-    : t('deck.seo.description'),
-  image: `/images/decklist.jpg${imageName.value ? `?${new URLSearchParams({ name: imageName.value })}` : ''}`,
-  imageSize: PREVIEW_SIZE,
-}))
+// Never the name of the deck, which anyone can write in a link.
+usePageSeo(() => {
+  const preview = previewCards(leader.value, lines.value)
+  return {
+    title: t('deck.title'),
+    description: t(
+      known.value.length ? 'deck.seo.shared' : 'deck.seo.description',
+    ),
+    image: `/images/decklist.jpg${preview.length ? `?cards=${preview}` : ''}`,
+    imageSize: PREVIEW_SIZE,
+  }
+})
 </script>
 
 <template>

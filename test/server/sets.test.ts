@@ -354,25 +354,40 @@ describe('SEO', () => {
     expect(image.headers.get('content-type')).toBe('image/jpeg')
   })
 
-  it('draws the name of a decklist on its link preview', async () => {
-    const page = await html('/decklist?deck=OP01-006&name=Zoro,+Nami')
-    const address = meta(page, 'og:image')
-    expect(address).toMatch(/\/images\/decklist\.jpg\?name=Zoro%2C\+Nami$/)
+  it('shares a decklist by its cards, never by its name', async () => {
+    const page = await html(
+      '/decklist?deck=OP01-001.4x006~P-001&name=Zoro,+Nami',
+    )
+    expect(page).toContain('<title>Decklist · Test site</title>')
+    expect(meta(page, 'og:title')).toBe('Decklist')
+    expect(meta(page, 'og:description')).not.toMatch(/Zoro|Nami|×/)
+    expect(meta(page, 'og:image')).toBe(
+      'http://site.test/images/decklist.jpg?cards=OP01-001,P-001,OP01-006',
+    )
     expect(meta(page, 'og:image:width')).toBe('1200')
+    expect(meta(await html('/decklist?deck=OP01-001.4x006'), 'og:image')).toBe(
+      'http://site.test/images/decklist.jpg',
+    )
+  })
 
-    const image = async (name: string) => {
-      const response = await fetch(
-        `/images/decklist.jpg?${new URLSearchParams({ name })}`,
-      )
-      expect(response.status, name).toBe(200)
+  it('draws the cards of a decklist on its link preview', async () => {
+    const image = async (query: string) => {
+      const response = await fetch(`/images/decklist.jpg${query}`)
+      expect(response.status, query).toBe(200)
       expect(response.headers.get('content-type')).toBe('image/jpeg')
       return Buffer.from(await response.arrayBuffer())
     }
     const plain = await image('')
-    expect((await image('Zoro & <b>Nami')).equals(plain)).toBe(false)
-    expect((await image('W'.repeat(60))).equals(plain)).toBe(false)
-    // Nothing the font can draw: the image without a name, not empty boxes.
-    expect((await image('ゾロ 🔥')).equals(plain)).toBe(true)
+    const drawn = await image('?cards=OP01-001,P-033,OP01-001')
+    expect(drawn.equals(plain)).toBe(false)
+    // Too few cards, one without a picture, not a card, and the names of older links.
+    for (const query of [
+      '?cards=OP01-001,P-033',
+      '?cards=OP01-001,P-033,OP01-999',
+      '?cards=OP01-001,P-033,../en/OP01/OP01-001',
+      '?name=Zoro',
+    ])
+      expect((await image(query)).equals(plain), query).toBe(true)
   })
 
   it('describes the site and the breadcrumb trails as JSON-LD', async () => {

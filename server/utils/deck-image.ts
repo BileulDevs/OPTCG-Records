@@ -1,71 +1,70 @@
-import { writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import sharp from 'sharp'
+import { imageFile, PRINT_ID } from '#shared/card-values'
 
-/** Where the name goes on server/assets/og/decklist.jpg, under "DECKLIST". */
-const BOX = { left: 72, top: 258, width: 570, height: 205 }
-/** The largest size at which the name fits is used. */
-const SIZES = [80, 66, 54, 44, 36]
-const COLOR = '#ffc53d'
+/** Of a deck too small to show three cards of its own. */
+const DEFAULT_CARDS = ['OP09-093_p2', 'OP09-051_p2', 'OP09-004_p2']
+/** Centers of the cards on server/assets/og/decklist.jpg: the middle one, left, right. */
+const PLACES = [
+  { x: 935, y: 285, width: 300, angle: 0 },
+  { x: 825, y: 331, width: 270, angle: -14 },
+  { x: 1070, y: 331, width: 270, angle: 14 },
+]
+/** Of the middle card on the two others, whose own shadows are part of the background. */
+const SHADOW = {
+  input: Buffer.from(`<svg width="510" height="630">
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <rect x="105" y="99" width="300" height="419" rx="14" fill-opacity="0.7" filter="url(#blur)"/>
+  </svg>`),
+  left: 680,
+  top: 0,
+}
+const CARD_RATIO = 838 / 600
+const CORNER = 14
 
-/** What the title font cannot draw (emoji, Japanese…), which would show as empty boxes. */
-const NOT_DRAWN =
-  /[^\p{Script=Latin}\p{Script=Cyrillic}0-9\p{P}\p{Zs}$€+=<>|~×]/gu
-const ENTITIES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
+/** The files of three cards, in the first language each has a picture in; null if one has none. */
+function pictures(dir: string, ids: string[]): string[] | null {
+  const files = ids.flatMap((id) => {
+    const [language] = PRINT_ID.test(id) ? imageLanguages(dir, id) : []
+    return language ? join(resolve(dir), imageFile(id, language)) : []
+  })
+  return ids.length === PLACES.length && files.length === ids.length
+    ? files
+    : null
 }
 
-const asset = async (name: string) =>
-  Buffer.from((await useStorage('assets:server').getItemRaw(`og:${name}`))!)
-
-// The text renderer only reads fonts from a file, and the built server holds its assets in
-// its own code.
-let font: Promise<string> | undefined
-async function writeFont(): Promise<string> {
-  const path = join(tmpdir(), `deck-title-${process.pid}.ttf`)
-  await writeFile(path, await asset('Unbounded-ExtraBold.ttf'))
-  return path
-}
-
-async function drawName(name: string) {
-  const fontfile = await (font ??= writeFont())
-  const text = name.replace(/[&<>]/g, (c) => ENTITIES[c]!)
-  for (const size of SIZES) {
-    const isLast = size === SIZES.at(-1)
-    const drawn = await sharp({
-      text: {
-        text: `<span foreground="${COLOR}" letter_spacing="${-size * 35}">${text}</span>`,
-        font: `Unbounded ExtraBold ${size}`,
-        fontfile,
-        width: BOX.width,
-        dpi: 72,
-        rgba: true,
-        // Long words are only cut when nothing else fits.
-        wrap: isLast ? 'word-char' : 'word',
-      },
-    })
-      .png()
-      .toBuffer({ resolveWithObject: true })
-    const { width, height } = drawn.info
-    if (width <= BOX.width && height <= BOX.height) return drawn.data
-    if (isLast)
-      return sharp(drawn.data)
-        .resize({ ...BOX, fit: 'inside', withoutEnlargement: true })
-        .toBuffer()
+async function drawCard(
+  file: string,
+  { x, y, width, angle }: (typeof PLACES)[number],
+) {
+  const height = Math.round(width * CARD_RATIO)
+  const shape = `<svg width="${width}" height="${height}"><rect width="${width}" height="${height}" rx="${CORNER}"/></svg>`
+  const rounded = await sharp(file)
+    .resize(width, height)
+    .composite([{ input: Buffer.from(shape), blend: 'dest-in' }])
+    .png({ compressionLevel: 0 })
+    .toBuffer()
+  const { data, info } = await sharp(rounded)
+    .rotate(angle, { background: 'transparent' })
+    .png({ compressionLevel: 0 })
+    .toBuffer({ resolveWithObject: true })
+  return {
+    input: data,
+    left: Math.round(x - info.width / 2),
+    top: Math.round(y - info.height / 2),
   }
 }
 
-/** Link preview of a decklist (1200 × 630): the site's, with the name of the list. */
-export async function deckImage(name: string): Promise<Buffer> {
-  const background = await asset('decklist.jpg')
-  const drawable = name.normalize('NFC').replace(NOT_DRAWN, '').trim()
-  const input = drawable ? await drawName(drawable) : undefined
-  if (!input) return background
-  return sharp(background)
-    .composite([{ input, left: BOX.left, top: BOX.top }])
+/** Link preview of a decklist (1200 × 630), with three cards, the middle one first. */
+export async function deckImage(dir: string, ids: string[]): Promise<Buffer> {
+  const background =
+    (await useStorage('assets:server').getItemRaw('og:decklist.jpg'))!
+  const files = pictures(dir, ids) ?? pictures(dir, DEFAULT_CARDS) ?? []
+  const [middle, ...sides] = await Promise.all(
+    files.map((file, i) => drawCard(file, PLACES[i]!)),
+  )
+  return sharp(Buffer.from(background))
+    .composite(middle ? [...sides, SHADOW, middle] : [])
     .jpeg({ quality: 88 })
     .toBuffer()
 }

@@ -220,9 +220,12 @@ describe('smoke journeys', () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320)
+    expect(await page.locator('h1').textContent()).toContain(
+      'Zoro, Nami & <friends>',
+    )
     expect(
       await page.locator('meta[property="og:title"]').getAttribute('content'),
-    ).toBe('Zoro, Nami & <friends>')
+    ).toBe('Decklist')
     expect(await axeViolations(page)).toEqual([])
   })
 

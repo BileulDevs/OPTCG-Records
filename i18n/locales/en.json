@@ -431,7 +431,7 @@
     "unknown": "Cards not found: {ids}",
     "offColor": "These cards are not in the Leader’s colors: {names}",
     "seo": {
-      "titleLeader": "{name} decklist",
+      "shared": "A ONE PIECE Card Game decklist to look at: its cards, its cost curve and its figures, free to copy or to change.",
       "description": "Build a ONE PIECE Card Game decklist, or a list of cards, and share it with a simple link, no account needed."
     },
     "scopes": {
