@@ -406,7 +406,8 @@ describe('smoke journeys', () => {
     await page.mouse.click(x, y)
     await page.getByRole('dialog', { name: 'Roronoa Zoro' }).waitFor()
     await page.keyboard.press('Escape')
-    await page.getByRole('dialog').waitFor({ state: 'detached' })
+    // Its role goes as soon as it is hidden, but it only opens again once off the page.
+    await page.locator('#deck-card-title').waitFor({ state: 'detached' })
     await page.getByRole('button', { name: 'Roronoa Zoro' }).press('Enter')
     await page.getByRole('dialog', { name: 'Roronoa Zoro' }).waitFor()
   })
