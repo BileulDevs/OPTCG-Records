@@ -463,6 +463,13 @@
       "removeAsk": "Delete this deck?",
       "removeYes": "Yes, delete",
       "blocked": "Your browser does not let the site keep your decks. Copy the link of a deck to find it again."
+    },
+    "picture": {
+      "label": "Deck picture",
+      "drawing": "Drawing…",
+      "failed": "Picture not made",
+      "hint": "To copy or share it, right-click the picture, or press and hold it on a phone.",
+      "download": "Download"
     }
   },
   "deckCheck": {

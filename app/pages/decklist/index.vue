@@ -262,6 +262,13 @@ usePageSeo(() => ({
               $t(copied === 'export' ? 'common.copied' : 'deck.export')
             }}</span>
           </button>
+          <DeckPictureButton
+            v-if="known.length"
+            :title="name || leader?.name || $t('deck.mine.list')"
+            :leader="leader"
+            :lines="lines"
+            :total="total"
+          />
           <button type="button" class="tool tool-main" @click="copyLink">
             <DeckIcon :name="copied === 'link' ? 'check' : 'link'" />
             <span aria-live="polite">{{

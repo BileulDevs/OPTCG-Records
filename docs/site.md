@@ -2,23 +2,23 @@
 
 Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/assets/css/main.css`](../app/assets/css/main.css)). Interface text in English, French and Japanese ([`i18n/locales/`](../i18n/locales/)), card data in English.
 
-| Page                   | Contents                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/`                    | Introduction, search, figures                                                                          |
-| `/cards`               | Filterable, paginated list; the URL carries the filters                                                |
-| `/cards/[code]`        | Page of a print (`?variant=p1`)                                                                        |
-| `/sets`                | Sets by product family, then the events and the collections                                            |
-| `/sets/[code]`         | Cards that came out in a set, paginated; `?all=true` adds the versions of its cards released elsewhere |
-| `/events/[code]`       | Cards of an event or a collection, one tab per pack (`?pack=`)                                         |
-| `/restrictions`        | Restrictions in force, then the lifted ones                                                            |
-| `/restrictions/blocks` | Block rotation of the Standard Regulation and its exceptions                                           |
-| `/decklist`            | Deck builder and its preview; the URL carries the deck (`?deck=`); pastes a simulator list             |
-| `/decklist/check`      | Deck check for Standard or Extra (`?deck=`, `?format=`): outlines what breaks a rule or is too recent  |
-| `/decklist/mine`       | Decks of the visitor, kept in their browser (`localStorage`): to open, copy or delete                  |
-| `/sleeves`             | Sleeve simulator                                                                                       |
-| `/api-docs`            | API documentation, generated from `/api/openapi.json`                                                  |
-| `/api-docs/swagger`    | Swagger UI, to try the API                                                                             |
-| `/about`               | Non-affiliation, rights, API terms, personal data                                                      |
+| Page                   | Contents                                                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `/`                    | Introduction, search, figures                                                                                           |
+| `/cards`               | Filterable, paginated list; the URL carries the filters                                                                 |
+| `/cards/[code]`        | Page of a print (`?variant=p1`)                                                                                         |
+| `/sets`                | Sets by product family, then the events and the collections                                                             |
+| `/sets/[code]`         | Cards that came out in a set, paginated; `?all=true` adds the versions of its cards released elsewhere                  |
+| `/events/[code]`       | Cards of an event or a collection, one tab per pack (`?pack=`)                                                          |
+| `/restrictions`        | Restrictions in force, then the lifted ones                                                                             |
+| `/restrictions/blocks` | Block rotation of the Standard Regulation and its exceptions                                                            |
+| `/decklist`            | Deck builder and its preview; the URL carries the deck (`?deck=`); pastes a simulator list, makes a picture of the deck |
+| `/decklist/check`      | Deck check for Standard or Extra (`?deck=`, `?format=`): outlines what breaks a rule or is too recent                   |
+| `/decklist/mine`       | Decks of the visitor, kept in their browser (`localStorage`): to open, copy or delete                                   |
+| `/sleeves`             | Sleeve simulator                                                                                                        |
+| `/api-docs`            | API documentation, generated from `/api/openapi.json`                                                                   |
+| `/api-docs/swagger`    | Swagger UI, to try the API                                                                                              |
+| `/about`               | Non-affiliation, rights, API terms, personal data                                                                       |
 
 Search and filters are `GET` forms: they also work without JavaScript.
 

@@ -8,11 +8,9 @@ const props = defineProps<{
 }>()
 
 const isOver = computed(() => !!props.colors && props.total > DECK_SIZE)
-/** From one color of the Leader to the next. The black of the cards is lost on the dark page. */
+/** From one color of the Leader to the next. */
 const fill = computed(() => {
-  const stops = (props.colors ?? []).map((color) =>
-    color === 'Black' ? 'var(--color-faint)' : COLOR_VALUES[color],
-  )
+  const stops = (props.colors ?? []).map(lightColor)
   return stops.length > 1
     ? `linear-gradient(90deg, ${stops.join(', ')})`
     : stops[0]

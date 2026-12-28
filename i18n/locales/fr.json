@@ -463,6 +463,13 @@
       "removeAsk": "Supprimer ce deck ?",
       "removeYes": "Oui, supprimer",
       "blocked": "Votre navigateur ne laisse pas le site garder vos decks. Copiez le lien d’un deck pour le retrouver."
+    },
+    "picture": {
+      "label": "Image du deck",
+      "drawing": "Création…",
+      "failed": "Image non créée",
+      "hint": "Pour la copier ou la partager, faites un clic droit sur l’image, ou un appui long sur téléphone.",
+      "download": "Télécharger"
     }
   },
   "deckCheck": {

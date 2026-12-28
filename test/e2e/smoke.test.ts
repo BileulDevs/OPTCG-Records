@@ -298,6 +298,28 @@ describe('smoke journeys', () => {
     await page.getByText('×3').waitFor()
   })
 
+  it('makes a picture of the deck, to download', async () => {
+    const page = await createPage('/decklist?deck=OP01-001.4x006&name=Zoro', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    await page.getByRole('button', { name: 'Deck picture' }).click()
+    const picture = page.getByRole('dialog').getByRole('img', { name: 'Zoro' })
+    await picture.waitFor()
+    expect(
+      await picture.evaluate(async (img: HTMLImageElement) => {
+        await img.decode()
+        return [img.naturalWidth, img.naturalHeight]
+      }),
+    ).toEqual([1920, 1080])
+    expect(await axeViolations(page)).toEqual([])
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', { name: 'Download' }).click(),
+    ])
+    expect(file.suggestedFilename()).toBe('Zoro.jpg')
+  })
+
   it('lists cards without a Leader, reached from the phone menu', async () => {
     const page = await createPage('/about', {
       ...english,
