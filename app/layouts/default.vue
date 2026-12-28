@@ -40,8 +40,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       class="fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300"
       :class="
         solid
-          ? 'border-line bg-page/95'
-          : 'border-transparent bg-gradient-to-b from-page/70 to-transparent bg-origin-border'
+          ? 'border-line bg-page/95 has-[#site-menu:popover-open]:bg-page'
+          : 'border-transparent bg-gradient-to-b from-page/70 to-transparent bg-origin-border has-[#site-menu:popover-open]:from-page has-[#site-menu:popover-open]:to-page'
       "
     >
       <nav
@@ -67,7 +67,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             <li v-for="link in links" :key="link.to">
               <NuxtLink
                 :to="link.to"
-                class="rounded-full px-3 py-1.5 text-shell/75 transition-colors hover:text-shell"
+                class="rounded-full px-3 py-1.5 text-shell/75 transition-colors hover:text-yolk"
                 :class="{ '!text-shell': inSection(link.to) }"
               >
                 {{ link.label }}
@@ -99,13 +99,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           id="site-menu"
           ref="menu"
           popover
-          class="inset-x-0 top-16 bottom-auto m-0 w-full max-w-none border-b border-line bg-page text-shell backdrop:bg-black/60 lg:hidden"
+          class="inset-x-0 top-16 bottom-auto m-0 w-full max-w-none border-b border-line bg-page text-shell backdrop:top-16 backdrop:bg-black/60 lg:hidden"
         >
           <ul class="shell divide-y divide-line py-2">
             <li v-for="link in links" :key="link.to">
               <NuxtLink
                 :to="link.to"
-                class="display block py-4 text-xl"
+                class="display block py-4 text-xl transition-colors hover:text-yolk"
                 :class="{ 'text-yolk': inSection(link.to) }"
                 @click="menu?.hidePopover()"
               >
