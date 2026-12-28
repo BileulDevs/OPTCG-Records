@@ -64,10 +64,10 @@ defineProps<{
         :class="
           // A code or years on one line; a long one (CS-25-26) smaller. A name may wrap.
           heading && !/^\d/.test(heading)
-            ? 'text-[0.9375rem] leading-tight max-[359px]:text-[0.8125rem] sm:text-lg'
+            ? 'text-sm leading-tight max-[359px]:text-xs md:text-lg'
             : (heading ?? set.code).length > 7
-              ? 'text-lg whitespace-nowrap sm:text-2xl'
-              : 'text-2xl whitespace-nowrap sm:text-3xl'
+              ? 'text-lg whitespace-nowrap max-[359px]:text-[0.9375rem] md:text-2xl'
+              : 'text-2xl whitespace-nowrap max-[374px]:text-lg md:text-3xl'
         "
         >{{ heading ?? set.code }}</span
       >
@@ -75,7 +75,7 @@ defineProps<{
         class="mt-1 shrink-0 text-right font-mono text-[0.6875rem] text-muted tabular-nums transition-opacity duration-300 group-hover:opacity-0"
         :class="
           heading &&
-          'max-sm:absolute max-sm:right-4 max-sm:bottom-9 min-[360px]:max-sm:bottom-4'
+          'max-md:absolute max-md:right-4 max-md:bottom-9 min-[360px]:max-md:bottom-4 sm:max-md:right-5 sm:max-md:bottom-5'
         "
       >
         {{ set.releasedCount }}
