@@ -23,7 +23,7 @@
     "menu": "Menu"
   },
   "footer": {
-    "tagline": "The ONE PIECE Card Game archive: every card, every effect, every set, right here or through a public API.",
+    "tagline": "The ONE PIECE Card Game card database. Find every card and its alt arts, build your decks, try on sleeves and keep up with the banlist.",
     "label": "Footer",
     "explore": "Explore",
     "project": "Project",
@@ -222,7 +222,7 @@
       "eyebrow": "Archive · ONE PIECE Card Game",
       "titleLine1": "Every card,",
       "titleLine2": "from {first} to {latest}",
-      "lead": "Effects, stats, variants and sets from the official card list, all in one place and open to everyone through a public API.",
+      "lead": "Look up a card, build a deck, try on your sleeves.",
       "try": "Try:",
       "examples": {
         "purpleLeaders": "Purple Leaders",
@@ -239,14 +239,14 @@
     },
     "entries": {
       "eyebrow": "Start here",
-      "title": "Three ways in.",
+      "title": "Where to start",
       "cards": {
         "title": "The catalog",
-        "text": "Every card, filterable by color, type, cost, power or rarity."
+        "text": "Find a card by name, color or cost."
       },
       "sets": {
         "title": "The sets",
-        "text": "Boosters, extra boosters, starter decks and promos, set by set."
+        "text": "Every booster, starter deck and promo."
       },
       "api": {
         "title": "The API",
@@ -272,7 +272,7 @@
   "sets": {
     "eyebrow": "Collection",
     "title": "Sets",
-    "intro": "Each set shows the cards that came out in it, SP cards and reprints from other sets included.",
+    "intro": "Pick a set to see its cards.",
     "loadError": "Sets can’t be loaded right now",
     "familiesLabel": "Set families",
     "families": {
@@ -303,7 +303,7 @@
   "banlist": {
     "eyebrow": "Restrictions",
     "title": "Banlist",
-    "lead": "Cards banned from tournament play and pairs that can’t share a deck, from the official list. A restriction applies to every version of a card.",
+    "lead": "Cards and pairs banned from tournaments, alt arts included.",
     "inForceSince": "In effect since {date}",
     "loadError": "The banlist can’t be loaded right now",
     "banned": "Banned cards",
@@ -312,7 +312,7 @@
     "restricted": "Restricted cards",
     "maxCopies": "{count} copy max | {count} copies max",
     "pairs": "Banned pairs",
-    "pairsHint": "Each card is still legal on its own, but the two can’t be in the same deck.",
+    "pairsHint": "Fine on their own, not together.",
     "and": "and",
     "history": "History",
     "historyHint": "Lifted restrictions: these cards are legal again.",
@@ -341,7 +341,7 @@
   },
   "blocks": {
     "title": "Block rotation",
-    "lead": "Every card has a block number in its lower right corner. Each year on April 1, the oldest block leaves Standard tournaments, except for a few cards that stay legal.",
+    "lead": "Every April 1, the oldest block leaves Standard. Its number is in the bottom right corner of the card.",
     "loadError": "The block rotation can’t be loaded right now",
     "season": "Current season",
     "seasonHint": "Standard Regulation, from {from} to {until}.",
@@ -375,7 +375,7 @@
   "deck": {
     "eyebrow": "Deck",
     "title": "Decklist",
-    "lead": "Build a deck around a Leader, or a plain list of cards, such as the ones you are missing. It is kept in this browser as you go, and a link is enough to share it.",
+    "lead": "Build your deck and share it with your friends.",
     "yours": "Your list",
     "chooseLeader": "Pick a Leader",
     "changeLeader": "Change Leader",
@@ -431,7 +431,7 @@
     "unknown": "Cards not found: {ids}",
     "offColor": "These cards are not in the Leader’s colors: {names}",
     "seo": {
-      "shared": "A ONE PIECE Card Game decklist to look at: its cards, its cost curve and its figures, free to copy or to change.",
+      "shared": "A ONE PIECE Card Game deck to view, copy or edit.",
       "description": "Build a ONE PIECE Card Game decklist, or a list of cards, and share it with a simple link, no account needed."
     },
     "scopes": {
@@ -451,7 +451,7 @@
     },
     "mine": {
       "title": "My decks",
-      "lead": "The decks you build are kept in this browser, with no account. They do not follow you to another device, and are lost if you clear the data of the site: copy the link of a deck to keep it elsewhere.",
+      "lead": "Your decks are saved in this browser. Copy a deck’s link to open it elsewhere.",
       "new": "New deck",
       "keep": "Keep this deck",
       "list": "List of cards",
@@ -474,7 +474,7 @@
   },
   "deckCheck": {
     "title": "Check a deck",
-    "lead": "Choose a format and paste your deck: the cards with a problem are outlined in red.",
+    "lead": "Paste your deck to see if it’s tournament legal.",
     "format": "Format",
     "standard": {
       "name": "Standard",
@@ -529,7 +529,7 @@
   "sleeves": {
     "eyebrow": "Accessories",
     "title": "Sleeves",
-    "lead": "Slip a card into a sleeve and spin it around to see how it looks, front and back.",
+    "lead": "Try a sleeve on any card.",
     "loadError": "Sleeves can’t be loaded right now",
     "inSleeve": "{card} in the {sleeve} sleeve",
     "front": "Front",

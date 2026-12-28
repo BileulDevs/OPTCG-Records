@@ -23,7 +23,7 @@
     "menu": "Menu"
   },
   "footer": {
-    "tagline": "L'archive des cartes du ONE PIECE Card Game : chaque carte, chaque effet, chaque set, ici ou par une API publique.",
+    "tagline": "La base de données des cartes du ONE PIECE Card Game. Retrouvez toutes les cartes et leurs alternatives, montez vos decks, essayez vos sleeves et suivez la banlist.",
     "label": "Pied de page",
     "explore": "Explorer",
     "project": "Projet",
@@ -222,7 +222,7 @@
       "eyebrow": "Archive · ONE PIECE Card Game",
       "titleLine1": "Toutes les cartes,",
       "titleLine2": "de {first} à {latest}",
-      "lead": "Effets, caractéristiques, variantes et sets de la liste officielle, rassemblés au même endroit, et ouverts à tous par une API publique.",
+      "lead": "Cherchez une carte, montez un deck, testez vos sleeves.",
       "try": "Essayer :",
       "examples": {
         "purpleLeaders": "Leaders violets",
@@ -239,14 +239,14 @@
     },
     "entries": {
       "eyebrow": "Sommaire",
-      "title": "Trois portes d'entrée.",
+      "title": "Par où commencer ?",
       "cards": {
         "title": "Le catalogue",
-        "text": "Chaque carte, à filtrer par couleur, type, coût, puissance ou rareté."
+        "text": "Trouvez une carte par son nom, sa couleur ou son coût."
       },
       "sets": {
         "title": "Les sets",
-        "text": "Boosters, extra boosters, starter decks et promos, set par set."
+        "text": "Tous les boosters, starter decks et promos."
       },
       "api": {
         "title": "L'API",
@@ -272,7 +272,7 @@
   "sets": {
     "eyebrow": "Collection",
     "title": "Sets",
-    "intro": "Chaque set montre les cartes sorties dedans, SP et réimpressions d’autres sets comprises.",
+    "intro": "Choisissez un set pour voir ses cartes.",
     "loadError": "Les sets ne peuvent pas être chargés pour le moment",
     "familiesLabel": "Familles de sets",
     "families": {
@@ -303,7 +303,7 @@
   "banlist": {
     "eyebrow": "Restrictions",
     "title": "Banlist",
-    "lead": "Les cartes interdites en tournoi et les paires qui ne peuvent pas partager un deck, d’après la liste officielle. Une restriction vaut pour toutes les versions d’une carte.",
+    "lead": "Les cartes et les paires interdites en tournoi, alternatives comprises.",
     "inForceSince": "Liste en vigueur depuis le {date}",
     "loadError": "La banlist ne peut pas être chargée pour le moment",
     "banned": "Cartes bannies",
@@ -312,7 +312,7 @@
     "restricted": "Cartes restreintes",
     "maxCopies": "{count} exemplaire max | {count} exemplaires max",
     "pairs": "Paires interdites",
-    "pairsHint": "Chaque carte reste jouable, mais les deux ne peuvent pas être dans le même deck.",
+    "pairsHint": "Jouables, mais pas ensemble.",
     "and": "et",
     "history": "Historique",
     "historyHint": "Restrictions levées, de nouveau jouables.",
@@ -341,7 +341,7 @@
   },
   "blocks": {
     "title": "Rotation des blocs",
-    "lead": "Chaque carte porte un numéro de bloc, en bas à droite. Chaque année, le 1er avril, le bloc le plus ancien quitte les tournois Standard, sauf quelques cartes qui restent autorisées.",
+    "lead": "Chaque 1er avril, le plus vieux bloc quitte le Standard. Son numéro est en bas à droite de la carte.",
     "loadError": "La rotation des blocs ne peut pas être chargée pour le moment",
     "season": "Saison en cours",
     "seasonHint": "Règlement Standard, du {from} au {until}.",
@@ -375,7 +375,7 @@
   "deck": {
     "eyebrow": "Deck",
     "title": "Decklist",
-    "lead": "Composez un deck autour d’un Leader, ou une simple liste de cartes, celles qui vous manquent par exemple. Il est gardé dans ce navigateur au fur et à mesure, et un lien suffit pour le partager.",
+    "lead": "Montez votre deck et partagez-le avec vos amis.",
     "yours": "Votre liste",
     "chooseLeader": "Choisissez un Leader",
     "changeLeader": "Changer de Leader",
@@ -431,7 +431,7 @@
     "unknown": "Cartes introuvables : {ids}",
     "offColor": "Ces cartes n’ont pas la couleur du Leader : {names}",
     "seo": {
-      "shared": "Une decklist ONE PIECE Card Game à découvrir : ses cartes, sa courbe de coût et ses statistiques, à copier ou à modifier librement.",
+      "shared": "Un deck ONE PIECE Card Game à regarder, copier ou modifier.",
       "description": "Créez une decklist ONE PIECE Card Game, ou une liste de cartes, et partagez-la avec un simple lien, sans compte."
     },
     "scopes": {
@@ -451,7 +451,7 @@
     },
     "mine": {
       "title": "Mes decks",
-      "lead": "Les decks que vous composez sont gardés dans ce navigateur, sans compte. Ils ne vous suivent pas sur un autre appareil, et sont perdus si vous effacez les données du site : copiez le lien d’un deck pour le garder ailleurs.",
+      "lead": "Vos decks sont enregistrés sur ce navigateur. Copiez le lien d’un deck pour l’ouvrir ailleurs.",
       "new": "Nouveau deck",
       "keep": "Garder ce deck",
       "list": "Liste de cartes",
@@ -474,7 +474,7 @@
   },
   "deckCheck": {
     "title": "Vérifier un deck",
-    "lead": "Choisissez un format et collez votre deck : les cartes qui posent problème sont entourées en rouge.",
+    "lead": "Collez votre deck pour savoir s’il passe en tournoi.",
     "format": "Format",
     "standard": {
       "name": "Standard",
@@ -529,7 +529,7 @@
   "sleeves": {
     "eyebrow": "Accessoires",
     "title": "Sleeves",
-    "lead": "Glissez une carte dans une sleeve et faites-la tourner pour voir le rendu, face et dos.",
+    "lead": "Essayez une sleeve sur la carte de votre choix.",
     "loadError": "Les sleeves ne peuvent pas être chargées pour le moment",
     "inSleeve": "{card} dans la sleeve {sleeve}",
     "front": "Face",
