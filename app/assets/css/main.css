@@ -69,7 +69,8 @@
 @layer base {
   html {
     color-scheme: dark;
-    @apply bg-page font-sans text-shell antialiased;
+    /* No zoom on quick taps; pinching still zooms. */
+    @apply touch-manipulation bg-page font-sans text-shell antialiased;
     text-rendering: optimizeLegibility;
     font-feature-settings: 'ss01';
   }
@@ -86,6 +87,11 @@
   }
   ::selection {
     @apply bg-yolk text-on-yolk;
+  }
+  /* A long press on a phone would select them. */
+  img,
+  button {
+    @apply select-none;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-yolk;

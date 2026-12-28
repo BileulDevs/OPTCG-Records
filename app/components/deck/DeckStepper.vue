@@ -7,7 +7,7 @@ const BUTTON =
 </script>
 
 <template>
-  <span class="inline-flex shrink-0 items-center gap-0.5">
+  <span class="inline-flex shrink-0 items-center gap-0.5 select-none">
     <button
       type="button"
       :class="BUTTON"
