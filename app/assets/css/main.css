@@ -69,7 +69,8 @@
 @layer base {
   html {
     color-scheme: dark;
-    @apply bg-page font-sans text-shell antialiased;
+    /* No zoom on quick taps; pinching still zooms. */
+    @apply touch-manipulation bg-page font-sans text-shell antialiased;
     text-rendering: optimizeLegibility;
     font-feature-settings: 'ss01';
   }
@@ -86,6 +87,11 @@
   }
   ::selection {
     @apply bg-yolk text-on-yolk;
+  }
+  /* A long press on a phone would select them. */
+  img,
+  button {
+    @apply select-none;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-yolk;
@@ -138,8 +144,9 @@
     @apply bg-raised-2 text-shell hover:bg-yolk hover:text-on-yolk;
   }
 
+  /* An iPhone zooms into a focused field whose text is under 16px. */
   .field {
-    @apply w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-shell transition-colors placeholder:text-faint hover:border-line-strong focus:border-yolk;
+    @apply w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm pointer-coarse:text-base text-shell transition-colors placeholder:text-faint hover:border-line-strong focus:border-yolk;
   }
   /* The native arrow hugs the edge and ignores padding: a drawn chevron sits 12px in,
      aligned with the text (muted color, as --color-muted). */

@@ -137,7 +137,7 @@ const arrows = computed(() => [
 </script>
 
 <template>
-  <div class="w-full max-w-[20rem]">
+  <div class="mx-auto w-full max-w-[25rem] md:mx-0 md:max-w-[20rem]">
     <ul
       id="new-cards"
       ref="stage"

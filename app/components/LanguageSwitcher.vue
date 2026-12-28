@@ -16,7 +16,7 @@ const shortName = (code: string) => (code === 'ja' ? 'JP' : code.toUpperCase())
     <!-- :selected as well: the server does not render the :value of a select. -->
     <select
       :value="locale"
-      class="cursor-pointer appearance-none rounded-full border border-white/15 bg-transparent py-1 pr-6 pl-2.5 font-mono text-[0.6875rem] tracking-wider text-shell/75 uppercase transition-colors hover:border-shell hover:text-shell"
+      class="cursor-pointer appearance-none rounded-full border border-white/15 bg-transparent py-1 pr-6 pl-2.5 font-mono text-[0.6875rem] tracking-wider pointer-coarse:text-base text-shell/75 uppercase transition-colors hover:border-shell hover:text-shell"
       @change="onChange"
     >
       <option

@@ -71,7 +71,7 @@ onBeforeUnmount(() => URL.revokeObjectURL(src.value))
         :alt="title"
         :width="PICTURE_SIZE.width"
         :height="PICTURE_SIZE.height"
-        class="mt-4 h-auto w-full rounded-lg"
+        class="mt-4 h-auto w-full rounded-lg select-auto"
       />
       <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
         <p id="deck-picture-hint" class="grow basis-60 text-sm text-muted">
