@@ -346,6 +346,36 @@ describe('smoke journeys', () => {
     await page.getByText('×3').waitFor()
   })
 
+  it('turns the Leader of a deck, and opens its details with a click', async () => {
+    const page = await createPage('/decklist?deck=OP01-001.4x006', english)
+    const leader = page.getByRole('img', { name: /Roronoa Zoro/ })
+    await page.waitForFunction(() =>
+      document
+        .querySelector<HTMLElement>('[role=img] > div')
+        ?.style.transform.startsWith('rotateX(0deg) rotateY(0deg)'),
+    )
+    const box = (await leader.boundingBox())!
+    const x = box.x + box.width / 2
+    const y = box.y + box.height / 2
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x + 200, y, { steps: 5 })
+    const transform = await leader
+      .locator('> div')
+      .evaluate((el) => el.style.transform)
+    await page.mouse.up()
+    expect(Number(transform.match(/rotateY\((.+?)deg/)![1])).toBeGreaterThan(30)
+    expect(await page.getByRole('dialog').count()).toBe(0)
+    expect(await axeViolations(page)).toEqual([])
+
+    await page.mouse.click(x, y)
+    await page.getByRole('dialog', { name: 'Roronoa Zoro' }).waitFor()
+    await page.keyboard.press('Escape')
+    await page.getByRole('dialog').waitFor({ state: 'detached' })
+    await page.getByRole('button', { name: 'Roronoa Zoro' }).press('Enter')
+    await page.getByRole('dialog', { name: 'Roronoa Zoro' }).waitFor()
+  })
+
   it('makes a picture of the deck, to download', async () => {
     const page = await createPage('/decklist?deck=OP01-001.4x006&name=Zoro', {
       ...english,

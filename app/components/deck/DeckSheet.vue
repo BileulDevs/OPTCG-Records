@@ -4,6 +4,21 @@ import type { CardItem } from '#shared/schemas/card'
 
 defineProps<{ leader: CardItem | null; lines: DeckLine[]; total: number }>()
 const emit = defineEmits<{ open: [card: CardItem] }>()
+
+/** How far (px) the pointer may move during a click: beyond, it was turning the card. */
+const CLICK_SLOP = 6
+let pressX = 0
+let pressY = 0
+
+function onPress(event: PointerEvent) {
+  pressX = event.clientX
+  pressY = event.clientY
+}
+
+function onClick(event: MouseEvent, card: CardItem) {
+  const moved = Math.hypot(event.clientX - pressX, event.clientY - pressY)
+  if (moved < CLICK_SLOP) emit('open', card)
+}
 </script>
 
 <template>
@@ -15,23 +30,28 @@ const emit = defineEmits<{ open: [card: CardItem] }>()
       <div
         class="grid grid-cols-[2fr_3fr] items-start gap-5 lg:grid-cols-1 lg:gap-6"
       >
-        <button
-          type="button"
-          class="w-full cursor-pointer rounded-[6px]"
-          @click="emit('open', leader)"
-        >
-          <span class="sr-only">{{ leader.name }}</span>
-          <TiltCard>
-            <CardImage :src="cardImageUrl(leader)" alt="" eager />
-          </TiltCard>
-        </button>
+        <CardViewer3D
+          :key="leader.id"
+          :src="cardImageUrl(leader)"
+          :back="cardBackUrl(leader.type)"
+          :alt="`${leader.name} (${leader.id})`"
+          class="-mb-10"
+          @pointerdown="onPress"
+          @click="onClick($event, leader)"
+        />
         <div class="min-w-0 space-y-5">
           <div>
             <p class="flex items-center gap-2 font-mono text-xs text-muted">
               <ColorDots :colors="leader.colors" />{{ leader.id }}
             </p>
             <h2 class="display mt-1 text-base break-words sm:text-xl">
-              {{ leader.name }}
+              <button
+                type="button"
+                class="cursor-pointer text-left transition-colors hover:text-yolk"
+                @click="emit('open', leader)"
+              >
+                {{ leader.name }}
+              </button>
             </h2>
           </div>
           <DeckTotal :total="total" :colors="leader.colors" />
