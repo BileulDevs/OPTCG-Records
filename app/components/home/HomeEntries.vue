@@ -8,7 +8,7 @@ const entries = [
 
 <template>
   <section aria-labelledby="index-title" class="shell">
-    <div class="grid gap-6 md:grid-cols-12">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-12">
       <div class="flex flex-col gap-6 md:col-span-5 lg:col-span-4">
         <div>
           <p class="eyebrow">{{ $t('home.entries.eyebrow') }}</p>

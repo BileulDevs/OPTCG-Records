@@ -18,7 +18,7 @@ const KEY_STEP = 20
 /** A finger moves this far (px) before it either scrolls the page or takes the card. */
 const TOUCH_SLOP = 6
 /** It takes the card from this share of sideways movement: a slanted swipe still turns it. */
-const SIDEWAYS_RATIO = 0.6
+export const SIDEWAYS_RATIO = 0.6
 /** Resting this long (ms), it takes the card for any direction; a quicker swipe scrolls. */
 const HOLD_TIME = 120
 
