@@ -25,7 +25,7 @@ A card is identified by `code` + `artVariant`. The same code (for example `OP01-
 
 Variants follow our own numbering: for each card number, the `p` on one side and the `r` on the other are counted 1, 2, 3… without gaps, first the prints of the official list in its order, then those added from outside the list ([Prints outside the list](#prints-outside-the-list)) in theirs. Some prints in another language have their own series (`OP06-118_p1-FR`), see [Prints in other languages](#prints-in-other-languages). The English site skips numbers (`p3` then `p5`) and the images come from several sources: following its numbers no longer makes sense. Every variant has its base print.
 
-A new print takes the next number of its series (`p` or `r`): existing numbers never move.
+A new print takes the next number of its series (`p` or `r`): existing numbers never move. So the numbers tell the prints apart, they do **not** give the release order: `OP01-016_p10` (Jump GIGA, spring 2023) came out before `OP01-016_p9` (EB-05, October 2026). `obtainedFrom` tells where a print comes from.
 
 The page of a card writes them `V` and `R` in its title, its breadcrumb and the text of its image: `OP01-005_p3` is "OP01-005 V3", `OP01-039_r3` is "OP01-039 R3".
 
