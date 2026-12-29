@@ -12,20 +12,6 @@ const { data: card, error } = await useFetch<CardResponse>(
   () => `/api/cards/${encodeURIComponent(code.value)}`,
   { query: computed(() => (variant.value ? { variant: variant.value } : {})) },
 )
-/**
- * The page of the card on an official Bandai site (English, French, Japanese, Chinese list).
- * A variant taken from elsewhere (TCGplayer) links to the English list searched by its card
- * number, which shows the card and its official prints; a card the list lacks gets no link.
- */
-const officialSource = computed(() => {
-  const found = card.value
-  if (!found?.sourceUrl) return null
-  const host = new URL(found.sourceUrl).hostname
-  if (/(^|\.)onepiece-cardgame\.(com|cn)$/.test(host)) return found.sourceUrl
-  return found.artVariant
-    ? `https://en.onepiece-cardgame.com/cardlist/?freewords=${found.code}`
-    : null
-})
 
 const imageLanguage = computed(() => {
   const found = card.value
@@ -105,16 +91,7 @@ usePageSeo(() => {
                 :back="cardBackUrl(card.type)"
                 :alt="`${card.name} (${card.id})`"
               />
-              <p v-if="officialSource" class="mt-2 text-center">
-                <a
-                  :href="officialSource"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link text-xs text-muted"
-                >
-                  {{ $t('card.officialList') }}
-                </a>
-              </p>
+              <CardLinks :card="card" class="mt-2" />
             </div>
           </div>
 

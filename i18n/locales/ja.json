@@ -177,7 +177,7 @@
   "card": {
     "back": "戻る",
     "catalogue": "カード一覧",
-    "officialList": "公式カードリストで見る ↗",
+    "officialList": "公式カードリスト ↗",
     "viewerLabel": "{alt}。ドラッグまたは矢印キーでカードを回せます。",
     "imageUnavailable": "画像がありません",
     "colors": "色",

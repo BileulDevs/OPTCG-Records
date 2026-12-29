@@ -177,7 +177,7 @@
   "card": {
     "back": "Retour",
     "catalogue": "Catalogue",
-    "officialList": "Voir la carte sur la liste officielle ↗",
+    "officialList": "Liste officielle ↗",
     "viewerLabel": "{alt}. Faites glisser ou utilisez les flèches pour tourner la carte.",
     "imageUnavailable": "Image indisponible",
     "colors": "Couleurs",

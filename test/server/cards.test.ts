@@ -531,6 +531,20 @@ describe('page /cards/:code', () => {
     expect(html).not.toMatch(/<img[^>]*onepiece-cardgame/)
   })
 
+  it('searches Cardmarket for the card number, without the variant', async () => {
+    const search = (language: string, code: string) =>
+      `href="https://www.cardmarket.com/${language}/OnePiece/Products/Search?category=-1&amp;searchString=${code}&amp;searchMode=v2"`
+    const english = await $fetch<string>('/cards/OP01-006?variant=r1', {
+      responseType: 'text',
+    })
+    expect(english).toContain(search('en', 'OP01-006'))
+    const french = await $fetch<string>('/cards/OP01-006', {
+      responseType: 'text',
+      headers: { cookie: 'i18n_locale=fr' },
+    })
+    expect(french).toContain(search('fr', 'OP01-006'))
+  })
+
   it('links a product to its set only when the set exists', async () => {
     // "-ONE PIECE CARD THE BEST- [PRB-01]": PRB-01 is no set of the dataset, like a gift
     // collection [GC-01] on the real list; the product stays text.
