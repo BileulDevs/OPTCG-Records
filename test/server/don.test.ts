@@ -131,6 +131,8 @@ describe('DON!! cards', () => {
     expect(page).toContain('aria-pressed="true">EN <span')
     expect(page).toContain('aria-pressed="false">JP <span')
     expect(page).toContain('src="/images/don/en/OP01-DON01"')
+    // Its number is our own: Cardmarket would find nothing.
+    expect(page).not.toContain('cardmarket.com')
   })
 
   it('have their images served as WebP', async () => {

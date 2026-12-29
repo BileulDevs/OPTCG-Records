@@ -177,7 +177,7 @@
   "card": {
     "back": "Back",
     "catalogue": "Catalog",
-    "officialList": "View this card on the official card list ↗",
+    "officialList": "Official card list ↗",
     "viewerLabel": "{alt}. Drag or use the arrow keys to turn the card.",
     "imageUnavailable": "Image unavailable",
     "colors": "Colors",

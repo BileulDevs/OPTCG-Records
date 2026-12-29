@@ -107,7 +107,7 @@ One print by its card number: the base print by default, or a variant with `?var
 The response has the card's fields (`set` is the set code), plus:
 
 - `id`: id of the print (`OP01-001_p1`);
-- `variants`: variants of the same number, without the base print (`["p1", "p2"]`);
+- `variants`: variants of the same number, without the base print (`["p1", "p2"]`). Their numbers are our own and do not follow the release order: a `p4` can have come out before a `p2` (see [card-data.md](card-data.md));
 - `prints`: every print of the number, base first, with `id`, `artVariant`, `rarity`, `specialRarities`, `language` and `imageLanguages` (the languages it has an image in).
 
 The `CardResponse` type is in [`shared/schemas/card.ts`](../shared/schemas/card.ts).

@@ -12,20 +12,6 @@ const { data: card, error } = await useFetch<CardResponse>(
   () => `/api/cards/${encodeURIComponent(code.value)}`,
   { query: computed(() => (variant.value ? { variant: variant.value } : {})) },
 )
-/**
- * The page of the card on an official Bandai site (English, French, Japanese, Chinese list).
- * A variant taken from elsewhere (TCGplayer) links to the English list searched by its card
- * number, which shows the card and its official prints; a card the list lacks gets no link.
- */
-const officialSource = computed(() => {
-  const found = card.value
-  if (!found?.sourceUrl) return null
-  const host = new URL(found.sourceUrl).hostname
-  if (/(^|\.)onepiece-cardgame\.(com|cn)$/.test(host)) return found.sourceUrl
-  return found.artVariant
-    ? `https://en.onepiece-cardgame.com/cardlist/?freewords=${found.code}`
-    : null
-})
 
 const imageLanguage = computed(() => {
   const found = card.value
@@ -45,12 +31,19 @@ const shownImage = computed(() =>
 const { t } = useI18n()
 useNotFoundError(error, t('error.cardNotFound'))
 
+/** "OP01-005_p3" reads "OP01-005 V3" and "_r1" reads "R1": a card can have both a p1 and an r1. */
+const versionId = computed(() => {
+  const { code, artVariant } = card.value ?? {}
+  const version = artVariant?.replace('p', 'V').replace('-', ' ').toUpperCase()
+  return [code, version].filter(Boolean).join(' ')
+})
+
 const breadcrumbs = computed(() =>
   card.value
     ? [
         { label: t('card.catalogue'), to: '/cards' },
         { label: card.value.set, to: `/sets/${card.value.set}` },
-        { label: card.value.id },
+        { label: versionId.value },
       ]
     : [],
 )
@@ -67,10 +60,10 @@ usePageSeo(() => {
   const c = card.value
   if (!c) return { title: t('card.seo.title'), description: '' }
   return {
-    title: `${c.name} (${c.id})`,
+    title: `${c.name} (${versionId.value})`,
     description: t('card.seo.description', {
       name: c.name,
-      id: c.id,
+      id: versionId.value,
       type: c.type,
       colors: c.colors.map((color) => t(`colors.${color}`)).join('/'),
       set: c.set,
@@ -103,18 +96,9 @@ usePageSeo(() => {
                 :key="shownImage"
                 :src="shownImage"
                 :back="cardBackUrl(card.type)"
-                :alt="`${card.name} (${card.id})`"
+                :alt="`${card.name} (${versionId})`"
               />
-              <p v-if="officialSource" class="mt-2 text-center">
-                <a
-                  :href="officialSource"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link text-xs text-muted"
-                >
-                  {{ $t('card.officialList') }}
-                </a>
-              </p>
+              <CardLinks :card="card" class="mt-2" />
             </div>
           </div>
 

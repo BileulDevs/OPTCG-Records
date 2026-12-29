@@ -223,6 +223,9 @@ const curl = (origin: string, path: string): Json => ({
   ],
 })
 
+const VARIANT_NUMBERS =
+  'Variant numbers are our own and do not follow the release order: a "p4" can have come out before a "p2".'
+
 export function openApiDocument(origin: string, siteName: string): Json {
   // id first, as the API returns it.
   const fields = cardFieldsSchema()
@@ -293,8 +296,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           tags: ['Cards'],
           summary: 'Get a print',
           operationId: 'getCard',
-          description:
-            'The base print of a card number, or one of its variants.',
+          description: `The base print of a card number, or one of its variants. ${VARIANT_NUMBERS}`,
           parameters: [
             CODE_PARAM,
             query(
@@ -560,8 +562,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           variants: {
             type: 'array',
             items: { type: 'string' },
-            description:
-              'Variants of the same card number, base print excluded.',
+            description: `Variants of the same card number, base print excluded. ${VARIANT_NUMBERS}`,
           },
           prints: {
             type: 'array',
