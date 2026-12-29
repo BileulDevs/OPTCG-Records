@@ -350,12 +350,12 @@ describe('SEO', () => {
   it('gives a card page its title, description, canonical URL and Open Graph tags', async () => {
     const page = await html('/cards/OP01-001?variant=p1&color=Red')
     expect(page).toContain(
-      '<title>Roronoa Zoro (OP01-001_p1) · Test site</title>',
+      '<title>Roronoa Zoro (OP01-001 V1) · Test site</title>',
     )
     expect(meta(page, 'description')).toMatch(
-      /^Roronoa Zoro \(OP01-001_p1\), a Red Leader from the OP-01 set\./,
+      /^Roronoa Zoro \(OP01-001 V1\), a Red Leader from the OP-01 set\./,
     )
-    expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001_p1)')
+    expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001 V1)')
     expect(meta(page, 'og:image')).toMatch(
       /^http:\/\/[^"]+\/images\/cards\/en\/OP01-001_p1\.webp$/,
     )
@@ -364,6 +364,15 @@ describe('SEO', () => {
     expect(meta(page, 'twitter:card')).toBe('summary_large_image')
     expect(page).toMatch(
       /<link rel="canonical" href="http:\/\/site\.test\/cards\/OP01-001\?variant=p1">/,
+    )
+  })
+
+  it('names a reprint R and a base card by its number alone', async () => {
+    expect(meta(await html('/cards/OP01-006?variant=r1'), 'og:title')).toMatch(
+      / \(OP01-006 R1\)$/,
+    )
+    expect(meta(await html('/cards/OP01-006'), 'og:title')).toMatch(
+      / \(OP01-006\)$/,
     )
   })
 
@@ -445,7 +454,7 @@ describe('SEO', () => {
     expect(trail.itemListElement.map((i: { name: string }) => i.name)).toEqual([
       'Catalog',
       'OP-01',
-      'OP01-001_p1',
+      'OP01-001 V1',
     ])
     expect(trail.itemListElement[1].item).toMatch(/\/sets\/OP-01$/)
     // The current page is the last item and carries no link.
@@ -501,7 +510,7 @@ describe('SEO', () => {
       /\/cards\/OP01-006\?variant=r1<\/loc><lastmod>[^<]+<\/lastmod><image:image><image:loc>http:\/\/[^<]+\/images\/cards\/en\/OP01-006_r1\.webp<\/image:loc><\/image:image><\/url>/,
     )
     expect(await html('/cards/OP01-001?variant=p1')).toMatch(
-      /<img[^>]*src="\/images\/cards\/en\/OP01-001_p1\.webp" alt="Roronoa Zoro \(OP01-001_p1\)"/,
+      /<img[^>]*src="\/images\/cards\/en\/OP01-001_p1\.webp" alt="Roronoa Zoro \(OP01-001 V1\)"/,
     )
   })
 

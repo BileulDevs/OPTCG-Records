@@ -560,7 +560,8 @@ describe('page /cards/:code', () => {
       responseType: 'text',
     })
     expect(html).toContain('OP01-001_p1')
-    expect(html).toMatch(/aria-current="page"[^>]*>s*OP01-001_p1/)
+    expect(html).toMatch(/<li[^>]*aria-current="page"[^>]*>OP01-001 V1</)
+    expect(html).toContain('alt="Roronoa Zoro (OP01-001 V1)"')
     expect(html).toContain('DON!! x1')
   })
 

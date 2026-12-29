@@ -27,6 +27,8 @@ Variants follow our own numbering: for each card number, the `p` on one side and
 
 A new print takes the next number of its series (`p` or `r`): existing numbers never move.
 
+The page of a card writes them `V` and `R` in its title, its breadcrumb and the text of its image: `OP01-005_p3` is "OP01-005 V3", `OP01-039_r3` is "OP01-039 R3".
+
 A print can differ from its base:
 
 - **special rarity**: 183 prints are `SP` or `TR` (see `specialRarities`);
