@@ -2,7 +2,12 @@
 import type { CardItem } from '#shared/schemas/card'
 
 withDefaults(
-  defineProps<{ cards?: CardItem[] | null; placeholders?: number }>(),
+  defineProps<{
+    cards?: CardItem[] | null
+    placeholders?: number
+    /** The grid is below the first screen: no picture is urgent. */
+    lazy?: boolean
+  }>(),
   { cards: null, placeholders: 12 },
 )
 
@@ -21,7 +26,7 @@ const EAGER_TILES = 4
         class="animate-rise"
         :style="{ animationDelay: `${Math.min(index, 12) * 35}ms` }"
       >
-        <CardTile :card="card" :eager="index < EAGER_TILES" />
+        <CardTile :card="card" :eager="!lazy && index < EAGER_TILES" />
       </li>
     </template>
     <template v-else>
