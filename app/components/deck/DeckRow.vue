@@ -10,7 +10,7 @@ defineProps<{ card: CardItem }>()
     class="relative isolate flex items-center gap-3 overflow-hidden py-2 pr-3 pl-4"
   >
     <img
-      :src="cardImageUrl(card)"
+      :src="card.image"
       alt=""
       loading="lazy"
       class="absolute inset-y-0 right-0 -z-10 h-full w-3/5 scale-115 object-cover object-[50%_22%] opacity-50"
