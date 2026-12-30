@@ -1,6 +1,10 @@
 <script setup lang="ts">
 defineProps<{ src: string; alt: string; eager?: boolean }>()
 
+// On the page a visitor lands on, an urgent picture shows as it arrives: it does not wait for
+// the scripts to fade in.
+const isFirstPage = import.meta.server || useNuxtApp().isHydrating
+
 const failed = ref(false)
 const loaded = ref(false)
 const image = useTemplateRef('image')
@@ -30,7 +34,7 @@ onMounted(() => {
       :fetchpriority="eager ? 'high' : undefined"
       decoding="async"
       class="h-full w-full object-cover transition-opacity duration-500"
-      :class="loaded ? 'opacity-100' : 'opacity-0'"
+      :class="loaded || (eager && isFirstPage) ? 'opacity-100' : 'opacity-0'"
       @load="loaded = true"
       @error="failed = true"
     />
