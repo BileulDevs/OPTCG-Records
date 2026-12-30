@@ -130,6 +130,10 @@ The most called API routes, without the calls of the site's own pages:
 sudo cat logs/requests.log | grep -v '"fetch_site":"same-origin"' | grep -o '"uri":"/api/[^"?]*' | sort | uniq -c | sort -rn | head -20
 ```
 
+## Reporting a flaw
+
+[`public/.well-known/security.txt`](../public/.well-known/security.txt) ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) sends whoever finds a flaw to the private form of GitHub, which "Private vulnerability reporting" opens in the settings of the repository. Before its `Expires` date, move it forward by less than a year and deploy: past it, the file no longer counts.
+
 ## Backup and lost server
 
 The server is not a backup of the PC. Run `npm run export-all -- --images` now and then and copy the folder to another disk (see [card-data.md](card-data.md)). If the server is lost, repeat the first installation on a new one.
