@@ -69,7 +69,7 @@ const {
           <div ref="turning" class="relative [transform-style:preserve-3d]">
             <div class="front relative [backface-visibility:hidden]">
               <CardImage
-                :src="cardImageUrl(card)"
+                :src="card.image"
                 alt=""
                 :eager="card.rank === 0"
                 class="shadow-[0_18px_50px_-14px_rgb(0_0_0/0.9)]"
