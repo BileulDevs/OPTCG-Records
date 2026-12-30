@@ -29,7 +29,7 @@ function setImage(code: string): string | null {
     const lang = (['EN', 'JP'] as const).find((l) =>
       existsSync(join(resolve(config.imagesDir), imageFile(card, l))),
     )
-    return lang ? `/images/cards/${lang.toLowerCase()}/${card}.webp` : null
+    return lang ? cardImage(card, lang) : null
   }
   return existsSync(join(resolve(config.setImagesDir), `${code}.webp`))
     ? `/images/sets/${code}.webp`

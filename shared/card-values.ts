@@ -40,21 +40,6 @@ export function imageFile(id: string, language: string): string {
   return `${language.toLowerCase()}/${id.slice(0, id.indexOf('-'))}/${id}.webp`
 }
 
-/**
- * Address of a print's image, in the folder of its language (EN when not given). The type is
- * null for a banlist card missing from the catalogue. DON!! images keep their own folder.
- */
-export function cardImageUrl(card: {
-  id: string
-  type: (typeof CARD_TYPES)[number] | null
-  language?: string
-}): string {
-  const lang = (card.language ?? 'EN').toLowerCase()
-  return card.type === 'DON'
-    ? `/images/don/${lang}/${card.id}`
-    : `/images/cards/${lang}/${card.id}.webp`
-}
-
 export const COLORS = [
   'Red',
   'Green',

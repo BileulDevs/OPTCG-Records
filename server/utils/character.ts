@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3'
 import type { Prisma } from '../generated/prisma/client.ts'
-import { cardImageUrl, COLORS } from '#shared/card-values'
+import { COLORS } from '#shared/card-values'
 import type { CharacterLink, Language } from '#shared/schemas/card'
 import type {
   CharacterItem,
@@ -56,13 +56,14 @@ export const allCharacters = defineCachedFunction(
       const own = character.codes.flatMap((code) => byCode.get(code)!)
       const played = own.filter(({ type }) => type !== 'DON')
       const best = bestPrints(played)
+      const { id, language } = best[0]!
       return {
         ...character,
         cardCount: played.length,
         uniqueCount: best.length,
         donCount: own.length - played.length,
         sleeveCount: character.sleeves.length,
-        image: cardImageUrl(best[0]!),
+        image: cardImage(id, language),
       }
     })
   },

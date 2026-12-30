@@ -2,7 +2,6 @@
 // 9,000 URLs, well under the 50,000 a sitemap may hold). Built from the database, then cached
 // (nuxt.config.ts).
 // Not /api-docs/swagger nor /decklist/mine: their content is only rendered in the browser.
-import { cardImageUrl } from '#shared/card-values'
 import { isIndexed } from '#shared/character'
 
 const PAGES = [
@@ -41,7 +40,6 @@ export default defineEventHandler(async (event) => {
         id: true,
         code: true,
         artVariant: true,
-        type: true,
         language: true,
         updatedAt: true,
       },
@@ -72,7 +70,7 @@ export default defineEventHandler(async (event) => {
     ...cards.map((c) => ({
       path: `/cards/${c.code}${c.artVariant ? `?variant=${c.artVariant}` : ''}`,
       updatedAt: c.updatedAt,
-      image: cardImageUrl(c),
+      image: cardImage(c.id, c.language),
     })),
   ]
   setResponseHeader(event, 'Content-Type', 'application/xml; charset=utf-8')
