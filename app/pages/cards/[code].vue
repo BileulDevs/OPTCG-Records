@@ -4,6 +4,26 @@ import type { CardResponse } from '#shared/schemas/card'
 // The template keeps a root <div> even without a card: the page transition needs an
 // element, not the comment a lone v-if leaves.
 
+// The id of a version is not an address of its own: OP01-001_p1 is /cards/OP01-001?variant=p1.
+definePageMeta({
+  middleware(to) {
+    const [, code, version, language = ''] =
+      /^([A-Z\d-]+)_([pr]\d+)(-(?:FR|JP|CN))?$/i.exec(String(to.params.code)) ??
+      []
+    if (!code || !version) return
+    return navigateTo(
+      {
+        path: `/cards/${code.toUpperCase()}`,
+        query: {
+          ...to.query,
+          variant: version.toLowerCase() + language.toUpperCase(),
+        },
+      },
+      { redirectCode: 301 },
+    )
+  },
+})
+
 const route = useRoute()
 const code = computed(() => String(route.params.code))
 const variant = computed(() => queryValue(route.query, 'variant'))

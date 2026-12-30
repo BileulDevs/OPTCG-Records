@@ -321,6 +321,27 @@ describe('pages /sets and /sets/:code', () => {
   })
 })
 
+describe('page /cards/:code asked by the id of a version', () => {
+  const ask = (path: string) => fetch(path, { redirect: 'manual' })
+
+  it.each([
+    ['/cards/OP01-001_p1', '/cards/OP01-001?variant=p1'],
+    ['/cards/OP01-006_r1?lang=fr', '/cards/OP01-006?lang=fr&variant=r1'],
+    ['/cards/OP05-119_p1-JP', '/cards/OP05-119?variant=p1-JP'],
+    ['/cards/op01-001_P1', '/cards/OP01-001?variant=p1'],
+  ])('leads %s to %s', async (path, target) => {
+    const response = await ask(path)
+    expect(response.status).toBe(301)
+    expect(response.headers.get('location')).toBe(target)
+  })
+
+  it('finds a card number in capitals only', async () => {
+    expect((await ask('/cards/OP01-001')).status).toBe(200)
+    expect((await ask('/cards/op01-001')).status).toBe(404)
+    expect((await ask('/cards/OP01-001_x1')).status).toBe(404)
+  })
+})
+
 describe('page /api-docs', () => {
   it('documents every route from the OpenAPI document, with rules and examples', async () => {
     const html = await $fetch<string>('/api-docs', { responseType: 'text' })
