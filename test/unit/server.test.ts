@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import {
   changedImages,
+  checkSameMigrations,
   extraImages,
+  migrationSql,
+  missingMigrations,
   parseHost,
   parseListing,
 } from '../../scripts/server.ts'
@@ -57,4 +60,47 @@ describe('extraImages', () => {
   test('refuses to compare with an empty folder: every image would go', () => {
     expect(() => extraImages([], [file('a.webp')])).toThrow('no image')
   })
+})
+
+describe('missingMigrations', () => {
+  test('gives those the online database lacks, oldest first', () => {
+    expect(missingMigrations(['1_init', '3_c', '2_b'], ['1_init'])).toEqual([
+      '2_b',
+      '3_c',
+    ])
+    expect(missingMigrations(['1_init'], ['1_init'])).toEqual([])
+  })
+
+  test('leaves an empty database alone: its structure comes with the data', () => {
+    expect(missingMigrations(['1_init'], [])).toEqual([])
+  })
+
+  test('refuses code older than the online database', () => {
+    expect(() => missingMigrations(['1_init'], ['1_init', '2_b'])).toThrow(
+      '2_b',
+    )
+  })
+})
+
+describe('checkSameMigrations', () => {
+  test('lets the data go to a database of the same structure, or an empty one', () => {
+    expect(() => checkSameMigrations(['1', '2'], ['1', '2'])).not.toThrow()
+    expect(() => checkSameMigrations(['1', '2'], [])).not.toThrow()
+  })
+
+  test.each([
+    { here: ['1', '2_new'], online: ['1'] },
+    { here: ['1'], online: ['1', '2_new'] },
+  ])('names what differs: $here here, $online online', ({ here, online }) => {
+    expect(() => checkSameMigrations(here, online)).toThrow('2_new')
+  })
+})
+
+test('migrationSql runs a migration, then records it with the checksum of Prisma', () => {
+  const sql = 'ALTER TABLE "Card" RENAME COLUMN "attribute" TO "attributes";\n'
+  const lines = migrationSql('20261228000000_rename_attribute', sql).split('\n')
+  expect(lines[0]).toBe(sql.trim())
+  expect(lines.join('\n')).toContain(
+    "'d6f4aea2cd5e819e01d6c31029de321a626a29a7e9965180e16e9958c12bfdce', '20261228000000_rename_attribute'",
+  )
 })

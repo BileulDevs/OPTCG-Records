@@ -1,5 +1,6 @@
 // Update the production server over SSH (docs/deployment.md), from this PC.
-// Usage: npm run server:deploy            build origin/main here and start it on the server
+// Usage: npm run server:deploy            build origin/main here, run its migrations on the server's
+//                                         database and start it
 //        npm run server:deploy -- <ref>   the same with another commit or branch
 //        npm run server:data              send the images that changed, then this PC's database
 //        npm run server:data -- --remove  the same, and remove the server's images that are gone here
@@ -7,6 +8,7 @@
 // Needs Docker running here and DEPLOY_HOST in .env (user@address).
 import 'dotenv/config'
 import { execFileSync, spawn } from 'node:child_process'
+import { createHash, randomUUID } from 'node:crypto'
 import { once } from 'node:events'
 import { readdir, stat } from 'node:fs/promises'
 import { join, relative } from 'node:path'
@@ -23,6 +25,14 @@ const SSH_OPTIONS = ['-o', 'ServerAliveInterval=30']
 const KEEP_REMOVED =
   'tar -cf previous-images.tar -C images --null --verbatim-files-from -T removed-images'
 const DELETE_REMOVED = '(cd images; xargs -0 -r rm -f -- < ../removed-images)'
+const SAVE_DATABASE =
+  'sudo docker compose exec -T db pg_dump -U optcg -d optcg --format=custom > previous.dump'
+/** Runs the SQL of its input in one transaction. */
+const RUN_SQL =
+  'sudo docker compose exec -T db psql -U optcg -d optcg --quiet --output=/dev/null --set=ON_ERROR_STOP=1 --single-transaction --file=-'
+/** The changes of structure a database has had, in the table where Prisma records them. */
+const MIGRATIONS =
+  'SELECT migration_name FROM _prisma_migrations WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL ORDER BY 1'
 
 export interface ImageFile {
   path: string
@@ -73,6 +83,37 @@ export function extraImages(local: ImageFile[], remote: ImageFile[]): string[] {
   return remote.map((f) => f.path).filter((path) => !paths.has(path))
 }
 
+/**
+ * Migrations the online database must run before this code starts. None for an empty database:
+ * its structure comes with the first data.
+ */
+export function missingMigrations(code: string[], online: string[]): string[] {
+  if (!online.length) return []
+  const unknown = online.filter((name) => !code.includes(name))
+  if (unknown.length) {
+    throw new Error(
+      `this code is older than the online database, which has ${unknown.join(', ')}`,
+    )
+  }
+  return code.filter((name) => !online.includes(name)).toSorted()
+}
+
+/** The online code works with the structure of its database: data of another one would break it. */
+export function checkSameMigrations(here: string[], online: string[]): void {
+  const different = [...new Set(here).symmetricDifference(new Set(online))]
+  if (online.length && different.length) {
+    throw new Error(
+      `nothing sent, the online database has another structure (${different.join(', ')}): run server:deploy first, or prisma migrate deploy when this PC is the one behind`,
+    )
+  }
+}
+
+/** The SQL of a migration, then its record as Prisma writes it. */
+export const migrationSql = (name: string, sql: string): string => `${sql}
+INSERT INTO _prisma_migrations (id, checksum, migration_name, finished_at, applied_steps_count)
+VALUES ('${randomUUID()}', '${createHash('sha256').update(sql).digest('hex')}', '${name}', now(), 1);
+`
+
 /** Run a program to its end and return its output; throws when it fails. */
 function run(command: string, args: string[], input?: Buffer): Buffer {
   return execFileSync(command, args, {
@@ -86,6 +127,23 @@ function run(command: string, args: string[], input?: Buffer): Buffer {
 const remote = (host: string, script: string, input?: Buffer) =>
   run('ssh', [...SSH_OPTIONS, host, REMOTE + script], input).toString()
 
+const lines = (output: string) => output.split('\n').filter(Boolean)
+
+/** Migrations of the server's database; none when the site is not installed yet. */
+const onlineMigrations = (host: string): string[] =>
+  lines(
+    remote(
+      host,
+      // Each answer in a variable: a command that fails inside [ ] would pass for an empty one.
+      `[ -f compose.yml ] || exit 0
+      container=$(sudo docker compose ps --all --quiet db)
+      [ -n "$container" ] || exit 0
+      query() { sudo docker compose exec -T db psql -U optcg -d optcg -Atc "$1"; }
+      table=$(query "SELECT to_regclass('_prisma_migrations')")
+      [ -z "$table" ] || query '${MIGRATIONS}'`,
+    ),
+  )
+
 async function deploy(host: string, ref: string): Promise<void> {
   run('git', ['fetch', '--quiet', 'origin'])
   const git = (...args: string[]) =>
@@ -95,6 +153,17 @@ async function deploy(host: string, ref: string): Promise<void> {
     .toString()
     .trim()
   const version = git('log', '-1', '--format=%h %s', commit).toString().trim()
+  const migrations = missingMigrations(
+    lines(
+      git(
+        'ls-tree',
+        '-d',
+        '--name-only',
+        `${commit}:prisma/migrations`,
+      ).toString(),
+    ),
+    onlineMigrations(host),
+  )
   console.log(`Building ${version}`)
   run(
     'docker',
@@ -117,10 +186,30 @@ async function deploy(host: string, ref: string): Promise<void> {
     [ -f .env ] || (umask 077; printf 'POSTGRES_PASSWORD=%s\\nNUXT_ADMIN_TOKEN=%s\\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env)`,
     git('archive', commit, 'deploy'),
   )
+  if (migrations.length) {
+    console.log(`Database structure to update: ${migrations.join(', ')}`)
+    const sql = migrations.map((name) =>
+      migrationSql(
+        name,
+        git(
+          'show',
+          `${commit}:prisma/migrations/${name}/migration.sql`,
+        ).toString(),
+      ),
+    )
+    remote(host, 'cat > migrations.sql', Buffer.from(sql.join('\n')))
+  }
+  // Stopped meanwhile: the old code would answer errors on the new structure. Caddy holds the
+  // visitors until the new one is up.
+  const migrate = `${SAVE_DATABASE}
+      sudo docker compose stop app
+      ${RUN_SQL} < migrations.sql || { sudo docker compose start app; exit 1; }
+      rm migrations.sql`
   console.log(
     remote(
       host,
       `sudo docker load --quiet
+      ${migrations.length ? migrate : ''}
       id() { sudo docker image inspect --format '{{.Id}}' "${IMAGE}:$1" 2>/dev/null || true; }
       if [ -n "$(id latest)" ] && [ "$(id latest)" != "$(id next)" ]; then
         sudo docker tag ${IMAGE}:latest ${IMAGE}:previous
@@ -193,11 +282,11 @@ const remoteImages = (host: string): ImageFile[] =>
 async function sendData(host: string, isRemoving: boolean): Promise<void> {
   const db = (...args: string[]) =>
     run('docker', ['compose', 'exec', '-T', 'db', ...args])
-  const query = 'SELECT count(*) FROM "Card"'
-  const cards = Number(
-    db('psql', '-U', 'punk', '-d', 'punk_records', '-Atc', query),
-  )
+  const query = (sql: string) =>
+    db('psql', '-U', 'punk', '-d', 'punk_records', '-Atc', sql).toString()
+  const cards = Number(query('SELECT count(*) FROM "Card"'))
   if (!cards) throw new Error('no card in the local database, nothing sent')
+  checkSameMigrations(lines(query(MIGRATIONS)), onlineMigrations(host))
 
   const local = await localImages()
   const listing = remoteImages(host)
@@ -223,11 +312,11 @@ async function sendData(host: string, isRemoving: boolean): Promise<void> {
   remote(
     host,
     `cat > incoming.dump
-    sudo docker compose exec -T db pg_dump -U optcg -d optcg --format=custom > previous.dump
+    ${SAVE_DATABASE}
     ${KEEP_REMOVED}
     sudo docker compose exec -T db pg_restore --no-owner --no-privileges --file=- < incoming.dump > incoming.sql
     { echo 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'; cat incoming.sql; } |
-      sudo docker compose exec -T db psql -U optcg -d optcg --quiet --output=/dev/null --set=ON_ERROR_STOP=1 --single-transaction --file=-
+      ${RUN_SQL}
     rm incoming.dump incoming.sql
     ${DELETE_REMOVED}
     sudo docker compose restart app

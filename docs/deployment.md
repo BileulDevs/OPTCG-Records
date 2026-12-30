@@ -20,7 +20,9 @@ From a checkout on the PC, with Docker running:
 | `npm run server:deploy`           | Builds the code of `origin/main`, sends it and starts it. Uncommitted or unmerged work is never sent |
 | `npm run server:deploy -- <ref>`  | The same with another branch or commit                                                               |
 
-After a change of the data: check it on the local site, then run `npm run server:data`. A release that changes the database schema needs both, `server:deploy` then `server:data`, as the migrations travel with the data.
+After a change of the data: check it on the local site, then run `npm run server:data`.
+
+The code and the database online always have the same structure. `server:deploy` runs the migrations that the online database lacks, all or none, after saving it in `previous.dump`; when one fails, the site goes on with its current code. It refuses code older than the online database. `server:data` refuses to send a database of another structure than the online one: run `server:deploy` first.
 
 Visitors see no error during either one: Caddy holds their requests for the few seconds the app takes to restart. The database is replaced in one transaction, so a transfer that fails leaves the online data as it was. Images deleted on the PC stay on the server unless `--remove` is given; they are then kept in `~/optcg/previous-images.tar` until the next `server:data`.
 
@@ -89,7 +91,7 @@ After `ssh`, from `~/optcg`:
 | Update Caddy and PostgreSQL | `sudo docker compose pull db caddy && sudo docker compose up -d --wait`                                                                                                                                                       |
 | Does Ubuntu need a restart? | `ls /var/run/reboot-required`, then `sudo reboot`; the site starts again by itself                                                                                                                                            |
 
-Only the previous version is kept, for the code and for the data.
+Only the previous version is kept, for the code and for the data. After a deployment that ran migrations, go back to both: the previous code does not know the new structure.
 
 ### Application log
 
