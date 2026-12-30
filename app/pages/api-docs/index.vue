@@ -5,6 +5,7 @@ const { data: doc, error } =
   await useFetch<OpenApiDocument>('/api/openapi.json')
 
 const { t } = useI18n()
+const { siteName } = useRuntimeConfig().public
 const origin = computed(() => doc.value?.servers[0]?.url ?? '')
 const routes = computed(() => (doc.value ? apiRoutes(doc.value, t) : []))
 
@@ -54,6 +55,11 @@ usePageSeo(() => ({
       <h2 id="rules-title" class="display text-2xl sm:text-3xl">
         {{ $t('api.rulesTitle') }}
       </h2>
+      <p
+        class="mt-6 max-w-3xl border-l-2 border-yolk pl-4 text-lg leading-relaxed text-shell"
+      >
+        {{ $t('about.terms.credit', { siteName }) }}
+      </p>
       <ol
         class="mt-8 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3"
       >

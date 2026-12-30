@@ -376,6 +376,7 @@ describe('page /api-docs', () => {
     }
     expect(html).toContain('href="/api/openapi.json"')
     expect(html).toContain('120 requests per minute')
+    expect(html).toContain('A link back to Test site')
     expect(html).toMatch(/curl &quot;http:\/\/[^&]+\/api\/sets&quot;/)
     expect(html).toContain('integer ≥ 1')
   })
