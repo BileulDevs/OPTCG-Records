@@ -27,13 +27,15 @@ function score(print: Print): number[] {
     -tier,
     -TIERS.indexOf(print.rarity),
     print.language === 'EN' ? 1 : 0,
-    Number(print.artVariant?.slice(1) ?? 0),
+    Number.parseInt(print.artVariant?.slice(1) ?? '0'),
   ]
 }
 
-function compare(a: number[], b: number[]): number {
-  const i = a.findIndex((value, k) => value !== b[k])
-  return i < 0 ? 0 : a[i]! - b[i]!
+/** Sorts prints, the highest first. */
+export function byRank(a: Print, b: Print): number {
+  const [x, y] = [score(a), score(b)]
+  const i = x.findIndex((value, k) => value !== y[k])
+  return i < 0 ? 0 : y[i]! - x[i]!
 }
 
 /** Id of the highest print of a character; null when no card has that name (a fruit, a pattern). */
@@ -41,8 +43,5 @@ export function highestPrint(name: string, prints: Print[]): string | null {
   const own = prints.filter(
     (p) => p.name.startsWith(name) && TIERS.includes(p.rarity),
   )
-  if (!name || !own.length) return null
-  return own.reduce((best, p) =>
-    compare(score(p), score(best)) > 0 ? p : best,
-  ).id
+  return name ? (own.sort(byRank)[0]?.id ?? null) : null
 }

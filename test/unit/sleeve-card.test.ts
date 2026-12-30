@@ -40,6 +40,14 @@ describe('highestPrint', () => {
     expect(highestPrint('Enel', prints)).toBe('OP01-001_p2')
   })
 
+  it('reads the number of a variant printed in one language only', () => {
+    const prints = [
+      print('OP01-001_p1-FR', { language: 'FR' }),
+      print('OP01-001_p2-FR', { language: 'FR' }),
+    ]
+    expect(highestPrint('Enel', prints)).toBe('OP01-001_p2-FR')
+  })
+
   it('finds no card for a pattern, nor for an empty name', () => {
     expect(highestPrint('Alabasta', [print('OP01-001')])).toBeNull()
     expect(highestPrint('', [print('OP01-001')])).toBeNull()
