@@ -33,19 +33,19 @@ const { data: card, error } = await useFetch<CardResponse>(
   { query: computed(() => (variant.value ? { variant: variant.value } : {})) },
 )
 
+const ownPrint = computed(() =>
+  card.value?.prints.find((p) => p.id === card.value?.id),
+)
 const imageLanguage = computed(() => {
-  const found = card.value
-  if (!found) return 'EN'
   const asked = queryValue(route.query, 'lang')?.toUpperCase()
-  const own = found.prints.find((p) => p.id === found.id)
-  return asked && own?.imageLanguages.some((l) => l === asked)
-    ? asked
-    : found.language
+  return (
+    ownPrint.value?.imageLanguages.find((l) => l === asked) ??
+    card.value?.language ??
+    'EN'
+  )
 })
-const shownImage = computed(() =>
-  card.value
-    ? cardImageUrl({ ...card.value, language: imageLanguage.value })
-    : '',
+const shownImage = computed(
+  () => ownPrint.value?.images[imageLanguage.value] ?? card.value?.image ?? '',
 )
 
 const { t } = useI18n()
@@ -89,7 +89,7 @@ usePageSeo(() => {
       set: c.set,
       effect: c.effectText ?? t('card.seo.noEffect'),
     }),
-    image: cardImageUrl(c),
+    image: c.image,
   }
 })
 </script>

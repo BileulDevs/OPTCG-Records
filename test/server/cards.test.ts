@@ -598,7 +598,9 @@ describe('page /cards/:code', () => {
     const html = await $fetch<string>('/cards/OP01-001?lang=jp', {
       responseType: 'text',
     })
-    expect(html).toContain('/images/cards/jp/OP01-001.webp')
+    expect(html).toMatch(
+      /<img[^>]*src="\/images\/cards\/jp\/OP01-001\.webp"[^>]*alt="Roronoa Zoro/,
+    )
     expect(html).toContain('href="/cards/OP01-001?lang=jp"')
   })
 
