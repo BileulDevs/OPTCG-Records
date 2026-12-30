@@ -8,7 +8,15 @@ import {
   type NuxtPage,
 } from '@nuxt/test-utils/e2e'
 import type { Locator, Page } from 'playwright-core'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+} from 'vitest'
 import {
   createTestClient,
   loadFixtures,
@@ -23,6 +31,11 @@ await setup({
 })
 
 const prisma = createTestClient()
+const clearApiCache = () =>
+  fetch('/api/admin/cache', {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
+  })
 beforeAll(async () => {
   await loadFixtures(prisma, {
     sleeves: [
@@ -37,10 +50,7 @@ beforeAll(async () => {
     ],
   })
   // The server was started, and its home page read, on an empty database.
-  await fetch('/api/admin/cache', {
-    method: 'DELETE',
-    headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
-  })
+  await clearApiCache()
 })
 afterAll(() => prisma.$disconnect())
 
@@ -237,6 +247,131 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
     await page.keyboard.press('Space')
     await reprint.first().waitFor({ state: 'detached' })
+  })
+
+  it('finds a character, then opens one of its cards', async () => {
+    const page = await createPage('/characters', {
+      ...english,
+      viewport: { width: 320, height: 800 },
+    })
+    expect(await axeViolations(page)).toEqual([])
+    await page.getByRole('searchbox', { name: 'Name' }).fill('zoro')
+    await page.getByText('1 character', { exact: true }).waitFor()
+    await page.getByRole('link', { name: 'From A to Z' }).click()
+    await page.waitForURL(/\/characters\/a-z\?q=zoro$/)
+    await page.getByRole('heading', { name: 'R', exact: true }).waitFor()
+    expect(await axeViolations(page)).toEqual([])
+    await page.getByRole('link', { name: 'Gallery' }).click()
+    await page.waitForURL(/\/characters\?q=zoro$/)
+    await page.getByRole('link', { name: /Zoro/ }).click()
+    await page.waitForURL(/\/characters\/roronoa-zoro$/)
+    await page
+      .getByRole('link', { name: 'Roronoa Zoro (OP01-001_p1)' })
+      .waitFor()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    expect(await axeViolations(page)).toEqual([])
+    await page.getByRole('link', { name: 'Roronoa Zoro (OP01-001_p1)' }).click()
+    await page.waitForURL(/\/cards\/OP01-001\?variant=p1$/)
+  })
+
+  it('keeps the bar of letters still when they all fit', async () => {
+    const page = await createPage('/characters/a-z', english)
+    const bar = page.getByRole('navigation', { name: 'From A to Z' })
+    expect(await bar.evaluate((nav) => nav.scrollWidth - nav.clientWidth)).toBe(
+      0,
+    )
+  })
+
+  describe('with more characters than a page holds', () => {
+    const ids = Array.from({ length: 120 }, (_, i) => `OP01-${300 + i}`)
+    beforeEach(async () => {
+      const otama = await prisma.card.findUniqueOrThrow({
+        where: { id: 'OP01-006' },
+      })
+      await prisma.card.createMany({
+        data: ids.map((id, i) => ({
+          ...otama,
+          id,
+          code: id,
+          name: i < 5 ? 'Pirate' : `Pirate ${id}`,
+          effects: [],
+        })),
+      })
+      await clearApiCache()
+    })
+    afterEach(async () => {
+      await prisma.card.deleteMany({ where: { id: { in: ids } } })
+      await clearApiCache()
+    })
+
+    it('goes to the next page, finds its place again and goes back up', async () => {
+      const page = await createPage('/characters', {
+        ...phone,
+        viewport: { width: 320, height: 480 },
+      })
+      const scroll = () => page.evaluate(() => Math.round(scrollY))
+      const tiles = page.locator('#results li a')
+      expect(await tiles.count()).toBe(60)
+      const first = await tiles.first().getAttribute('href')
+      // Sorted by versions: Zoro, who has two of his only card, comes before those who have one.
+      expect(await tiles.nth(3).getAttribute('href')).toBe(
+        '/characters/roronoa-zoro',
+      )
+      await page.getByRole('link', { name: 'Next' }).click()
+      await page.waitForURL(/\?page=2$/)
+      await expect
+        .poll(() => tiles.first().getAttribute('href'))
+        .not.toBe(first)
+
+      const tile = tiles.nth(45)
+      await tile.scrollIntoViewIfNeeded()
+      const place = await scroll()
+      await tile.click()
+      await page.waitForURL(/\/characters\/pirate-/)
+      await page.goBack()
+      await expect.poll(scroll).toBeCloseTo(place, -2) // within 50 px
+      await page.reload()
+      await expect.poll(scroll).toBeCloseTo(place, -2)
+
+      const up = page.getByRole('button', { name: 'Back to top' })
+      await up.click()
+      await expect.poll(scroll).toBe(0)
+      await up.waitFor({ state: 'hidden' })
+    })
+
+    it('shows each card of a fan under the mouse, and turns one without opening it', async () => {
+      const page = await createPage('/characters/pirate', english)
+      const fan = page.getByRole('list', { name: 'Best versions' })
+      const { x, y, width, height } = (await fan.boundingBox())!
+      const middle = y + height * 0.55
+      const last = x + width * 0.93
+      const met: number[] = []
+      // At 0.4, the best card covers the second one, which stays in front all the same.
+      for (const share of [0.07, 0.27, 0.4, 0.55, 0.76, 0.93]) {
+        await page.mouse.move(x + width * share, middle)
+        met.push(
+          await fan
+            .locator('li')
+            .evaluateAll((cards) =>
+              cards.findIndex((card) => card.matches(':hover')),
+            ),
+        )
+      }
+      expect(met).toEqual([0, 1, 1, 2, 3, 4])
+
+      const back = fan.locator('img[src^="/images/backs/"]')
+      await page.mouse.down()
+      await page.mouse.move(last - 200, middle, { steps: 5 })
+      await back.waitFor({ state: 'attached' })
+      await page.mouse.up()
+      await back.waitFor({ state: 'detached' })
+      expect(new URL(page.url()).pathname).toBe('/characters/pirate')
+
+      await page.mouse.click(last, middle)
+      await page.waitForURL(/\/cards\/OP01-30\d$/)
+    })
   })
 
   it('starts the next page of a list at its top', async () => {

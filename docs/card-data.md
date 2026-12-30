@@ -77,6 +77,22 @@ In the order of the API and the files: the print, the card, its text, what is sp
 | `sourceUrl`        | https URL or `null`                                                                     | Link to the card on the official list. The site has no page per card: it is a search by number (`/cardlist/?freewords=OP01-001`), which shows the print and its variants. `null` for a card entered by hand and absent from the site.                                                                                                 |
 | `imageUrl`         | Absolute https URL                                                                      | Without the site's `?261124` cache-busting parameter, common to all images.                                                                                                                                                                                                                                                           |
 
+## Characters
+
+No column holds the characters of a card: they are read from its name, by [`server/utils/character-names.ts`](../server/utils/character-names.ts), so a new card joins its characters by itself and a new name makes a new character.
+
+- **Leaders and Characters**: every name of the card counts, "Ace & Newgate" is a card of Portgas.D.Ace and of Edward.Newgate.
+- **DON!!**: every known name among the words of its own, "DON!! (Kumamoto 2026 Zoro)" is a DON!! of Roronoa Zoro. Those of the zodiac are left out: their dragon is not Monkey.D.Dragon.
+- **Sleeves**: the names of `character`, whole: "Big Mom Pirates" is not Charlotte Linlin.
+- **Events and Stages**: none, until `SHOWN_ON` says so.
+
+Two tables complete the names:
+
+- `OTHER_NAMES`: the other names of a character (short name, Wano name, disguise), so that Zoro-Juurou and Sogeking have no page of their own. **A new short name goes there** (a DON!! or a card "… & Ace" that says "Ace" and not "Portgas.D.Ace").
+- `SHOWN_ON`: the characters of a card number or a sleeve whose name does not tell them, such as Lucy (Luffy, then Sabo). An Event can be given to a character there.
+
+The result is cached for an hour, like the API responses that use it.
+
 ## Structured effects
 
 ```json

@@ -8,7 +8,8 @@
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
     "language": "Langue",
-    "ogImageAlt": "{siteName} : la base de données des cartes du ONE PIECE Card Game"
+    "ogImageAlt": "{siteName} : la base de données des cartes du ONE PIECE Card Game",
+    "backToTop": "Remonter en haut de la page"
   },
   "nav": {
     "label": "Navigation principale",
@@ -16,6 +17,7 @@
     "skip": "Aller au contenu",
     "cards": "Cartes",
     "sets": "Sets",
+    "characters": "Personnages",
     "restrictions": "Restrictions",
     "decklist": "Decklist",
     "sleeves": "Sleeves",
@@ -39,7 +41,8 @@
     "home": "Accueil",
     "cardNotFound": "Carte introuvable",
     "setNotFound": "Set introuvable",
-    "eventNotFound": "Événement introuvable"
+    "eventNotFound": "Événement introuvable",
+    "characterNotFound": "Personnage introuvable"
   },
   "breadcrumb": "Fil d'Ariane",
   "pagination": {
@@ -212,6 +215,56 @@
       "titlePage": "Liste des cartes ONE PIECE Card Game (page {page})",
       "descriptionAll": "Toutes les cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.",
       "description": "{count} cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté."
+    }
+  },
+  "character": {
+    "eyebrow": "Personnage",
+    "since": "Dans le jeu depuis le {date}",
+    "arrives": "Arrive dans le jeu le {date}",
+    "otherNames": "Alias {names}",
+    "highlights": "Plus belles versions",
+    "stats": {
+      "cards": "carte | cartes",
+      "versions": "version | versions",
+      "don": "DON!!",
+      "sleeves": "sleeve | sleeves"
+    },
+    "filterCards": "Filtrer ces cartes",
+    "sectionsLabel": "Sur cette page",
+    "sections": {
+      "leaders": "Leaders",
+      "versions": "Toutes les versions",
+      "don": "DON!!",
+      "sleeves": "Sleeves"
+    },
+    "previous": "Précédent",
+    "next": "Suivant",
+    "seeAll": "Tout voir",
+    "seo": {
+      "title": "{name} : cartes ONE PIECE Card Game",
+      "description": "Toutes les cartes {name} du ONE PIECE Card Game, alternatives comprises : {stats}.",
+      "stat": "{count} {label}"
+    }
+  },
+  "characters": {
+    "eyebrow": "Collection",
+    "title": "Personnages",
+    "intro": "Choisissez un personnage pour voir ses cartes, ses DON!! et ses sleeves au même endroit.",
+    "views": "Affichage",
+    "gallery": "Galerie",
+    "search": "Nom",
+    "count": "{count} personnage | {count} personnages",
+    "noMatch": "Aucun personnage à ce nom",
+    "loadError": "Les personnages ne peuvent pas être chargés pour le moment",
+    "index": "De A à Z",
+    "indexHint": "Après chaque nom, son nombre de versions",
+    "seo": {
+      "title": "Personnages du ONE PIECE Card Game",
+      "description": "Les {count} personnages du ONE PIECE Card Game. Choisissez-en un pour voir toutes ses cartes et leurs alternatives, ses DON!! et ses sleeves au même endroit."
+    },
+    "indexSeo": {
+      "title": "Personnages du ONE PIECE Card Game de A à Z",
+      "description": "Les {count} personnages du ONE PIECE Card Game dans l’ordre alphabétique, avec le nombre de versions de leurs cartes. Cliquez sur un nom pour voir toutes ses cartes."
     }
   },
   "home": {
@@ -619,6 +672,8 @@
         "deleted": "Supprimé"
       },
       "items": {
+        "characters": "Nouvelles routes. La première liste les personnages du jeu, chacun avec le nombre de ses cartes, versions, cartes DON!! et sleeves. La seconde, `/api/characters/zoro`, donne un seul personnage, avec ses couleurs et ses plus belles versions.",
+        "characterFilter": "Nouveau filtre : les cartes et les cartes DON!! d'un personnage, y compris celles qu'il partage avec d'autres. Les sleeves l'ont aussi : `/api/sleeves?character=zoro`.",
         "attributes": "Les attributs d'une carte (Slash, Strike…) sont maintenant dans le champ `attributes` ; le champ `attribute` n'existe plus. Le filtre n'a pas changé : `attribute=Slash`.",
         "added": "Nouveau tri : par date d'ajout de la carte sur le site. Avec `order=desc`, les dernières cartes arrivent en premier ; sans lui, ce sont les plus anciennes.",
         "suggestedFor": "Nouveau filtre, seulement pour les Leaders. Donnez le numéro d'un Leader pour avoir les cartes qui vont avec lui : celles de ses couleurs qui partagent un de ses traits, et celles que son texte recherche. Avec une autre carte, la liste est vide.",

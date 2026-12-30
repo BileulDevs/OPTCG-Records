@@ -1,3 +1,26 @@
+export interface TitleLine {
+  text: string
+  /** The part it is called by: "Luffy", "Mr.3". */
+  isMain: boolean
+}
+
+/**
+ * "Monkey.D." / "Luffy", "Miss." / "Valentine" / "(Mikita)"; a short end ("Decken IX") stays on
+ * its line.
+ */
+export function titleLines(name: string): TitleLine[] {
+  const [, alias = name, realName] = /^([^(]+?)\s*(\(.+\))$/.exec(name) ?? []
+  const [, family, given = alias] =
+    /^(.+[\s."])((?![IVX]+$)[^\s."]{3,}(?: (?:[IVX]+|\S{1,2}))?)$/.exec(
+      alias,
+    ) ?? []
+  return [
+    ...(family ? [{ text: family, isMain: false }] : []),
+    { text: given, isMain: true },
+    ...(realName ? [{ text: realName, isMain: false }] : []),
+  ]
+}
+
 /** Widths of the letters of the title font (Unbounded), in em, rounded up. */
 const LETTER_WIDTHS: [RegExp, number][] = [
   [/[ijlI.' ()-]/, 0.34],

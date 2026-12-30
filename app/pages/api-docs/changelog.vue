@@ -10,6 +10,17 @@ const DAYS: {
   changes: { key: string; kind: ApiChangeKind; name: string }[]
 }[] = [
   {
+    day: '2026-12-30',
+    changes: [
+      { key: 'characters', kind: 'added', name: '/api/characters' },
+      {
+        key: 'characterFilter',
+        kind: 'added',
+        name: '/api/cards?character=zoro',
+      },
+    ],
+  },
+  {
     day: '2026-12-28',
     changes: [
       { key: 'attributes', kind: 'breaking', name: 'attribute → attributes' },

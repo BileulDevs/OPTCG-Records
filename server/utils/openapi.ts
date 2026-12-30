@@ -65,6 +65,12 @@ const listQuery = (
   explode,
 })
 
+const CHARACTER_FILTER = listQuery(
+  'character',
+  { type: 'string', maxLength: 100 },
+  'Those of at least one of these characters, by slug or by any name: monkey-d-luffy, Luffy. Known characters: GET /api/characters.',
+)
+
 const PAGINATION = [
   query(
     'page',
@@ -129,6 +135,7 @@ const CARD_FILTERS = [
     'Cards with all of these traits, each matched as a trait containing the text, ignoring case. Repeat the parameter for several traits: a comma is part of a name. Known traits: GET /api/traits.',
     { explode: true },
   ),
+  CHARACTER_FILTER,
   query(
     'traitMatch',
     { enum: ['all', 'any'], default: 'all' },
@@ -200,6 +207,14 @@ const EVENT_PARAM = {
   schema: { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
 }
 
+const CHARACTER_PARAM = {
+  name: 'name',
+  in: 'path',
+  required: true,
+  description: 'Character slug, such as monkey-d-luffy, or any of its names.',
+  schema: { type: 'string' },
+}
+
 const SLEEVE_PARAM = {
   name: 'slug',
   in: 'path',
@@ -225,6 +240,45 @@ const curl = (origin: string, path: string): Json => ({
 
 const VARIANT_NUMBERS =
   'Variant numbers are our own and do not follow the release order: a "p4" can have come out before a "p2".'
+
+const character = {
+  type: 'object',
+  properties: {
+    slug: { type: 'string', description: 'Its id: "monkey-d-luffy".' },
+    name: { type: 'string' },
+    otherNames: {
+      type: 'array',
+      items: { type: 'string' },
+      description:
+        'Its other names on cards, DON!! cards and sleeves, such as "Luffy-Tarou" or "Nika".',
+    },
+    cardCount: {
+      type: 'integer',
+      description: 'Prints of its cards, variants included, without its DON!!.',
+    },
+    uniqueCount: {
+      type: 'integer',
+      description: 'Its different cards: card numbers.',
+    },
+    donCount: { type: 'integer', description: 'Prints of its DON!! cards.' },
+    sleeveCount: { type: 'integer' },
+    image: {
+      type: 'string',
+      description:
+        'Path of the image of its best print, such as /images/cards/en/OP05-119_p6.webp.',
+    },
+  },
+  required: [
+    'slug',
+    'name',
+    'otherNames',
+    'cardCount',
+    'uniqueCount',
+    'donCount',
+    'sleeveCount',
+    'image',
+  ],
+}
 
 export function openApiDocument(origin: string, siteName: string): Json {
   // id first, as the API returns it.
@@ -254,6 +308,10 @@ export function openApiDocument(origin: string, siteName: string): Json {
     servers: [{ url: origin }],
     tags: [
       { name: 'Cards', description: 'Prints: search, filters and one card.' },
+      {
+        name: 'Characters',
+        description: 'Characters, with their cards, DON!! cards and sleeves.',
+      },
       { name: 'Traits', description: 'Traits printed on the cards.' },
       { name: 'Artists', description: 'Illustrators of the cards.' },
       { name: 'Sets', description: 'Sets and the prints of a set.' },
@@ -311,6 +369,42 @@ export function openApiDocument(origin: string, siteName: string): Json {
             ...ERRORS,
           },
           ...curl(origin, '/api/cards/OP01-001?variant=p1'),
+        },
+      },
+      '/api/characters': {
+        get: {
+          tags: ['Characters'],
+          summary: 'List characters',
+          operationId: 'listCharacters',
+          description:
+            'Every character that has a card, by name. A card with several names ("Ace & Newgate") counts for each of its characters.',
+          responses: {
+            '200': {
+              description: 'The characters.',
+              ...json({ type: 'array', items: ref('Character') }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/characters'),
+        },
+      },
+      '/api/characters/{name}': {
+        get: {
+          tags: ['Characters'],
+          summary: 'Get a character',
+          operationId: 'getCharacter',
+          description:
+            'One character. Its cards and DON!! cards: /api/cards?character=<slug>; its sleeves: /api/sleeves?character=<slug>.',
+          parameters: [CHARACTER_PARAM],
+          responses: {
+            '200': {
+              description: 'The character.',
+              ...json(ref('CharacterDetail')),
+            },
+            '404': NOT_FOUND,
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/characters/monkey-d-luffy'),
         },
       },
       '/api/sets': {
@@ -435,6 +529,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           summary: 'List sleeves',
           operationId: 'listSleeves',
           description: 'Every card sleeve, newest first (unknown dates last).',
+          parameters: [CHARACTER_FILTER],
           responses: {
             '200': {
               description: 'The sleeves.',
@@ -614,6 +709,52 @@ export function openApiDocument(origin: string, siteName: string): Json {
           },
           required: ['data', 'meta'],
         },
+        Character: character,
+        CharacterDetail: withProperties(character, {
+          colors: {
+            type: 'array',
+            description:
+              'Prints of its cards in each of its colors; a card of two colors counts in both.',
+            items: {
+              type: 'object',
+              properties: {
+                color: { enum: [...COLORS] },
+                cardCount: { type: 'integer' },
+              },
+              required: ['color', 'cardCount'],
+            },
+          },
+          firstReleasedAt: {
+            type: ['string', 'null'],
+            format: 'date',
+            description:
+              'Release date of its first set, still to come if it is not out yet; null if none is dated (promos).',
+          },
+          highlights: {
+            type: 'array',
+            description:
+              'Its best prints, one per card number: Manga, TR and SP versions first.',
+            items: {
+              type: 'object',
+              properties: {
+                id: { type: 'string' },
+                code: { type: 'string' },
+                artVariant: { type: ['string', 'null'] },
+                name: { type: 'string' },
+                type: { enum: [...CARD_TYPES] },
+                language: { enum: [...LANGUAGES] },
+              },
+              required: [
+                'id',
+                'code',
+                'artVariant',
+                'name',
+                'type',
+                'language',
+              ],
+            },
+          },
+        }),
         Set: {
           type: 'object',
           properties: {

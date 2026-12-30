@@ -8,7 +8,8 @@
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
     "language": "Language",
-    "ogImageAlt": "{siteName}: the ONE PIECE Card Game card database"
+    "ogImageAlt": "{siteName}: the ONE PIECE Card Game card database",
+    "backToTop": "Back to top"
   },
   "nav": {
     "label": "Main navigation",
@@ -16,6 +17,7 @@
     "skip": "Skip to content",
     "cards": "Cards",
     "sets": "Sets",
+    "characters": "Characters",
     "restrictions": "Restrictions",
     "decklist": "Decklist",
     "sleeves": "Sleeves",
@@ -39,7 +41,8 @@
     "home": "Home",
     "cardNotFound": "Card not found",
     "setNotFound": "Set not found",
-    "eventNotFound": "Event not found"
+    "eventNotFound": "Event not found",
+    "characterNotFound": "Character not found"
   },
   "breadcrumb": "Breadcrumb",
   "pagination": {
@@ -212,6 +215,56 @@
       "titlePage": "ONE PIECE Card Game Card List (Page {page})",
       "descriptionAll": "Every ONE PIECE Card Game card, searchable by name and filterable by color, type, cost, power, set or rarity.",
       "description": "{count} ONE PIECE Card Game cards, searchable by name and filterable by color, type, cost, power, set or rarity."
+    }
+  },
+  "character": {
+    "eyebrow": "Character",
+    "since": "In the game since {date}",
+    "arrives": "Joins the game on {date}",
+    "otherNames": "Also known as {names}",
+    "highlights": "Best versions",
+    "stats": {
+      "cards": "card | cards",
+      "versions": "version | versions",
+      "don": "DON!!",
+      "sleeves": "sleeve | sleeves"
+    },
+    "filterCards": "Filter these cards",
+    "sectionsLabel": "On this page",
+    "sections": {
+      "leaders": "Leaders",
+      "versions": "All versions",
+      "don": "DON!!",
+      "sleeves": "Sleeves"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "seeAll": "See all",
+    "seo": {
+      "title": "{name}: ONE PIECE Card Game Cards",
+      "description": "Every {name} card in the ONE PIECE Card Game, alt arts included: {stats}.",
+      "stat": "{count} {label}"
+    }
+  },
+  "characters": {
+    "eyebrow": "Collection",
+    "title": "Characters",
+    "intro": "Pick a character to see its cards, its DON!! and its sleeves in one place.",
+    "views": "Views",
+    "gallery": "Gallery",
+    "search": "Name",
+    "count": "{count} character | {count} characters",
+    "noMatch": "No character matches that name",
+    "loadError": "Characters can’t be loaded right now",
+    "index": "From A to Z",
+    "indexHint": "After each name, its number of versions",
+    "seo": {
+      "title": "ONE PIECE Card Game Characters",
+      "description": "The {count} characters of the ONE PIECE Card Game. Pick one to see all its cards and their alt arts, its DON!! cards and its sleeves in one place."
+    },
+    "indexSeo": {
+      "title": "ONE PIECE Card Game Characters from A to Z",
+      "description": "The {count} characters of the ONE PIECE Card Game in alphabetical order, with the number of versions of their cards. Click a name to see all its cards."
     }
   },
   "home": {
@@ -619,6 +672,8 @@
         "deleted": "Deleted"
       },
       "items": {
+        "characters": "New routes. The first lists the characters of the game, each with the number of its cards, versions, DON!! cards and sleeves. The second, `/api/characters/zoro`, gives one of them, with its colors and its best versions.",
+        "characterFilter": "New filter: the cards and the DON!! cards of a character, those it shares with others included. The sleeves have it too: `/api/sleeves?character=zoro`.",
         "attributes": "The attributes of a card (Slash, Strike…) are now in the `attributes` field; the `attribute` field no longer exists. The filter has not changed: `attribute=Slash`.",
         "added": "New sort: by the date a card was added to the site. With `order=desc` the latest cards come first, without it the oldest do.",
         "suggestedFor": "New filter, for Leaders only. Give the number of a Leader to get the cards that go with it: those of its colors that share one of its traits, and those its text looks for. With any other card, the list is empty.",

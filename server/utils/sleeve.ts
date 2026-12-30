@@ -45,8 +45,10 @@ function toSleeveResponse(row: Sleeve, prints: Print[]): SleeveResponse {
   }
 }
 
-export async function listSleeves(): Promise<SleeveResponse[]> {
+/** Every sleeve, or those of these characters. */
+export async function listSleeves(names?: string[]): Promise<SleeveResponse[]> {
   const rows = await prisma.sleeve.findMany({
+    where: names && { slug: { in: await ofCharacters(names, 'sleeves') } },
     orderBy: [{ releasedAt: { sort: 'desc', nulls: 'last' } }, { slug: 'asc' }],
   })
   const prints = await characterPrints(rows)

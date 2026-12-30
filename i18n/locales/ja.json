@@ -8,7 +8,8 @@
     "setCount": "{count}弾",
     "versionCount": "{count}種類",
     "language": "言語",
-    "ogImageAlt": "{siteName}：ONE PIECEカードゲームのカードデータベース"
+    "ogImageAlt": "{siteName}：ONE PIECEカードゲームのカードデータベース",
+    "backToTop": "ページの先頭へ戻る"
   },
   "nav": {
     "label": "メインナビゲーション",
@@ -16,6 +17,7 @@
     "skip": "本文へスキップ",
     "cards": "カード",
     "sets": "収録弾",
+    "characters": "キャラクター",
     "restrictions": "禁止・制限",
     "decklist": "デッキ",
     "sleeves": "スリーブ",
@@ -39,7 +41,8 @@
     "home": "ホーム",
     "cardNotFound": "カードが見つかりません",
     "setNotFound": "収録弾が見つかりません",
-    "eventNotFound": "イベントが見つかりません"
+    "eventNotFound": "イベントが見つかりません",
+    "characterNotFound": "キャラクターが見つかりません"
   },
   "breadcrumb": "パンくずリスト",
   "pagination": {
@@ -212,6 +215,56 @@
       "titlePage": "ONE PIECEカードゲーム カードリスト（{page}ページ目）",
       "descriptionAll": "ONE PIECEカードゲームの全カードを、カード名で検索し、色・種類・コスト・パワー・収録弾・レアリティで絞り込めます。",
       "description": "ONE PIECEカードゲームのカード{count}枚を、カード名で検索し、色・種類・コスト・パワー・収録弾・レアリティで絞り込めます。"
+    }
+  },
+  "character": {
+    "eyebrow": "キャラクター",
+    "since": "{date}に初登場",
+    "arrives": "{date}に初登場予定",
+    "otherNames": "別名：{names}",
+    "highlights": "注目のバージョン",
+    "stats": {
+      "cards": "カード",
+      "versions": "バージョン",
+      "don": "ドン!!",
+      "sleeves": "スリーブ"
+    },
+    "filterCards": "このキャラクターのカードを絞り込む",
+    "sectionsLabel": "このページの内容",
+    "sections": {
+      "leaders": "リーダー",
+      "versions": "全バージョン",
+      "don": "ドン!!カード",
+      "sleeves": "スリーブ"
+    },
+    "previous": "前へ",
+    "next": "次へ",
+    "seeAll": "すべて見る",
+    "seo": {
+      "title": "{name}のカード一覧 ONE PIECEカードゲーム",
+      "description": "ONE PIECEカードゲームの{name}の全カード（パラレルを含む）。{stats}。",
+      "stat": "{label} {count}"
+    }
+  },
+  "characters": {
+    "eyebrow": "コレクション",
+    "title": "キャラクター",
+    "intro": "キャラクターを選ぶと、カード・ドン!!カード・スリーブをまとめて見られます。",
+    "views": "表示",
+    "gallery": "ギャラリー",
+    "search": "名前",
+    "count": "{count}キャラクター",
+    "noMatch": "その名前のキャラクターは見つかりません",
+    "loadError": "現在キャラクターを読み込めません",
+    "index": "A～Z",
+    "indexHint": "名前の後の数字はバージョン数",
+    "seo": {
+      "title": "ONE PIECEカードゲーム キャラクター一覧",
+      "description": "ONE PIECEカードゲームの全{count}キャラクター。選ぶだけで、すべてのカードとパラレル、ドン!!カード、スリーブをまとめて見られます。"
+    },
+    "indexSeo": {
+      "title": "ONE PIECEカードゲーム キャラクター一覧（A～Z）",
+      "description": "ONE PIECEカードゲームの全{count}キャラクターをアルファベット順に掲載。名前の横にはカードのバージョン数を表示。名前を選ぶとすべてのカードを見られます。"
     }
   },
   "home": {
@@ -619,6 +672,8 @@
         "deleted": "削除"
       },
       "items": {
+        "characters": "新しいルートです。1つ目はゲームに登場するキャラクターの一覧で、カード・バージョン・ドン!!カード・スリーブの数が付きます。2つ目の `/api/characters/zoro` は1人のキャラクターを返し、色と注目のバージョンも含みます。",
+        "characterFilter": "新しい絞り込みです。キャラクターのカードとドン!!カードを返します。ほかのキャラクターと一緒のカードも含みます。スリーブでも使えます：`/api/sleeves?character=zoro`。",
         "attributes": "カードの属性（Slash、Strikeなど）は`attributes`フィールドに変わり、`attribute`フィールドはなくなりました。絞り込みは変わりません：`attribute=Slash`。",
         "added": "新しい並び順：カードがサイトに追加された日付順。`order=desc`を付けると新しいカードから、付けない場合は古いカードから並びます。",
         "suggestedFor": "リーダー専用の新しい絞り込みです。リーダーのカード番号を指定すると、同じ色で特徴が1つ以上共通するカードと、リーダーのテキストが指定するカードを表示します。リーダー以外のカードを指定した場合、リストは空になります。",

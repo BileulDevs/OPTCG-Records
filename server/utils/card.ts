@@ -102,6 +102,9 @@ export async function cardWhere(
   const traits = (
     query.traitMatch === 'any' && groups.length ? [groups.flat()] : groups
   ).map((group) => ({ traits: { hasSome: group } }))
+  const character = query.character && {
+    code: { in: await ofCharacters(query.character, 'codes') },
+  }
   return {
     AND: [
       set,
@@ -110,6 +113,7 @@ export async function cardWhere(
       search || undefined,
       leaderColors || undefined,
       ...traits,
+      character,
       query.suggestedFor ? await suggestedWhere(query.suggestedFor) : undefined,
     ].filter((c) => c !== undefined),
     id: query.id && { in: query.id },

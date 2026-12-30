@@ -78,6 +78,8 @@ export const CardListQuerySchema = PaginationSchema.extend({
   traitMatch: z.enum(['all', 'any']).default('all'),
   /** Cards that go with this Leader: its colors, and its traits or a card their texts look for. */
   suggestedFor: CardCodeSchema.optional(),
+  /** Cards and DON!! of one of these characters, by address or name: "monkey-d-luffy", "Luffy". */
+  character: list(z.string().min(1).max(100)),
   /** Cards by an illustrator whose name contains one of these texts, ignoring case. */
   artist: list(z.string().trim().min(1).max(100), { commas: false }),
   /** Cards with an effect of one of these timings ("onPlay"…); "trigger" includes [Trigger]. */

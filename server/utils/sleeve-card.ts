@@ -1,5 +1,6 @@
 // The card shown in a sleeve of the simulator until the visitor picks one.
 import type { Card } from '../generated/prisma/client.ts'
+import { namesIn } from './character-names.ts'
 
 export type Print = Pick<
   Card,
@@ -10,13 +11,8 @@ export type Print = Pick<
 const TIERS = ['MANGA', 'TR', 'SP', 'SEC', 'SR', 'L', 'R', 'UC', 'C', 'P']
 
 /** "Red ver. Monkey.D.Luffy ②" → "Monkey.D.Luffy", "Luffy & Ace" → "Luffy". */
-export function characterName(character: string): string {
-  return character
-    .replace(/^.*\bver\.\s*/i, '')
-    .split('&')[0]!
-    .replace(/[②-⑳]/g, '')
-    .trim()
-}
+export const characterName = (character: string): string =>
+  namesIn(character)[0]!
 
 /** The best tier, then the best rarity, then English, then the latest variant. */
 function score(print: Print): number[] {

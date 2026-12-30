@@ -82,14 +82,14 @@ Every API error returns JSON in the same format:
 }
 ```
 
-| Status | `code`               | Case                                                                                     |
-| -----: | -------------------- | ---------------------------------------------------------------------------------------- |
-|    401 | `UNAUTHORIZED`       | Admin token missing or invalid (`/api/admin`)                                            |
-|    400 | `BAD_REQUEST`        | Invalid parameter; `details` lists each parameter at fault (`path` and `message`)        |
-|    404 | `NOT_FOUND`          | Unknown card, variant, set, event or sleeve, or a `/api` route that does not exist       |
-|    405 | `METHOD_NOT_ALLOWED` | A method other than `GET`: the public API is read-only                                   |
-|    429 | `RATE_LIMITED`       | Too many requests                                                                        |
-|    500 | `INTERNAL_ERROR`     | Server error; the message is always "Internal server error", the cause stays in the logs |
+| Status | `code`               | Case                                                                                          |
+| -----: | -------------------- | --------------------------------------------------------------------------------------------- |
+|    401 | `UNAUTHORIZED`       | Admin token missing or invalid (`/api/admin`)                                                 |
+|    400 | `BAD_REQUEST`        | Invalid parameter; `details` lists each parameter at fault (`path` and `message`)             |
+|    404 | `NOT_FOUND`          | Unknown card, variant, set, event, character or sleeve, or a `/api` route that does not exist |
+|    405 | `METHOD_NOT_ALLOWED` | A method other than `GET`: the public API is read-only                                        |
+|    429 | `RATE_LIMITED`       | Too many requests                                                                             |
+|    500 | `INTERNAL_ERROR`     | Server error; the message is always "Internal server error", the cause stays in the logs      |
 
 `details` is `null` except for a 400. The `ApiErrorBody` type is in [`shared/schemas/error.ts`](../shared/schemas/error.ts).
 
@@ -154,6 +154,7 @@ All optional, combined with each other (AND) and with pagination; `meta.total` c
 | `trait`                | `trait=Straw Hat Crew`    | All these traits, each matched as a trait containing the text, case-insensitive; list of traits: [`GET /api/traits`](#get-apitraits-and-get-apiartists)                                                                                                                                                                                        |
 | `traitMatch`           | `traitMatch=any`          | With `trait`: `any` for the cards with at least one of the traits, `all` (default) for those with every one                                                                                                                                                                                                                                    |
 | `suggestedFor`         | `suggestedFor=OP18-060`   | Cards of the colours of this Leader that share one of its traits (or one its text names), and those that its text or theirs looks for by name (above 5 of one name, only those of the set of the card that names it). Cards whose effects all ask for another Leader are left out. Empty when it is not a Leader                               |
+| `character`            | `character=Luffy,Nami`    | Cards and DON!! of at least one of these characters, by slug (`monkey-d-luffy`) or by any name (`Luffy`, `Luffy-Tarou`), ignoring case and punctuation; with `type=DON`, their DON!! only. List of characters: [`GET /api/characters`](#get-apicharacters)                                                                                     |
 | `artist`               | `artist=Oda`              | An illustrator of the card whose name contains this text, case-insensitive                                                                                                                                                                                                                                                                     |
 | `timing`               | `timing=onPlay`           | At least one effect with one of these timings (`onPlay`, `whenAttacking`, `activateMain`, `counter`…); `trigger` includes the card's [Trigger]                                                                                                                                                                                                 |
 | `keyword`              | `keyword=Blocker`         | At least one of these permanent keywords (`Blocker`, `Rush`, `Double Attack`…)                                                                                                                                                                                                                                                                 |
@@ -254,9 +255,42 @@ The events (championship seasons, tournament series, and the collections promos 
 
 `GET /api/events/:code` returns one event in the same format (404 if it does not exist, 400 if the code is malformed); `GET /api/events/:code/cards` its prints, with the pagination, filters, search and sorting of `GET /api/cards` (an `event` parameter is ignored); `pack=<name>` keeps only the prints of one of its packs (400 for a pack it does not have).
 
+## `GET /api/characters`
+
+The characters that have a card, sorted by name, without pagination:
+
+```json
+[
+  {
+    "slug": "monkey-d-luffy",
+    "name": "Monkey.D.Luffy",
+    "otherNames": ["Lucy", "Luffy-Tarou", "Gear 5", "Nika", "Snakeman"],
+    "cardCount": 382,
+    "uniqueCount": 105,
+    "donCount": 30,
+    "sleeveCount": 18,
+    "image": "/images/cards/en/OP05-119_p6.webp"
+  }
+]
+```
+
+- `otherNames`: its other names on cards, DON!! cards and sleeves, without its short name (`Luffy`);
+- `cardCount`: prints of its cards, variants included; `uniqueCount`: its different cards (card numbers); `donCount`: prints of its DON!! cards, counted apart;
+- `image`: picture of its best print.
+
+A card with several names (`Ace & Newgate`) counts for each of its characters. The characters are read from the names, see [card-data.md](card-data.md#characters).
+
+`GET /api/characters/:name` returns one character, by its slug or by any of its names (`luffy`); 404 if no card has that name. The response adds:
+
+- `colors`: prints of its cards in each of its colours; a card of two colours counts in both;
+- `firstReleasedAt`: release date of its first set, still to come for a character that is not out yet; `null` if none is dated (promos);
+- `highlights`: its five best prints, one per card number (`id`, `code`, `artVariant`, `name`, `type`, `language`): those it is alone on, in English when there is one, then by rarity (Manga, TR, SP, SEC…).
+
+Its cards and its DON!! are in `/api/cards?character=<slug>`, its sleeves in `/api/sleeves?character=<slug>`.
+
 ## `GET /api/sleeves`
 
-The official sleeves, newest first, without pagination:
+The official sleeves, newest first, without pagination; `character=Luffy,Nami` keeps those of at least one of these characters, as on `/api/cards`:
 
 ```json
 [

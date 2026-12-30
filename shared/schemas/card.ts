@@ -225,6 +225,12 @@ export type CardItem = CardInput & {
   id: string
 }
 
+/** A character, by its address and its name: "monkey-d-luffy", "Monkey.D.Luffy". */
+export interface CharacterLink {
+  slug: string
+  name: string
+}
+
 /** GET /api/cards/:code: one print, with the variants of the same card number. */
 export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */

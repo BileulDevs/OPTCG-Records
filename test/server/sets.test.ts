@@ -536,6 +536,11 @@ describe('SEO', () => {
       ],
       ['/sets', 'Sets · Test site'],
       ['/sets/OP-01', 'OP-01 · Set · Test site'],
+      ['/characters', 'ONE PIECE Card Game Characters · Test site'],
+      [
+        '/characters/a-z',
+        'ONE PIECE Card Game Characters from A to Z · Test site',
+      ],
       ['/restrictions', 'Banlist · Test site'],
       ['/restrictions/blocks', 'Block rotation · Test site'],
       ['/decklist/check', 'Check a deck · Test site'],
