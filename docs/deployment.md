@@ -6,6 +6,8 @@ The site runs on one Linux server, as three containers described in [`deploy/com
 - **app** is the Nuxt server, with the images mounted read-only.
 - **db** is PostgreSQL, with no published port.
 
+Each container has a memory limit (1 GB for the site, 1 GB for the database, 256 MB for Caddy), can write only in its volumes and has no right of root it does not need. The limit is about memory, not about the disk: the database can grow past it. A container that goes over is stopped and starts again alone; a write under way in the database is then undone, never half kept.
+
 The PC stays the source of truth: the server only holds a copy of its database and images. Nothing edited on the server survives the next `server:data`.
 
 ## Everyday commands
@@ -85,6 +87,7 @@ After `ssh`, from `~/optcg`:
 | State                       | `sudo docker compose ps`                                                                                                                                                                                                      |
 | Last errors                 | `tail -n 20 app-logs/app.log`                                                                                                                                                                                                 |
 | Last log lines              | `sudo docker compose logs --tail 50 app`                                                                                                                                                                                      |
+| Memory used and its limit   | `sudo docker stats --no-stream`                                                                                                                                                                                               |
 | Restart the site            | `sudo docker compose restart app`                                                                                                                                                                                             |
 | Back to the previous code   | `sudo docker tag optcg-records:previous optcg-records:latest && sudo docker compose up -d --wait app`                                                                                                                         |
 | Back to the previous data   | `sudo docker compose exec -T db pg_restore -U optcg -d optcg --clean --if-exists --no-owner --no-privileges --single-transaction < previous.dump && tar -xf previous-images.tar -C images && sudo docker compose restart app` |
