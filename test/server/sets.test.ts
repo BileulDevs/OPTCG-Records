@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
+import sharp from 'sharp'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { SetResponse } from '../../shared/schemas/card'
 import type { CardListResponse } from '../../shared/schemas/card-list'
@@ -577,6 +578,32 @@ describe('SEO', () => {
     const robots = await html('/robots.txt')
     expect(robots).toContain('Disallow: /api/')
     expect(robots).toMatch(/Sitemap: http:\/\/site\.test\/sitemap\.xml/)
+  })
+
+  it('can be installed as an app: a manifest on every page, with its icons', async () => {
+    for (const path of ['/', '/decklist']) {
+      expect(await html(path), path).toMatch(
+        /<link rel="manifest" href="\/manifest\.webmanifest"/,
+      )
+    }
+    const response = await fetch('/manifest.webmanifest')
+    expect(response.headers.get('content-type')).toMatch(
+      /^application\/manifest\+json/,
+    )
+    const manifest = await response.json()
+    expect(manifest).toMatchObject({
+      name: 'Test site',
+      start_url: '/',
+      display: 'standalone',
+    })
+    // Chrome asks for an icon of 192 px and one of 512 px.
+    expect(manifest.icons).toHaveLength(3)
+    for (const { src, sizes } of manifest.icons) {
+      const icon = await fetch(src)
+      expect(icon.headers.get('content-type'), src).toBe('image/png')
+      const { width, height } = await sharp(await icon.arrayBuffer()).metadata()
+      expect(`${width}x${height}`, src).toBe(sizes)
+    }
   })
 
   it('says in security.txt where to report a flaw, and until when', async () => {

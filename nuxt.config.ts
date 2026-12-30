@@ -71,10 +71,15 @@ export default defineNuxtConfig({
     head: {
       // Pages set their own title and description (app/composables/usePageSeo.ts); the site name,
       // lang attribute and og:locale come from app/composables/useSiteHead.ts.
-      meta: [{ property: 'og:type', content: 'website' }],
+      meta: [
+        { property: 'og:type', content: 'website' },
+        // Installed on an iPhone: a dark bar behind the clock, like the page under it.
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black' },
+      ],
       link: [
         { rel: 'icon', href: '/favicon.ico?v=2', sizes: '16x16 32x32 48x48' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' },
+        { rel: 'manifest', href: '/manifest.webmanifest' },
       ],
     },
   },
@@ -133,6 +138,7 @@ export default defineNuxtConfig({
     '/logo.svg': { headers: STATIC_CACHE },
     '/favicon.ico': { headers: STATIC_CACHE },
     '/apple-touch-icon.png': { headers: STATIC_CACHE },
+    '/icons/**': { headers: STATIC_CACHE },
     '/og.jpg': { headers: STATIC_CACHE },
     '/images/backs/**': { headers: STATIC_CACHE },
     '/images/attributes/**': { headers: STATIC_CACHE },
