@@ -106,7 +106,7 @@ function choose(id: string) {
                 : 'ring-transparent group-hover:ring-line-strong'
             "
           >
-            <CardImage :src="cardImageUrl(item)" alt="" />
+            <CardImage :src="item.image" alt="" />
           </span>
           <span class="sr-only">{{ item.name }}</span>
           <span
