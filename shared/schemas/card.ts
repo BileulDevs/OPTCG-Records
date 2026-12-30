@@ -241,12 +241,15 @@ export type CardResponse = CardItem & {
   characters: CharacterLink[]
   /**
    * Every print of this card number, base first, with what tells them apart and the
-   * languages it has an image in (data/images/cards/<lang>/).
+   * languages it has an image in (data/images/cards/<lang>/), each with its path.
    */
   prints: (Pick<
     CardItem,
-    'id' | 'artVariant' | 'rarity' | 'specialRarities' | 'language'
-  > & { imageLanguages: Language[] })[]
+    'id' | 'artVariant' | 'rarity' | 'specialRarities' | 'language' | 'image'
+  > & {
+    imageLanguages: Language[]
+    images: Partial<Record<Language, string>>
+  })[]
 }
 
 /** A set entered by hand. */

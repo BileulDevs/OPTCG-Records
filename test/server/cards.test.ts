@@ -35,7 +35,9 @@ describe('GET /api/cards/:code', () => {
       rarity: 'R',
       specialRarities: specials,
       language: 'EN',
+      image: `/images/cards/en/${id}.webp`,
       imageLanguages: [],
+      images: {},
     })
     expect(card.prints).toEqual([
       print('EB01-023', null, []),
@@ -46,11 +48,16 @@ describe('GET /api/cards/:code', () => {
     expect(card).not.toHaveProperty('createdAt')
   })
 
-  it('lists the languages each print has an image in', async () => {
+  it('gives the image of each print in every language it has', async () => {
     const card = await $fetch<CardResponse>('/api/cards/OP01-001')
     expect(card.prints[0]).toMatchObject({
       id: 'OP01-001',
+      image: '/images/cards/en/OP01-001.webp',
       imageLanguages: ['EN', 'JP'],
+      images: {
+        EN: '/images/cards/en/OP01-001.webp',
+        JP: '/images/cards/jp/OP01-001.webp',
+      },
     })
   })
 

@@ -686,7 +686,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           prints: {
             type: 'array',
             description:
-              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), special rarities, language, and the languages it has an image in.',
+              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), special rarities, language, image, and its image in each language it has one in.',
             items: {
               type: 'object',
               properties: {
@@ -698,9 +698,18 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   items: { enum: [...SPECIAL_RARITIES] },
                 },
                 language: { enum: [...LANGUAGES] },
+                image: { type: 'string' },
                 imageLanguages: {
                   type: 'array',
                   items: { enum: [...LANGUAGES] },
+                },
+                images: {
+                  type: 'object',
+                  description:
+                    'Path of its image in each of these languages: { "EN": "/images/cards/en/OP01-001.webp", "JP": "/images/cards/jp/OP01-001.webp" }.',
+                  properties: Object.fromEntries(
+                    LANGUAGES.map((lang) => [lang, { type: 'string' }]),
+                  ),
                 },
               },
               required: [
@@ -709,7 +718,9 @@ export function openApiDocument(origin: string, siteName: string): Json {
                 'rarity',
                 'specialRarities',
                 'language',
+                'image',
                 'imageLanguages',
+                'images',
               ],
             },
           },
