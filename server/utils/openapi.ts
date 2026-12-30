@@ -137,7 +137,7 @@ const CARD_FILTERS = [
   query(
     'suggestedFor',
     { type: 'string', pattern: '^[A-Z]+\\d*-\\d{3,4}$' },
-    'Number of a Leader, such as OP18-060: the cards of its colors that share one of its traits or a trait its text names, and the cards that its text, or theirs, looks for by name; without the cards whose effects all ask for another Leader. Nothing for another card.',
+    'Number of a Leader, such as OP18-060: the cards of its colors that share one of its traits or a trait its text names, and the cards that its text, or theirs, looks for by name; without the cards whose effects all ask for another Leader. The list is empty for a card that is not a Leader.',
   ),
   listQuery(
     'artist',

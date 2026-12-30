@@ -1,20 +1,24 @@
 <script setup lang="ts">
 const { date } = useFormat()
 
-// Newest first, by the day it went online. The names of the API stay out of the messages,
-// where braces are placeholders.
+// Newest first, by the day it went online. A message puts the names of the API between
+// backticks; the address stays out of it, where braces are placeholders.
 const DAYS = [
   {
     day: '2026-12-28',
     changes: [
-      { key: 'attributes', kind: 'breaking', name: 'attributes' },
-      { key: 'added', kind: 'added', name: 'sort=added' },
+      { key: 'attributes', kind: 'breaking', name: 'attribute → attributes' },
+      { key: 'added', kind: 'added', name: '/api/cards?sort=added&order=desc' },
     ],
   },
   {
     day: '2026-12-27',
     changes: [
-      { key: 'suggestedFor', kind: 'added', name: 'suggestedFor=OP18-060' },
+      {
+        key: 'suggestedFor',
+        kind: 'added',
+        name: '/api/cards?suggestedFor=OP18-060',
+      },
     ],
   },
   {
@@ -23,14 +27,14 @@ const DAYS = [
       {
         key: 'includeReleased',
         kind: 'changed',
-        name: 'includeReleased=true',
+        name: '/api/cards?set=OP-13&includeReleased=true',
       },
       {
         key: 'all',
         kind: 'added',
-        name: '/api/sets/{code}/cards?all=true',
+        name: '/api/sets/OP-13/cards?all=true',
       },
-      { key: 'setOrder', kind: 'changed', name: 'set=OP-01' },
+      { key: 'setOrder', kind: 'changed', name: '/api/cards?set=OP-13' },
     ],
   },
   {
@@ -47,9 +51,11 @@ const DAYS = [
     day: '2026-12-17',
     changes: [
       { key: 'source', kind: 'breaking', name: 'source' },
-      { key: 'lists', kind: 'added', name: 'id, traitMatch, firstSet' },
+      { key: 'ids', kind: 'added', name: '/api/cards?id=OP01-001,OP01-001_p1' },
+      { key: 'traitMatch', kind: 'added', name: '/api/cards?traitMatch=any' },
+      { key: 'firstSet', kind: 'added', name: '/api/cards?firstSet=OP-05' },
       { key: 'sleeves', kind: 'added', name: '/api/sleeves' },
-      { key: 'maxValues', kind: 'changed', name: '400 BAD_REQUEST' },
+      { key: 'maxValues', kind: 'changed', name: '/api/cards?id=…' },
     ],
   },
 ]
@@ -91,7 +97,17 @@ const DAYS = [
               <code class="font-mono text-sm break-all">{{ change.name }}</code>
             </p>
             <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-              {{ $t(`api.changes.items.${change.key}`) }}
+              <template
+                v-for="(part, index) in $t(
+                  `api.changes.items.${change.key}`,
+                ).split('`')"
+                :key="index"
+              >
+                <code v-if="index % 2" class="font-mono text-shell">{{
+                  part
+                }}</code>
+                <template v-else>{{ part }}</template>
+              </template>
             </p>
           </li>
         </ul>

@@ -610,26 +610,28 @@
     },
     "changes": {
       "title": "Changes",
-      "lead": "What changed in the API since the site opened. A line marked “To adapt” can break a program that already uses it.",
+      "lead": "What changed in the API since the site opened. A line marked “Breaking” can break a program that already uses it.",
       "link": "See the latest changes",
       "kinds": {
         "added": "New",
         "changed": "Changed",
-        "breaking": "To adapt"
+        "breaking": "Breaking"
       },
       "items": {
-        "attributes": "The attribute field of a card is now called attributes. The filter keeps its name: attribute=Slash.",
-        "added": "New sort: by the date a card was added to the site. With order=desc, the latest ones come first.",
-        "suggestedFor": "New filter: the cards that go well with a Leader, from the number of the Leader.",
-        "includeReleased": "Only lists what came out in the set, without the promos, prizes and later reprints of its numbers. The releasedCount field of a set follows the same rule.",
-        "all": "New parameter: every print of the numbers of the set, wherever it came out, with the other cards released in it. A set gives their count in allCount.",
-        "setOrder": "With a single set, the default sort follows the official list: the numbers of the set, the other numbers released in it, then the SP cards.",
-        "products": "Route removed, along with the productCount field of a set.",
-        "events": "New fields: kind (tournament or product) on an event, and in its packs, the release date (releasedAt) and the origins they gather (from).",
-        "source": "Field removed from the cards.",
-        "lists": "New parameters for the card lists: ask for several prints at once, accept the cards that have only one of the traits, and put a set first.",
-        "sleeves": "New card field: the id of a card of the character shown on the sleeve.",
-        "maxValues": "A parameter with more than 100 values is now refused."
+        "attributes": "The attributes of a card (Slash, Strike…) are now in the `attributes` field; the `attribute` field no longer exists. The filter has not changed: `attribute=Slash`.",
+        "added": "New sort: by the date a card was added to the site. With `order=desc` the latest cards come first, without it the oldest do.",
+        "suggestedFor": "New filter, for Leaders only. Give the number of a Leader to get the cards that go with it: those of its colors that share one of its traits, and those its text looks for. With any other card, the list is empty.",
+        "includeReleased": "Now keeps only the cards that came out in the set, even when they carry the number of another set. The promos, prizes and later reprints of its numbers are no longer in the list. The route of the cards of a set works the same way, and the `releasedCount` field of a set counts these cards.",
+        "all": "New parameter: all the cards that carry a number of the set, even those that came out elsewhere, plus the cards of other sets that came out in it. The new `allCount` field of a set counts them.",
+        "setOrder": "When you ask for one set without choosing a sort, the cards now follow the official list: the numbers of the set, then those of other sets that came out in it, then the SP cards. The route of the cards of a set works the same way.",
+        "products": "This route no longer exists: it answers 404. The `productCount` field of a set is gone too. Nothing replaces them.",
+        "events": "An event has a new `kind` field: `TOURNAMENT` for a tournament or a convention, `PRODUCT` for a box or a collection that is sold. Each of its packs has two new fields: `from`, the `obtainedFrom` values of its cards, and `releasedAt`, its release date if it is sold, `null` otherwise.",
+        "source": "This field no longer exists on the cards. It only said how the card had been entered on the site.",
+        "ids": "New filter: only the cards or versions you name, up to 100 in one request.",
+        "traitMatch": "New parameter, for a search with several traits (`trait=Navy&trait=Supernovas`): the cards that have at least one of them. Without it, a card must have them all.",
+        "firstSet": "New parameter: the cards of this set come first, before all the others. No card is left out.",
+        "sleeves": "A sleeve has a new `card` field: the id of a card of the same character, for example to show it next to the sleeve. It is `null` when no card has that name.",
+        "maxValues": "A filter that takes several values, such as `id` or `color`, now accepts 100 at most. Beyond that, the API answers with an error 400."
       }
     },
     "swagger": {

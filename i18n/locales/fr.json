@@ -618,18 +618,20 @@
         "breaking": "À adapter"
       },
       "items": {
-        "attributes": "Le champ attribute d'une carte s'appelle maintenant attributes. Le filtre garde son nom : attribute=Slash.",
-        "added": "Nouveau tri : par date d'ajout de la carte sur le site. Avec order=desc, les dernières arrivent en premier.",
-        "suggestedFor": "Nouveau filtre : les cartes qui vont bien avec un Leader, à partir du numéro du Leader.",
-        "includeReleased": "Ne liste que ce qui est sorti dans le set, sans les promos, les récompenses et les réimpressions plus tardives de ses numéros. Le champ releasedCount d'un set suit la même règle.",
-        "all": "Nouveau paramètre : toutes les versions des numéros du set, où qu'elles soient sorties, avec les autres cartes sorties dans ce set. Un set donne leur nombre dans allCount.",
-        "setOrder": "Avec un seul set, le tri par défaut suit la liste officielle : les numéros du set, les autres numéros sortis dedans, puis les cartes SP.",
-        "products": "Route supprimée, avec le champ productCount d'un set.",
-        "events": "Nouveaux champs : kind (tournoi ou produit) sur un événement et, dans ses packs, la date de sortie (releasedAt) et les provenances qu'ils regroupent (from).",
-        "source": "Champ retiré des cartes.",
-        "lists": "Nouveaux paramètres des listes de cartes : demander plusieurs versions d'un coup, accepter les cartes qui n'ont qu'un seul des traits, et mettre un set en premier.",
-        "sleeves": "Nouveau champ card : l'identifiant d'une carte du personnage de la sleeve.",
-        "maxValues": "Un paramètre avec plus de 100 valeurs est maintenant refusé."
+        "attributes": "Les attributs d'une carte (Slash, Strike…) sont maintenant dans le champ `attributes` ; le champ `attribute` n'existe plus. Le filtre n'a pas changé : `attribute=Slash`.",
+        "added": "Nouveau tri : par date d'ajout de la carte sur le site. Avec `order=desc`, les dernières cartes arrivent en premier ; sans lui, ce sont les plus anciennes.",
+        "suggestedFor": "Nouveau filtre, seulement pour les Leaders. Donnez le numéro d'un Leader pour avoir les cartes qui vont avec lui : celles de ses couleurs qui partagent un de ses traits, et celles que son texte recherche. Avec une autre carte, la liste est vide.",
+        "includeReleased": "Ne garde plus que les cartes sorties dans le set, même si elles portent le numéro d'un autre set. Les promos, les récompenses et les réimpressions plus tardives de ses numéros ne sont plus dans la liste. La route des cartes d'un set suit la même règle, et le champ `releasedCount` d'un set compte ces cartes.",
+        "all": "Nouveau paramètre : toutes les cartes qui portent un numéro du set, même sorties ailleurs, et les cartes d'autres sets sorties dedans. Le nouveau champ `allCount` d'un set les compte.",
+        "setOrder": "Quand vous demandez un seul set sans choisir de tri, les cartes suivent maintenant la liste officielle : les numéros du set, puis ceux d'autres sets sortis dedans, puis les cartes SP. La route des cartes d'un set suit la même règle.",
+        "products": "Cette route n'existe plus : elle répond 404. Le champ `productCount` d'un set a disparu aussi. Rien ne les remplace.",
+        "events": "Un événement a un nouveau champ `kind` : `TOURNAMENT` pour un tournoi ou une convention, `PRODUCT` pour un coffret ou une collection en vente. Chacun de ses packs a deux nouveaux champs : `from`, les valeurs `obtainedFrom` de ses cartes, et `releasedAt`, sa date de sortie s'il est vendu, sinon `null`.",
+        "source": "Ce champ n'existe plus sur les cartes. Il disait seulement comment la carte avait été ajoutée au site.",
+        "ids": "Nouveau filtre : seulement les cartes ou les versions que vous nommez, jusqu'à 100 par requête.",
+        "traitMatch": "Nouveau paramètre, pour une recherche avec plusieurs traits (`trait=Navy&trait=Supernovas`) : les cartes qui ont au moins un de ces traits. Sans lui, une carte doit les avoir tous.",
+        "firstSet": "Nouveau paramètre : les cartes de ce set arrivent en premier, avant toutes les autres. Aucune carte n'est retirée.",
+        "sleeves": "Une sleeve a un nouveau champ `card` : l'identifiant d'une carte du même personnage, par exemple pour l'afficher à côté de la sleeve. Il vaut `null` si aucune carte ne porte ce nom.",
+        "maxValues": "Un filtre qui accepte plusieurs valeurs, comme `id` ou `color`, en accepte maintenant 100 au maximum. Au-delà, l'API répond par une erreur 400."
       }
     },
     "swagger": {
