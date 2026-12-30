@@ -519,6 +519,15 @@ describe('SEO', () => {
     expect(robots).toContain('Disallow: /api/')
     expect(robots).toMatch(/Sitemap: http:\/\/site\.test\/sitemap\.xml/)
   })
+
+  it('says in security.txt where to report a flaw, and until when', async () => {
+    const response = await fetch('/.well-known/security.txt')
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toMatch(/^text\/plain/)
+    const text = await response.text()
+    expect(text).toMatch(/^Contact: https:\/\//m)
+    expect(text).toMatch(/^Expires: \d{4}-\d\d-\d\dT00:00:00Z$/m)
+  })
 })
 
 describe('admin API authentication', () => {

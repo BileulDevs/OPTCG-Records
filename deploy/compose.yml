@@ -2,10 +2,24 @@
 # Only Caddy publishes ports: Docker opens them past the firewall, so never add one to db or app.
 name: optcg
 
+# A break-in stays in its container: nothing to write outside the volumes, no needless right of root.
+# Each mem_limit is at least twice the highest use seen, and their sum leaves the server (4 GB) over
+# 1 GB: a container that runs away is stopped and starts again alone, without taking the others.
+x-locked: &locked
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+
 services:
   db:
+    <<: *locked
     image: postgres:17-alpine
-    restart: unless-stopped
+    # Its settings keep it under 700 MB: shared_buffers, then work_mem and maintenance_work_mem for
+    # the 10 connections of the site. The size of the data does not count: it is on the disk.
+    mem_limit: 1g
+    user: postgres
+    tmpfs: /var/run/postgresql
     environment:
       POSTGRES_USER: optcg
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
@@ -22,7 +36,8 @@ services:
     # Built on the PC and sent by npm run server:deploy; never pulled from a registry.
     image: optcg-records:latest
     pull_policy: never
-    restart: unless-stopped
+    <<: *locked
+    mem_limit: 1g
     depends_on:
       db:
         condition: service_healthy
@@ -44,7 +59,10 @@ services:
 
   caddy:
     image: caddy:2-alpine
-    restart: unless-stopped
+    <<: *locked
+    mem_limit: 256m
+    # Ports 80 and 443, and ./logs, which belongs to the user of the server.
+    cap_add: [NET_BIND_SERVICE, DAC_OVERRIDE]
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN:-optcgrecords.com}
     ports:

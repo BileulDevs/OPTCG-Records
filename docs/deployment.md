@@ -6,6 +6,8 @@ The site runs on one Linux server, as three containers described in [`deploy/com
 - **app** is the Nuxt server, with the images mounted read-only.
 - **db** is PostgreSQL, with no published port.
 
+Each container has a memory limit (1 GB for the site, 1 GB for the database, 256 MB for Caddy), can write only in its volumes and has no right of root it does not need. The limit is about memory, not about the disk: the database can grow past it. A container that goes over is stopped and starts again alone; a write under way in the database is then undone, never half kept.
+
 The PC stays the source of truth: the server only holds a copy of its database and images. Nothing edited on the server survives the next `server:data`.
 
 ## Everyday commands
@@ -20,7 +22,9 @@ From a checkout on the PC, with Docker running:
 | `npm run server:deploy`           | Builds the code of `origin/main`, sends it and starts it. Uncommitted or unmerged work is never sent |
 | `npm run server:deploy -- <ref>`  | The same with another branch or commit                                                               |
 
-After a change of the data: check it on the local site, then run `npm run server:data`. A release that changes the database schema needs both, `server:deploy` then `server:data`, as the migrations travel with the data.
+After a change of the data: check it on the local site, then run `npm run server:data`.
+
+The code and the database online always have the same structure. `server:deploy` runs the migrations that the online database lacks, all or none, after saving it in `previous.dump`; when one fails, the site goes on with its current code. It refuses code older than the online database. `server:data` refuses to send a database of another structure than the online one: run `server:deploy` first.
 
 Visitors see no error during either one: Caddy holds their requests for the few seconds the app takes to restart. The database is replaced in one transaction, so a transfer that fails leaves the online data as it was. Images deleted on the PC stay on the server unless `--remove` is given; they are then kept in `~/optcg/previous-images.tar` until the next `server:data`.
 
@@ -83,13 +87,14 @@ After `ssh`, from `~/optcg`:
 | State                       | `sudo docker compose ps`                                                                                                                                                                                                      |
 | Last errors                 | `tail -n 20 app-logs/app.log`                                                                                                                                                                                                 |
 | Last log lines              | `sudo docker compose logs --tail 50 app`                                                                                                                                                                                      |
+| Memory used and its limit   | `sudo docker stats --no-stream`                                                                                                                                                                                               |
 | Restart the site            | `sudo docker compose restart app`                                                                                                                                                                                             |
 | Back to the previous code   | `sudo docker tag optcg-records:previous optcg-records:latest && sudo docker compose up -d --wait app`                                                                                                                         |
 | Back to the previous data   | `sudo docker compose exec -T db pg_restore -U optcg -d optcg --clean --if-exists --no-owner --no-privileges --single-transaction < previous.dump && tar -xf previous-images.tar -C images && sudo docker compose restart app` |
 | Update Caddy and PostgreSQL | `sudo docker compose pull db caddy && sudo docker compose up -d --wait`                                                                                                                                                       |
 | Does Ubuntu need a restart? | `ls /var/run/reboot-required`, then `sudo reboot`; the site starts again by itself                                                                                                                                            |
 
-Only the previous version is kept, for the code and for the data.
+Only the previous version is kept, for the code and for the data. After a deployment that ran migrations, go back to both: the previous code does not know the new structure.
 
 ### Application log
 
@@ -124,6 +129,10 @@ The most called API routes, without the calls of the site's own pages:
 ```sh
 sudo cat logs/requests.log | grep -v '"fetch_site":"same-origin"' | grep -o '"uri":"/api/[^"?]*' | sort | uniq -c | sort -rn | head -20
 ```
+
+## Reporting a flaw
+
+[`public/.well-known/security.txt`](../public/.well-known/security.txt) ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) sends whoever finds a flaw to the private form of GitHub, which "Private vulnerability reporting" opens in the settings of the repository. Before its `Expires` date, move it forward by less than a year and deploy: past it, the file no longer counts.
 
 ## Backup and lost server
 

@@ -42,6 +42,21 @@ describe('rate limit', () => {
     expect(statuses).toEqual([401, 401, 429])
   })
 
+  it('limits the pictures of decks, drawn on each request, on a counter of their own', async () => {
+    const draw = (path: string) => fetch(`/images/decklist.jpg${path}`)
+    const drawn = await Promise.all(
+      Array.from({ length: 20 }, (_, i) => draw(`?cards=${i}`)),
+    )
+    expect(new Set(drawn.map((r) => r.status))).toEqual(new Set([200]))
+
+    for (const path of ['', '/', '?cards=OP01-001,P-001,OP01-006']) {
+      const blocked = await draw(path)
+      expect(blocked.status, path).toBe(429)
+      expect(Number(blocked.headers.get('retry-after'))).toBeGreaterThan(0)
+    }
+    expect((await fetch('/images/cards/en/OP01-001.webp')).status).toBe(200)
+  })
+
   it('does not limit the pages, nor the API calls made while rendering them', async () => {
     // The home page fetches /api/sets during SSR; the API quota (3, used up above) must
     // not block it.
