@@ -430,7 +430,7 @@ async function pickArtist() {
       />
     </div>
 
-    <div class="grid grid-cols-2 gap-2 py-6">
+    <div class="grid grid-cols-2 gap-2 py-6 lg:grid-cols-1 lg:gap-4">
       <div>
         <label for="filter-sort" class="eyebrow mb-2 block">{{
           $t('filters.sortBy')
