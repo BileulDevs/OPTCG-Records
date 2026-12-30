@@ -75,7 +75,7 @@ In the order of the API and the files: the print, the card, its text, what is sp
 | `events`           | Event codes                                                                             | Events the print is a prize or a pack of (`CS-2024`); empty for most. See [Events](#events). API filter `event`.                                                                                                                                                                                                                      |
 | `releasedIn`       | Set codes (computed)                                                                    | Sets the print came out in other than the set of its number, read at the end of the `obtainedFrom` products (`[EB-05]`, and both sets of a combined booster `[OP14-EB04]`). Computed when the card is written, not returned by the API: it serves the `includeReleased` filter.                                                       |
 | `sourceUrl`        | https URL or `null`                                                                     | Link to the card on the official list. The site has no page per card: it is a search by number (`/cardlist/?freewords=OP01-001`), which shows the print and its variants. `null` for a card entered by hand and absent from the site.                                                                                                 |
-| `imageUrl`         | Absolute https URL                                                                      | Without the site's `?261124` cache-busting parameter, common to all images.                                                                                                                                                                                                                                                           |
+| `sourceImageUrl`   | Absolute https URL                                                                      | Where the image was found, `null` if unknown. Without the site's `?261124` cache-busting parameter, common to all images.                                                                                                                                                                                                             |
 
 ## Characters
 
@@ -139,7 +139,7 @@ The official list has no DON!!. They come from a hand-made extraction of Cardmar
   "trigger": null,
   "effectText": "Your Turn +1000",
   "block": null,
-  "imageUrl": null,
+  "sourceImageUrl": null,
   "set": "PRB-01",
   "obtainedFrom": ["-ONE PIECE CARD THE BEST- [PRB-01]"],
   "sourceUrl": null

@@ -37,7 +37,7 @@ export function toCardItem(row: CardRow): CardItem {
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
-  const { sourceUrl, imageUrl, ...card } = CardInputSchema.parse({
+  const { sourceUrl, sourceImageUrl, ...card } = CardInputSchema.parse({
     ...fields,
     set: set.code,
     events: events.map((e) => e.code),
@@ -47,7 +47,7 @@ export function toCardItem(row: CardRow): CardItem {
     ...card,
     image: cardImage(id, card.language),
     sourceUrl,
-    imageUrl,
+    sourceImageUrl,
   }
 }
 

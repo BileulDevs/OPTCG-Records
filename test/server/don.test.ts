@@ -33,7 +33,7 @@ const luffyDon = {
   trigger: null,
   effectText: null,
   block: null,
-  imageUrl: null,
+  sourceImageUrl: null,
   set: 'OP-01',
   obtainedFrom: [],
   sourceUrl: null,

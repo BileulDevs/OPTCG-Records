@@ -118,7 +118,7 @@ describe('GET /api/cards', () => {
     expect(data[1]).toMatchObject({
       id: 'OP01-001_p1',
       image: '/images/cards/en/OP01-001_p1.webp',
-      imageUrl:
+      sourceImageUrl:
         'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001_p1.png',
     })
   })

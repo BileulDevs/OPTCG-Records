@@ -25,7 +25,7 @@ const row = (id: string, set: string, artVariant: string | null = null) => ({
   trigger: null,
   effectText: null,
   block: null,
-  imageUrl: null,
+  sourceImageUrl: null,
   obtainedFrom: [],
   sourceUrl: null,
   setId: 1,

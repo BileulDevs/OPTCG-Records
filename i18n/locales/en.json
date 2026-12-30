@@ -678,6 +678,7 @@
         "deleted": "Deleted"
       },
       "items": {
+        "sourceImageUrl": "The address the image of a card comes from is now in the `sourceImageUrl` field; the `imageUrl` field no longer exists. To show the card, use the new `image` field: the official site refuses to have its images shown elsewhere.",
         "image": "New field on every card, those of the restrictions included: the path of its image on this site, such as `/images/cards/en/OP01-001.webp`. Put the address of this site before it. A card asked by its number also gives, for each of its versions, the image in every language it has (`images`).",
         "characters": "New routes. The first lists the characters of the game, each with the number of its cards, versions, DON!! cards and sleeves. The second, `/api/characters/zoro`, gives one of them, with its colors and its best versions.",
         "characterFilter": "New filter: the cards and the DON!! cards of a character, those it shares with others included. The sleeves have it too: `/api/sleeves?character=zoro`.",

@@ -293,7 +293,7 @@ const character = {
 
 export function openApiDocument(origin: string, siteName: string): Json {
   const fields = cardFieldsSchema()
-  const { sourceUrl, imageUrl, ...own } = fields.properties as Record<
+  const { sourceUrl, sourceImageUrl, ...own } = fields.properties as Record<
     string,
     Json
   >
@@ -311,8 +311,8 @@ export function openApiDocument(origin: string, siteName: string): Json {
         'Path of its image on this site, in its language, such as /images/cards/en/OP01-001.webp. To show it elsewhere, put the address of this site before it.',
     },
     sourceUrl,
-    imageUrl: {
-      ...imageUrl,
+    sourceImageUrl: {
+      ...sourceImageUrl,
       description:
         'Where that image comes from. To show the card, use image: the official site refuses to have its images shown elsewhere.',
     },

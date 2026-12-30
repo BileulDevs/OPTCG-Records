@@ -172,7 +172,7 @@ export const CardInputSchema = z
     events: z.array(EventCodeSchema).default([]),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
-    imageUrl: z.url({ protocol: /^https$/ }).nullable(),
+    sourceImageUrl: z.url({ protocol: /^https$/ }).nullable(),
   })
   .superRefine((card, ctx) => {
     const issue = (path: string, message: string) =>

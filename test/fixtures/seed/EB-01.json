@@ -37,7 +37,7 @@
     ],
     "events": [],
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=EB01-023",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023.png"
+    "sourceImageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023.png"
   },
   {
     "code": "EB01-023",
@@ -79,7 +79,7 @@
     ],
     "events": [],
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=EB01-023",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023_p1.png"
+    "sourceImageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023_p1.png"
   },
   {
     "code": "EB01-023",
@@ -119,6 +119,6 @@
     ],
     "events": [],
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=EB01-023",
-    "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023_p2.png"
+    "sourceImageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/EB01-023_p2.png"
   }
 ]

@@ -98,13 +98,15 @@ export function dropNulls(value: unknown): unknown {
 }
 
 /**
- * Exports made before 2026-12-17 give each card a `source`, since removed, and those made
- * before 2026-12-29 name its attributes `attribute`.
+ * Exports made before 2026-12-17 give each card a `source`, since removed; those made before
+ * 2026-12-29 name its attributes `attribute`, and before 2026-12-31 its `sourceImageUrl` was
+ * `imageUrl`.
  */
 function updateOldCards(cards: unknown): unknown {
   if (!Array.isArray(cards)) return cards
-  return cards.map(({ source: _source, attribute, ...card }) => ({
+  return cards.map(({ source: _source, attribute, imageUrl, ...card }) => ({
     attributes: attribute,
+    sourceImageUrl: imageUrl,
     ...card,
   }))
 }

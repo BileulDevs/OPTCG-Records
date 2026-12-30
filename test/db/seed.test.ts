@@ -115,14 +115,14 @@ describe('a seed over a changed database', () => {
 })
 
 describe('an old export', () => {
-  it('loads without events, with the products of the sets, the source of each card and its "attribute"', async () => {
+  it('loads without events, with the products of the sets, the source of each card, its "attribute" and its "imageUrl"', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'seed-'))
     try {
       await cp(FIXTURE_DIR, dir, { recursive: true })
       await rm(join(dir, 'events.json'))
       await writeFile(join(dir, 'products.json'), '[{ "slug": "dp01" }]')
-      // Those exports wrote no event on the cards either, a source since removed, and the
-      // attributes in the singular.
+      // Those exports wrote no event on the cards either, a source since removed, the
+      // attributes in the singular, and where the image comes from as "imageUrl".
       for (const name of [
         'OP-02.json',
         'OP-01.json',
@@ -133,13 +133,15 @@ describe('an old export', () => {
         const file = join(dir, name)
         const cards = JSON.parse(await readFile(file, 'utf8')) as {
           attributes: string[]
+          sourceImageUrl: string | null
         }[]
         await writeFile(
           file,
           JSON.stringify(
-            cards.map(({ attributes, ...c }) => ({
+            cards.map(({ attributes, sourceImageUrl, ...c }) => ({
               ...c,
               attribute: attributes,
+              imageUrl: sourceImageUrl,
               events: [],
               source: 'MANUAL',
             })),
@@ -150,9 +152,9 @@ describe('an old export', () => {
       expect(data.events).toEqual([])
       expect(data.cards.every((c) => c.events.length === 0)).toBe(true)
       const now = await readExport(FIXTURE_DIR)
-      expect(data.cards.map((c) => c.attributes)).toEqual(
-        now.cards.map((c) => c.attributes),
-      )
+      const renamed = (cards: typeof now.cards) =>
+        cards.map((c) => [c.attributes, c.sourceImageUrl])
+      expect(renamed(data.cards)).toEqual(renamed(now.cards))
     } finally {
       await rm(dir, { recursive: true, force: true })
     }

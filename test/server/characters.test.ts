@@ -34,7 +34,7 @@ const EMPTY = {
   trigger: null,
   effectText: null,
   block: null,
-  imageUrl: null,
+  sourceImageUrl: null,
   obtainedFrom: [],
   sourceUrl: null,
 }
