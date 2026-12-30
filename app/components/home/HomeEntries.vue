@@ -2,6 +2,7 @@
 const entries = [
   { to: '/cards', key: 'cards' },
   { to: '/sets', key: 'sets' },
+  { to: '/characters', key: 'characters' },
   { to: '/api-docs', key: 'api' },
 ]
 </script>

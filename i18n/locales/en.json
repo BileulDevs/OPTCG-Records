@@ -304,6 +304,10 @@
         "title": "The sets",
         "text": "Every booster, starter deck and promo."
       },
+      "characters": {
+        "title": "The characters",
+        "text": "All the cards, DON!! and sleeves of Luffy, Zoro, Nami and the others."
+      },
       "api": {
         "title": "The API",
         "text": "REST and JSON, no key needed: routes, parameters, examples and limits."
