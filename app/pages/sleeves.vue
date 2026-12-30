@@ -78,7 +78,7 @@ usePageSeo(() => ({
           <CardViewer3D
             v-if="card"
             :key="card.id"
-            :src="cardImageUrl(card)"
+            :src="card.image"
             :back="cardBackUrl(card.type)"
             :sleeve="sleeve?.image ?? undefined"
             :show-back="showBack"
