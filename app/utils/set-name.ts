@@ -1,5 +1,6 @@
 import type { SetResponse } from '#shared/schemas/card'
 import { productSetCodes } from '#shared/released-in'
+import { isUpcoming } from './release-key'
 
 const SMALL_WORDS = new Set([
   'a',
@@ -64,13 +65,27 @@ export function productSet(product: string): {
   }
 }
 
-/** The newest main booster with cards ("OP-18"), the set the home page showcases. */
-export function latestBooster(sets: SetResponse[]): SetResponse | null {
-  const number = (s: SetResponse) =>
-    Number(s.code.match(/^OP-(\d+)$/)?.[1] ?? -1)
-  return sets.reduce<SetResponse | null>(
-    (best, s) =>
-      s.cardCount > 0 && number(s) > (best ? number(best) : -1) ? s : best,
-    null,
+const BOOSTER_CODE = /^(OP|EB|PRB)-\d+$/
+
+/**
+ * The last booster released that has cards, the set the home page showcases. On the same day, the
+ * last of the list: the API gives an OP after an EB.
+ */
+export function latestBooster(
+  sets: SetResponse[],
+  today?: string,
+): SetResponse | null {
+  const releasedAt = (s: SetResponse) => s.releasedAt ?? ''
+  return (
+    sets
+      .filter(
+        (s) =>
+          BOOSTER_CODE.test(s.code) &&
+          s.cardCount > 0 &&
+          s.releasedAt &&
+          !isUpcoming(s.releasedAt, today),
+      )
+      .sort((a, b) => releasedAt(a).localeCompare(releasedAt(b)))
+      .at(-1) ?? null
   )
 }

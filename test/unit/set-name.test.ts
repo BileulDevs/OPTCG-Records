@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { SetResponse } from '../../shared/schemas/card'
 import {
   latestBooster,
   productSet,
@@ -67,24 +68,53 @@ describe('productSet', () => {
 })
 
 describe('latestBooster', () => {
-  const set = (code: string, cardCount = 1) => ({
+  const set = (code: string, releasedAt: string | null, cardCount = 1) => ({
     code,
     name: null,
     cardCount,
+    releasedAt,
+  })
+  const latest = (...sets: ReturnType<typeof set>[]) =>
+    latestBooster(sets as SetResponse[], '2027-01-29')?.code ?? null
+
+  it.each(['OP-18', 'EB-06', 'PRB-03'])(
+    'picks the last booster released, here %s, whatever its family',
+    (code) => {
+      expect(
+        latest(
+          set('OP-17', '2026-08-28'),
+          set(code, '2026-11-20'),
+          set('EB-05', '2026-10-30'),
+        ),
+      ).toBe(code)
+    },
+  )
+
+  it('waits for the day a booster comes out', () => {
+    const before = set('OP-18', '2026-11-20')
+    expect(latest(set('EB-06', '2027-01-30'), before)).toBe('OP-18')
+    expect(latest(set('EB-06', '2027-01-29'), before)).toBe('EB-06')
   })
 
-  it('picks the highest OP number, ignoring other families', () => {
+  it('skips a booster without a card or without a date', () => {
     expect(
-      latestBooster([set('OP-09'), set('OP-18'), set('ST-36'), set('OP-02')])
-        ?.code,
+      latest(
+        set('OP-18', '2026-11-20'),
+        set('OP-19', '2027-01-20', 0),
+        set('OP-20', null),
+      ),
     ).toBe('OP-18')
   })
 
-  it('skips an announced booster that has no card yet', () => {
-    expect(latestBooster([set('OP-18'), set('OP-19', 0)])?.code).toBe('OP-18')
+  it('prefers the main booster when an extra one comes out the same day', () => {
+    expect(latest(set('EB-04', '2026-01-16'), set('OP-14', '2026-01-16'))).toBe(
+      'OP-14',
+    )
   })
 
-  it('is null without a main booster', () => {
-    expect(latestBooster([set('ST-01'), set('P')])).toBeNull()
+  it('ignores the other products', () => {
+    expect(
+      latest(set('ST-36', '2027-01-10'), set('P', '2027-01-10')),
+    ).toBeNull()
   })
 })
