@@ -252,7 +252,7 @@ const countOf = (card: CardItem) => props.counts.get(card.code) ?? 0
                 name: `${card.name} (${card.id})`,
               })
             }}</span>
-            <CardImage :src="cardImageUrl(card)" alt="" />
+            <CardImage :src="card.image" alt="" />
           </button>
           <div
             v-if="!isLeaders && countOf(card)"
