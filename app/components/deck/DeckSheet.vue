@@ -32,7 +32,7 @@ function onClick(event: MouseEvent, card: CardItem) {
       >
         <CardViewer3D
           :key="leader.id"
-          :src="cardImageUrl(leader)"
+          :src="leader.image"
           :back="cardBackUrl(leader.type)"
           :alt="`${leader.name} (${leader.id})`"
           class="-mb-10"
@@ -86,7 +86,7 @@ function onClick(event: MouseEvent, card: CardItem) {
           <span class="relative block">
             <TiltCard :max="7">
               <CardImage
-                :src="cardImageUrl(card)"
+                :src="card.image"
                 alt=""
                 :eager="index < 6"
                 class="shadow-[0_12px_30px_-12px_rgb(0_0_0/0.8)]"
