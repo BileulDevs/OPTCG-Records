@@ -278,5 +278,8 @@ describe('the pages', () => {
 
   it('keeps a character with a single card out of the search engines', async () => {
     expect(await html('/characters/otama')).toContain(NOINDEX)
+    const sitemap = await html('/sitemap.xml')
+    expect(sitemap).toContain('/characters/roronoa-zoro</loc>')
+    expect(sitemap).not.toContain('/characters/otama')
   })
 })

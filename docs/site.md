@@ -28,7 +28,7 @@ Search and filters are `GET` forms: they also work without JavaScript.
 
 The link preview of a deck shows its Leader and its two strongest cards, never its name, which anyone can write in a link.
 
-The characters are read from the names of the cards, see [card-data.md](card-data.md#characters). The page of a character that has a single card and nothing else is left out of the search engines (`noindex`): it repeats the page of that card.
+The characters are read from the names of the cards, see [card-data.md](card-data.md#characters). The page of a character that has a single card and nothing else is left out of the search engines (`noindex`) and of the sitemap: it repeats the page of that card.
 
 The site can be installed as an app: [`manifest.webmanifest.ts`](../server/routes/manifest.webmanifest.ts) gives the browsers its name, colours and icons ([`public/icons/`](../public/icons/)); an iPhone takes `apple-touch-icon.png` instead. There is no service worker, so it still needs a connection.
 
