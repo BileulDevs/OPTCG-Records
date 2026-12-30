@@ -25,6 +25,6 @@ export interface CharacterResponse extends CharacterItem {
   /** Its best prints, one per card number. */
   highlights: Pick<
     CardItem,
-    'id' | 'code' | 'artVariant' | 'name' | 'type' | 'language'
+    'id' | 'code' | 'artVariant' | 'name' | 'type' | 'language' | 'image'
   >[]
 }

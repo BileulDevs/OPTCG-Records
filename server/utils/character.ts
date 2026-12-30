@@ -117,6 +117,7 @@ export async function getCharacterOr404(
         name,
         type,
         language: language as Language,
+        image: cardImage(id, language),
       })),
   }
 }

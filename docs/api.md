@@ -288,7 +288,7 @@ A card with several names (`Ace & Newgate`) counts for each of its characters. T
 
 - `colors`: prints of its cards in each of its colours; a card of two colours counts in both;
 - `firstReleasedAt`: release date of its first set, still to come for a character that is not out yet; `null` if none is dated (promos);
-- `highlights`: its five best prints, one per card number (`id`, `code`, `artVariant`, `name`, `type`, `language`): those it is alone on, in English when there is one, then by rarity (Manga, TR, SP, SEC…).
+- `highlights`: its five best prints, one per card number (`id`, `code`, `artVariant`, `name`, `type`, `language`, `image`): those it is alone on, in English when there is one, then by rarity (Manga, TR, SP, SEC…).
 
 Its cards and its DON!! are in `/api/cards?character=<slug>`, its sleeves in `/api/sleeves?character=<slug>`.
 

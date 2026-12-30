@@ -146,6 +146,7 @@ describe('GET /api/characters/:name', () => {
           name: 'Roronoa Zoro',
           type: 'Leader',
           language: 'EN',
+          image: '/images/cards/en/OP01-001_p1.webp',
         },
         {
           id: 'OP01-120',
@@ -154,6 +155,7 @@ describe('GET /api/characters/:name', () => {
           name: 'Zoro & Luffy',
           type: 'Character',
           language: 'EN',
+          image: '/images/cards/en/OP01-120.webp',
         },
       ],
     })

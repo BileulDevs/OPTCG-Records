@@ -778,6 +778,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
                 name: { type: 'string' },
                 type: { enum: [...CARD_TYPES] },
                 language: { enum: [...LANGUAGES] },
+                image: { type: 'string' },
               },
               required: [
                 'id',
@@ -786,6 +787,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
                 'name',
                 'type',
                 'language',
+                'image',
               ],
             },
           },
