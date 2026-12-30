@@ -249,7 +249,7 @@ describe('smoke journeys', () => {
     await reprint.first().waitFor({ state: 'detached' })
   })
 
-  it('finds a character, then opens one of its cards', async () => {
+  it('finds a character, then comes back to it from one of its cards', async () => {
     const page = await createPage('/characters', {
       ...english,
       viewport: { width: 320, height: 800 },
@@ -274,6 +274,8 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
     await page.getByRole('link', { name: 'Roronoa Zoro (OP01-001_p1)' }).click()
     await page.waitForURL(/\/cards\/OP01-001\?variant=p1$/)
+    await page.getByRole('link', { name: 'Roronoa Zoro', exact: true }).click()
+    await page.waitForURL(/\/characters\/roronoa-zoro$/)
   })
 
   it('keeps the bar of letters still when they all fit', async () => {

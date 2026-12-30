@@ -18,6 +18,7 @@ const DAYS: {
         kind: 'added',
         name: '/api/cards?character=zoro',
       },
+      { key: 'characterField', kind: 'added', name: 'characters' },
     ],
   },
   {

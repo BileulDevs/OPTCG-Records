@@ -110,6 +110,7 @@ The response has the card's fields (`set` is the set code), plus:
 
 - `id`: id of the print (`OP01-001_p1`);
 - `variants`: variants of the same number, without the base print (`["p1", "p2"]`). Their numbers are our own and do not follow the release order: a `p4` can have come out before a `p2` (see [card-data.md](card-data.md));
+- `characters`: the characters it shows, each with its `slug` and `name` (two for "Ace & Newgate"), an empty list for a card that shows none (see [`GET /api/characters`](#get-apicharacters));
 - `prints`: every print of the number, base first, with `id`, `artVariant`, `rarity`, `specialRarities`, `language` and `imageLanguages` (the languages it has an image in).
 
 The `CardResponse` type is in [`shared/schemas/card.ts`](../shared/schemas/card.ts).
@@ -132,7 +133,7 @@ Every print (bases and variants), page by page, from the oldest set to the newes
 }
 ```
 
-- Each item has the format of `/api/cards/:code`, without `variants` nor `prints`.
+- Each item has the format of `/api/cards/:code`, without `variants`, `characters` nor `prints`.
 - A page past the end returns `data: []`.
 - An invalid value (`page=0`, `limit=101`, `limit=abc`) returns a 400 error (see [Errors](#errors)).
 
@@ -298,6 +299,7 @@ The official sleeves, newest first, without pagination; `character=Luffy,Nami` k
     "slug": "sleeve047-loki",
     "name": "OFFICIAL CARD SLEEVES 17 – Loki",
     "character": "Loki",
+    "characters": [{ "slug": "loki", "name": "Loki" }],
     "releasedAt": "2026-12-18",
     "obtainedFrom": ["OFFICIAL CARD SLEEVES 17"],
     "sourceUrl": "https://en.onepiece-cardgame.com/products/sleeve047.html",
@@ -307,7 +309,7 @@ The official sleeves, newest first, without pagination; `character=Luffy,Nami` k
 ]
 ```
 
-`card` is the id of the highest print of the character, the one the simulator shows first; `null` if no card has that name.
+`character` is who or what the art shows, as text; `characters` the characters it names, empty for a crew, a fruit or a pattern. `card` is the id of the highest print of the character, the one the simulator shows first; `null` if no card has that name.
 
 `GET /api/sleeves/:slug` returns one sleeve in the same format; 404 if it does not exist.
 

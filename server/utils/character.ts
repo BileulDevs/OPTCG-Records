@@ -1,7 +1,7 @@
 import type { H3Event } from 'h3'
 import type { Prisma } from '../generated/prisma/client.ts'
 import { cardImageUrl, COLORS } from '#shared/card-values'
-import type { Language } from '#shared/schemas/card'
+import type { CharacterLink, Language } from '#shared/schemas/card'
 import type {
   CharacterItem,
   CharacterResponse,
@@ -129,3 +129,13 @@ export async function ofCharacters(
   const characters = await allCharacters()
   return names.flatMap((name) => findCharacter(characters, name)?.[kind] ?? [])
 }
+
+/** The characters of a card number or of a sleeve, to link to their pages. */
+export const charactersWith = (
+  characters: Character[],
+  kind: 'codes' | 'sleeves',
+  value: string,
+): CharacterLink[] =>
+  characters
+    .filter((character) => character[kind].includes(value))
+    .map(({ slug, name }) => ({ slug, name }))

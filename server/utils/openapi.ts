@@ -241,6 +241,17 @@ const curl = (origin: string, path: string): Json => ({
 const VARIANT_NUMBERS =
   'Variant numbers are our own and do not follow the release order: a "p4" can have come out before a "p2".'
 
+const CHARACTER_LINKS = {
+  type: 'array',
+  description:
+    'The characters it shows; empty when it shows none that has a card.',
+  items: {
+    type: 'object',
+    properties: { slug: { type: 'string' }, name: { type: 'string' } },
+    required: ['slug', 'name'],
+  },
+}
+
 const character = {
   type: 'object',
   properties: {
@@ -659,6 +670,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             items: { type: 'string' },
             description: `Variants of the same card number, base print excluded. ${VARIANT_NUMBERS}`,
           },
+          characters: CHARACTER_LINKS,
           prints: {
             type: 'array',
             description:
@@ -924,6 +936,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
               description:
                 'Who or what the art shows, such as "Enel" or "Alabasta"; null for a plain sleeve.',
             },
+            characters: CHARACTER_LINKS,
             releasedAt: {
               type: ['string', 'null'],
               format: 'date',
@@ -954,6 +967,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             'slug',
             'name',
             'character',
+            'characters',
             'releasedAt',
             'obtainedFrom',
             'sourceUrl',

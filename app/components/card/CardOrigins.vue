@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import type { CardItem, EventResponse, SetResponse } from '#shared/schemas/card'
+import type {
+  CardResponse,
+  EventResponse,
+  SetResponse,
+} from '#shared/schemas/card'
 
-const props = defineProps<{ card: CardItem }>()
+const props = defineProps<{ card: CardResponse }>()
 
 // A product name can carry a code that is not a set ("GIFT COLLECTION 2023 [GC-01]",
 // "Set Sail Deck Set [SD-01]"): only the codes of known sets become links, the others
@@ -36,6 +40,19 @@ const products = computed(() =>
 
 <template>
   <div class="grid gap-10 sm:grid-cols-2">
+    <section v-if="card.characters.length" aria-labelledby="characters-title">
+      <h2 id="characters-title" class="eyebrow">
+        {{ $t('card.character', card.characters.length) }}
+      </h2>
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        <li v-for="character in card.characters" :key="character.slug">
+          <NuxtLink :to="`/characters/${character.slug}`" class="chip">
+            {{ character.name }}
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+
     <section v-if="card.traits.length" aria-labelledby="traits-title">
       <h2 id="traits-title" class="eyebrow">{{ $t('card.traits') }}</h2>
       <ul class="mt-4 flex flex-wrap gap-1.5">

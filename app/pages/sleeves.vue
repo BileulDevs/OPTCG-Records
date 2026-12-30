@@ -106,7 +106,20 @@ usePageSeo(() => ({
           </div>
           <dl v-if="sleeve" class="mt-6 space-y-1 text-center text-sm">
             <dt class="sr-only">{{ $t('sleeves.character') }}</dt>
-            <dd class="text-shell">{{ sleeve.character ?? sleeve.name }}</dd>
+            <dd class="text-shell">
+              <template
+                v-for="(character, index) in sleeve.characters"
+                :key="character.slug"
+              >
+                <template v-if="index"> · </template>
+                <NuxtLink :to="`/characters/${character.slug}`" class="link">{{
+                  character.name
+                }}</NuxtLink>
+              </template>
+              <template v-if="!sleeve.characters.length">{{
+                sleeve.character ?? sleeve.name
+              }}</template>
+            </dd>
             <dt class="sr-only">{{ $t('sleeves.obtainedFrom') }}</dt>
             <dd v-if="sleeve.obtainedFrom.length" class="text-muted">
               {{ sleeve.obtainedFrom.join(' · ') }}

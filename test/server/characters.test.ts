@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { toCardData } from '../../shared/card-data'
-import { CardInputSchema } from '../../shared/schemas/card'
+import { CardInputSchema, type CardResponse } from '../../shared/schemas/card'
 import type { CardListResponse } from '../../shared/schemas/card-list'
 import type {
   CharacterItem,
@@ -218,6 +218,21 @@ describe('?character=', () => {
     ])
     expect(await sleeves('?character=nobody')).toEqual([])
     expect(await sleeves('')).toHaveLength(3)
+  })
+})
+
+describe('the characters of a card and of a sleeve', () => {
+  const zoro = { slug: 'roronoa-zoro', name: 'Roronoa Zoro' }
+  const luffy = { slug: 'monkey-d-luffy', name: 'Monkey.D.Luffy' }
+
+  it('come with it', async () => {
+    const of = async (path: string) =>
+      (await $fetch<CardResponse | SleeveResponse>(path)).characters
+    expect(await of('/api/cards/OP01-120')).toEqual([luffy, zoro])
+    expect(await of('/api/cards/OP01-DON01')).toEqual([zoro])
+    expect(await of('/api/cards/OP02-024')).toEqual([])
+    expect(await of('/api/sleeves/zoro-and-luffy')).toEqual([luffy, zoro])
+    expect(await of('/api/sleeves/plain')).toEqual([])
   })
 })
 

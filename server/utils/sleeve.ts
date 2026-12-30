@@ -5,6 +5,7 @@ import { z } from 'zod'
 import type { Sleeve } from '../generated/prisma/client.ts'
 import { characterName, highestPrint, type Print } from './sleeve-card.ts'
 import { SleeveSlugSchema, type SleeveResponse } from '#shared/schemas/sleeve'
+import type { Character } from './character-names.ts'
 
 function sleeveImage(slug: string): string | null {
   const dir = resolve(useRuntimeConfig().sleeveImagesDir)
@@ -32,11 +33,16 @@ async function characterPrints(rows: Sleeve[]): Promise<Print[]> {
   })
 }
 
-function toSleeveResponse(row: Sleeve, prints: Print[]): SleeveResponse {
+function toSleeveResponse(
+  row: Sleeve,
+  prints: Print[],
+  characters: Character[],
+): SleeveResponse {
   return {
     slug: row.slug,
     name: row.name,
     character: row.character,
+    characters: charactersWith(characters, 'sleeves', row.slug),
     releasedAt: row.releasedAt?.toISOString().slice(0, 10) ?? null,
     obtainedFrom: row.obtainedFrom,
     sourceUrl: row.sourceUrl,
@@ -51,8 +57,11 @@ export async function listSleeves(names?: string[]): Promise<SleeveResponse[]> {
     where: names && { slug: { in: await ofCharacters(names, 'sleeves') } },
     orderBy: [{ releasedAt: { sort: 'desc', nulls: 'last' } }, { slug: 'asc' }],
   })
-  const prints = await characterPrints(rows)
-  return rows.map((row) => toSleeveResponse(row, prints))
+  const [prints, characters] = await Promise.all([
+    characterPrints(rows),
+    allCharacters(),
+  ])
+  return rows.map((row) => toSleeveResponse(row, prints, characters))
 }
 
 export async function getSleeveOr404(event: H3Event): Promise<SleeveResponse> {
@@ -63,5 +72,9 @@ export async function getSleeveOr404(event: H3Event): Promise<SleeveResponse> {
   const row = await prisma.sleeve.findUnique({ where: { slug } })
   if (!row)
     throw createError({ statusCode: 404, message: `Sleeve ${slug} not found` })
-  return toSleeveResponse(row, await characterPrints([row]))
+  return toSleeveResponse(
+    row,
+    await characterPrints([row]),
+    await allCharacters(),
+  )
 }

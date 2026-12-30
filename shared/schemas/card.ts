@@ -235,6 +235,8 @@ export interface CharacterLink {
 export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
+  /** The characters it shows, each with a page: several on "Ace & Newgate", none on most events. */
+  characters: CharacterLink[]
   /**
    * Every print of this card number, base first, with what tells them apart and the
    * languages it has an image in (data/images/cards/<lang>/).
