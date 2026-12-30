@@ -8,7 +8,7 @@ defineProps<{ leader: CardItem; titleId: string }>()
 <template>
   <div class="relative isolate overflow-hidden p-4">
     <img
-      :src="cardImageUrl(leader)"
+      :src="leader.image"
       alt=""
       class="absolute inset-y-0 right-0 -z-10 h-full w-3/5 scale-115 object-cover object-[50%_18%]"
     />
