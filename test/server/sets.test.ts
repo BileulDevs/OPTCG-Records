@@ -381,10 +381,13 @@ describe('page /api-docs', () => {
     expect(html).toContain('integer ≥ 1')
   })
 
-  it('lists the past changes of the API, each with its message', async () => {
-    const html = await $fetch<string>('/api-docs', { responseType: 'text' })
-    expect(html).toContain('href="#changes"')
-    expect(html).toContain('id="changes"')
+  it('lists the past changes of the API on their page, each with its message', async () => {
+    const docs = await $fetch<string>('/api-docs', { responseType: 'text' })
+    expect(docs).toContain('href="/api-docs/changelog"')
+
+    const html = await $fetch<string>('/api-docs/changelog', {
+      responseType: 'text',
+    })
     expect(html).toContain('December 28, 2026')
     expect(html).toContain('for Leaders only')
     expect(html).toMatch(/<code[^>]*>allCount<\/code>/)
@@ -536,6 +539,7 @@ describe('SEO', () => {
       ['/decklist/check', 'Check a deck · Test site'],
       ['/decklist/mine', 'My decks · Test site'],
       ['/api-docs', 'API documentation · Test site'],
+      ['/api-docs/changelog', 'API changelog · Test site'],
     ] as const) {
       const page = await html(path)
       expect(page, path).toContain(`<title>${title}</title>`)
@@ -546,8 +550,9 @@ describe('SEO', () => {
   it('lists the pages, sets, events and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    // 10 site pages (with the two of the restrictions and of the decklist, without Swagger UI), 5 sets, 1 event, 12 prints.
-    expect(xml.match(/<url>/g)).toHaveLength(10 + 5 + 1 + 12)
+    // 11 site pages (with the two of the restrictions and of the decklist, without Swagger UI), 5 sets, 1 event, 12 prints.
+    expect(xml.match(/<url>/g)).toHaveLength(11 + 5 + 1 + 12)
+    expect(xml).toContain('/api-docs/changelog</loc>')
     expect(xml).not.toContain('/api-docs/swagger')
     expect(xml).toMatch(/<loc>http:\/\/[^<]+\/restrictions<\/loc>/)
     expect(xml).toMatch(

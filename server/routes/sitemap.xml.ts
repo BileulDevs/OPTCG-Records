@@ -13,6 +13,7 @@ const PAGES = [
   '/restrictions',
   '/restrictions/blocks',
   '/api-docs',
+  '/api-docs/changelog',
   '/about',
 ]
 

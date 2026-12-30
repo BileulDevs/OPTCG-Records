@@ -59,29 +59,36 @@ const DAYS = [
     ],
   },
 ]
+
+const { t } = useI18n()
+usePageSeo(() => ({
+  title: t('api.changes.seo.title'),
+  description: t('api.changes.seo.description'),
+}))
 </script>
 
 <template>
-  <section
-    id="changes"
-    aria-labelledby="changes-title"
-    class="scroll-mt-24 pt-20"
-  >
-    <h2 id="changes-title" class="display text-2xl sm:text-3xl">
-      {{ $t('api.changes.title') }}
-    </h2>
-    <p class="mt-4 max-w-2xl leading-relaxed text-muted">
-      {{ $t('api.changes.lead') }}
-    </p>
-    <ol class="mt-8 divide-y divide-line border-y border-line">
+  <div class="shell pt-12 sm:pt-16">
+    <PageHeader :eyebrow="$t('api.eyebrow')" :title="$t('api.changes.title')">
+      <template #lead>
+        <p>{{ $t('api.changes.lead') }}</p>
+      </template>
+      <template #aside>
+        <NuxtLink to="/api-docs" class="btn btn-ghost">
+          <span aria-hidden="true">←</span> {{ $t('api.swagger.docs') }}
+        </NuxtLink>
+      </template>
+    </PageHeader>
+
+    <ol class="divide-y divide-line">
       <li
         v-for="{ day, changes } in DAYS"
         :key="day"
         class="grid gap-x-12 gap-y-5 py-8 lg:grid-cols-[14rem_1fr]"
       >
-        <h3 class="font-medium">
+        <h2 class="font-medium">
           <time :datetime="day">{{ date(day) }}</time>
-        </h3>
+        </h2>
         <ul class="min-w-0 space-y-6">
           <li v-for="change in changes" :key="change.key">
             <p class="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -113,5 +120,5 @@ const DAYS = [
         </ul>
       </li>
     </ol>
-  </section>
+  </div>
 </template>

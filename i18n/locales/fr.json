@@ -609,8 +609,8 @@
       "description": "API REST publique et gratuite des cartes du ONE PIECE Card Game : routes, paramètres, exemples curl, limites et description OpenAPI."
     },
     "changes": {
-      "title": "Changements",
-      "lead": "Ce qui a changé dans l'API depuis l'ouverture du site. Une ligne « À adapter » peut casser un programme qui l'utilise déjà.",
+      "title": "Changelog",
+      "lead": "Ce qui a changé dans l'API depuis l'ouverture du site. Une ligne « À adapter » peut casser un programme qui l'utilise déjà.",
       "link": "Voir les derniers changements",
       "kinds": {
         "added": "Nouveau",
@@ -632,6 +632,10 @@
         "firstSet": "Nouveau paramètre : les cartes de ce set arrivent en premier, avant toutes les autres. Aucune carte n'est retirée.",
         "sleeves": "Une sleeve a un nouveau champ `card` : l'identifiant d'une carte du même personnage, par exemple pour l'afficher à côté de la sleeve. Il vaut `null` si aucune carte ne porte ce nom.",
         "maxValues": "Un filtre qui accepte plusieurs valeurs, comme `id` ou `color`, en accepte maintenant 100 au maximum. Au-delà, l'API répond par une erreur 400."
+      },
+      "seo": {
+        "title": "Changements de l'API",
+        "description": "Ce qui a changé dans l'API gratuite du ONE PIECE Card Game : nouveaux paramètres, nouveaux champs, et ce qu'il faut adapter dans un programme qui l'utilise déjà."
       }
     },
     "swagger": {

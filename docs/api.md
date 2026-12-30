@@ -16,7 +16,7 @@ curl "http://localhost:3000/api/sets"
 curl "http://localhost:3000/api/sets/OP-01/cards?costMin=8"
 ```
 
-The page `/api-docs` ends with the past changes of the API, for those who already use it. A change that they can notice (a field, a parameter, a route, what a list holds) gets its line in [`ApiChanges.vue`](../app/components/ApiChanges.vue), on the day it goes online, and its message in each language.
+The page `/api-docs/changelog` lists the past changes of the API, for those who already use it. A change that they can notice (a field, a parameter, a route, what a list holds) gets its line in [`changelog.vue`](../app/pages/api-docs/changelog.vue), on the day it goes online, and its message in each language.
 
 ## Cache and CORS
 

@@ -17,6 +17,7 @@ Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/ass
 | `/decklist/mine`       | Decks of the visitor, kept in their browser (`localStorage`): to open, copy or delete                                   |
 | `/sleeves`             | Sleeve simulator                                                                                                        |
 | `/api-docs`            | API documentation, generated from `/api/openapi.json`                                                                   |
+| `/api-docs/changelog`  | Past changes of the API, by day                                                                                         |
 | `/api-docs/swagger`    | Swagger UI, to try the API                                                                                              |
 | `/about`               | Non-affiliation, rights, API terms, personal data                                                                       |
 
