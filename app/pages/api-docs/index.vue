@@ -37,9 +37,14 @@ usePageSeo(() => ({
             }}</a>
           </template>
         </i18n-t>
-        <NuxtLink to="/api-docs/swagger" class="btn btn-primary mt-6">
-          {{ $t('api.trySwagger') }} <span aria-hidden="true">→</span>
-        </NuxtLink>
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <NuxtLink to="/api-docs/swagger" class="btn btn-primary">
+            {{ $t('api.trySwagger') }} <span aria-hidden="true">→</span>
+          </NuxtLink>
+          <a href="#changes" class="link text-sm">{{
+            $t('api.changes.link')
+          }}</a>
+        </div>
       </template>
       <template #aside>
         <p class="eyebrow">{{ $t('api.baseUrl') }}</p>
@@ -124,5 +129,7 @@ usePageSeo(() => ({
         />
       </div>
     </section>
+
+    <ApiChanges />
   </div>
 </template>

@@ -608,6 +608,30 @@
       "title": "Documentation de l'API",
       "description": "API REST publique et gratuite des cartes du ONE PIECE Card Game : routes, paramètres, exemples curl, limites et description OpenAPI."
     },
+    "changes": {
+      "title": "Changements",
+      "lead": "Ce qui a changé dans l'API depuis l'ouverture du site. Une ligne « À adapter » peut casser un programme qui l'utilise déjà.",
+      "link": "Voir les derniers changements",
+      "kinds": {
+        "added": "Nouveau",
+        "changed": "Modifié",
+        "breaking": "À adapter"
+      },
+      "items": {
+        "attributes": "Le champ attribute d'une carte s'appelle maintenant attributes. Le filtre garde son nom : attribute=Slash.",
+        "added": "Nouveau tri : par date d'ajout de la carte sur le site. Avec order=desc, les dernières arrivent en premier.",
+        "suggestedFor": "Nouveau filtre : les cartes qui vont bien avec un Leader, à partir du numéro du Leader.",
+        "includeReleased": "Ne liste que ce qui est sorti dans le set, sans les promos, les récompenses et les réimpressions plus tardives de ses numéros. Le champ releasedCount d'un set suit la même règle.",
+        "all": "Nouveau paramètre : toutes les versions des numéros du set, où qu'elles soient sorties, avec les autres cartes sorties dans ce set. Un set donne leur nombre dans allCount.",
+        "setOrder": "Avec un seul set, le tri par défaut suit la liste officielle : les numéros du set, les autres numéros sortis dedans, puis les cartes SP.",
+        "products": "Route supprimée, avec le champ productCount d'un set.",
+        "events": "Nouveaux champs : kind (tournoi ou produit) sur un événement et, dans ses packs, la date de sortie (releasedAt) et les provenances qu'ils regroupent (from).",
+        "source": "Champ retiré des cartes.",
+        "lists": "Nouveaux paramètres des listes de cartes : demander plusieurs versions d'un coup, accepter les cartes qui n'ont qu'un seul des traits, et mettre un set en premier.",
+        "sleeves": "Nouveau champ card : l'identifiant d'une carte du personnage de la sleeve.",
+        "maxValues": "Un paramètre avec plus de 100 valeurs est maintenant refusé."
+      }
+    },
     "swagger": {
       "lead": "Chaque route de l'API, à essayer directement depuis le navigateur : ouvrez une route, puis « Execute ». Les requêtes partent vers ce serveur, avec les mêmes limites que l'API.",
       "docs": "Documentation",

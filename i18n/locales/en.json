@@ -608,6 +608,30 @@
       "title": "API documentation",
       "description": "Free public REST API for ONE PIECE Card Game cards: routes, parameters, curl examples, limits and an OpenAPI description."
     },
+    "changes": {
+      "title": "Changes",
+      "lead": "What changed in the API since the site opened. A line marked “To adapt” can break a program that already uses it.",
+      "link": "See the latest changes",
+      "kinds": {
+        "added": "New",
+        "changed": "Changed",
+        "breaking": "To adapt"
+      },
+      "items": {
+        "attributes": "The attribute field of a card is now called attributes. The filter keeps its name: attribute=Slash.",
+        "added": "New sort: by the date a card was added to the site. With order=desc, the latest ones come first.",
+        "suggestedFor": "New filter: the cards that go well with a Leader, from the number of the Leader.",
+        "includeReleased": "Only lists what came out in the set, without the promos, prizes and later reprints of its numbers. The releasedCount field of a set follows the same rule.",
+        "all": "New parameter: every print of the numbers of the set, wherever it came out, with the other cards released in it. A set gives their count in allCount.",
+        "setOrder": "With a single set, the default sort follows the official list: the numbers of the set, the other numbers released in it, then the SP cards.",
+        "products": "Route removed, along with the productCount field of a set.",
+        "events": "New fields: kind (tournament or product) on an event, and in its packs, the release date (releasedAt) and the origins they gather (from).",
+        "source": "Field removed from the cards.",
+        "lists": "New parameters for the card lists: ask for several prints at once, accept the cards that have only one of the traits, and put a set first.",
+        "sleeves": "New card field: the id of a card of the character shown on the sleeve.",
+        "maxValues": "A parameter with more than 100 values is now refused."
+      }
+    },
     "swagger": {
       "lead": "Try every API route right from your browser: open a route, then hit “Execute”. Requests go to this server, with the same limits as the API.",
       "docs": "Documentation",

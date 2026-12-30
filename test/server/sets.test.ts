@@ -380,6 +380,15 @@ describe('page /api-docs', () => {
     expect(html).toMatch(/curl &quot;http:\/\/[^&]+\/api\/sets&quot;/)
     expect(html).toContain('integer ≥ 1')
   })
+
+  it('lists the past changes of the API, each with its message', async () => {
+    const html = await $fetch<string>('/api-docs', { responseType: 'text' })
+    expect(html).toContain('href="#changes"')
+    expect(html).toContain('id="changes"')
+    expect(html).toContain('December 28, 2026')
+    expect(html).toContain('now called attributes')
+    expect(html).not.toContain('api.changes.')
+  })
 })
 
 describe('SEO', () => {
