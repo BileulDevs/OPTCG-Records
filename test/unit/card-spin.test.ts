@@ -31,7 +31,7 @@ afterEach(() => {
 })
 
 /** A card 400px wide whose stage starts at 95.5px, and a mouse to play with it. */
-function setUp() {
+function setUp(options?: Parameters<typeof useCardSpin>[2]) {
   const element = () => ({
     value: {
       style: {} as Record<string, string>,
@@ -51,7 +51,7 @@ function setUp() {
     glareBack: element(),
     shadow: element(),
   }
-  const spin = useCardSpin(els, () => false)
+  const spin = useCardSpin(els, () => false, options)
   const mouse = (clientX: number) =>
     ({
       button: 0,
@@ -95,4 +95,39 @@ test('a card on a half pixel is moved to a whole one, and comes to rest straight
 
   expect(els.stage.value.style.left).toBe('0.5px')
   expect(turn()).toBe(0)
+})
+
+test('the click that ends a turn opens nothing, a simple click does', () => {
+  const { spin, mouse } = setUp()
+  const click = () => {
+    const preventDefault = vi.fn()
+    spin.onClick({ detail: 1, preventDefault } as unknown as MouseEvent)
+    return preventDefault
+  }
+
+  spin.onPointerDown(mouse(135.5))
+  spin.onPointerMove(mouse(235.5))
+  spin.onPointerUp(mouse(235.5))
+  expect(click()).toHaveBeenCalled()
+
+  spin.onPointerDown(mouse(135.5))
+  spin.onPointerUp(mouse(135.5))
+  expect(click()).not.toHaveBeenCalled()
+})
+
+test('a card says when it is taken, then when it faces the visitor again', () => {
+  const onTake = vi.fn()
+  const onFaceUp = vi.fn()
+  const { spin, mouse } = setUp({ onTake, onFaceUp })
+
+  spin.onPointerDown(mouse(135.5))
+  spin.onPointerMove(mouse(455.5))
+  runFor(200)
+  spin.onPointerUp(mouse(455.5))
+  runFor(500)
+  expect(onTake).toHaveBeenCalledOnce()
+  expect(onFaceUp).not.toHaveBeenCalled()
+
+  runFor(4000)
+  expect(onFaceUp).toHaveBeenCalled()
 })
