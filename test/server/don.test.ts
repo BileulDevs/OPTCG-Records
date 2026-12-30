@@ -98,6 +98,7 @@ describe('DON!! cards', () => {
       cost: null,
       power: null,
       effects: [],
+      image: '/images/don/en/OP01-DON01_p1',
       variants: ['p1', 'p2'],
       prints: [
         {

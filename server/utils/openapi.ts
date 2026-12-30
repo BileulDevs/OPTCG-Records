@@ -292,20 +292,32 @@ const character = {
 }
 
 export function openApiDocument(origin: string, siteName: string): Json {
-  // id first, as the API returns it.
   const fields = cardFieldsSchema()
-  const card = {
-    ...fields,
-    properties: {
-      id: {
-        type: 'string',
-        description:
-          'Print id, the card number and the variant: "OP01-001", "OP01-001_p1".',
-      },
-      ...(fields.properties as Json),
+  const { sourceUrl, imageUrl, ...own } = fields.properties as Record<
+    string,
+    Json
+  >
+  // In the order of toCardItem.
+  const properties = {
+    id: {
+      type: 'string',
+      description:
+        'Print id, the card number and the variant: "OP01-001", "OP01-001_p1".',
     },
-    required: ['id', ...(fields.required as string[])],
+    ...own,
+    image: {
+      type: 'string',
+      description:
+        'Path of its image on this site, in its language, such as /images/cards/en/OP01-001.webp. To show it elsewhere, put the address of this site before it.',
+    },
+    sourceUrl,
+    imageUrl: {
+      ...imageUrl,
+      description:
+        'Where that image comes from. To show the card, use image: the official site refuses to have its images shown elsewhere.',
+    },
   }
+  const card = { ...fields, properties, required: Object.keys(properties) }
   return {
     openapi: '3.1.0',
     info: {

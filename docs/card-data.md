@@ -50,7 +50,7 @@ The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the 
 
 ## Fields
 
-In the order of the API and the files: the print, the card, its text, what is specific to the print, then the provenance. The API adds `id` first.
+In the order of the API and the files: the print, the card, its text, what is specific to the print, then the provenance. The API adds `id` first and `image`, the path of the image on the site, before the provenance.
 
 | Field              | Format                                                                                  | Special cases                                                                                                                                                                                                                                                                                                                         |
 | ------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

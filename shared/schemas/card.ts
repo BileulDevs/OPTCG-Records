@@ -223,6 +223,8 @@ export type Timing = Effect['timing']
 export type CardItem = CardInput & {
   /** Official print id: "OP01-001", "OP01-001_p1". */
   id: string
+  /** Path of its image on this site, in its language: "/images/cards/en/OP01-001.webp". */
+  image: string
 }
 
 /** A character, by its address and its name: "monkey-d-luffy", "Monkey.D.Luffy". */

@@ -12,6 +12,7 @@ const DAYS: {
   {
     day: '2026-12-30',
     changes: [
+      { key: 'image', kind: 'added', name: 'image' },
       { key: 'characters', kind: 'added', name: '/api/characters' },
       {
         key: 'characterFilter',

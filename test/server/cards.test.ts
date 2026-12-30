@@ -106,6 +106,28 @@ describe('GET /api/cards', () => {
     expect(data[0]).not.toHaveProperty('setId')
   })
 
+  it('gives each card its image on the site, and where it comes from', async () => {
+    const { data } = await $fetch<CardListResponse>('/api/cards?limit=2')
+    expect(data[1]).toMatchObject({
+      id: 'OP01-001_p1',
+      image: '/images/cards/en/OP01-001_p1.webp',
+      imageUrl:
+        'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001_p1.png',
+    })
+  })
+
+  it('has the fields its OpenAPI document describes, in the same order', async () => {
+    const [{ data }, doc] = await Promise.all([
+      $fetch<CardListResponse>('/api/cards?limit=1'),
+      $fetch<{
+        components: { schemas: { Card: { properties: object } } }
+      }>('/api/openapi.json'),
+    ])
+    expect(Object.keys(data[0]!)).toEqual(
+      Object.keys(doc.components.schemas.Card.properties),
+    )
+  })
+
   it('pages with page and limit', async () => {
     const { data, meta } = await $fetch<CardListResponse>(
       '/api/cards?page=2&limit=5',

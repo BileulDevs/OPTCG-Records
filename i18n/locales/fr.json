@@ -678,6 +678,7 @@
         "deleted": "Supprimé"
       },
       "items": {
+        "image": "Nouveau champ sur toutes les cartes : le chemin de leur image sur ce site, par exemple `/images/cards/en/OP01-001.webp`. Mettez l'adresse de ce site devant.",
         "characters": "Nouvelles routes. La première liste les personnages du jeu, chacun avec le nombre de ses cartes, versions, cartes DON!! et sleeves. La seconde, `/api/characters/zoro`, donne un seul personnage, avec ses couleurs et ses plus belles versions.",
         "characterFilter": "Nouveau filtre : les cartes et les cartes DON!! d'un personnage, y compris celles qu'il partage avec d'autres. Les sleeves l'ont aussi : `/api/sleeves?character=zoro`.",
         "characterField": "Une carte demandée par son numéro et une sleeve ont ce nouveau champ : les personnages qu'elles montrent, avec leur nom et le `slug` qui donne leur adresse.",

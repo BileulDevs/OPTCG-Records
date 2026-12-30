@@ -16,6 +16,14 @@ export const CARD_INCLUDE = {
 
 type CardRow = Prisma.CardGetPayload<{ include: typeof CARD_INCLUDE }>
 
+/** Path of a print's image on the site. DON!! images keep their own folder. */
+export function cardImage(id: string, language: string): string {
+  const lang = language.toLowerCase()
+  return id.includes('-DON')
+    ? `/images/don/${lang}/${id}`
+    : `/images/cards/${lang}/${id}.webp`
+}
+
 export function toCardItem(row: CardRow): CardItem {
   const {
     id,
@@ -29,13 +37,17 @@ export function toCardItem(row: CardRow): CardItem {
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
+  const { sourceUrl, imageUrl, ...card } = CardInputSchema.parse({
+    ...fields,
+    set: set.code,
+    events: events.map((e) => e.code),
+  })
   return {
     id,
-    ...CardInputSchema.parse({
-      ...fields,
-      set: set.code,
-      events: events.map((e) => e.code),
-    }),
+    ...card,
+    image: cardImage(id, card.language),
+    sourceUrl,
+    imageUrl,
   }
 }
 
