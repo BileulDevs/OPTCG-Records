@@ -390,6 +390,7 @@ describe('page /api-docs', () => {
     })
     expect(html).toContain('December 28, 2026')
     expect(html).toContain('for Leaders only')
+    expect(html.match(/<\/svg> Deleted/g)).toHaveLength(2)
     expect(html).toMatch(/<code[^>]*>allCount<\/code>/)
     expect(html).not.toContain('api.changes.')
   })

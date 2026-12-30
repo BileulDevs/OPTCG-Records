@@ -610,12 +610,13 @@
     },
     "changes": {
       "title": "変更履歴",
-      "lead": "サイト公開以降のAPIの変更点です。「要対応」の項目は、すでにAPIを利用しているプログラムに影響することがあります。",
+      "lead": "サイト公開以降のAPIの変更点です。「要対応」と「削除」の項目は、すでにAPIを利用しているプログラムに影響することがあります。",
       "link": "最新の変更を見る",
       "kinds": {
         "added": "追加",
         "changed": "変更",
-        "breaking": "要対応"
+        "breaking": "要対応",
+        "deleted": "削除"
       },
       "items": {
         "attributes": "カードの属性（Slash、Strikeなど）は`attributes`フィールドに変わり、`attribute`フィールドはなくなりました。絞り込みは変わりません：`attribute=Slash`。",

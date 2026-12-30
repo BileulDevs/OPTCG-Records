@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import type { ApiChangeKind } from '~/components/ApiChangeTag.vue'
+
 const { date } = useFormat()
 
 // Newest first, by the day it went online. A message puts the names of the API between
 // backticks; the address stays out of it, where braces are placeholders.
-const DAYS = [
+const DAYS: {
+  day: string
+  changes: { key: string; kind: ApiChangeKind; name: string }[]
+}[] = [
   {
     day: '2026-12-28',
     changes: [
@@ -40,7 +45,7 @@ const DAYS = [
   {
     day: '2026-12-25',
     changes: [
-      { key: 'products', kind: 'breaking', name: '/api/sets/{code}/products' },
+      { key: 'products', kind: 'deleted', name: '/api/sets/{code}/products' },
     ],
   },
   {
@@ -50,7 +55,7 @@ const DAYS = [
   {
     day: '2026-12-17',
     changes: [
-      { key: 'source', kind: 'breaking', name: 'source' },
+      { key: 'source', kind: 'deleted', name: 'source' },
       { key: 'ids', kind: 'added', name: '/api/cards?id=OP01-001,OP01-001_p1' },
       { key: 'traitMatch', kind: 'added', name: '/api/cards?traitMatch=any' },
       { key: 'firstSet', kind: 'added', name: '/api/cards?firstSet=OP-05' },
@@ -92,15 +97,7 @@ usePageSeo(() => ({
         <ul class="min-w-0 space-y-6">
           <li v-for="change in changes" :key="change.key">
             <p class="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span
-                class="rounded-[4px] border px-2 py-0.5 text-xs"
-                :class="
-                  change.kind === 'breaking'
-                    ? 'border-yolk bg-yolk font-medium text-on-yolk'
-                    : 'border-line-strong text-muted'
-                "
-                >{{ $t(`api.changes.kinds.${change.kind}`) }}</span
-              >
+              <ApiChangeTag :kind="change.kind" />
               <code class="font-mono text-sm break-all">{{ change.name }}</code>
             </p>
             <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">

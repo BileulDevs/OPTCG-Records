@@ -610,12 +610,13 @@
     },
     "changes": {
       "title": "Changelog",
-      "lead": "Ce qui a changé dans l'API depuis l'ouverture du site. Une ligne « À adapter » peut casser un programme qui l'utilise déjà.",
+      "lead": "Ce qui a changé dans l'API depuis l'ouverture du site. Une ligne « À adapter » ou « Supprimé » peut casser un programme qui l'utilise déjà.",
       "link": "Voir les derniers changements",
       "kinds": {
         "added": "Nouveau",
         "changed": "Modifié",
-        "breaking": "À adapter"
+        "breaking": "À adapter",
+        "deleted": "Supprimé"
       },
       "items": {
         "attributes": "Les attributs d'une carte (Slash, Strike…) sont maintenant dans le champ `attributes` ; le champ `attribute` n'existe plus. Le filtre n'a pas changé : `attribute=Slash`.",

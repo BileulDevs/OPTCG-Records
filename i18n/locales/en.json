@@ -610,12 +610,13 @@
     },
     "changes": {
       "title": "Changelog",
-      "lead": "What changed in the API since the site opened. A line marked “Breaking” can break a program that already uses it.",
+      "lead": "What changed in the API since the site opened. A line marked “Breaking” or “Deleted” can break a program that already uses it.",
       "link": "See the latest changes",
       "kinds": {
         "added": "New",
         "changed": "Changed",
-        "breaking": "Breaking"
+        "breaking": "Breaking",
+        "deleted": "Deleted"
       },
       "items": {
         "attributes": "The attributes of a card (Slash, Strike…) are now in the `attributes` field; the `attribute` field no longer exists. The filter has not changed: `attribute=Slash`.",
