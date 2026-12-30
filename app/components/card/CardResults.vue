@@ -17,7 +17,11 @@ const details = computed(() => props.error?.data?.error.details ?? [])
 </script>
 
 <template>
-  <section :aria-label="$t('results.label')" class="min-w-0">
+  <section
+    id="results"
+    :aria-label="$t('results.label')"
+    class="min-w-0 scroll-mt-28"
+  >
     <StatePanel
       v-if="error"
       tone="error"

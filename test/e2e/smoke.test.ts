@@ -239,6 +239,19 @@ describe('smoke journeys', () => {
     await reprint.first().waitFor({ state: 'detached' })
   })
 
+  it('starts the next page of a list at its top', async () => {
+    const page = await createPage('/cards?limit=5', phone)
+    await page.getByRole('link', { name: 'Next' }).click()
+    await page.waitForURL(/page=2/)
+    await expect
+      .poll(() =>
+        page
+          .locator('#results')
+          .evaluate((list) => Math.round(list.getBoundingClientRect().top)),
+      )
+      .toBe(112)
+  })
+
   it('names the cards of the sleeve simulator', async () => {
     const page = await createPage('/sleeves', english)
     await page

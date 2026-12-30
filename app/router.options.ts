@@ -26,7 +26,8 @@ function marginTop(hash: string): number {
 
 export default {
   // Back and forward come back where the visitor was, once the page has its content;
-  // a new page starts at the top; a query change (filters, variant) keeps the scroll.
+  // a new page starts at the top; a query change (filters, variant) keeps the scroll, but the
+  // next page of a list starts at the top of the list.
   // Like Nuxt's own scrollBehavior, the scroll waits for the old page to finish fading
   // out (page transition): moving it while it is still shown makes it jump for a frame.
   scrollBehavior(to, from, savedPosition) {
@@ -34,8 +35,11 @@ export default {
     const router = useRouter()
     if (from === START_LOCATION) return savedPosition ?? false
     if (to.path === from.path && !savedPosition) {
-      return to.hash && to.hash !== from.hash
-        ? { el: to.hash, top: marginTop(to.hash) }
+      const nextPage = to.query.page && to.query.page !== from.query.page
+      const target =
+        to.hash && to.hash !== from.hash ? to.hash : nextPage && '#results'
+      return target && document.querySelector(target)
+        ? { el: target, top: marginTop(target) }
         : false
     }
     return new Promise((resolve) => {
