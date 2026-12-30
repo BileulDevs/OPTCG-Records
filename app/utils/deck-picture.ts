@@ -73,7 +73,7 @@ export interface DeckPicture {
 
 async function loadImage(card: CardItem): Promise<HTMLImageElement | null> {
   const image = new Image()
-  image.src = cardImageUrl(card)
+  image.src = card.image
   // Without its picture, a card still shows its number.
   return image.decode().then(
     () => image,
