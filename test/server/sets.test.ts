@@ -314,6 +314,27 @@ describe('pages /sets and /sets/:code', () => {
     }
   })
 
+  it('links a card to Cardmarket from the day its set is out', async () => {
+    const pageWithSetOut = async (releasedAt: Date | null) => {
+      await prisma.cardSet.update({
+        where: { code: 'OP-01' },
+        data: { releasedAt },
+      })
+      await clearApiCache()
+      return page('/cards/OP01-006?variant=r1')
+    }
+    try {
+      expect(await pageWithSetOut(new Date('2099-01-29'))).not.toContain(
+        'cardmarket.com',
+      )
+      expect(await pageWithSetOut(new Date())).toContain('cardmarket.com')
+      expect(await pageWithSetOut(null)).toContain('cardmarket.com')
+    } finally {
+      await loadFixtures(prisma)
+      await clearApiCache()
+    }
+  })
+
   it('answers the 404 page for an unknown set', async () => {
     const response = await fetch('/sets/OP-99')
     expect(response.status).toBe(404)
