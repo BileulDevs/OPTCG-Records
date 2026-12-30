@@ -134,16 +134,21 @@ const SORT_ORDER: (typeof SORT_FIELDS)[number][] = [
 const form = useTemplateRef('form')
 const router = useRouter()
 
-// A filter change starts again from page 1; sort and order keep their defaults out of the URL.
+const sorting = computed(() => catalogueQuery(props.query))
+
+// A filter change starts again from page 1; sort and order enter the URL once picked, as
+// their defaults depend on the set.
 function apply(event?: Event) {
   clearTimeout(searchTimer)
   if (!form.value) return
   const query = formQuery(form.value)
+  const changed = (event?.target as HTMLSelectElement | null)?.name
   if (!query.set) delete query.includeReleased
-  else if ((event?.target as HTMLSelectElement | null)?.name === 'set')
-    query.includeReleased = ['true']
-  if (query.sort?.[0] === DEFAULT_SORT) delete query.sort
-  if (query.order?.[0] === 'asc') delete query.order
+  else if (changed === 'set') query.includeReleased = ['true']
+  const isDefault = (name: string) =>
+    name !== changed && !queryValue(props.query, name)
+  if (isDefault('sort')) delete query.sort
+  if (isDefault('order')) delete query.order
   router.push({ path: '/cards', query })
 }
 
@@ -433,14 +438,14 @@ async function pickArtist() {
         <select
           id="filter-sort"
           name="sort"
-          :value="queryValue(query, 'sort') || DEFAULT_SORT"
+          :value="queryValue(sorting, 'sort') || DEFAULT_SORT"
           class="field"
         >
           <option
             v-for="field in SORT_ORDER"
             :key="field"
             :value="field"
-            :selected="field === (queryValue(query, 'sort') || DEFAULT_SORT)"
+            :selected="field === (queryValue(sorting, 'sort') || DEFAULT_SORT)"
           >
             {{ $t(`filters.sort.${field}`) }}
           </option>
@@ -453,13 +458,13 @@ async function pickArtist() {
         <select
           id="filter-order"
           name="order"
-          :value="queryValue(query, 'order') || 'asc'"
+          :value="queryValue(sorting, 'order') || 'asc'"
           class="field"
         >
           <option value="asc">{{ $t('filters.asc') }}</option>
           <option
             value="desc"
-            :selected="queryValue(query, 'order') === 'desc'"
+            :selected="queryValue(sorting, 'order') === 'desc'"
           >
             {{ $t('filters.desc') }}
           </option>

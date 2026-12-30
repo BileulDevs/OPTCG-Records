@@ -5,12 +5,12 @@ import type { ApiErrorBody } from '#shared/schemas/error'
 import type { FetchError } from 'ofetch'
 
 const route = useRoute()
-// The URL is the filter state: its query goes to the API as is, and the API validates it.
+// The URL is the filter state: its query goes to the API, which validates it.
 const { data, status, error } = await useFetch<
   CardListResponse,
   FetchError<ApiErrorBody>
 >('/api/cards', {
-  query: computed(() => route.query),
+  query: computed(() => catalogueQuery(route.query)),
 })
 const { data: sets } = await useFetch<SetResponse[]>('/api/sets')
 

@@ -520,16 +520,20 @@ describe('page /cards', () => {
     expect(html).toMatch(/value="Green"[^>]*checked|checked[^>]*value="Green"/)
   })
 
-  it('lists the oldest set first by default', async () => {
-    const html = await page('')
-    expect(html.indexOf('href="/cards/OP01-')).toBeGreaterThan(0)
-    expect(html.indexOf('href="/cards/OP01-')).toBeLessThan(
-      html.indexOf('href="/cards/EB01-') >>> 0,
-    )
+  it('lists the last cards added first, unless a sort or a set is asked', async () => {
+    await prisma.card.update({
+      where: { id: 'OP01-037' },
+      data: { createdAt: new Date('2100-01-02') },
+    })
+    const first = async (query: string) =>
+      (await page(query)).match(/href="\/cards\/([A-Z0-9]+-\d+)/)?.[1]
+    expect(await first('')).toBe('OP01-037')
+    expect(await first('?sort=release')).toBe('OP01-001')
+    expect(await first('?set=OP-01')).toBe('OP01-001')
   })
 
   it('pages the results', async () => {
-    const html = await page('?limit=5&page=2')
+    const html = await page('?sort=release&limit=5&page=2')
     expect(html).toContain('Page 2 of 3')
     // By release date, page 1 is the five prints of OP-01 and page 2 opens on OP-02.
     expect(html).toContain('OP02-')
@@ -673,12 +677,23 @@ describe('card images', () => {
 })
 
 describe('filters of the page /cards', () => {
-  it('shows the choices of the address before the page is hydrated', async () => {
-    const html = await $fetch<string>('/cards?sort=name&order=desc')
-    const chosen = html.match(/<option value="[^"]*" selected/g)
-    for (const value of ['name', 'desc'])
-      expect(chosen).toContain(`<option value="${value}" selected`)
-  })
+  it.each([
+    { query: '?sort=name&order=desc', chosen: ['name', 'desc'] },
+    { query: '?sort=name', chosen: ['name'] },
+    { query: '?set=OP-01', chosen: ['release'] },
+    { query: '', chosen: ['added', 'desc'] },
+  ])(
+    'shows the choices of /cards$query before the page is hydrated',
+    async ({ query, chosen }) => {
+      const html = await $fetch<string>(`/cards${query}`)
+      const form = html.split('id="filter-sort"')[1]!.split('</form>')[0]!
+      expect(
+        [...form.matchAll(/<option value="([^"]*)" selected/g)].map(
+          (m) => m[1],
+        ),
+      ).toEqual(chosen)
+    },
+  )
 })
 
 describe('GET /api/traits and /api/artists', () => {

@@ -179,6 +179,31 @@ describe('smoke journeys', () => {
     expect(await axeViolations(page)).toEqual([])
   })
 
+  it('keeps a sort in the address only once it is picked', async () => {
+    const page = await createPage('/cards', english)
+    const sort = page.locator('#filter-sort')
+    const order = page.locator('#filter-order')
+    const shows = async (search: string, sorting: string) => {
+      await page.waitForURL((address) => address.search === search)
+      await expect
+        .poll(async () => [await sort.inputValue(), await order.inputValue()])
+        .toEqual(sorting.split(' '))
+    }
+    await shows('', 'added desc')
+    await page.locator('#filter-set').selectOption('OP-02')
+    await shows('?set=OP-02&includeReleased=true', 'release asc')
+    await page.locator('#filter-set').selectOption('')
+    await shows('', 'added desc')
+    await order.selectOption('asc')
+    await shows('?order=asc', 'added asc')
+    await page.getByRole('link', { name: 'Reset' }).click()
+    await shows('', 'added desc')
+    await sort.selectOption('name')
+    await shows('?sort=name', 'name asc')
+    await order.selectOption('desc')
+    await shows('?sort=name&order=desc', 'name desc')
+  })
+
   it('shows a card and switches to another print', async () => {
     const page = await createPage('/cards/OP01-001', english)
     const prints = page.locator('section[aria-labelledby="variants-title"]')
