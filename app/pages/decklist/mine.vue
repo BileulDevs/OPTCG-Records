@@ -95,7 +95,7 @@ useSeoMeta({ robots: 'noindex' })
       >
         <template v-if="leader">
           <img
-            :src="cardImageUrl(leader)"
+            :src="leader.image"
             alt=""
             class="absolute inset-y-0 right-0 -z-10 h-full w-3/5 object-cover object-[50%_18%] transition-transform duration-500 group-hover:scale-105"
           />
