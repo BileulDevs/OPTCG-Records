@@ -25,6 +25,7 @@ const LABELLED = new Set([
   'trait',
   'artist',
   'event',
+  'character',
   'costMin',
   'costMax',
   'powerMin',

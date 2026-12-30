@@ -158,7 +158,8 @@
       "powerMax": "Puissance ≤ {value}",
       "remove": "(retirer ce filtre)",
       "clearAll": "Tout effacer",
-      "event": "Événement : {value}"
+      "event": "Événement : {value}",
+      "character": "Personnage : {value}"
     },
     "setFamilies": {
       "OP": "Boosters",

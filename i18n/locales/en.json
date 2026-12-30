@@ -158,7 +158,8 @@
       "powerMax": "Power ≤ {value}",
       "remove": "(remove this filter)",
       "clearAll": "Clear all",
-      "event": "Event: {value}"
+      "event": "Event: {value}",
+      "character": "Character: {value}"
     },
     "setFamilies": {
       "OP": "Boosters",

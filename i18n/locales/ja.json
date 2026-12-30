@@ -158,7 +158,8 @@
       "powerMax": "パワー{value}以下",
       "remove": "（この条件を外す）",
       "clearAll": "すべてクリア",
-      "event": "イベント：{value}"
+      "event": "イベント：{value}",
+      "character": "キャラクター：{value}"
     },
     "setFamilies": {
       "OP": "ブースターパック",

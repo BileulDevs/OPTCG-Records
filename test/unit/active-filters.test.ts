@@ -23,6 +23,7 @@ describe('activeFilters', () => {
         sort: 'power',
         page: '2',
         artist: 'Oda',
+        character: 'Nami',
       },
       t,
     )
@@ -37,6 +38,7 @@ describe('activeFilters', () => {
       'Jouée',
       'Bloqueur',
       'Illustrateur : Oda',
+      'Personnage : Nami',
     ])
   })
 
