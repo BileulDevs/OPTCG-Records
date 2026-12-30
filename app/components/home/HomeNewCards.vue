@@ -180,7 +180,7 @@ const arrows = computed(() => [
         >
           <span class="sr-only">{{ card.name }}</span>
           <CardImage
-            :src="cardImageUrl(card)"
+            :src="card.image"
             alt=""
             class="shadow-[0_16px_40px_-10px_rgb(0_0_0/0.9)]"
           />
