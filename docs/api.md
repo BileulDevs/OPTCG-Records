@@ -337,13 +337,15 @@ The official list of restrictions, without pagination: those in force first, new
         "code": "EB05-001",
         "name": "Jewelry Bonney",
         "type": "Character",
-        "colors": ["Red"]
+        "colors": ["Red"],
+        "image": "/images/cards/en/EB05-001.webp"
       },
       {
         "code": "OP13-001",
         "name": "Monkey.D.Luffy",
         "type": "Leader",
-        "colors": ["Red", "Green"]
+        "colors": ["Red", "Green"],
+        "image": "/images/cards/en/OP13-001.webp"
       }
     ],
     "maxCopies": null,
@@ -385,6 +387,7 @@ The block rotation of the Standard Regulation: the current season, the blocks an
       "name": "Nami",
       "type": "Character",
       "colors": ["Red"],
+      "image": "/images/cards/en/OP01-016.webp",
       "block": "1",
       "treatedAs": "X"
     }

@@ -1040,6 +1040,10 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   name: { type: ['string', 'null'] },
                   type: { enum: [...CARD_TYPES, null] },
                   colors: { type: 'array', items: { enum: [...COLORS] } },
+                  image: {
+                    type: ['string', 'null'],
+                    description: 'Path of the image of its base print.',
+                  },
                   block: {
                     type: 'string',
                     description: 'Oldest block it prints.',
@@ -1055,6 +1059,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   'name',
                   'type',
                   'colors',
+                  'image',
                   'block',
                   'treatedAs',
                 ],
@@ -1074,7 +1079,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             cards: {
               type: 'array',
               description:
-                'The card, or the two cards of a PAIR, described by their base print; name and type are null for a number not in the database.',
+                'The card, or the two cards of a PAIR, described by their base print; name, type and image are null for a number not in the database.',
               items: {
                 type: 'object',
                 properties: {
@@ -1082,8 +1087,9 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   name: { type: ['string', 'null'] },
                   type: { enum: [...CARD_TYPES, null] },
                   colors: { type: 'array', items: { enum: [...COLORS] } },
+                  image: { type: ['string', 'null'] },
                 },
-                required: ['code', 'name', 'type', 'colors'],
+                required: ['code', 'name', 'type', 'colors', 'image'],
               },
             },
             maxCopies: {

@@ -24,6 +24,8 @@ beforeAll(async () => {
         sourceUrl: 'https://en.onepiece-cardgame.com/topics/029.php',
       },
       { kind: 'BANNED', cardCodes: ['OP01-006'], effectiveFrom: '2024-06-21' },
+      // A number the dataset does not have.
+      { kind: 'BANNED', cardCodes: ['OP99-001'], effectiveFrom: '2024-01-01' },
       {
         kind: 'PAIR',
         cardCodes: ['OP01-001', 'ST11-005'],
@@ -47,12 +49,13 @@ describe('GET /api/restrictions/banlist', () => {
     expect(list.map((r) => [r.kind, r.cards.map((c) => c.code)])).toEqual([
       ['PAIR', ['OP01-001', 'ST11-005']],
       ['BANNED', ['OP01-006']],
+      ['BANNED', ['OP99-001']],
       ['BANNED', ['OP02-024']],
     ])
   })
 
   it('gives each card its name, type and colors, from its base print', async () => {
-    const [pair, banned, lifted] = await banlist()
+    const [pair, banned, missing, lifted] = await banlist()
     expect(pair).toEqual({
       kind: 'PAIR',
       cards: [
@@ -61,6 +64,7 @@ describe('GET /api/restrictions/banlist', () => {
           name: 'Roronoa Zoro',
           type: 'Leader',
           colors: ['Red'],
+          image: '/images/cards/en/OP01-001.webp',
         },
         expect.objectContaining({ code: 'ST11-005', type: 'Event' }),
       ],
@@ -70,6 +74,9 @@ describe('GET /api/restrictions/banlist', () => {
       sourceUrl: null,
     })
     expect(banned!.liftedAt).toBeNull()
+    expect(missing!.cards).toEqual([
+      { code: 'OP99-001', name: null, type: null, colors: [], image: null },
+    ])
     expect(lifted).toMatchObject({
       effectiveFrom: '2023-12-08',
       liftedAt: '2026-04-01',
@@ -95,6 +102,7 @@ describe('GET /api/restrictions/blocks', () => {
       expect.objectContaining({
         code: 'OP01-006',
         type: 'Character',
+        image: '/images/cards/en/OP01-006.webp',
         block: '1',
         treatedAs: 'X',
       }),

@@ -7,17 +7,34 @@ import type {
 
 const day = (date: Date) => date.toISOString().slice(0, 10)
 
-/** Cards by number, from their base print; name and type null for a number not in the base. */
+/** Cards by number, from their base print; name, type and image null for a number not in the base. */
 export async function describeCards(
   codes: string[],
 ): Promise<(code: string) => RestrictionCard> {
   const prints = await prisma.card.findMany({
     where: { code: { in: codes }, artVariant: null },
-    select: { code: true, name: true, type: true, colors: true },
+    select: {
+      code: true,
+      name: true,
+      type: true,
+      colors: true,
+      language: true,
+    },
   })
-  const byCode = new Map(prints.map((p) => [p.code, p]))
+  const byCode = new Map(
+    prints.map(({ language, ...print }) => [
+      print.code,
+      { ...print, image: cardImage(print.code, language) },
+    ]),
+  )
   return (code) =>
-    byCode.get(code) ?? { code, name: null, type: null, colors: [] }
+    byCode.get(code) ?? {
+      code,
+      name: null,
+      type: null,
+      colors: [],
+      image: null,
+    }
 }
 
 export async function listRestrictions(): Promise<RestrictionResponse[]> {
