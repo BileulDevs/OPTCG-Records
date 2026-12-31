@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { queryValues, withoutEmptyParams } from '../../app/utils/query'
+import {
+  catalogueQuery,
+  queryValues,
+  withoutEmptyParams,
+} from '../../app/utils/query'
 
 describe('queryValues', () => {
   it('splits a list on commas or repetition', () => {
@@ -21,6 +25,26 @@ describe('queryValues', () => {
       queryValues({ trait: ['Straw Hat Crew', 'Land of Wano'] }, 'trait'),
     ).toEqual(['Straw Hat Crew', 'Land of Wano'])
     expect(queryValues({ q: 'monkey, d' }, 'q')).toEqual(['monkey, d'])
+  })
+})
+
+describe('catalogueQuery', () => {
+  it('asks for the last cards added when the address has no sort', () => {
+    const latest = { sort: 'added', order: 'desc' }
+    expect(catalogueQuery({ color: 'Red' })).toEqual({
+      color: 'Red',
+      ...latest,
+    })
+    expect(catalogueQuery({ sort: '', order: '' })).toEqual(latest)
+    expect(catalogueQuery({ order: 'asc' })).toEqual({
+      ...latest,
+      order: 'asc',
+    })
+  })
+
+  it('leaves the sort of the address and the order of a set to the API', () => {
+    for (const query of [{ sort: 'cost' }, { set: 'OP-17' }])
+      expect(catalogueQuery(query)).toEqual(query)
   })
 })
 

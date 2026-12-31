@@ -25,7 +25,7 @@ const { data, error } = useFetch<CardResponse>(
 const choices = computed<CardItem[]>(() => {
   if (!data.value) return [props.card]
   const { variants: _v, prints, ...base } = data.value
-  return prints.map(({ imageLanguages: _l, ...print }) => ({
+  return prints.map(({ imageLanguages: _l, images: _i, ...print }) => ({
     ...base,
     ...print,
   }))
@@ -48,7 +48,7 @@ const isLeader = computed(() => props.card.type === 'Leader')
     <div class="grid gap-6 p-5 sm:grid-cols-[2fr_3fr] sm:gap-8 sm:p-7">
       <CardImage
         :key="shown.id"
-        :src="cardImageUrl(shown)"
+        :src="shown.image"
         :alt="`${shown.name} (${shown.id})`"
         eager
         class="mx-auto max-w-60 sm:max-w-none"
@@ -107,7 +107,7 @@ const isLeader = computed(() => props.card.type === 'Leader')
               <span class="sr-only"
                 >{{ print.id }} · {{ rarityLabel(print) }}</span
               >
-              <CardImage :src="cardImageUrl(print)" alt="" />
+              <CardImage :src="print.image" alt="" />
             </button>
             <p v-if="canEdit" class="mt-2 text-center">
               <button

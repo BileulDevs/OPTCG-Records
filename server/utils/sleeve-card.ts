@@ -1,5 +1,6 @@
 // The card shown in a sleeve of the simulator until the visitor picks one.
 import type { Card } from '../generated/prisma/client.ts'
+import { namesIn } from './character-names.ts'
 
 export type Print = Pick<
   Card,
@@ -10,39 +11,49 @@ export type Print = Pick<
 const TIERS = ['MANGA', 'TR', 'SP', 'SEC', 'SR', 'L', 'R', 'UC', 'C', 'P']
 
 /** "Red ver. Monkey.D.Luffy ②" → "Monkey.D.Luffy", "Luffy & Ace" → "Luffy". */
-export function characterName(character: string): string {
-  return character
-    .replace(/^.*\bver\.\s*/i, '')
-    .split('&')[0]!
-    .replace(/[②-⑳]/g, '')
-    .trim()
-}
+export const characterName = (character: string): string =>
+  namesIn(character)[0]!
+
+type Ranked = Omit<Print, 'id' | 'name'>
 
 /** The best tier, then the best rarity, then English, then the latest variant. */
-function score(print: Print): number[] {
-  const tier = TIERS.findIndex((t) =>
-    [print.rarity, ...print.specialRarities].includes(t),
+function score(print: Ranked, tiers: string[]): number[] {
+  const tier = tiers.findIndex(
+    (t) => t === print.rarity || print.specialRarities.includes(t),
   )
   return [
     -tier,
-    -TIERS.indexOf(print.rarity),
+    -tiers.indexOf(print.rarity),
     print.language === 'EN' ? 1 : 0,
-    Number(print.artVariant?.slice(1) ?? 0),
+    Number.parseInt(print.artVariant?.slice(1) ?? '0'),
   ]
 }
 
-function compare(a: number[], b: number[]): number {
-  const i = a.findIndex((value, k) => value !== b[k])
-  return i < 0 ? 0 : a[i]! - b[i]!
-}
+const sorter =
+  (tiers: string[]) =>
+  (a: Ranked, b: Ranked): number => {
+    const [x, y] = [score(a, tiers), score(b, tiers)]
+    const i = x.findIndex((value, k) => value !== y[k])
+    return i < 0 ? 0 : y[i]! - x[i]!
+  }
+
+/** Sorts prints, the highest first; a trophy counts as its printed rarity. */
+export const byRank = sorter(TIERS)
+
+/** Sorts prints of any kind, the rarest first: the trophies on top, the DON!! last. */
+export const byRarity = sorter([
+  'TROPHY',
+  ...TIERS,
+  'GOLD',
+  'FOIL',
+  'PROMO',
+  'STANDARD',
+])
 
 /** Id of the highest print of a character; null when no card has that name (a fruit, a pattern). */
 export function highestPrint(name: string, prints: Print[]): string | null {
   const own = prints.filter(
     (p) => p.name.startsWith(name) && TIERS.includes(p.rarity),
   )
-  if (!name || !own.length) return null
-  return own.reduce((best, p) =>
-    compare(score(p), score(best)) > 0 ? p : best,
-  ).id
+  return name ? (own.sort(byRank)[0]?.id ?? null) : null
 }

@@ -39,6 +39,8 @@ export interface RestrictionCard {
   name: string | null
   type: CardItem['type'] | null
   colors: CardItem['colors']
+  /** Path of its image, "/images/cards/en/OP02-024.webp"; null for a number not in the base. */
+  image: string | null
 }
 
 /** GET /api/restrictions/banlist: one entry, its cards described. */

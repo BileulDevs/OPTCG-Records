@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
+import sharp from 'sharp'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { SetResponse } from '../../shared/schemas/card'
 import type { CardListResponse } from '../../shared/schemas/card-list'
@@ -314,10 +315,52 @@ describe('pages /sets and /sets/:code', () => {
     }
   })
 
+  it('links a card to Cardmarket from the day its set is out', async () => {
+    const pageWithSetOut = async (releasedAt: Date | null) => {
+      await prisma.cardSet.update({
+        where: { code: 'OP-01' },
+        data: { releasedAt },
+      })
+      await clearApiCache()
+      return page('/cards/OP01-006?variant=r1')
+    }
+    try {
+      expect(await pageWithSetOut(new Date('2099-01-29'))).not.toContain(
+        'cardmarket.com',
+      )
+      expect(await pageWithSetOut(new Date())).toContain('cardmarket.com')
+      expect(await pageWithSetOut(null)).toContain('cardmarket.com')
+    } finally {
+      await loadFixtures(prisma)
+      await clearApiCache()
+    }
+  })
+
   it('answers the 404 page for an unknown set', async () => {
     const response = await fetch('/sets/OP-99')
     expect(response.status).toBe(404)
     expect(await response.text()).toContain('Set not found')
+  })
+})
+
+describe('page /cards/:code asked by the id of a version', () => {
+  const ask = (path: string) => fetch(path, { redirect: 'manual' })
+
+  it.each([
+    ['/cards/OP01-001_p1', '/cards/OP01-001?variant=p1'],
+    ['/cards/OP01-006_r1?lang=fr', '/cards/OP01-006?lang=fr&variant=r1'],
+    ['/cards/OP05-119_p1-JP', '/cards/OP05-119?variant=p1-JP'],
+    ['/cards/op01-001_P1', '/cards/OP01-001?variant=p1'],
+  ])('leads %s to %s', async (path, target) => {
+    const response = await ask(path)
+    expect(response.status).toBe(301)
+    expect(response.headers.get('location')).toBe(target)
+  })
+
+  it('finds a card number in capitals only', async () => {
+    expect((await ask('/cards/OP01-001')).status).toBe(200)
+    expect((await ask('/cards/op01-001')).status).toBe(404)
+    expect((await ask('/cards/OP01-001_x1')).status).toBe(404)
   })
 })
 
@@ -334,8 +377,23 @@ describe('page /api-docs', () => {
     }
     expect(html).toContain('href="/api/openapi.json"')
     expect(html).toContain('120 requests per minute')
+    expect(html).toContain('A link back to Test site')
     expect(html).toMatch(/curl &quot;http:\/\/[^&]+\/api\/sets&quot;/)
     expect(html).toContain('integer ≥ 1')
+  })
+
+  it('lists the past changes of the API on their page, each with its message', async () => {
+    const docs = await $fetch<string>('/api-docs', { responseType: 'text' })
+    expect(docs).toContain('href="/api-docs/changelog"')
+
+    const html = await $fetch<string>('/api-docs/changelog', {
+      responseType: 'text',
+    })
+    expect(html).toContain('December 28, 2026')
+    expect(html).toContain('for Leaders only')
+    expect(html.match(/<\/svg> Deleted/g)).toHaveLength(2)
+    expect(html).toMatch(/<code[^>]*>allCount<\/code>/)
+    expect(html).not.toContain('api.changes.')
   })
 })
 
@@ -478,11 +536,17 @@ describe('SEO', () => {
       ],
       ['/sets', 'Sets · Test site'],
       ['/sets/OP-01', 'OP-01 · Set · Test site'],
+      ['/characters', 'ONE PIECE Card Game Characters · Test site'],
+      [
+        '/characters/a-z',
+        'ONE PIECE Card Game Characters from A to Z · Test site',
+      ],
       ['/restrictions', 'Banlist · Test site'],
       ['/restrictions/blocks', 'Block rotation · Test site'],
       ['/decklist/check', 'Check a deck · Test site'],
       ['/decklist/mine', 'My decks · Test site'],
       ['/api-docs', 'API documentation · Test site'],
+      ['/api-docs/changelog', 'API changelog · Test site'],
     ] as const) {
       const page = await html(path)
       expect(page, path).toContain(`<title>${title}</title>`)
@@ -493,8 +557,10 @@ describe('SEO', () => {
   it('lists the pages, sets, events and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    // 10 site pages (with the two of the restrictions and of the decklist, without Swagger UI), 5 sets, 1 event, 12 prints.
-    expect(xml.match(/<url>/g)).toHaveLength(10 + 5 + 1 + 12)
+    // 13 site pages (with the two of the characters, of the restrictions and of the decklist,
+    // without Swagger UI), 5 sets, 2 events, 12 prints; no character: each has a single card here.
+    expect(xml.match(/<url>/g)).toHaveLength(13 + 5 + 2 + 12)
+    expect(xml).toContain('/api-docs/changelog</loc>')
     expect(xml).not.toContain('/api-docs/swagger')
     expect(xml).toMatch(/<loc>http:\/\/[^<]+\/restrictions<\/loc>/)
     expect(xml).toMatch(
@@ -518,6 +584,32 @@ describe('SEO', () => {
     const robots = await html('/robots.txt')
     expect(robots).toContain('Disallow: /api/')
     expect(robots).toMatch(/Sitemap: http:\/\/site\.test\/sitemap\.xml/)
+  })
+
+  it('can be installed as an app: a manifest on every page, with its icons', async () => {
+    for (const path of ['/', '/decklist']) {
+      expect(await html(path), path).toMatch(
+        /<link rel="manifest" href="\/manifest\.webmanifest"/,
+      )
+    }
+    const response = await fetch('/manifest.webmanifest')
+    expect(response.headers.get('content-type')).toMatch(
+      /^application\/manifest\+json/,
+    )
+    const manifest = await response.json()
+    expect(manifest).toMatchObject({
+      name: 'Test site',
+      start_url: '/',
+      display: 'standalone',
+    })
+    // Chrome asks for an icon of 192 px and one of 512 px.
+    expect(manifest.icons).toHaveLength(3)
+    for (const { src, sizes } of manifest.icons) {
+      const icon = await fetch(src)
+      expect(icon.headers.get('content-type'), src).toBe('image/png')
+      const { width, height } = await sharp(await icon.arrayBuffer()).metadata()
+      expect(`${width}x${height}`, src).toBe(sizes)
+    }
   })
 
   it('says in security.txt where to report a flaw, and until when', async () => {

@@ -14,7 +14,7 @@ const prints = computed(() => {
       lang,
       id: p.id,
       rarity: rarityLabel(p),
-      image: cardImageUrl({ id: p.id, type: c.type, language: lang }),
+      image: p.images[lang] ?? p.image,
       to: {
         path: `/cards/${c.code}`,
         query: {

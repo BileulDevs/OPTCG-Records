@@ -20,6 +20,19 @@ export function queryValue(query: LocationQuery, key: string): string {
   return queryValues(query, key)[0] ?? ''
 }
 
+/**
+ * The query of the catalogue: without a sort, the last cards added come first. The cards of
+ * a set keep the order of their numbers, the API's default.
+ */
+export function catalogueQuery(query: LocationQuery): LocationQuery {
+  if (queryValue(query, 'sort') || queryValue(query, 'set')) return query
+  return {
+    ...query,
+    sort: 'added',
+    order: queryValue(query, 'order') || 'desc',
+  }
+}
+
 /** Query from a filter form: empty fields dropped, repeated names kept as lists. */
 export function formQuery(form: HTMLFormElement): Record<string, string[]> {
   const query: Record<string, string[]> = {}

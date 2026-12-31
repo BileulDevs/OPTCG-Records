@@ -65,6 +65,7 @@ describe('GET /api/sleeves', () => {
       slug: 'undated',
       name: 'Undated sleeves',
       character: null,
+      characters: [],
       releasedAt: null,
       obtainedFrom: [],
       sourceUrl: null,
@@ -85,6 +86,7 @@ describe('GET /api/sleeves/:slug', () => {
   it('returns one sleeve with its image', async () => {
     expect(await $fetch(`/api/sleeves/${ENEL.slug}`)).toEqual({
       ...ENEL,
+      characters: [],
       image: '/images/sleeves/sleeve033-enel.webp',
       card: null,
     })

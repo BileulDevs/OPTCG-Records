@@ -12,7 +12,7 @@ defineProps<{ card: RestrictionCard }>()
   >
     <TiltCard :max="7">
       <CardImage
-        :src="cardImageUrl({ id: card.code, type: card.type })"
+        :src="card.image ?? ''"
         alt=""
         class="shadow-[0_12px_30px_-12px_rgb(0_0_0/0.8)]"
       />

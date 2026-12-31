@@ -58,6 +58,8 @@ export default defineConfig({
           environment: 'node',
           testTimeout: 60_000,
           hookTimeout: 180_000,
+          // One second by default: too short for a page on the slower machines of the CI.
+          expect: { poll: { timeout: 10_000 } },
         },
       },
     ],

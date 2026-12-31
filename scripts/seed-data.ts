@@ -16,6 +16,7 @@ import {
 } from '../shared/schemas/restrictions.ts'
 import { type SleeveInput, SleevesSchema } from '../shared/schemas/sleeve.ts'
 import { cardId, toCardData } from '../shared/card-data.ts'
+import { releaseDates } from '../shared/release-dates.ts'
 
 /** The files of cards-data/ that are not a set of cards. */
 const TABLE_FILES = ['sets.json', 'events.json', 'banlist.json', 'sleeves.json']
@@ -24,6 +25,11 @@ const OLD_FILES = ['products.json']
 /** A restore runs as one transaction: on error the database keeps its data. */
 const RESTORE_TIMEOUT_MS = 10 * 60_000
 const CARD_BATCH = 1000
+
+const releaseDate = z.union(
+  [z.iso.date(), z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)],
+  'expected 2024-06-28 or 2024-06',
+)
 
 export const SetsSchema = z.array(
   z.object({
@@ -45,19 +51,24 @@ export const EventsSchema = z
       /** Its packs, as tabs on its page (see server/utils/event.ts). */
       packs: z
         .array(
-          z.object({
-            name: z.string().min(1),
-            from: z.array(z.string().min(1)).min(1),
-            image: EventCodeSchema.optional(),
-            /** Its own dates, for a stage of the event (a season, an anniversary). */
-            startDate: z.iso.date().optional(),
-            endDate: z.iso.date().optional(),
-            /** Release day of a pack that is a product (a box, a release event), or its month alone. */
-            releasedAt: z
-              .string()
-              .regex(/^\d{4}-\d{2}(-\d{2})?$/, 'expected 2024-06-28 or 2024-06')
-              .optional(),
-          }),
+          z
+            .object({
+              name: z.string().min(1),
+              from: z.array(z.string().min(1)).min(1),
+              image: EventCodeSchema.optional(),
+              /** Its own dates, for a stage of the event (a season, an anniversary). */
+              startDate: z.iso.date().optional(),
+              endDate: z.iso.date().optional(),
+              /** Release day of a pack that is a product (a box, a release event), or its month alone. */
+              releasedAt: releaseDate.optional(),
+              /** The same for some of its products ("from"), when they came out on other dates. */
+              productDates: z.record(z.string(), releaseDate).optional(),
+            })
+            .refine(
+              ({ from, productDates = {} }) =>
+                Object.keys(productDates).every((name) => from.includes(name)),
+              'a dated product is one of its pack',
+            ),
         )
         .refine(
           (packs) => new Set(packs.map((p) => p.name)).size === packs.length,
@@ -98,13 +109,15 @@ export function dropNulls(value: unknown): unknown {
 }
 
 /**
- * Exports made before 2026-12-17 give each card a `source`, since removed, and those made
- * before 2026-12-29 name its attributes `attribute`.
+ * Exports made before 2026-12-17 give each card a `source`, since removed; those made before
+ * 2026-12-29 name its attributes `attribute`, and before 2026-12-31 its `sourceImageUrl` was
+ * `imageUrl`.
  */
 function updateOldCards(cards: unknown): unknown {
   if (!Array.isArray(cards)) return cards
-  return cards.map(({ source: _source, attribute, ...card }) => ({
+  return cards.map(({ source: _source, attribute, imageUrl, ...card }) => ({
     attributes: attribute,
+    sourceImageUrl: imageUrl,
     ...card,
   }))
 }
@@ -174,6 +187,47 @@ export function checkLinks(data: SeedData): void {
 
 const day = (value: string | undefined) => (value ? new Date(value) : null)
 
+/**
+ * Give every print its release date again, after a change of the cards, the sets or the events.
+ * `query` runs SQL: with Prisma here, with pg elsewhere. Returns how many dates changed.
+ */
+export async function updateReleaseDates(
+  query: <T>(sql: string, ...values: unknown[]) => Promise<T[]>,
+): Promise<number> {
+  const sets = await query<{ code: string; releasedAt: string | null }>(
+    'SELECT code, "releasedAt"::text AS "releasedAt" FROM "CardSet"',
+  )
+  const events = await query<{
+    code: string
+    startDate: string | null
+    packs: SeedData['events'][number]['packs']
+  }>('SELECT code, "startDate"::text AS "startDate", packs FROM "Event"')
+  const prints = await query<{
+    id: string
+    set: string
+    obtainedFrom: string[]
+    events: string[]
+    releasedAt: string | null
+  }>(
+    `SELECT c.id, s.code AS set, c."releasedAt",
+       coalesce(c."obtainedFrom", ARRAY[]::text[]) AS "obtainedFrom",
+       ARRAY(SELECT e.code FROM "_CardToEvent" l JOIN "Event" e ON e.id = l."B"
+             WHERE l."A" = c.id) AS events
+     FROM "Card" c JOIN "CardSet" s ON s.id = c."setId"`,
+  )
+  const dateOf = releaseDates(sets, events)
+  const changed = prints
+    .map((print) => ({ ...print, date: dateOf(print) }))
+    .filter(({ releasedAt, date }) => releasedAt !== date)
+  await query(
+    `UPDATE "Card" c SET "releasedAt" = d.date
+     FROM unnest($1::text[], $2::text[]) d(id, date) WHERE c.id = d.id`,
+    changed.map(({ id }) => id),
+    changed.map(({ date }) => date),
+  )
+  return changed.length
+}
+
 /** Empty every table, then load the export into them, all or nothing. */
 export async function restore(
   prisma: PrismaClient,
@@ -218,6 +272,9 @@ export async function restore(
           },
         })
       }
+      await updateReleaseDates((sql, ...values) =>
+        tx.$queryRawUnsafe(sql, ...values),
+      )
       await tx.restriction.createMany({
         data: data.banlist.map((r) => ({
           kind: r.kind,

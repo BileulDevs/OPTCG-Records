@@ -8,6 +8,7 @@ import {
   LEADER_RARITIES,
   SPECIAL_RARITIES,
 } from '#shared/schemas/card'
+import { byRarity } from './sleeve-card.ts'
 
 export const CARD_INCLUDE = {
   set: { select: { code: true } },
@@ -15,6 +16,14 @@ export const CARD_INCLUDE = {
 } satisfies Prisma.CardInclude
 
 type CardRow = Prisma.CardGetPayload<{ include: typeof CARD_INCLUDE }>
+
+/** Path of a print's image on the site. DON!! images keep their own folder. */
+export function cardImage(id: string, language: string): string {
+  const lang = language.toLowerCase()
+  return id.includes('-DON')
+    ? `/images/don/${lang}/${id}`
+    : `/images/cards/${lang}/${id}.webp`
+}
 
 export function toCardItem(row: CardRow): CardItem {
   const {
@@ -26,16 +35,22 @@ export function toCardItem(row: CardRow): CardItem {
     updatedAt: _u,
     searchName: _s,
     releasedIn: _r,
+    releasedAt,
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
+  const { sourceUrl, sourceImageUrl, ...card } = CardInputSchema.parse({
+    ...fields,
+    set: set.code,
+    events: events.map((e) => e.code),
+  })
   return {
     id,
-    ...CardInputSchema.parse({
-      ...fields,
-      set: set.code,
-      events: events.map((e) => e.code),
-    }),
+    ...card,
+    releasedAt,
+    image: cardImage(id, card.language),
+    sourceUrl,
+    sourceImageUrl,
   }
 }
 
@@ -102,6 +117,9 @@ export async function cardWhere(
   const traits = (
     query.traitMatch === 'any' && groups.length ? [groups.flat()] : groups
   ).map((group) => ({ traits: { hasSome: group } }))
+  const character = query.character && {
+    code: { in: await ofCharacters(query.character, 'codes') },
+  }
   return {
     AND: [
       set,
@@ -110,6 +128,7 @@ export async function cardWhere(
       search || undefined,
       leaderColors || undefined,
       ...traits,
+      character,
       query.suggestedFor ? await suggestedWhere(query.suggestedFor) : undefined,
     ].filter((c) => c !== undefined),
     id: query.id && { in: query.id },
@@ -182,9 +201,8 @@ async function canonicalGroups(
 }
 
 /**
- * Sort of the list, then by id so pages stay stable; cards without the value go last.
- * "release" orders by the release date of the set (promos, undated, last), then by id:
- * OP-01 and its starter decks of the same day come first, OP01 before ST01.
+ * Sort of the list, then by id so pages stay stable; cards without the value go last. Of the
+ * cards of a same day, OP01 comes before ST01; a month alone ("2023-02") comes before its days.
  */
 export function cardOrderBy(
   query: CardListQuery,
@@ -196,11 +214,50 @@ export function cardOrderBy(
       : sort === 'set'
         ? { set: { code: order } }
         : sort === 'release'
-          ? { set: { releasedAt: { sort: order, nulls: 'last' } } }
+          ? { releasedAt: { sort: order, nulls: 'last' } }
           : sort === 'added'
             ? { createdAt: order }
             : { [sort]: order }
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
+}
+
+/** The prints matching `where` in the order of the query: `take` of them from `skip`, and the total. */
+async function sliceOf(
+  tx: Prisma.TransactionClient,
+  where: Prisma.CardWhereInput,
+  query: CardListQuery,
+  skip: number,
+  take: number,
+): Promise<{ rows: CardRow[]; total: number }> {
+  const include = CARD_INCLUDE
+  if (query.sort !== 'rarity') {
+    const orderBy = cardOrderBy(query)
+    return {
+      rows: await tx.card.findMany({ where, include, orderBy, skip, take }),
+      total: await tx.card.count({ where }),
+    }
+  }
+  // The rarities have no order in the database: every match is ranked here, then the slice read.
+  const prints = await tx.card.findMany({
+    where,
+    select: {
+      id: true,
+      artVariant: true,
+      rarity: true,
+      specialRarities: true,
+      language: true,
+    },
+    orderBy: { id: 'asc' },
+  })
+  const ids = prints
+    .sort((a, b) => (query.order === 'desc' ? byRarity(a, b) : byRarity(b, a)))
+    .slice(skip, skip + take)
+    .map(({ id }) => id)
+  const rows = await tx.card.findMany({ where: { id: { in: ids } }, include })
+  return {
+    rows: ids.map((id) => rows.find((row) => row.id === id)!),
+    total: prints.length,
+  }
 }
 
 /**
@@ -221,16 +278,10 @@ export async function listCards(
     for (const part of parts) {
       const where = { AND: [base, extra, part] }
       const skip = Math.max((query.page - 1) * query.limit - total, 0)
-      rows.push(
-        ...(await tx.card.findMany({
-          where,
-          include: CARD_INCLUDE,
-          orderBy: cardOrderBy(query),
-          skip,
-          take: query.limit - rows.length,
-        })),
-      )
-      total += await tx.card.count({ where })
+      const take = query.limit - rows.length
+      const slice = await sliceOf(tx, where, query, skip, take)
+      rows.push(...slice.rows)
+      total += slice.total
     }
     return { rows, total }
   })
@@ -242,14 +293,16 @@ export async function listCards(
 
 /**
  * The prints of one set. The default sort is close to Bandai's card list: by number, the SP
- * last. Bandai mixes the other numbers in; here they follow the set's own cards.
+ * last. Bandai mixes the other numbers in; here they follow the set's own cards. Those of P,
+ * TR and WT100, which are no product, did not come out together: they are sorted by date.
  */
 export function listSetCards(
   query: CardListQuery,
   code: string,
   extra?: Prisma.CardWhereInput,
 ): Promise<CardListResponse> {
-  if (query.sort !== DEFAULT_SORT || query.firstSet)
+  const isProduct = code.includes('-')
+  if (query.sort !== DEFAULT_SORT || query.firstSet || !isProduct)
     return listCards(query, extra)
   const own = { set: { code } }
   const sp = { specialRarities: { has: 'SP' } }

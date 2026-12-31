@@ -6,5 +6,3 @@ export function cardBackUrl(type: CardItem['type']): string {
   if (type === 'DON') return '/images/backs/don.webp'
   return '/images/backs/deck.webp'
 }
-
-export { cardImageUrl } from '#shared/card-values'

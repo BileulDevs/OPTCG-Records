@@ -44,12 +44,11 @@ export function useDragScroll(el: Ref<HTMLElement | null>) {
       (child) => node.scrollLeft + child.getBoundingClientRect().left - origin,
     )
     const max = node.scrollWidth - node.clientWidth
-    const target = offsets.reduce(
-      (best, offset) =>
-        Math.abs(offset - node.scrollLeft) < Math.abs(best - node.scrollLeft)
-          ? offset
-          : best,
-      offsets[0] ?? 0,
+    // The end is a stop too: the last card starts beyond it, the one before may start closer.
+    const target = [...offsets, max].reduce((best, offset) =>
+      Math.abs(offset - node.scrollLeft) < Math.abs(best - node.scrollLeft)
+        ? offset
+        : best,
     )
     node.scrollTo({
       left: Math.min(Math.max(target, 0), max),

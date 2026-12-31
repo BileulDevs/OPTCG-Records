@@ -22,5 +22,22 @@
         "name": "Empty"
       }
     ]
+  },
+  {
+    "code": "PP",
+    "kind": "PRODUCT",
+    "name": "Promotion Packs",
+    "packs": [
+      {
+        "from": [
+          "Included in Promotion Pack 2022"
+        ],
+        "name": "2022",
+        "releasedAt": "2023-02-17",
+        "productDates": {
+          "Included in Promotion Pack 2022": "2023-01"
+        }
+      }
+    ]
   }
 ]

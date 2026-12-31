@@ -5,6 +5,7 @@ const { data: doc, error } =
   await useFetch<OpenApiDocument>('/api/openapi.json')
 
 const { t } = useI18n()
+const { siteName } = useRuntimeConfig().public
 const origin = computed(() => doc.value?.servers[0]?.url ?? '')
 const routes = computed(() => (doc.value ? apiRoutes(doc.value, t) : []))
 
@@ -36,9 +37,14 @@ usePageSeo(() => ({
             }}</a>
           </template>
         </i18n-t>
-        <NuxtLink to="/api-docs/swagger" class="btn btn-primary mt-6">
-          {{ $t('api.trySwagger') }} <span aria-hidden="true">→</span>
-        </NuxtLink>
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <NuxtLink to="/api-docs/swagger" class="btn btn-primary">
+            {{ $t('api.trySwagger') }} <span aria-hidden="true">→</span>
+          </NuxtLink>
+          <NuxtLink to="/api-docs/changelog" class="link text-sm">{{
+            $t('api.changes.link')
+          }}</NuxtLink>
+        </div>
       </template>
       <template #aside>
         <p class="eyebrow">{{ $t('api.baseUrl') }}</p>
@@ -54,6 +60,11 @@ usePageSeo(() => ({
       <h2 id="rules-title" class="display text-2xl sm:text-3xl">
         {{ $t('api.rulesTitle') }}
       </h2>
+      <p
+        class="mt-6 max-w-3xl border-l-2 border-yolk pl-4 text-lg leading-relaxed text-shell"
+      >
+        {{ $t('about.terms.credit', { siteName }) }}
+      </p>
       <ol
         class="mt-8 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3"
       >

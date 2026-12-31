@@ -21,6 +21,8 @@ const TOUCH_SLOP = 6
 export const SIDEWAYS_RATIO = 0.6
 /** Resting this long (ms), it takes the card for any direction; a quicker swipe scrolls. */
 const HOLD_TIME = 120
+/** A press that went further than this (px) was turning the card: it does not open its link. */
+const CLICK_SLOP = 6
 
 type Element = Readonly<ShallowRef<HTMLElement | null>>
 
@@ -39,9 +41,20 @@ export function useCardSpin(
     card: Element
     glare: Element
     glareBack: Element
-    shadow: Element
+    shadow?: Element
   },
   showBack: () => boolean | undefined,
+  {
+    opening = true,
+    onTake,
+    onFaceUp,
+  }: {
+    /** A full turn as the card arrives. */
+    opening?: boolean
+    onTake?: () => void
+    /** Called at each frame the card, let go, faces the visitor. */
+    onFaceUp?: () => void
+  } = {},
 ) {
   // Rotation (deg) and fling speed (deg/ms); x tilts forward and back, y turns sideways.
   let rx = 0
@@ -58,6 +71,7 @@ export function useCardSpin(
   let lastY = 0
   let lastT = 0
   let lastTouch = -Infinity
+  let travel = 0
   let reduced = false
   let frame = 0
   let previous = 0
@@ -71,16 +85,18 @@ export function useCardSpin(
     const card = els.card.value
     const glare = els.glare.value
     const glareBack = els.glareBack.value
-    const shadow = els.shadow.value
-    if (!card || !glare || !glareBack || !shadow) return
+    const shadow = els.shadow?.value
+    if (!card || !glare) return
     // Rounded: no "1e-15deg" residue in the style, which keeps a blurry 3D layer.
     card.style.transform = `rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${scale.toFixed(4)})`
     const gx = hovering ? px * 100 : 50 + Math.sin((ry * Math.PI) / 180) * 60
     const gy = hovering ? py * 100 : 50 - Math.sin((rx * Math.PI) / 180) * 60
     const light = hovering ? 0.32 : 0.18
+    const shine = `radial-gradient(circle at ${gx}% ${gy}%, rgb(255 255 255 / ${light}), transparent 55%)`
+    glare.style.background = shine
     // The back is turned over with the card, so on screen it takes the same light.
-    glare.style.background =
-      glareBack.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgb(255 255 255 / ${light}), transparent 55%)`
+    if (glareBack) glareBack.style.background = shine
+    if (!shadow) return
     const facing = Math.abs(Math.cos((ry * Math.PI) / 180))
     const lift = Math.abs(Math.cos((rx * Math.PI) / 180))
     shadow.style.transform = `scaleX(${0.25 + 0.75 * facing}) scaleY(${0.6 + 0.4 * lift})`
@@ -101,6 +117,7 @@ export function useCardSpin(
       rx = tx
       ry = ty
       vx = vy = 0
+      onFaceUp?.()
       return
     }
     const k = lean ? HOVER_SPRING : SPRING
@@ -109,6 +126,7 @@ export function useCardSpin(
     vy += (-k * (ry - ty) - c * vy) * dt
     rx += vx * dt
     ry += vy * dt
+    if (Math.abs(rx - tx) + Math.abs(ry - ty) < HOVER_TILT) onFaceUp?.()
     // Close enough: rest exactly face up, not a hair off forever.
     const settled =
       !lean &&
@@ -175,6 +193,7 @@ export function useCardSpin(
 
   function onPointerDown(event: PointerEvent) {
     if (event.button !== 0 || !event.isPrimary) return
+    travel = 0
     if (event.pointerType !== 'mouse') {
       undecided = true
       lastX = event.clientX
@@ -187,6 +206,7 @@ export function useCardSpin(
 
   function startDrag(event: PointerEvent) {
     wake()
+    onTake?.()
     dragging = true
     vx = vy = 0
     rx = normalize(rx)
@@ -247,6 +267,7 @@ export function useCardSpin(
     const dx = event.clientX - lastX
     const dy = event.clientY - lastY
     const dt = Math.max(event.timeStamp - lastT, 1)
+    travel += Math.hypot(dx, dy)
     ry += dx * DRAG_RATIO
     rx -= dy * DRAG_RATIO
     // Speed of the last move, smoothed so one jittery event cannot fling the card.
@@ -273,6 +294,11 @@ export function useCardSpin(
     wake()
   }
 
+  /** For a card in a link; the keyboard, whose clicks have no detail, always opens it. */
+  function onClick(event: MouseEvent) {
+    if (event.detail && travel > CLICK_SLOP) event.preventDefault()
+  }
+
   function onKey(event: KeyboardEvent) {
     const turns: Record<string, [number, number]> = {
       ArrowLeft: [0, -KEY_STEP],
@@ -293,6 +319,7 @@ export function useCardSpin(
 
   onMounted(() => {
     reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!opening) return
     if (!reduced) ry = 360
     wake()
   })
@@ -308,6 +335,7 @@ export function useCardSpin(
     onPointerLeave,
     onTouchMove,
     onContextMenu,
+    onClick,
     onKey,
   }
 }

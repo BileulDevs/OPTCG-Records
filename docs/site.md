@@ -10,6 +10,9 @@ Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/ass
 | `/sets`                | Sets by product family, then the events and the collections                                                             |
 | `/sets/[code]`         | Cards that came out in a set, paginated; `?all=true` adds the versions of its cards released elsewhere                  |
 | `/events/[code]`       | Cards of an event or a collection, one tab per pack (`?pack=`)                                                          |
+| `/characters`          | Every character as a tile, those that have the most versions first, 60 per page (`?page=`); `?q=` searches a name       |
+| `/characters/a-z`      | The same characters as a list of names, by letter; `?q=` too                                                            |
+| `/characters/[name]`   | Leaders, cards (paginated), DON!! and sleeves of a character; its other names lead there (`/characters/zoro`)           |
 | `/restrictions`        | Restrictions in force, then the lifted ones                                                                             |
 | `/restrictions/blocks` | Block rotation of the Standard Regulation and its exceptions                                                            |
 | `/decklist`            | Deck builder and its preview; the URL carries the deck (`?deck=`); pastes a simulator list, makes a picture of the deck |
@@ -17,12 +20,17 @@ Nuxt pages in [`app/`](../app/), styled with Tailwind CSS v4 (theme in [`app/ass
 | `/decklist/mine`       | Decks of the visitor, kept in their browser (`localStorage`): to open, copy or delete                                   |
 | `/sleeves`             | Sleeve simulator                                                                                                        |
 | `/api-docs`            | API documentation, generated from `/api/openapi.json`                                                                   |
+| `/api-docs/changelog`  | Past changes of the API, by day                                                                                         |
 | `/api-docs/swagger`    | Swagger UI, to try the API                                                                                              |
 | `/about`               | Non-affiliation, rights, API terms, personal data                                                                       |
 
 Search and filters are `GET` forms: they also work without JavaScript.
 
 The link preview of a deck shows its Leader and its two strongest cards, never its name, which anyone can write in a link.
+
+The characters are read from the names of the cards, see [card-data.md](card-data.md#characters). The page of a character that has a single card and nothing else is left out of the search engines (`noindex`) and of the sitemap: it repeats the page of that card.
+
+The site can be installed as an app: [`manifest.webmanifest.ts`](../server/routes/manifest.webmanifest.ts) gives the browsers its name, colours and icons ([`public/icons/`](../public/icons/)); an iPhone takes `apple-touch-icon.png` instead. There is no service worker, so it still needs a connection.
 
 ## Accessibility
 

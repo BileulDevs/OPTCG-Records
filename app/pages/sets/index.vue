@@ -80,23 +80,6 @@ const families = computed(() => {
   ]
 })
 
-// The family being read, highlighted in the bar. Reading line: under the header and the
-// sticky bar, where a jump puts a family title (scroll-mt-32).
-const { active, select } = useScrollSpy(
-  () => families.value.map((f) => `family-${f.prefix}`),
-  140,
-)
-
-function jump(id: string) {
-  select(id)
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-  // The hash, without a jump; vue-router's entry state is kept.
-  history.replaceState(history.state, '', `#${id}`)
-}
-
 usePageSeo(() => ({
   title: t('sets.title'),
   description: t('sets.seo.description'),
@@ -120,30 +103,18 @@ usePageSeo(() => ({
       <p>{{ $t('common.retryLater') }}</p>
     </StatePanel>
 
-    <nav
+    <SectionNav
       v-else
-      :aria-label="$t('sets.familiesLabel')"
-      class="sticky top-16 z-10 -mx-5 overflow-x-auto border-b border-line bg-page/95 px-5 [scrollbar-width:none] sm:mx-0 sm:px-0"
-    >
-      <ul class="flex gap-6 py-4 font-mono text-xs whitespace-nowrap">
-        <li v-for="family in families" :key="family.prefix">
-          <a
-            :href="`#family-${family.prefix}`"
-            class="transition-colors hover:text-yolk"
-            :class="
-              active === `family-${family.prefix}` ? 'text-yolk' : 'text-muted'
-            "
-            :aria-current="
-              active === `family-${family.prefix}` ? 'location' : undefined
-            "
-            @click.prevent="jump(`family-${family.prefix}`)"
-          >
-            {{ family.label }}
-            <span class="text-faint">{{ family.sets.length }}</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+      :label="$t('sets.familiesLabel')"
+      :sections="
+        families.map((family) => ({
+          id: `family-${family.prefix}`,
+          label: family.label,
+          count: family.sets.length,
+        }))
+      "
+      class="sticky top-16 z-10 -mx-5 border-b border-line bg-page/95 px-5 sm:mx-0 sm:px-0"
+    />
 
     <section
       v-for="family in families"
@@ -151,29 +122,25 @@ usePageSeo(() => ({
       :aria-labelledby="`family-${family.prefix}`"
       class="scroll-mt-32 pt-14"
     >
-      <h2
+      <SectionTitle
         :id="`family-${family.prefix}`"
-        class="flex scroll-mt-32 items-baseline gap-4"
-      >
-        <span class="display text-2xl sm:text-3xl">{{ family.label }}</span>
-        <span class="font-mono text-xs text-muted">
-          {{
+        :title="family.label"
+        :count="
+          [
             $t(
               'common.setCount',
               { count: family.sets.length },
               family.sets.length,
-            )
-          }}
-          ·
-          {{
+            ),
             $t(
               'common.cardCount',
               { count: number(family.cards) },
               family.cards,
-            )
-          }}
-        </span>
-      </h2>
+            ),
+          ].join(' · ')
+        "
+        class="scroll-mt-32"
+      />
       <ul
         class="mt-6 grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
       >

@@ -8,7 +8,8 @@
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
     "language": "Langue",
-    "ogImageAlt": "{siteName} : la base de données des cartes du ONE PIECE Card Game"
+    "ogImageAlt": "{siteName} : la base de données des cartes du ONE PIECE Card Game",
+    "backToTop": "Remonter en haut de la page"
   },
   "nav": {
     "label": "Navigation principale",
@@ -16,6 +17,7 @@
     "skip": "Aller au contenu",
     "cards": "Cartes",
     "sets": "Sets",
+    "characters": "Personnages",
     "restrictions": "Restrictions",
     "decklist": "Decklist",
     "sleeves": "Sleeves",
@@ -39,7 +41,8 @@
     "home": "Accueil",
     "cardNotFound": "Carte introuvable",
     "setNotFound": "Set introuvable",
-    "eventNotFound": "Événement introuvable"
+    "eventNotFound": "Événement introuvable",
+    "characterNotFound": "Personnage introuvable"
   },
   "breadcrumb": "Fil d'Ariane",
   "pagination": {
@@ -155,7 +158,8 @@
       "powerMax": "Puissance ≤ {value}",
       "remove": "(retirer ce filtre)",
       "clearAll": "Tout effacer",
-      "event": "Événement : {value}"
+      "event": "Événement : {value}",
+      "character": "Personnage : {value}"
     },
     "setFamilies": {
       "OP": "Boosters",
@@ -183,6 +187,7 @@
     "colors": "Couleurs",
     "effect": "Effet",
     "traits": "Traits",
+    "character": "Personnage | Personnages",
     "artist": "Illustrateur | Illustrateurs",
     "availableIn": "Disponible dans",
     "allLanguages": "Toutes",
@@ -212,6 +217,58 @@
       "titlePage": "Liste des cartes ONE PIECE Card Game (page {page})",
       "descriptionAll": "Toutes les cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.",
       "description": "{count} cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté."
+    }
+  },
+  "character": {
+    "eyebrow": "Personnage",
+    "since": "Dans le jeu depuis le {date}",
+    "sinceMonth": "Dans le jeu depuis {date}",
+    "arrives": "Arrive dans le jeu le {date}",
+    "arrivesMonth": "Arrive dans le jeu en {date}",
+    "otherNames": "Alias {names}",
+    "highlights": "Plus belles versions",
+    "stats": {
+      "cards": "carte | cartes",
+      "versions": "version | versions",
+      "don": "DON!!",
+      "sleeves": "sleeve | sleeves"
+    },
+    "filterCards": "Filtrer ces cartes",
+    "sectionsLabel": "Sur cette page",
+    "sections": {
+      "leaders": "Leaders",
+      "versions": "Toutes les versions",
+      "don": "DON!!",
+      "sleeves": "Sleeves"
+    },
+    "previous": "Précédent",
+    "next": "Suivant",
+    "seeAll": "Tout voir",
+    "seo": {
+      "title": "{name} : cartes ONE PIECE Card Game",
+      "description": "Toutes les cartes {name} du ONE PIECE Card Game, alternatives comprises : {stats}.",
+      "stat": "{count} {label}"
+    }
+  },
+  "characters": {
+    "eyebrow": "Collection",
+    "title": "Personnages",
+    "intro": "Choisissez un personnage pour voir ses cartes, ses DON!! et ses sleeves au même endroit.",
+    "views": "Affichage",
+    "gallery": "Galerie",
+    "search": "Nom",
+    "count": "{count} personnage | {count} personnages",
+    "noMatch": "Aucun personnage à ce nom",
+    "loadError": "Les personnages ne peuvent pas être chargés pour le moment",
+    "index": "De A à Z",
+    "indexHint": "Après chaque nom, son nombre de versions",
+    "seo": {
+      "title": "Personnages du ONE PIECE Card Game",
+      "description": "Les {count} personnages du ONE PIECE Card Game. Choisissez-en un pour voir toutes ses cartes et leurs alternatives, ses DON!! et ses sleeves au même endroit."
+    },
+    "indexSeo": {
+      "title": "Personnages du ONE PIECE Card Game de A à Z",
+      "description": "Les {count} personnages du ONE PIECE Card Game dans l’ordre alphabétique, avec le nombre de versions de leurs cartes. Cliquez sur un nom pour voir toutes ses cartes."
     }
   },
   "home": {
@@ -248,6 +305,10 @@
       "sets": {
         "title": "Les sets",
         "text": "Tous les boosters, starter decks et promos."
+      },
+      "characters": {
+        "title": "Les personnages",
+        "text": "Toutes les cartes, DON!! et sleeves de Luffy, Zoro, Nami et des autres."
       },
       "api": {
         "title": "L'API",
@@ -607,6 +668,45 @@
     "seo": {
       "title": "Documentation de l'API",
       "description": "API REST publique et gratuite des cartes du ONE PIECE Card Game : routes, paramètres, exemples curl, limites et description OpenAPI."
+    },
+    "changes": {
+      "title": "Changelog",
+      "lead": "Ce qui a changé dans l'API depuis l'ouverture du site. Une ligne « À adapter » ou « Supprimé » peut casser un programme qui l'utilise déjà.",
+      "link": "Voir les derniers changements",
+      "kinds": {
+        "added": "Nouveau",
+        "changed": "Modifié",
+        "breaking": "À adapter",
+        "deleted": "Supprimé"
+      },
+      "items": {
+        "sourceImageUrl": "L'adresse d'où vient l'image d'une carte est maintenant dans le champ `sourceImageUrl` ; le champ `imageUrl` n'existe plus. Pour afficher la carte, utilisez le nouveau champ `image` : le site officiel refuse que ses images s'affichent ailleurs.",
+        "image": "Nouveau champ sur toutes les cartes, celles des restrictions comprises : le chemin de leur image sur ce site, par exemple `/images/cards/en/OP01-001.webp`. Mettez l'adresse de ce site devant. Une carte demandée par son numéro donne aussi, pour chacune de ses versions, l'image dans chaque langue où elle existe (`images`).",
+        "releasedAt": "Nouveau champ sur les cartes, promos comprises : leur date de sortie, la plus ancienne de leurs produits. C'est un jour (`2023-11-24`), ou un mois seul (`2023-02`) quand le jour n'est pas connu, et `null` quand la date n'est pas connue.",
+        "release": "Le tri par date de sortie, utilisé quand vous n'en choisissez aucun, suit maintenant la date de chaque carte et non plus celle de son set. Les promos prennent leur place parmi les autres, une version sortie plus tard est plus loin dans la liste, et les cartes sans date sont à la fin.",
+        "rarity": "Nouveau tri : par rareté. Avec `order=desc`, les cartes les plus rares arrivent en premier, des trophées et des versions Manga jusqu'aux communes et aux promos, puis les cartes DON!!.",
+        "characters": "Nouvelles routes. La première liste les personnages du jeu, chacun avec le nombre de ses cartes, versions, cartes DON!! et sleeves. La seconde, `/api/characters/zoro`, donne un seul personnage, avec ses couleurs et ses plus belles versions.",
+        "characterFilter": "Nouveau filtre : les cartes et les cartes DON!! d'un personnage, y compris celles qu'il partage avec d'autres. Les sleeves l'ont aussi : `/api/sleeves?character=zoro`.",
+        "characterField": "Une carte demandée par son numéro et une sleeve ont ce nouveau champ : les personnages qu'elles montrent, avec leur nom et le `slug` qui donne leur adresse.",
+        "attributes": "Les attributs d'une carte (Slash, Strike…) sont maintenant dans le champ `attributes` ; le champ `attribute` n'existe plus. Le filtre n'a pas changé : `attribute=Slash`.",
+        "added": "Nouveau tri : par date d'ajout de la carte sur le site. Avec `order=desc`, les dernières cartes arrivent en premier ; sans lui, ce sont les plus anciennes.",
+        "suggestedFor": "Nouveau filtre, seulement pour les Leaders. Donnez le numéro d'un Leader pour avoir les cartes qui vont avec lui : celles de ses couleurs qui partagent un de ses traits, et celles que son texte recherche. Avec une autre carte, la liste est vide.",
+        "includeReleased": "Ne garde plus que les cartes sorties dans le set, même si elles portent le numéro d'un autre set. Les promos, les récompenses et les réimpressions plus tardives de ses numéros ne sont plus dans la liste. La route des cartes d'un set suit la même règle, et le champ `releasedCount` d'un set compte ces cartes.",
+        "all": "Nouveau paramètre : toutes les cartes qui portent un numéro du set, même sorties ailleurs, et les cartes d'autres sets sorties dedans. Le nouveau champ `allCount` d'un set les compte.",
+        "setOrder": "Quand vous demandez un seul set sans choisir de tri, les cartes suivent maintenant la liste officielle : les numéros du set, puis ceux d'autres sets sortis dedans, puis les cartes SP. La route des cartes d'un set suit la même règle.",
+        "products": "Cette route n'existe plus : elle répond 404. Le champ `productCount` d'un set a disparu aussi. Rien ne les remplace.",
+        "events": "Un événement a un nouveau champ `kind` : `TOURNAMENT` pour un tournoi ou une convention, `PRODUCT` pour un coffret ou une collection en vente. Chacun de ses packs a deux nouveaux champs : `from`, les valeurs `obtainedFrom` de ses cartes, et `releasedAt`, sa date de sortie s'il est vendu, sinon `null`.",
+        "source": "Ce champ n'existe plus sur les cartes. Il disait seulement comment la carte avait été ajoutée au site.",
+        "ids": "Nouveau filtre : seulement les cartes ou les versions que vous nommez, jusqu'à 100 par requête.",
+        "traitMatch": "Nouveau paramètre, pour une recherche avec plusieurs traits (`trait=Navy&trait=Supernovas`) : les cartes qui ont au moins un de ces traits. Sans lui, une carte doit les avoir tous.",
+        "firstSet": "Nouveau paramètre : les cartes de ce set arrivent en premier, avant toutes les autres. Aucune carte n'est retirée.",
+        "sleeves": "Une sleeve a un nouveau champ `card` : l'identifiant d'une carte du même personnage, par exemple pour l'afficher à côté de la sleeve. Il vaut `null` si aucune carte ne porte ce nom.",
+        "maxValues": "Un filtre qui accepte plusieurs valeurs, comme `id` ou `color`, en accepte maintenant 100 au maximum. Au-delà, l'API répond par une erreur 400."
+      },
+      "seo": {
+        "title": "Changements de l'API",
+        "description": "Ce qui a changé dans l'API gratuite du ONE PIECE Card Game : nouveaux paramètres, nouveaux champs, et ce qu'il faut adapter dans un programme qui l'utilise déjà."
+      }
     },
     "swagger": {
       "lead": "Chaque route de l'API, à essayer directement depuis le navigateur : ouvrez une route, puis « Execute ». Les requêtes partent vers ce serveur, avec les mêmes limites que l'API.",

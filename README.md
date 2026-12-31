@@ -12,6 +12,7 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 - **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
 - **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, each with the cards that came out in it. A switch adds the versions of its cards released elsewhere.
 - **Events and collections**: the prizes and packs of each championship season or tournament series, and the promo cards sold in boxes and collections.
+- **Characters**: every card, DON!! and sleeve of a character on one page. A card with several names, such as "Ace & Newgate", is on the page of each.
 - **Decklist**: a deck builder whose link carries the whole deck. Your decks are kept in your browser, with no account, and can be shared as a picture. A deck check shows the cards that are not legal in Standard or in Extra.
 - **Restrictions**: banned and restricted cards, banned pairs and their history, and the block rotation with its exceptions.
 - **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
@@ -81,6 +82,7 @@ The data format is described in [docs/card-data.md](docs/card-data.md).
 | `npm run test`                       | Unit, database, server, then e2e tests                                                                                                   |
 | `npm run seed -- <export folder>`    | Restore the database (and the images) from an export                                                                                     |
 | `npm run export-all` / `-- --images` | Database as JSON (one file per set), and a copy of the images with `--images` → `data/exported-data/<yyyy-mm-dd_hh-mm>_database-images/` |
+| `npm run release-dates`              | Work out the release date of every card again, after a change made straight in the database                                              |
 
 ## Configuration
 
@@ -113,7 +115,7 @@ The [Dockerfile](Dockerfile) builds an image that holds only the built server (`
    DATABASE_URL="postgresql://…" npm run seed -- data/exported-data/2026-12-26_14-30_database-images
    ```
 
-   Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
+   Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`, then `npm run release-dates`, which gives the cards their release dates. The migrations are not run when the container starts: several instances starting together would run them at the same time.
 
 3. **Start the container** with `DATABASE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, DON!!, sets, events, sleeves) as a persistent volume on `/app/data/images`, as [deploy/compose.yml](deploy/compose.yml) does.
 4. **Clear the API cache** if the server was already running during the seed: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).

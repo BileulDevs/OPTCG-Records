@@ -78,11 +78,15 @@ model Card {
   /// SR, specialRarities [SP]); OP05-119_p7 is both SP and MANGA. SP and TR come from the
   /// official list, MANGA set by hand. Filtered with ?rarity=SP (AND).
   specialRarities String[]   @default([])
-  imageUrl        String?
+  sourceImageUrl  String?
   obtainedFrom    String[]
   /// Sets the print came out in other than the set of its number, read from obtainedFrom by
   /// toCardData on write: ["EB-05"] for OP17-109_p1. Filtered with ?includeReleased=true.
   releasedIn      String[]   @default([])
+  /// When the print came out: a day ("2022-12-02"), or its month alone ("2023-02"); null if
+  /// unknown. Worked out from obtainedFrom (shared/release-dates.ts), never typed: after a change
+  /// made straight in the database, npm run release-dates.
+  releasedAt      String?
   sourceUrl       String?
   /// Language printed on the card: EN (the official list), JP or CN (some DON!! prints).
   language        String     @default("EN")
@@ -125,7 +129,7 @@ model Event {
   /// Where it takes place; null for a season played in many places.
   location  String?
   /// Its packs, shown as tabs: [{ name, from }], from the "obtainedFrom" values of their
-  /// cards; empty for an event shown as one list.
+  /// cards, with their dates (docs/card-data.md); empty for an event shown as one list.
   packs     Json      @default("[]")
   cards     Card[]
   createdAt DateTime  @default(now())

@@ -172,7 +172,7 @@ export const CardInputSchema = z
     events: z.array(EventCodeSchema).default([]),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
-    imageUrl: z.url({ protocol: /^https$/ }).nullable(),
+    sourceImageUrl: z.url({ protocol: /^https$/ }).nullable(),
   })
   .superRefine((card, ctx) => {
     const issue = (path: string, message: string) =>
@@ -223,20 +223,38 @@ export type Timing = Effect['timing']
 export type CardItem = CardInput & {
   /** Official print id: "OP01-001", "OP01-001_p1". */
   id: string
+  /**
+   * When it came out, the earliest of its products: a day, "2022-12-02", or its month alone,
+   * "2023-02"; null if unknown.
+   */
+  releasedAt: string | null
+  /** Path of its image on this site, in its language: "/images/cards/en/OP01-001.webp". */
+  image: string
+}
+
+/** A character, by its address and its name: "monkey-d-luffy", "Monkey.D.Luffy". */
+export interface CharacterLink {
+  slug: string
+  name: string
 }
 
 /** GET /api/cards/:code: one print, with the variants of the same card number. */
 export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
+  /** The characters it shows, each with a page: several on "Ace & Newgate", none on most events. */
+  characters: CharacterLink[]
   /**
    * Every print of this card number, base first, with what tells them apart and the
-   * languages it has an image in (data/images/cards/<lang>/).
+   * languages it has an image in (data/images/cards/<lang>/), each with its path.
    */
   prints: (Pick<
     CardItem,
-    'id' | 'artVariant' | 'rarity' | 'specialRarities' | 'language'
-  > & { imageLanguages: Language[] })[]
+    'id' | 'artVariant' | 'rarity' | 'specialRarities' | 'language' | 'image'
+  > & {
+    imageLanguages: Language[]
+    images: Partial<Record<Language, string>>
+  })[]
 }
 
 /** A set entered by hand. */

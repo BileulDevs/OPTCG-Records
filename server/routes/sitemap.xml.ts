@@ -1,18 +1,22 @@
-// GET /sitemap.xml: the site pages, every set, event and print with its picture (about 8,000
-// URLs, well under the 50,000 a sitemap may hold). Built from the database, then cached (nuxt.config.ts).
+// GET /sitemap.xml: the site pages, every set, event, character and print with its picture (about
+// 9,000 URLs, well under the 50,000 a sitemap may hold). Built from the database, then cached
+// (nuxt.config.ts).
 // Not /api-docs/swagger nor /decklist/mine: their content is only rendered in the browser.
-import { cardImageUrl } from '#shared/card-values'
+import { isIndexed } from '#shared/character'
 
 const PAGES = [
   '/',
   '/cards',
   '/sets',
+  '/characters',
+  '/characters/a-z',
   '/decklist',
   '/decklist/check',
   '/sleeves',
   '/restrictions',
   '/restrictions/blocks',
   '/api-docs',
+  '/api-docs/changelog',
   '/about',
 ]
 
@@ -21,7 +25,7 @@ const escape = (text: string) =>
 
 export default defineEventHandler(async (event) => {
   const site = siteUrl(event)
-  const [sets, events, cards] = await Promise.all([
+  const [sets, events, characters, cards] = await Promise.all([
     prisma.cardSet.findMany({
       select: { code: true, updatedAt: true },
       orderBy: { code: 'asc' },
@@ -30,18 +34,24 @@ export default defineEventHandler(async (event) => {
       select: { code: true, updatedAt: true },
       orderBy: { code: 'asc' },
     }),
+    allCharacters(),
     prisma.card.findMany({
       select: {
         id: true,
         code: true,
         artVariant: true,
-        type: true,
         language: true,
         updatedAt: true,
       },
       orderBy: { id: 'asc' },
     }),
   ])
+  const byCode = Map.groupBy(cards, ({ code }) => code)
+  const lastChange = (codes: string[]) =>
+    codes
+      .flatMap((code) => byCode.get(code) ?? [])
+      .map(({ updatedAt }) => updatedAt)
+      .sort((a, b) => Number(b) - Number(a))[0] ?? null
   const entries: { path: string; updatedAt: Date | null; image?: string }[] = [
     ...PAGES.map((path) => ({ path, updatedAt: null })),
     ...sets.map((s) => ({
@@ -52,10 +62,15 @@ export default defineEventHandler(async (event) => {
       path: `/events/${e.code}`,
       updatedAt: e.updatedAt,
     })),
+    ...characters.filter(isIndexed).map((c) => ({
+      path: `/characters/${c.slug}`,
+      updatedAt: lastChange(c.codes),
+      image: c.image,
+    })),
     ...cards.map((c) => ({
       path: `/cards/${c.code}${c.artVariant ? `?variant=${c.artVariant}` : ''}`,
       updatedAt: c.updatedAt,
-      image: cardImageUrl(c),
+      image: cardImage(c.id, c.language),
     })),
   ]
   setResponseHeader(event, 'Content-Type', 'application/xml; charset=utf-8')

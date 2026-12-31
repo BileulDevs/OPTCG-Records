@@ -25,7 +25,7 @@ A card is identified by `code` + `artVariant`. The same code (for example `OP01-
 
 Variants follow our own numbering: for each card number, the `p` on one side and the `r` on the other are counted 1, 2, 3… without gaps, first the prints of the official list in its order, then those added from outside the list ([Prints outside the list](#prints-outside-the-list)) in theirs. Some prints in another language have their own series (`OP06-118_p1-FR`), see [Prints in other languages](#prints-in-other-languages). The English site skips numbers (`p3` then `p5`) and the images come from several sources: following its numbers no longer makes sense. Every variant has its base print.
 
-A new print takes the next number of its series (`p` or `r`): existing numbers never move. So the numbers tell the prints apart, they do **not** give the release order: `OP01-016_p10` (Jump GIGA, spring 2023) came out before `OP01-016_p9` (EB-05, October 2026). `obtainedFrom` tells where a print comes from.
+A new print takes the next number of its series (`p` or `r`): existing numbers never move. So the numbers tell the prints apart, they do **not** give the release order: `OP01-016_p10` (Jump GIGA, spring 2023) came out before `OP01-016_p9` (EB-05, October 2026). `obtainedFrom` tells where a print comes from, and `releasedAt` when it came out.
 
 The page of a card writes them `V` and `R` in its title, its breadcrumb and the text of its image: `OP01-005_p3` is "OP01-005 V3", `OP01-039_r3` is "OP01-039 R3".
 
@@ -50,7 +50,7 @@ The primary key of a card is its **id** (`id` = `OP01-001`, `OP01-001_p1`), the 
 
 ## Fields
 
-In the order of the API and the files: the print, the card, its text, what is specific to the print, then the provenance. The API adds `id` first.
+In the order of the API and the files: the print, the card, its text, what is specific to the print, then the provenance. The API adds `id` first and `image`, the path of the image on the site, before the provenance.
 
 | Field              | Format                                                                                  | Special cases                                                                                                                                                                                                                                                                                                                         |
 | ------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -74,8 +74,25 @@ In the order of the API and the files: the print, the card, its text, what is sp
 | `obtainedFrom`     | List of products                                                                        | Where the print came out, never empty; each entry leads to a page (see [Where a print comes from](#where-a-print-comes-from)).                                                                                                                                                                                                        |
 | `events`           | Event codes                                                                             | Events the print is a prize or a pack of (`CS-2024`); empty for most. See [Events](#events). API filter `event`.                                                                                                                                                                                                                      |
 | `releasedIn`       | Set codes (computed)                                                                    | Sets the print came out in other than the set of its number, read at the end of the `obtainedFrom` products (`[EB-05]`, and both sets of a combined booster `[OP14-EB04]`). Computed when the card is written, not returned by the API: it serves the `includeReleased` filter.                                                       |
+| `releasedAt`       | Day, or month alone (computed)                                                          | When the print came out: the earliest date of its `obtainedFrom` products, promos included; `null` if unknown (see [When a print came out](#when-a-print-came-out)).                                                                                                                                                                  |
 | `sourceUrl`        | https URL or `null`                                                                     | Link to the card on the official list. The site has no page per card: it is a search by number (`/cardlist/?freewords=OP01-001`), which shows the print and its variants. `null` for a card entered by hand and absent from the site.                                                                                                 |
-| `imageUrl`         | Absolute https URL                                                                      | Without the site's `?261124` cache-busting parameter, common to all images.                                                                                                                                                                                                                                                           |
+| `sourceImageUrl`   | Absolute https URL                                                                      | Where the image was found, `null` if unknown. Without the site's `?261124` cache-busting parameter, common to all images.                                                                                                                                                                                                             |
+
+## Characters
+
+No column holds the characters of a card: they are read from its name, by [`server/utils/character-names.ts`](../server/utils/character-names.ts), so a new card joins its characters by itself and a new name makes a new character.
+
+- **Leaders and Characters**: every name of the card counts, "Ace & Newgate" is a card of Portgas.D.Ace and of Edward.Newgate.
+- **DON!!**: every known name among the words of its own, "DON!! (Kumamoto 2026 Zoro)" is a DON!! of Roronoa Zoro. Those of the zodiac are left out: their dragon is not Monkey.D.Dragon.
+- **Sleeves**: the names of `character`, whole: "Big Mom Pirates" is not Charlotte Linlin.
+- **Events and Stages**: none, until `SHOWN_ON` says so.
+
+Two tables complete the names:
+
+- `OTHER_NAMES`: the other names of a character (short name, Wano name, disguise), so that Zoro-Juurou and Sogeking have no page of their own. **A new short name goes there** (a DON!! or a card "… & Ace" that says "Ace" and not "Portgas.D.Ace").
+- `SHOWN_ON`: the characters of a card number or a sleeve whose name does not tell them, such as Lucy (Luffy, then Sabo). An Event can be given to a character there.
+
+The result is cached for an hour, like the API responses that use it.
 
 ## Structured effects
 
@@ -123,7 +140,7 @@ The official list has no DON!!. They come from a hand-made extraction of Cardmar
   "trigger": null,
   "effectText": "Your Turn +1000",
   "block": null,
-  "imageUrl": null,
+  "sourceImageUrl": null,
   "set": "PRB-01",
   "obtainedFrom": ["-ONE PIECE CARD THE BEST- [PRB-01]"],
   "sourceUrl": null
@@ -167,7 +184,7 @@ A championship season is an **event**, not a set: its prizes (regionals, finals,
 
 The sets page shows the championship seasons first, newest first, then the pages with the most cards.
 
-An event has a code (`CS-YYYY` or `CS-YY-YY`, capitals for the others: `TP`, `PCC`), a name (`Championship -25-26-`, in the format of the official names), dates (`startDate`, `endDate`, regional finals included), a location (`location`, absent for a season played in several places), its poster in `data/images/events/` (`/images/events/CS-2024.webp`) and optional `packs`: `{ "name", "from", "image", "startDate", "endDate", "releasedAt" }`, one tab per pack on its page, grouping its cards whose `obtainedFrom` cites one of the names in `from`; a stage of the event (a season, an anniversary) has its own visual and dates, which the page header shows while its tab is open; a product has its release day or month (`releasedAt`) instead. Its state (upcoming, ongoing, over) is not stored: the API computes it from the dates. A card is linked to the events it is a prize or a pack of; an added print does not inherit those of its base print.
+An event has a code (`CS-YYYY` or `CS-YY-YY`, capitals for the others: `TP`, `PCC`), a name (`Championship -25-26-`, in the format of the official names), dates (`startDate`, `endDate`, regional finals included), a location (`location`, absent for a season played in several places), its poster in `data/images/events/` (`/images/events/CS-2024.webp`) and optional `packs`: `{ "name", "from", "image", "startDate", "endDate", "releasedAt", "productDates" }`, one tab per pack on its page, grouping its cards whose `obtainedFrom` cites one of the names in `from`; a stage of the event (a season, an anniversary) has its own visual and dates, which the page header shows while its tab is open; a product has its release day or month (`releasedAt`) instead. When the products of a tab came out on different dates, `productDates` gives the date of each one that is known (`{ "Pirates Party Vol.6": "2024-03" }`); it only serves to date the cards, the API does not return it. Its state (upcoming, ongoing, over) is not stored: the API computes it from the dates. A card is linked to the events it is a prize or a pack of; an added print does not inherit those of its base print.
 
 ### Where a print comes from
 
@@ -176,6 +193,21 @@ An event has a code (`CS-YYYY` or `CS-YY-YY`, capitals for the others: `TP`, `PC
 An entry can be in several packs: an Event Pack was also given at the regionals. The link of the card page opens the pack with the fewest entries, which says the most ([`event-link.ts`](../app/utils/event-link.ts)).
 
 A product that reprints a card without any change adds its name to `obtainedFrom` of the existing print, not a new print.
+
+### When a print came out
+
+`releasedAt` is the earliest date of the products of the print. It is text: a day (`2023-11-24`), or a month alone (`2023-02`) when the day is not known. The database refuses anything else. A date is written once, with the product or the set, never on a card: [`shared/release-dates.ts`](../shared/release-dates.ts) works it out. The date of a product is the first of these that is known:
+
+1. its own date, in the `productDates` of its tab;
+2. the release date of the set it names. A combined booster takes the first one: the `EB04` cards of `-ADVENTURE ON KAMI'S ISLAND- [OP15-EB04]` came out with OP-15, after the EB-04 set;
+3. `releasedAt` of its tab;
+4. the first day of its tab (`startDate`), or of the event when it has no tab: a prize can be won from that day. It is never before the release of the set of its number, as some seasons started before that set.
+
+A product that is in several tabs takes the earliest date of each step. Between a month alone and a day of that month, the day is kept: it says more.
+
+A product without a known date gives none, and a print whose products are all in that case has `null`: the date of another print of the same number says nothing about it.
+
+One date can change those of hundreds of cards, so they are all worked out again each time. The seed does it. After a change made straight in the database (a card, a set or an event), run `npm run release-dates`.
 
 ## Manual corrections
 
@@ -213,7 +245,7 @@ So `block` must be the number **printed on that image**, reprints included. The 
 
 ## Test dataset
 
-[`test/fixtures/seed/`](../test/fixtures/seed/) is an export (in the `npm run export-all` format) of 12 real prints over 5 sets, and one event. They cover the special cases:
+[`test/fixtures/seed/`](../test/fixtures/seed/) is an export (in the `npm run export-all` format) of 12 real prints over 5 sets, and two events. They cover the special cases:
 
 | Print(s)                  | Case                                |
 | ------------------------- | ----------------------------------- |
@@ -224,7 +256,7 @@ So `block` must be the number **printed on that image**, reprints included. The 
 | `OP02-024`                | Stage                               |
 | `EB01-023`, `_p1`, `_p2`  | Variant corrected by hand           |
 | `ST11-005`                | Base card corrected by hand         |
-| `P-001`                   | Promo                               |
+| `P-001`                   | Promo, with the date of its product |
 
 The `db` tests ([`test/db/`](../test/db/)) load this dataset into a separate database, `TEST_DATABASE_URL` (see `.env.example`), never the development database: `loadFixtures()` runs the real seed, plus a test's own banlist or sleeves. The database is created and migrated when the tests start; locally, only the Docker container needs to run. CI starts a PostgreSQL service for these tests.
 
@@ -232,7 +264,7 @@ The `db` tests ([`test/db/`](../test/db/)) load this dataset into a separate dat
 
 The official site serves its images with `Cross-Origin-Resource-Policy: same-site`: browsers refuse to show them on another domain. So the site serves its own, without an external service.
 
-- The folder is `NUXT_IMAGES_DIR` (by default `data/images/cards`, ignored by git), sorted by language then set: `<lang>/<SET>/<id>.webp`, for example `en/OP01/OP01-001_p1.webp` or `fr/OP06/OP06-118_p1-FR.webp` (`imageFile` in [`shared/card-values.ts`](../shared/card-values.ts)). A print has one image per language it is known in, listed in `imageLanguages` by the API; `language` in the database is the one shown first. An image is in WebP (quality 80, ~115 KB), 600 px wide or less when its source is smaller; DON!! keep their size. In production it is a persistent volume: back it up with `npm run export-all -- --images`.
+- The folder is `NUXT_IMAGES_DIR` (by default `data/images/cards`, ignored by git), sorted by language then set: `<lang>/<SET>/<id>.webp`, for example `en/OP01/OP01-001_p1.webp` or `fr/OP06/OP06-118_p1-FR.webp` (`imageFile` in [`shared/card-values.ts`](../shared/card-values.ts)). A print has one image per language it is known in, listed in `imageLanguages` and `images` by the API; `language` in the database is the one shown first. An image is in WebP (quality 80, ~115 KB), 600 px wide or less when its source is smaller; DON!! keep their size. In production it is a persistent volume: back it up with `npm run export-all -- --images`.
 - The site serves only these WebP, at `/images/cards/<lang>/<id>.webp` ([`server/routes/images/cards/[lang]/[file].get.ts`](../server/routes/images/cards/%5Blang%5D/%5Bfile%5D.get.ts)), the language in lower case (`en`, `fr`, `jp`, `cn`), with a 30-day browser cache. A missing image answers 404 and the page shows "Image unavailable".
 - The images of the official list carry a "SAMPLE" watermark.
 - Sleeves are in `data/images/sleeves`, as 600×838 WebP.
@@ -241,7 +273,7 @@ The official site serves its images with `Cross-Origin-Resource-Policy: same-sit
 
 `npm run export-all` ([`scripts/export-all.ts`](../scripts/export-all.ts)) backs up the database, and the images if asked, to `data/exported-data/<yyyy-mm-dd_hh-mm>_database[-images]/` (ignored by git; `-2`, `-3`… for another export the same minute):
 
-- `cards-data/<SET>.json`: the cards, one list per set, in the `CardInputSchema` format (without the database-only columns: `id`, `setId`, `searchName`, `releasedIn`, dates), sorted by id, with the codes of their events.
+- `cards-data/<SET>.json`: the cards, one list per set, in the `CardInputSchema` format (without the database-only columns: `id`, `setId`, `searchName`, `releasedIn`, `releasedAt`, dates), sorted by id, with the codes of their events.
 - `cards-data/sets.json`, `events.json`, `banlist.json`, `sleeves.json`: the other tables, dates as `yyyy-mm-dd`.
 - `images/cards`, `don`, `sets`, `events`, `sleeves`, with `npm run export-all -- --images` only: a copy of the server's image folders (`NUXT_IMAGES_DIR`… as in `nuxt.config.ts`, by default `data/images/*`); a missing folder is reported and skipped. With all the images, the export weighs a little under 2 GB.
 
@@ -249,7 +281,7 @@ The official site serves its images with `Cross-Origin-Resource-Policy: same-sit
 
 1. reads the whole export and validates it (shared schemas, each print once, every set and event it cites present): an invalid export touches nothing;
 2. applies the migrations;
-3. empties the `Card`, `CardSet`, `Event`, `Restriction` and `Sleeve` tables, then loads the export's, in a single transaction: on error, the database stays as it was;
+3. empties the `Card`, `CardSet`, `Event`, `Restriction` and `Sleeve` tables, then loads the export's and works out the release date of each card, in a single transaction: on error, the database stays as it was;
 4. copies the export's `images/` folders into the server's image folders, if it has any;
 5. clears the development API cache.
 

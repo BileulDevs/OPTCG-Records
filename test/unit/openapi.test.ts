@@ -60,6 +60,7 @@ describe('route groups', () => {
     const declared = (doc.tags as { name: string }[]).map((t) => t.name)
     expect(declared).toEqual([
       'Cards',
+      'Characters',
       'Traits',
       'Artists',
       'Sets',

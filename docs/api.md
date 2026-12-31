@@ -16,6 +16,8 @@ curl "http://localhost:3000/api/sets"
 curl "http://localhost:3000/api/sets/OP-01/cards?costMin=8"
 ```
 
+The page `/api-docs/changelog` lists the past changes of the API, for those who already use it. A change that they can notice (a field, a parameter, a route, what a list holds) gets its line in [`changelog.vue`](../app/pages/api-docs/changelog.vue), on the day it goes online, and its message in each language.
+
 ## Cache and CORS
 
 `/api` responses are cached by the server (`swr` rule of `routeRules` in [`nuxt.config.ts`](../nuxt.config.ts)):
@@ -80,14 +82,14 @@ Every API error returns JSON in the same format:
 }
 ```
 
-| Status | `code`               | Case                                                                                     |
-| -----: | -------------------- | ---------------------------------------------------------------------------------------- |
-|    401 | `UNAUTHORIZED`       | Admin token missing or invalid (`/api/admin`)                                            |
-|    400 | `BAD_REQUEST`        | Invalid parameter; `details` lists each parameter at fault (`path` and `message`)        |
-|    404 | `NOT_FOUND`          | Unknown card, variant, set, event or sleeve, or a `/api` route that does not exist       |
-|    405 | `METHOD_NOT_ALLOWED` | A method other than `GET`: the public API is read-only                                   |
-|    429 | `RATE_LIMITED`       | Too many requests                                                                        |
-|    500 | `INTERNAL_ERROR`     | Server error; the message is always "Internal server error", the cause stays in the logs |
+| Status | `code`               | Case                                                                                          |
+| -----: | -------------------- | --------------------------------------------------------------------------------------------- |
+|    401 | `UNAUTHORIZED`       | Admin token missing or invalid (`/api/admin`)                                                 |
+|    400 | `BAD_REQUEST`        | Invalid parameter; `details` lists each parameter at fault (`path` and `message`)             |
+|    404 | `NOT_FOUND`          | Unknown card, variant, set, event, character or sleeve, or a `/api` route that does not exist |
+|    405 | `METHOD_NOT_ALLOWED` | A method other than `GET`: the public API is read-only                                        |
+|    429 | `RATE_LIMITED`       | Too many requests                                                                             |
+|    500 | `INTERNAL_ERROR`     | Server error; the message is always "Internal server error", the cause stays in the logs      |
 
 `details` is `null` except for a 400. The `ApiErrorBody` type is in [`shared/schemas/error.ts`](../shared/schemas/error.ts).
 
@@ -107,14 +109,20 @@ One print by its card number: the base print by default, or a variant with `?var
 The response has the card's fields (`set` is the set code), plus:
 
 - `id`: id of the print (`OP01-001_p1`);
+- `releasedAt`: when the print came out, the earliest date of its products (`obtainedFrom`): a day (`2023-11-24`), or its month alone (`2023-02`) when the day is not known; `null` if unknown (see [card-data.md](card-data.md#when-a-print-came-out));
+- `image`: path of its image on the site, in its language (`/images/cards/en/OP01-001.webp`, `/images/don/en/OP01-DON01` for a DON!!). To show it elsewhere, put the address of the site before it. It is built from the id and the language, without looking at the disk;
+- `sourceImageUrl`: where that image comes from, `null` when unknown. Browsers refuse to show those of the official site on another one (see [card-data.md](card-data.md#images));
 - `variants`: variants of the same number, without the base print (`["p1", "p2"]`). Their numbers are our own and do not follow the release order: a `p4` can have come out before a `p2` (see [card-data.md](card-data.md));
-- `prints`: every print of the number, base first, with `id`, `artVariant`, `rarity`, `specialRarities`, `language` and `imageLanguages` (the languages it has an image in).
+- `characters`: the characters it shows, each with its `slug` and `name` (two for "Ace & Newgate"), an empty list for a card that shows none (see [`GET /api/characters`](#get-apicharacters));
+- `prints`: every print of the number, base first, with `id`, `artVariant`, `rarity`, `specialRarities`, `language`, `image`, `imageLanguages` (the languages it has an image in) and `images` (the path of each: `{ "EN": "/images/cards/en/OP01-001.webp", "JP": "/images/cards/jp/OP01-001.webp" }`).
+
+`id`, `releasedAt`, `image` and `sourceImageUrl` are also on every card of the lists.
 
 The `CardResponse` type is in [`shared/schemas/card.ts`](../shared/schemas/card.ts).
 
 ## `GET /api/cards`
 
-Every print (bases and variants), page by page, from the oldest set to the newest (promos last): each base print is followed by its variants.
+Every print (bases and variants), page by page, from the oldest to the newest, those without a release date last. A variant that came out later than its base print is further in the list.
 
 | Parameter | Default | Values                |
 | --------- | ------: | --------------------- |
@@ -130,7 +138,7 @@ Every print (bases and variants), page by page, from the oldest set to the newes
 }
 ```
 
-- Each item has the format of `/api/cards/:code`, without `variants` nor `prints`.
+- Each item has the format of `/api/cards/:code`, without `variants`, `characters` nor `prints`.
 - A page past the end returns `data: []`.
 - An invalid value (`page=0`, `limit=101`, `limit=abc`) returns a 400 error (see [Errors](#errors)).
 
@@ -152,6 +160,7 @@ All optional, combined with each other (AND) and with pagination; `meta.total` c
 | `trait`                | `trait=Straw Hat Crew`    | All these traits, each matched as a trait containing the text, case-insensitive; list of traits: [`GET /api/traits`](#get-apitraits-and-get-apiartists)                                                                                                                                                                                        |
 | `traitMatch`           | `traitMatch=any`          | With `trait`: `any` for the cards with at least one of the traits, `all` (default) for those with every one                                                                                                                                                                                                                                    |
 | `suggestedFor`         | `suggestedFor=OP18-060`   | Cards of the colours of this Leader that share one of its traits (or one its text names), and those that its text or theirs looks for by name (above 5 of one name, only those of the set of the card that names it). Cards whose effects all ask for another Leader are left out. Empty when it is not a Leader                               |
+| `character`            | `character=Luffy,Nami`    | Cards and DON!! of at least one of these characters, by slug (`monkey-d-luffy`) or by any name (`Luffy`, `Luffy-Tarou`), ignoring case and punctuation; with `type=DON`, their DON!! only. List of characters: [`GET /api/characters`](#get-apicharacters)                                                                                     |
 | `artist`               | `artist=Oda`              | An illustrator of the card whose name contains this text, case-insensitive                                                                                                                                                                                                                                                                     |
 | `timing`               | `timing=onPlay`           | At least one effect with one of these timings (`onPlay`, `whenAttacking`, `activateMain`, `counter`…); `trigger` includes the card's [Trigger]                                                                                                                                                                                                 |
 | `keyword`              | `keyword=Blocker`         | At least one of these permanent keywords (`Blocker`, `Rush`, `Double Attack`…)                                                                                                                                                                                                                                                                 |
@@ -161,11 +170,11 @@ All optional, combined with each other (AND) and with pagination; `meta.total` c
 
 ### Sorting
 
-- `sort`: `release` (default), `added`, `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the set's release date (promos, without a date, last), then by number: OP-01 comes first, as in the site's catalogue. With a single `set`, `release` lists its cards by number, then the other numbers released in it (TR, reprints), then the SP. `added` sorts by the date the print was added to the site: `sort=added&order=desc&variant=none` gives the latest new cards. `id` sorts by number, alphabetically (EB01 before OP01). `firstSet=OP-05` puts the cards of that set before all the others, each part in the order asked for.
+- `sort`: `release` (default), `added`, `rarity`, `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the `releasedAt` of each print, promos included, then by number; a month alone comes before the days of that month, and the prints without a date come last in both orders. With a single `set` other than `P`, `TR` and `WT100`, whose prints did not come out together, `release` lists its cards by number, then the other numbers released in it (TR, reprints), then the SP. `added` sorts by the date the print was added to the site: `sort=added&order=desc&variant=none` gives the latest new cards. `rarity` goes from the most common to the rarest, a special rarity counting before the printed one: the DON!! cards (`STANDARD`, `PROMO`, `FOIL`, `GOLD`), then `P`, `C`, `UC`, `R`, `L`, `SR`, `SEC`, `SP`, `TR`, `MANGA` and `TROPHY`. `sort=rarity&order=desc` gives the rarest first and, within a rarity, the English prints first, then the highest variant numbers. `id` sorts by number, alphabetically (EB01 before OP01). `firstSet=OP-05` puts the cards of that set before all the others, each part in the order asked for.
 - Ties are broken by `id`, so pages stay stable.
 - With `cost` or `power`, cards without a value go to the end of the list.
 
-An unknown value (`color=Pink`, `sort=rarity`) or inverted bounds (`costMin=5&costMax=3`) return 400. So does a list of more than 100 values.
+An unknown value (`color=Pink`, `sort=price`) or inverted bounds (`costMin=5&costMax=3`) return 400. So does a list of more than 100 values.
 
 ## `GET /api/sets`
 
@@ -252,9 +261,42 @@ The events (championship seasons, tournament series, and the collections promos 
 
 `GET /api/events/:code` returns one event in the same format (404 if it does not exist, 400 if the code is malformed); `GET /api/events/:code/cards` its prints, with the pagination, filters, search and sorting of `GET /api/cards` (an `event` parameter is ignored); `pack=<name>` keeps only the prints of one of its packs (400 for a pack it does not have).
 
+## `GET /api/characters`
+
+The characters that have a card, sorted by name, without pagination:
+
+```json
+[
+  {
+    "slug": "monkey-d-luffy",
+    "name": "Monkey.D.Luffy",
+    "otherNames": ["Lucy", "Luffy-Tarou", "Gear 5", "Nika", "Snakeman"],
+    "cardCount": 382,
+    "uniqueCount": 105,
+    "donCount": 30,
+    "sleeveCount": 18,
+    "image": "/images/cards/en/OP05-119_p6.webp"
+  }
+]
+```
+
+- `otherNames`: its other names on cards, DON!! cards and sleeves, without its short name (`Luffy`);
+- `cardCount`: prints of its cards, variants included; `uniqueCount`: its different cards (card numbers); `donCount`: prints of its DON!! cards, counted apart;
+- `image`: picture of its best print.
+
+A card with several names (`Ace & Newgate`) counts for each of its characters. The characters are read from the names, see [card-data.md](card-data.md#characters).
+
+`GET /api/characters/:name` returns one character, by its slug or by any of its names (`luffy`); 404 if no card has that name. The response adds:
+
+- `colors`: prints of its cards in each of its colours; a card of two colours counts in both;
+- `firstReleasedAt`: `releasedAt` of its first card, promos included, still to come for a character that is not out yet; `null` if unknown;
+- `highlights`: its five best prints, one per card number (`id`, `code`, `artVariant`, `name`, `type`, `language`, `image`): those it is alone on, in English when there is one, then by rarity (Manga, TR, SP, SEC…).
+
+Its cards and its DON!! are in `/api/cards?character=<slug>`, its sleeves in `/api/sleeves?character=<slug>`.
+
 ## `GET /api/sleeves`
 
-The official sleeves, newest first, without pagination:
+The official sleeves, newest first, without pagination; `character=Luffy,Nami` keeps those of at least one of these characters, as on `/api/cards`:
 
 ```json
 [
@@ -262,6 +304,7 @@ The official sleeves, newest first, without pagination:
     "slug": "sleeve047-loki",
     "name": "OFFICIAL CARD SLEEVES 17 – Loki",
     "character": "Loki",
+    "characters": [{ "slug": "loki", "name": "Loki" }],
     "releasedAt": "2026-12-18",
     "obtainedFrom": ["OFFICIAL CARD SLEEVES 17"],
     "sourceUrl": "https://en.onepiece-cardgame.com/products/sleeve047.html",
@@ -271,7 +314,7 @@ The official sleeves, newest first, without pagination:
 ]
 ```
 
-`card` is the id of the highest print of the character, the one the simulator shows first; `null` if no card has that name.
+`character` is who or what the art shows, as text; `characters` the characters it names, empty for a crew, a fruit or a pattern. `card` is the id of the highest print of the character, the one the simulator shows first; `null` if no card has that name.
 
 `GET /api/sleeves/:slug` returns one sleeve in the same format; 404 if it does not exist.
 
@@ -296,13 +339,15 @@ The official list of restrictions, without pagination: those in force first, new
         "code": "EB05-001",
         "name": "Jewelry Bonney",
         "type": "Character",
-        "colors": ["Red"]
+        "colors": ["Red"],
+        "image": "/images/cards/en/EB05-001.webp"
       },
       {
         "code": "OP13-001",
         "name": "Monkey.D.Luffy",
         "type": "Leader",
-        "colors": ["Red", "Green"]
+        "colors": ["Red", "Green"],
+        "image": "/images/cards/en/OP13-001.webp"
       }
     ],
     "maxCopies": null,
@@ -344,6 +389,7 @@ The block rotation of the Standard Regulation: the current season, the blocks an
       "name": "Nami",
       "type": "Character",
       "colors": ["Red"],
+      "image": "/images/cards/en/OP01-016.webp",
       "block": "1",
       "treatedAs": "X"
     }

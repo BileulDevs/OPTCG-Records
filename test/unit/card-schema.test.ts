@@ -27,7 +27,7 @@ const leader: CardInput = {
   trigger: null,
   effectText: '[DON!! x1] [Your Turn] All of your Characters gain +1000 power.',
   block: '1',
-  imageUrl:
+  sourceImageUrl:
     'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001.png',
   set: 'OP-01',
   obtainedFrom: ['-ROMANCE DAWN- [OP01]'],
@@ -115,7 +115,11 @@ describe('CardInputSchema: invalid cards', () => {
     ['a negative power', { power: -1000 }, 'power'],
     ['a decimal counter', { counter: 1000.5 }, 'counter'],
     ['an unknown keyword', { keywords: ['Flying'] }, 'keywords.0'],
-    ['an http image URL', { imageUrl: 'http://example.com/a.png' }, 'imageUrl'],
+    [
+      'an http image URL',
+      { sourceImageUrl: 'http://example.com/a.png' },
+      'sourceImageUrl',
+    ],
     [
       'an http source URL',
       { sourceUrl: 'http://example.com/OP01-001' },

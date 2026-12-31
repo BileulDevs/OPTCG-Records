@@ -4,6 +4,26 @@ import type { CardResponse } from '#shared/schemas/card'
 // The template keeps a root <div> even without a card: the page transition needs an
 // element, not the comment a lone v-if leaves.
 
+// The id of a version is not an address of its own: OP01-001_p1 is /cards/OP01-001?variant=p1.
+definePageMeta({
+  middleware(to) {
+    const [, code, version, language = ''] =
+      /^([A-Z\d-]+)_([pr]\d+)(-(?:FR|JP|CN))?$/i.exec(String(to.params.code)) ??
+      []
+    if (!code || !version) return
+    return navigateTo(
+      {
+        path: `/cards/${code.toUpperCase()}`,
+        query: {
+          ...to.query,
+          variant: version.toLowerCase() + language.toUpperCase(),
+        },
+      },
+      { redirectCode: 301 },
+    )
+  },
+})
+
 const route = useRoute()
 const code = computed(() => String(route.params.code))
 const variant = computed(() => queryValue(route.query, 'variant'))
@@ -13,19 +33,19 @@ const { data: card, error } = await useFetch<CardResponse>(
   { query: computed(() => (variant.value ? { variant: variant.value } : {})) },
 )
 
+const ownPrint = computed(() =>
+  card.value?.prints.find((p) => p.id === card.value?.id),
+)
 const imageLanguage = computed(() => {
-  const found = card.value
-  if (!found) return 'EN'
   const asked = queryValue(route.query, 'lang')?.toUpperCase()
-  const own = found.prints.find((p) => p.id === found.id)
-  return asked && own?.imageLanguages.some((l) => l === asked)
-    ? asked
-    : found.language
+  return (
+    ownPrint.value?.imageLanguages.find((l) => l === asked) ??
+    card.value?.language ??
+    'EN'
+  )
 })
-const shownImage = computed(() =>
-  card.value
-    ? cardImageUrl({ ...card.value, language: imageLanguage.value })
-    : '',
+const shownImage = computed(
+  () => ownPrint.value?.images[imageLanguage.value] ?? card.value?.image ?? '',
 )
 
 const { t } = useI18n()
@@ -69,7 +89,7 @@ usePageSeo(() => {
       set: c.set,
       effect: c.effectText ?? t('card.seo.noEffect'),
     }),
-    image: cardImageUrl(c),
+    image: c.image,
   }
 })
 </script>

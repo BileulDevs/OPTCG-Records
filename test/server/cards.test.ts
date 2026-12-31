@@ -2,7 +2,13 @@ import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { CardListResponse, CardResponse } from '../../shared/schemas/card'
-import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+import { readExport } from '../../scripts/seed-data'
+import {
+  createTestClient,
+  FIXTURE_DIR,
+  loadFixtures,
+  serverEnv,
+} from '../db/helpers'
 
 await setup({
   rootDir: fileURLToPath(new URL('../..', import.meta.url)),
@@ -35,7 +41,9 @@ describe('GET /api/cards/:code', () => {
       rarity: 'R',
       specialRarities: specials,
       language: 'EN',
+      image: `/images/cards/en/${id}.webp`,
       imageLanguages: [],
+      images: {},
     })
     expect(card.prints).toEqual([
       print('EB01-023', null, []),
@@ -46,11 +54,16 @@ describe('GET /api/cards/:code', () => {
     expect(card).not.toHaveProperty('createdAt')
   })
 
-  it('lists the languages each print has an image in', async () => {
+  it('gives the image of each print in every language it has', async () => {
     const card = await $fetch<CardResponse>('/api/cards/OP01-001')
     expect(card.prints[0]).toMatchObject({
       id: 'OP01-001',
+      image: '/images/cards/en/OP01-001.webp',
       imageLanguages: ['EN', 'JP'],
+      images: {
+        EN: '/images/cards/en/OP01-001.webp',
+        JP: '/images/cards/jp/OP01-001.webp',
+      },
     })
   })
 
@@ -84,26 +97,48 @@ describe('GET /api/cards/:code', () => {
 })
 
 describe('GET /api/cards', () => {
-  it('returns the first 20 prints by default, oldest set first', async () => {
+  it('returns the first 20 prints by default, oldest first', async () => {
     const { data, meta } = await $fetch<CardListResponse>('/api/cards')
     expect(meta).toEqual({ page: 1, limit: 20, total: 12 })
-    // OP-01 (2022), OP-02 (2023), ST-11 (Feb 2024), EB-01 (May 2024), then the undated promo.
-    expect(data.map((c) => c.id)).toEqual([
-      'OP01-001',
-      'OP01-001_p1',
-      'OP01-006',
-      'OP01-006_r1',
-      'OP01-037',
-      'OP02-024',
-      'OP02-068',
-      'ST11-005',
-      'EB01-023',
-      'EB01-023_p1',
-      'EB01-023_p2',
-      'P-001',
+    // A promo is among the sets, a print of a product without a date is last.
+    expect(data.map((c) => [c.id, c.releasedAt])).toEqual([
+      ['OP01-001', '2022-12-02'],
+      ['OP01-001_p1', '2022-12-02'],
+      ['OP01-006', '2022-12-02'],
+      ['OP01-037', '2022-12-02'],
+      ['P-001', '2023-01'],
+      ['OP02-024', '2023-03-10'],
+      ['OP02-068', '2023-03-10'],
+      ['ST11-005', '2024-02-02'],
+      ['EB01-023', '2024-05-03'],
+      ['EB01-023_p1', null],
+      ['EB01-023_p2', null],
+      ['OP01-006_r1', null],
     ])
     expect(data[0]).toMatchObject({ set: 'OP-01', name: 'Roronoa Zoro' })
     expect(data[0]).not.toHaveProperty('setId')
+  })
+
+  it('gives each card its image on the site, and where it comes from', async () => {
+    const { data } = await $fetch<CardListResponse>('/api/cards?limit=2')
+    expect(data[1]).toMatchObject({
+      id: 'OP01-001_p1',
+      image: '/images/cards/en/OP01-001_p1.webp',
+      sourceImageUrl:
+        'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001_p1.png',
+    })
+  })
+
+  it('has the fields its OpenAPI document describes, in the same order', async () => {
+    const [{ data }, doc] = await Promise.all([
+      $fetch<CardListResponse>('/api/cards?limit=1'),
+      $fetch<{
+        components: { schemas: { Card: { properties: object } } }
+      }>('/api/openapi.json'),
+    ])
+    expect(Object.keys(data[0]!)).toEqual(
+      Object.keys(doc.components.schemas.Card.properties),
+    )
   })
 
   it('pages with page and limit', async () => {
@@ -179,11 +214,11 @@ describe('GET /api/cards filters and sort', () => {
         'OP01-001',
         'OP01-001_p1',
         'OP01-006',
-        'OP01-006_r1',
         'OP01-037',
+        'P-001',
         'OP02-024',
         'ST11-005',
-        'P-001',
+        'OP01-006_r1',
       ],
     ],
     // …and every one of them for Leaders once the Leader rarity is picked: no Leader of
@@ -195,13 +230,13 @@ describe('GET /api/cards filters and sort', () => {
     // The Leader type does the same (the filters offer it, not the L rarity).
     ['type=Leader&color=Red', ['OP01-001', 'OP01-001_p1']],
     ['type=Leader&color=Red,Green', []],
-    ['attribute=Special', ['OP01-006', 'OP01-006_r1', 'P-001']],
+    ['attribute=Special', ['OP01-006', 'P-001', 'OP01-006_r1']],
     // Every attribute asked for, not any of them.
     ['attribute=Special,Strike', ['P-001']],
     ['attribute=Slash,Strike', []],
-    ['id=OP01-006_r1,P-001', ['OP01-006_r1', 'P-001']],
-    ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
-    ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
+    ['id=OP01-006_r1,P-001', ['P-001', 'OP01-006_r1']],
+    ['trait=land of wano', ['OP01-006', 'OP01-037', 'OP01-006_r1']],
+    ['trait=WANO', ['OP01-006', 'OP01-037', 'OP01-006_r1']],
     ['trait=Nobody', []],
     // Every trait asked for, each matched loosely.
     ['trait=wano&trait=akazaya', ['OP01-037']],
@@ -213,7 +248,7 @@ describe('GET /api/cards filters and sort', () => {
     ['artist=Studio Co., Ltd.', ['P-001']],
     // A known name means that name only; a part of one, every name containing it.
     ['artist=STUDIO', ['OP02-024']],
-    ['artist=studi', ['OP02-024', 'P-001']],
+    ['artist=studi', ['P-001', 'OP02-024']],
     ['artist=Studio Co.&artist=Nobody', ['P-001']],
     ['artist=test ILLUS', ['P-001']],
     // A print with several illustrators is found by any of them.
@@ -221,7 +256,7 @@ describe('GET /api/cards filters and sort', () => {
     ['artist=Nobody', []],
     [
       'timing=onPlay',
-      ['OP01-006', 'OP01-006_r1', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2'],
+      ['OP01-006', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'OP01-006_r1'],
     ],
     ['timing=counter,main', ['OP02-068', 'ST11-005']],
     ['timing=trigger', ['OP01-037', 'OP02-024', 'OP02-068', 'ST11-005']],
@@ -240,7 +275,7 @@ describe('GET /api/cards filters and sort', () => {
       ['ST11-005', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2'],
     ],
     ['costMax=0', ['OP02-068']],
-    ['powerMin=6000', ['EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'P-001']],
+    ['powerMin=6000', ['P-001', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2']],
     ['variant=none&set=EB-01', ['EB01-023']],
     ['variant=r1', ['OP01-006_r1']],
     ['color=Red&type=Character&variant=none', ['OP01-006', 'P-001']],
@@ -279,15 +314,30 @@ describe('GET /api/cards filters and sort', () => {
     )
   })
 
-  it('sorts by set release date, undated promos last', async () => {
-    const order = (await ids('sort=release&variant=none')).map(
-      (id) => id.split('-')[0],
-    )
-    // OP-01 (2022), OP-02 (2023), ST-11 (Feb 2024), EB-01 (May 2024), then P (no date).
-    expect([...new Set(order)]).toEqual(['OP01', 'OP02', 'ST11', 'EB01', 'P'])
-    const newest = await ids('sort=release&order=desc&variant=none')
-    expect(newest[0]?.startsWith('EB01')).toBe(true)
-    expect(newest.at(-1)).toBe('P-001')
+  it('sorts by release date, newest first, the prints without one still last', async () => {
+    expect(await ids('sort=release&order=desc')).toEqual([
+      'EB01-023',
+      'ST11-005',
+      'OP02-024',
+      'OP02-068',
+      'P-001',
+      'OP01-001',
+      'OP01-001_p1',
+      'OP01-006',
+      'OP01-037',
+      'EB01-023_p1',
+      'EB01-023_p2',
+      'OP01-006_r1',
+    ])
+  })
+
+  it('sorts the promos by date too when only their set is asked', async () => {
+    const { cards } = await readExport(FIXTURE_DIR)
+    const promo = cards.find(({ code }) => code === 'P-001')!
+    const older = { code: 'P-002', obtainedFrom: ['-ROMANCE DAWN- [OP01]'] }
+    await loadFixtures(prisma, { cards: [...cards, { ...promo, ...older }] })
+    expect(await ids('set=P')).toEqual(['P-002', 'P-001'])
+    await loadFixtures(prisma)
   })
 
   it('sorts by the date a card was added', async () => {
@@ -298,6 +348,32 @@ describe('GET /api/cards filters and sort', () => {
     const newest = await ids('sort=added&order=desc&variant=none')
     expect(newest[0]).toBe('OP01-037')
     expect((await ids('sort=added&variant=none')).at(-1)).toBe('OP01-037')
+  })
+
+  it('sorts by rarity, the special ones above the printed ones, across pages', async () => {
+    const rarest = [
+      'EB01-023_p1',
+      'OP01-001_p1',
+      'OP01-001',
+      'EB01-023_p2',
+      'EB01-023',
+      'OP02-068',
+      'OP01-006_r1',
+      'OP01-006',
+      'OP01-037',
+      'OP02-024',
+      'ST11-005',
+      'P-001',
+    ]
+    const query = 'sort=rarity&order=desc'
+    expect(await ids(`${query}&limit=5`)).toEqual(rarest.slice(0, 5))
+    expect(await ids(`${query}&limit=5&page=3`)).toEqual(rarest.slice(10))
+    expect((await ids(`${query}&firstSet=OP-02`)).slice(0, 3)).toEqual([
+      'OP02-068',
+      'OP02-024',
+      'EB01-023_p1',
+    ])
+    expect((await ids('sort=rarity'))[0]).toBe('P-001')
   })
 
   it('puts the cards of a set first, across pages', async () => {
@@ -361,7 +437,7 @@ describe('GET /api/cards filters and sort', () => {
     'costMin=-1',
     'costMin=5&costMax=3',
     'variant=x1',
-    'sort=rarity',
+    'sort=price',
     'order=up',
     'color=',
     'q=!!!',
@@ -491,18 +567,22 @@ describe('page /cards', () => {
     expect(html).toMatch(/value="Green"[^>]*checked|checked[^>]*value="Green"/)
   })
 
-  it('lists the oldest set first by default', async () => {
-    const html = await page('')
-    expect(html.indexOf('href="/cards/OP01-')).toBeGreaterThan(0)
-    expect(html.indexOf('href="/cards/OP01-')).toBeLessThan(
-      html.indexOf('href="/cards/EB01-') >>> 0,
-    )
+  it('lists the last cards added first, unless a sort or a set is asked', async () => {
+    await prisma.card.update({
+      where: { id: 'OP01-037' },
+      data: { createdAt: new Date('2100-01-02') },
+    })
+    const first = async (query: string) =>
+      (await page(query)).match(/href="\/cards\/([A-Z0-9]+-\d+)/)?.[1]
+    expect(await first('')).toBe('OP01-037')
+    expect(await first('?sort=release')).toBe('OP01-001')
+    expect(await first('?set=OP-01')).toBe('OP01-001')
   })
 
   it('pages the results', async () => {
-    const html = await page('?limit=5&page=2')
+    const html = await page('?sort=release&limit=5&page=2')
     expect(html).toContain('Page 2 of 3')
-    // By release date, page 1 is the five prints of OP-01 and page 2 opens on OP-02.
+    // By release date, page 1 is OP-01 and the promo, and page 2 opens on OP-02.
     expect(html).toContain('OP02-')
     expect(html).not.toContain('OP01-006_r1')
   })
@@ -569,7 +649,9 @@ describe('page /cards/:code', () => {
     const html = await $fetch<string>('/cards/OP01-001?lang=jp', {
       responseType: 'text',
     })
-    expect(html).toContain('/images/cards/jp/OP01-001.webp')
+    expect(html).toMatch(
+      /<img[^>]*src="\/images\/cards\/jp\/OP01-001\.webp"[^>]*alt="Roronoa Zoro/,
+    )
     expect(html).toContain('href="/cards/OP01-001?lang=jp"')
   })
 
@@ -642,12 +724,23 @@ describe('card images', () => {
 })
 
 describe('filters of the page /cards', () => {
-  it('shows the choices of the address before the page is hydrated', async () => {
-    const html = await $fetch<string>('/cards?sort=name&order=desc')
-    const chosen = html.match(/<option value="[^"]*" selected/g)
-    for (const value of ['name', 'desc'])
-      expect(chosen).toContain(`<option value="${value}" selected`)
-  })
+  it.each([
+    { query: '?sort=name&order=desc', chosen: ['name', 'desc'] },
+    { query: '?sort=name', chosen: ['name'] },
+    { query: '?set=OP-01', chosen: ['release'] },
+    { query: '', chosen: ['added', 'desc'] },
+  ])(
+    'shows the choices of /cards$query before the page is hydrated',
+    async ({ query, chosen }) => {
+      const html = await $fetch<string>(`/cards${query}`)
+      const form = html.split('id="filter-sort"')[1]!.split('</form>')[0]!
+      expect(
+        [...form.matchAll(/<option value="([^"]*)" selected/g)].map(
+          (m) => m[1],
+        ),
+      ).toEqual(chosen)
+    },
+  )
 })
 
 describe('GET /api/traits and /api/artists', () => {

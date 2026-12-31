@@ -18,33 +18,41 @@ const route = useRoute()
 const router = useRouter()
 const { number } = useFormat()
 
-const search = ref(queryValue(route.query, 'q'))
+const q = computed(() => queryValue(route.query, 'q'))
+const page = computed(() => Number(queryValue(route.query, 'page')) || 1)
+
+const search = ref(q.value)
 let timer: ReturnType<typeof setTimeout> | undefined
 watch(search, (value) => {
   clearTimeout(timer)
+  const typed = value.trim()
+  if (typed === q.value) return
   timer = setTimeout(
     () =>
       router.replace({
-        query: {
-          ...route.query,
-          q: value.trim() || undefined,
-          page: undefined,
-        },
+        query: { ...route.query, q: typed || undefined, page: undefined },
       }),
     SEARCH_DELAY_MS,
   )
+})
+watch(q, (value) => {
+  if (value !== search.value.trim()) search.value = value
 })
 onBeforeUnmount(() => clearTimeout(timer))
 
 const perPage = useMediaSize(PAGE_SIZES)
 const { data: results, status } = await useFetch<CardListResponse>(
   '/api/cards',
+  // One ref per value: a computed object is new at each change of the address, and would read
+  // the same cards again for another sleeve.
   {
-    query: computed(() => ({
-      q: queryValue(route.query, 'q') || undefined,
-      page: Number(queryValue(route.query, 'page')) || 1,
-      limit: perPage.value,
-    })),
+    query: {
+      q: computed(() => q.value || undefined),
+      page,
+      limit: perPage,
+      sort: 'rarity',
+      order: 'desc',
+    },
   },
 )
 
@@ -106,7 +114,7 @@ function choose(id: string) {
                 : 'ring-transparent group-hover:ring-line-strong'
             "
           >
-            <CardImage :src="cardImageUrl(item)" alt="" />
+            <CardImage :src="item.image" alt="" />
           </span>
           <span class="sr-only">{{ item.name }}</span>
           <span

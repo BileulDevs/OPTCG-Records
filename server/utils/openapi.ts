@@ -65,6 +65,12 @@ const listQuery = (
   explode,
 })
 
+const CHARACTER_FILTER = listQuery(
+  'character',
+  { type: 'string', maxLength: 100 },
+  'Those of at least one of these characters, by slug or by any name: monkey-d-luffy, Luffy. Known characters: GET /api/characters.',
+)
+
 const PAGINATION = [
   query(
     'page',
@@ -129,6 +135,7 @@ const CARD_FILTERS = [
     'Cards with all of these traits, each matched as a trait containing the text, ignoring case. Repeat the parameter for several traits: a comma is part of a name. Known traits: GET /api/traits.',
     { explode: true },
   ),
+  CHARACTER_FILTER,
   query(
     'traitMatch',
     { enum: ['all', 'any'], default: 'all' },
@@ -137,7 +144,7 @@ const CARD_FILTERS = [
   query(
     'suggestedFor',
     { type: 'string', pattern: '^[A-Z]+\\d*-\\d{3,4}$' },
-    'Number of a Leader, such as OP18-060: the cards of its colors that share one of its traits or a trait its text names, and the cards that its text, or theirs, looks for by name; without the cards whose effects all ask for another Leader. Nothing for another card.',
+    'Number of a Leader, such as OP18-060: the cards of its colors that share one of its traits or a trait its text names, and the cards that its text, or theirs, looks for by name; without the cards whose effects all ask for another Leader. The list is empty for a card that is not a Leader.',
   ),
   listQuery(
     'artist',
@@ -167,7 +174,7 @@ const CARD_FILTERS = [
   query(
     'sort',
     { enum: [...SORT_FIELDS], default: DEFAULT_SORT },
-    'Sort field; ties are broken by id, cards without the value come last. added is the date the print was added to the site. With a single set, release lists its cards by number, then the other numbers released in it, then the SP.',
+    'Sort field; ties are broken by id, cards without the value come last. release is the releasedAt of the print, added the date it was added to the site. rarity goes from the most common to the rarest: DON!! cards, P, C, UC, R, L, SR, SEC, SP, TR, MANGA, TROPHY. With a single set other than P, TR and WT100, release lists its cards by number, then the other numbers released in it, then the SP.',
   ),
   query('order', { enum: ['asc', 'desc'], default: 'asc' }, 'Sort order.'),
   query(
@@ -200,6 +207,14 @@ const EVENT_PARAM = {
   schema: { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
 }
 
+const CHARACTER_PARAM = {
+  name: 'name',
+  in: 'path',
+  required: true,
+  description: 'Character slug, such as monkey-d-luffy, or any of its names.',
+  schema: { type: 'string' },
+}
+
 const SLEEVE_PARAM = {
   name: 'slug',
   in: 'path',
@@ -226,21 +241,88 @@ const curl = (origin: string, path: string): Json => ({
 const VARIANT_NUMBERS =
   'Variant numbers are our own and do not follow the release order: a "p4" can have come out before a "p2".'
 
-export function openApiDocument(origin: string, siteName: string): Json {
-  // id first, as the API returns it.
-  const fields = cardFieldsSchema()
-  const card = {
-    ...fields,
-    properties: {
-      id: {
-        type: 'string',
-        description:
-          'Print id, the card number and the variant: "OP01-001", "OP01-001_p1".',
-      },
-      ...(fields.properties as Json),
+const CHARACTER_LINKS = {
+  type: 'array',
+  description:
+    'The characters it shows; empty when it shows none that has a card.',
+  items: {
+    type: 'object',
+    properties: { slug: { type: 'string' }, name: { type: 'string' } },
+    required: ['slug', 'name'],
+  },
+}
+
+const character = {
+  type: 'object',
+  properties: {
+    slug: { type: 'string', description: 'Its id: "monkey-d-luffy".' },
+    name: { type: 'string' },
+    otherNames: {
+      type: 'array',
+      items: { type: 'string' },
+      description:
+        'Its other names on cards, DON!! cards and sleeves, such as "Luffy-Tarou" or "Nika".',
     },
-    required: ['id', ...(fields.required as string[])],
+    cardCount: {
+      type: 'integer',
+      description: 'Prints of its cards, variants included, without its DON!!.',
+    },
+    uniqueCount: {
+      type: 'integer',
+      description: 'Its different cards: card numbers.',
+    },
+    donCount: { type: 'integer', description: 'Prints of its DON!! cards.' },
+    sleeveCount: { type: 'integer' },
+    image: {
+      type: 'string',
+      description:
+        'Path of the image of its best print, such as /images/cards/en/OP05-119_p6.webp.',
+    },
+  },
+  required: [
+    'slug',
+    'name',
+    'otherNames',
+    'cardCount',
+    'uniqueCount',
+    'donCount',
+    'sleeveCount',
+    'image',
+  ],
+}
+
+export function openApiDocument(origin: string, siteName: string): Json {
+  const fields = cardFieldsSchema()
+  const { sourceUrl, sourceImageUrl, ...own } = fields.properties as Record<
+    string,
+    Json
+  >
+  // In the order of toCardItem.
+  const properties = {
+    id: {
+      type: 'string',
+      description:
+        'Print id, the card number and the variant: "OP01-001", "OP01-001_p1".',
+    },
+    ...own,
+    releasedAt: {
+      type: ['string', 'null'],
+      description:
+        'When the print came out, the earliest date of its products (obtainedFrom): a day (2022-12-02), or its month alone (2023-02) when the day is not known; null if unknown.',
+    },
+    image: {
+      type: 'string',
+      description:
+        'Path of its image on this site, in its language, such as /images/cards/en/OP01-001.webp. To show it elsewhere, put the address of this site before it.',
+    },
+    sourceUrl,
+    sourceImageUrl: {
+      ...sourceImageUrl,
+      description:
+        'Where that image comes from. To show the card, use image: the official site refuses to have its images shown elsewhere.',
+    },
   }
+  const card = { ...fields, properties, required: Object.keys(properties) }
   return {
     openapi: '3.1.0',
     info: {
@@ -254,6 +336,10 @@ export function openApiDocument(origin: string, siteName: string): Json {
     servers: [{ url: origin }],
     tags: [
       { name: 'Cards', description: 'Prints: search, filters and one card.' },
+      {
+        name: 'Characters',
+        description: 'Characters, with their cards, DON!! cards and sleeves.',
+      },
       { name: 'Traits', description: 'Traits printed on the cards.' },
       { name: 'Artists', description: 'Illustrators of the cards.' },
       { name: 'Sets', description: 'Sets and the prints of a set.' },
@@ -279,7 +365,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           summary: 'List prints',
           operationId: 'listCards',
           description:
-            'Every print, filtered, sorted and paginated: by default from the oldest set to the newest (promos last), each card followed by its variants.',
+            'Every print, filtered, sorted and paginated: by default by release date, the oldest first and those without a date last. A variant that came out later than its card is listed later.',
           parameters: [...PAGINATION, ...CARD_FILTERS],
           responses: {
             '200': {
@@ -311,6 +397,42 @@ export function openApiDocument(origin: string, siteName: string): Json {
             ...ERRORS,
           },
           ...curl(origin, '/api/cards/OP01-001?variant=p1'),
+        },
+      },
+      '/api/characters': {
+        get: {
+          tags: ['Characters'],
+          summary: 'List characters',
+          operationId: 'listCharacters',
+          description:
+            'Every character that has a card, by name. A card with several names ("Ace & Newgate") counts for each of its characters.',
+          responses: {
+            '200': {
+              description: 'The characters.',
+              ...json({ type: 'array', items: ref('Character') }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/characters'),
+        },
+      },
+      '/api/characters/{name}': {
+        get: {
+          tags: ['Characters'],
+          summary: 'Get a character',
+          operationId: 'getCharacter',
+          description:
+            'One character. Its cards and DON!! cards: /api/cards?character=<slug>; its sleeves: /api/sleeves?character=<slug>.',
+          parameters: [CHARACTER_PARAM],
+          responses: {
+            '200': {
+              description: 'The character.',
+              ...json(ref('CharacterDetail')),
+            },
+            '404': NOT_FOUND,
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/characters/monkey-d-luffy'),
         },
       },
       '/api/sets': {
@@ -435,6 +557,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           summary: 'List sleeves',
           operationId: 'listSleeves',
           description: 'Every card sleeve, newest first (unknown dates last).',
+          parameters: [CHARACTER_FILTER],
           responses: {
             '200': {
               description: 'The sleeves.',
@@ -564,10 +687,11 @@ export function openApiDocument(origin: string, siteName: string): Json {
             items: { type: 'string' },
             description: `Variants of the same card number, base print excluded. ${VARIANT_NUMBERS}`,
           },
+          characters: CHARACTER_LINKS,
           prints: {
             type: 'array',
             description:
-              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), special rarities, language, and the languages it has an image in.',
+              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), special rarities, language, image, and its image in each language it has one in.',
             items: {
               type: 'object',
               properties: {
@@ -579,9 +703,18 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   items: { enum: [...SPECIAL_RARITIES] },
                 },
                 language: { enum: [...LANGUAGES] },
+                image: { type: 'string' },
                 imageLanguages: {
                   type: 'array',
                   items: { enum: [...LANGUAGES] },
+                },
+                images: {
+                  type: 'object',
+                  description:
+                    'Path of its image in each of these languages: { "EN": "/images/cards/en/OP01-001.webp", "JP": "/images/cards/jp/OP01-001.webp" }.',
+                  properties: Object.fromEntries(
+                    LANGUAGES.map((lang) => [lang, { type: 'string' }]),
+                  ),
                 },
               },
               required: [
@@ -590,7 +723,9 @@ export function openApiDocument(origin: string, siteName: string): Json {
                 'rarity',
                 'specialRarities',
                 'language',
+                'image',
                 'imageLanguages',
+                'images',
               ],
             },
           },
@@ -614,6 +749,53 @@ export function openApiDocument(origin: string, siteName: string): Json {
           },
           required: ['data', 'meta'],
         },
+        Character: character,
+        CharacterDetail: withProperties(character, {
+          colors: {
+            type: 'array',
+            description:
+              'Prints of its cards in each of its colors; a card of two colors counts in both.',
+            items: {
+              type: 'object',
+              properties: {
+                color: { enum: [...COLORS] },
+                cardCount: { type: 'integer' },
+              },
+              required: ['color', 'cardCount'],
+            },
+          },
+          firstReleasedAt: {
+            type: ['string', 'null'],
+            description:
+              'When its first card came out, still to come if it is not out yet: a day (2022-12-02), or its month alone (2022-12); null if unknown.',
+          },
+          highlights: {
+            type: 'array',
+            description:
+              'Its best prints, one per card number: Manga, TR and SP versions first.',
+            items: {
+              type: 'object',
+              properties: {
+                id: { type: 'string' },
+                code: { type: 'string' },
+                artVariant: { type: ['string', 'null'] },
+                name: { type: 'string' },
+                type: { enum: [...CARD_TYPES] },
+                language: { enum: [...LANGUAGES] },
+                image: { type: 'string' },
+              },
+              required: [
+                'id',
+                'code',
+                'artVariant',
+                'name',
+                'type',
+                'language',
+                'image',
+              ],
+            },
+          },
+        }),
         Set: {
           type: 'object',
           properties: {
@@ -783,6 +965,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
               description:
                 'Who or what the art shows, such as "Enel" or "Alabasta"; null for a plain sleeve.',
             },
+            characters: CHARACTER_LINKS,
             releasedAt: {
               type: ['string', 'null'],
               format: 'date',
@@ -813,6 +996,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             'slug',
             'name',
             'character',
+            'characters',
             'releasedAt',
             'obtainedFrom',
             'sourceUrl',
@@ -862,6 +1046,10 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   name: { type: ['string', 'null'] },
                   type: { enum: [...CARD_TYPES, null] },
                   colors: { type: 'array', items: { enum: [...COLORS] } },
+                  image: {
+                    type: ['string', 'null'],
+                    description: 'Path of the image of its base print.',
+                  },
                   block: {
                     type: 'string',
                     description: 'Oldest block it prints.',
@@ -877,6 +1065,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   'name',
                   'type',
                   'colors',
+                  'image',
                   'block',
                   'treatedAs',
                 ],
@@ -896,7 +1085,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
             cards: {
               type: 'array',
               description:
-                'The card, or the two cards of a PAIR, described by their base print; name and type are null for a number not in the database.',
+                'The card, or the two cards of a PAIR, described by their base print; name, type and image are null for a number not in the database.',
               items: {
                 type: 'object',
                 properties: {
@@ -904,8 +1093,9 @@ export function openApiDocument(origin: string, siteName: string): Json {
                   name: { type: ['string', 'null'] },
                   type: { enum: [...CARD_TYPES, null] },
                   colors: { type: 'array', items: { enum: [...COLORS] } },
+                  image: { type: ['string', 'null'] },
                 },
-                required: ['code', 'name', 'type', 'colors'],
+                required: ['code', 'name', 'type', 'colors', 'image'],
               },
             },
             maxCopies: {

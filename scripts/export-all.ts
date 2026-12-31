@@ -51,7 +51,7 @@ const day = (date: Date | null) => date?.toISOString().slice(0, 10) ?? null
 
 /**
  * Card rows grouped by set code, each card in the seed format (without the database columns:
- * id, setId, searchName, releasedIn, dates; its events by code), sorted by print id.
+ * id, setId, searchName, releasedIn, releasedAt, dates; its events by code), sorted by print id.
  */
 export function cardsBySet(
   rows: (Record<string, unknown> & {
@@ -68,6 +68,7 @@ export function cardsBySet(
       updatedAt: _u,
       searchName: _s,
       releasedIn: _r,
+      releasedAt: _d,
       events = [],
       ...fields
     } = row

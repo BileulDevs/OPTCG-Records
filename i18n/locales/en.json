@@ -8,7 +8,8 @@
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
     "language": "Language",
-    "ogImageAlt": "{siteName}: the ONE PIECE Card Game card database"
+    "ogImageAlt": "{siteName}: the ONE PIECE Card Game card database",
+    "backToTop": "Back to top"
   },
   "nav": {
     "label": "Main navigation",
@@ -16,6 +17,7 @@
     "skip": "Skip to content",
     "cards": "Cards",
     "sets": "Sets",
+    "characters": "Characters",
     "restrictions": "Restrictions",
     "decklist": "Decklist",
     "sleeves": "Sleeves",
@@ -39,7 +41,8 @@
     "home": "Home",
     "cardNotFound": "Card not found",
     "setNotFound": "Set not found",
-    "eventNotFound": "Event not found"
+    "eventNotFound": "Event not found",
+    "characterNotFound": "Character not found"
   },
   "breadcrumb": "Breadcrumb",
   "pagination": {
@@ -155,7 +158,8 @@
       "powerMax": "Power ≤ {value}",
       "remove": "(remove this filter)",
       "clearAll": "Clear all",
-      "event": "Event: {value}"
+      "event": "Event: {value}",
+      "character": "Character: {value}"
     },
     "setFamilies": {
       "OP": "Boosters",
@@ -183,6 +187,7 @@
     "colors": "Colors",
     "effect": "Effect",
     "traits": "Traits",
+    "character": "Character | Characters",
     "artist": "Illustrator | Illustrators",
     "availableIn": "Available in",
     "allLanguages": "All",
@@ -212,6 +217,58 @@
       "titlePage": "ONE PIECE Card Game Card List (Page {page})",
       "descriptionAll": "Every ONE PIECE Card Game card, searchable by name and filterable by color, type, cost, power, set or rarity.",
       "description": "{count} ONE PIECE Card Game cards, searchable by name and filterable by color, type, cost, power, set or rarity."
+    }
+  },
+  "character": {
+    "eyebrow": "Character",
+    "since": "In the game since {date}",
+    "sinceMonth": "In the game since {date}",
+    "arrives": "Joins the game on {date}",
+    "arrivesMonth": "Joins the game in {date}",
+    "otherNames": "Also known as {names}",
+    "highlights": "Best versions",
+    "stats": {
+      "cards": "card | cards",
+      "versions": "version | versions",
+      "don": "DON!!",
+      "sleeves": "sleeve | sleeves"
+    },
+    "filterCards": "Filter these cards",
+    "sectionsLabel": "On this page",
+    "sections": {
+      "leaders": "Leaders",
+      "versions": "All versions",
+      "don": "DON!!",
+      "sleeves": "Sleeves"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "seeAll": "See all",
+    "seo": {
+      "title": "{name}: ONE PIECE Card Game Cards",
+      "description": "Every {name} card in the ONE PIECE Card Game, alt arts included: {stats}.",
+      "stat": "{count} {label}"
+    }
+  },
+  "characters": {
+    "eyebrow": "Collection",
+    "title": "Characters",
+    "intro": "Pick a character to see its cards, its DON!! and its sleeves in one place.",
+    "views": "Views",
+    "gallery": "Gallery",
+    "search": "Name",
+    "count": "{count} character | {count} characters",
+    "noMatch": "No character matches that name",
+    "loadError": "Characters can’t be loaded right now",
+    "index": "From A to Z",
+    "indexHint": "After each name, its number of versions",
+    "seo": {
+      "title": "ONE PIECE Card Game Characters",
+      "description": "The {count} characters of the ONE PIECE Card Game. Pick one to see all its cards and their alt arts, its DON!! cards and its sleeves in one place."
+    },
+    "indexSeo": {
+      "title": "ONE PIECE Card Game Characters from A to Z",
+      "description": "The {count} characters of the ONE PIECE Card Game in alphabetical order, with the number of versions of their cards. Click a name to see all its cards."
     }
   },
   "home": {
@@ -248,6 +305,10 @@
       "sets": {
         "title": "The sets",
         "text": "Every booster, starter deck and promo."
+      },
+      "characters": {
+        "title": "The characters",
+        "text": "All the cards, DON!! and sleeves of Luffy, Zoro, Nami and the others."
       },
       "api": {
         "title": "The API",
@@ -607,6 +668,45 @@
     "seo": {
       "title": "API documentation",
       "description": "Free public REST API for ONE PIECE Card Game cards: routes, parameters, curl examples, limits and an OpenAPI description."
+    },
+    "changes": {
+      "title": "Changelog",
+      "lead": "What changed in the API since the site opened. A line marked “Breaking” or “Deleted” can break a program that already uses it.",
+      "link": "See the latest changes",
+      "kinds": {
+        "added": "New",
+        "changed": "Changed",
+        "breaking": "Breaking",
+        "deleted": "Deleted"
+      },
+      "items": {
+        "sourceImageUrl": "The address the image of a card comes from is now in the `sourceImageUrl` field; the `imageUrl` field no longer exists. To show the card, use the new `image` field: the official site refuses to have its images shown elsewhere.",
+        "image": "New field on every card, those of the restrictions included: the path of its image on this site, such as `/images/cards/en/OP01-001.webp`. Put the address of this site before it. A card asked by its number also gives, for each of its versions, the image in every language it has (`images`).",
+        "releasedAt": "New field on the cards, promos included: when each one came out, the earliest date of its products. It is a day (`2023-11-24`), or a month alone (`2023-02`) when the day is not known, and `null` when the date is not known.",
+        "release": "The sort by release date, used when you choose none, now follows the date of each card instead of the date of its set. The promos take their place among the others, a version that came out later is further in the list, and the cards without a date come last.",
+        "rarity": "New sort: by rarity. With `order=desc` the rarest cards come first, from the trophies and the Manga versions down to the commons and the promos, then the DON!! cards.",
+        "characters": "New routes. The first lists the characters of the game, each with the number of its cards, versions, DON!! cards and sleeves. The second, `/api/characters/zoro`, gives one of them, with its colors and its best versions.",
+        "characterFilter": "New filter: the cards and the DON!! cards of a character, those it shares with others included. The sleeves have it too: `/api/sleeves?character=zoro`.",
+        "characterField": "A card asked by its number and a sleeve have this new field: the characters they show, with their name and the `slug` that gives their address.",
+        "attributes": "The attributes of a card (Slash, Strike…) are now in the `attributes` field; the `attribute` field no longer exists. The filter has not changed: `attribute=Slash`.",
+        "added": "New sort: by the date a card was added to the site. With `order=desc` the latest cards come first, without it the oldest do.",
+        "suggestedFor": "New filter, for Leaders only. Give the number of a Leader to get the cards that go with it: those of its colors that share one of its traits, and those its text looks for. With any other card, the list is empty.",
+        "includeReleased": "Now keeps only the cards that came out in the set, even when they carry the number of another set. The promos, prizes and later reprints of its numbers are no longer in the list. The route of the cards of a set works the same way, and the `releasedCount` field of a set counts these cards.",
+        "all": "New parameter: all the cards that carry a number of the set, even those that came out elsewhere, plus the cards of other sets that came out in it. The new `allCount` field of a set counts them.",
+        "setOrder": "When you ask for one set without choosing a sort, the cards now follow the official list: the numbers of the set, then those of other sets that came out in it, then the SP cards. The route of the cards of a set works the same way.",
+        "products": "This route no longer exists: it answers 404. The `productCount` field of a set is gone too. Nothing replaces them.",
+        "events": "An event has a new `kind` field: `TOURNAMENT` for a tournament or a convention, `PRODUCT` for a box or a collection that is sold. Each of its packs has two new fields: `from`, the `obtainedFrom` values of its cards, and `releasedAt`, its release date if it is sold, `null` otherwise.",
+        "source": "This field no longer exists on the cards. It only said how the card had been entered on the site.",
+        "ids": "New filter: only the cards or versions you name, up to 100 in one request.",
+        "traitMatch": "New parameter, for a search with several traits (`trait=Navy&trait=Supernovas`): the cards that have at least one of them. Without it, a card must have them all.",
+        "firstSet": "New parameter: the cards of this set come first, before all the others. No card is left out.",
+        "sleeves": "A sleeve has a new `card` field: the id of a card of the same character, for example to show it next to the sleeve. It is `null` when no card has that name.",
+        "maxValues": "A filter that takes several values, such as `id` or `color`, now accepts 100 at most. Beyond that, the API answers with an error 400."
+      },
+      "seo": {
+        "title": "API changelog",
+        "description": "What changed in the free ONE PIECE Card Game API: new parameters and fields, and what to adapt in the programs that already use it."
+      }
     },
     "swagger": {
       "lead": "Try every API route right from your browser: open a route, then hit “Execute”. Requests go to this server, with the same limits as the API.",

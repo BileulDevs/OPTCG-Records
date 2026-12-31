@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
+  DON_RARITIES,
+  RARITIES,
+  SPECIAL_RARITIES,
+} from '../../shared/card-values'
+import {
+  byRarity,
   characterName,
   highestPrint,
   type Print,
@@ -22,6 +28,36 @@ describe('characterName', () => {
   })
 })
 
+describe('byRarity', () => {
+  it('ranks every rarity, the trophies on top and the DON!! last', () => {
+    const prints = [
+      ...[...DON_RARITIES, ...RARITIES].map((rarity) =>
+        print(rarity, { rarity }),
+      ),
+      ...SPECIAL_RARITIES.map((special) =>
+        print(special, { specialRarities: [special] }),
+      ),
+    ]
+    expect(prints.sort(byRarity).map(({ id }) => id)).toEqual([
+      'TROPHY',
+      'MANGA',
+      'TR',
+      'SP',
+      'SEC',
+      'SR',
+      'L',
+      'R',
+      'UC',
+      'C',
+      'P',
+      'GOLD',
+      'FOIL',
+      'PROMO',
+      'STANDARD',
+    ])
+  })
+})
+
 describe('highestPrint', () => {
   it('prefers a special rarity to a higher ordinary one', () => {
     const prints = [
@@ -38,6 +74,14 @@ describe('highestPrint', () => {
       print('OP01-001_p3', { language: 'JP' }),
     ]
     expect(highestPrint('Enel', prints)).toBe('OP01-001_p2')
+  })
+
+  it('reads the number of a variant printed in one language only', () => {
+    const prints = [
+      print('OP01-001_p1-FR', { language: 'FR' }),
+      print('OP01-001_p2-FR', { language: 'FR' }),
+    ]
+    expect(highestPrint('Enel', prints)).toBe('OP01-001_p2-FR')
   })
 
   it('finds no card for a pattern, nor for an empty name', () => {

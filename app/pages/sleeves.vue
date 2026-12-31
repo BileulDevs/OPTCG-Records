@@ -38,6 +38,15 @@ const { data: card } = await useFetch<CardResponse>(
 
 const showBack = ref(true)
 
+// A new key plays the opening turn again: for a card picked by hand, not for one a sleeve brings.
+const turns = ref(0)
+watch(
+  () => card.value?.id,
+  (id) => {
+    if (id === queryValue(route.query, 'card')) turns.value++
+  },
+)
+
 const { t } = useI18n()
 const { date } = useFormat()
 
@@ -77,8 +86,8 @@ usePageSeo(() => ({
         <div class="mx-auto max-w-sm lg:sticky lg:top-24">
           <CardViewer3D
             v-if="card"
-            :key="card.id"
-            :src="cardImageUrl(card)"
+            :key="turns"
+            :src="card.image"
             :back="cardBackUrl(card.type)"
             :sleeve="sleeve?.image ?? undefined"
             :show-back="showBack"
@@ -106,7 +115,20 @@ usePageSeo(() => ({
           </div>
           <dl v-if="sleeve" class="mt-6 space-y-1 text-center text-sm">
             <dt class="sr-only">{{ $t('sleeves.character') }}</dt>
-            <dd class="text-shell">{{ sleeve.character ?? sleeve.name }}</dd>
+            <dd class="text-shell">
+              <template
+                v-for="(character, index) in sleeve.characters"
+                :key="character.slug"
+              >
+                <template v-if="index"> · </template>
+                <NuxtLink :to="`/characters/${character.slug}`" class="link">{{
+                  character.name
+                }}</NuxtLink>
+              </template>
+              <template v-if="!sleeve.characters.length">{{
+                sleeve.character ?? sleeve.name
+              }}</template>
+            </dd>
             <dt class="sr-only">{{ $t('sleeves.obtainedFrom') }}</dt>
             <dd v-if="sleeve.obtainedFrom.length" class="text-muted">
               {{ sleeve.obtainedFrom.join(' · ') }}

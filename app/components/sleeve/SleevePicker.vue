@@ -43,8 +43,17 @@ watch(search, () =>
   router.replace({ query: { ...route.query, sleevePage: undefined } }),
 )
 
-function choose(slug: string) {
-  router.replace({ query: { ...route.query, sleeve: slug, card: undefined } })
+function choose({ slug, characters }: SleeveResponse) {
+  const name = characters[0]?.name ?? ''
+  const isNewSearch = name && name !== queryValue(route.query, 'q')
+  router.replace({
+    query: {
+      ...route.query,
+      sleeve: slug,
+      card: undefined,
+      ...(isNewSearch && { q: name, page: undefined }),
+    },
+  })
 }
 </script>
 
@@ -84,7 +93,7 @@ function choose(slug: string) {
           class="group w-full cursor-pointer text-left"
           :aria-pressed="s.slug === selected"
           :title="s.name"
-          @click="choose(s.slug)"
+          @click="choose(s)"
         >
           <span
             class="block aspect-[600/838] overflow-hidden bg-raised-2 ring-2 transition-shadow"

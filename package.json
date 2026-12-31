@@ -16,6 +16,7 @@
     "test": "vitest run",
     "seed": "node scripts/seed.ts",
     "export-all": "node scripts/export-all.ts",
+    "release-dates": "node scripts/release-dates.ts",
     "server:deploy": "node scripts/server.ts deploy",
     "server:data": "node scripts/server.ts data"
   },
