@@ -766,9 +766,8 @@ export function openApiDocument(origin: string, siteName: string): Json {
           },
           firstReleasedAt: {
             type: ['string', 'null'],
-            format: 'date',
             description:
-              'Release date of its first set, still to come if it is not out yet; null if none is dated (promos).',
+              'When its first card came out, still to come if it is not out yet: a day (2022-12-02), or its month alone (2022-12); null if unknown.',
           },
           highlights: {
             type: 'array',

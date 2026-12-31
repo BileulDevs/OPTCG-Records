@@ -5,6 +5,11 @@ const props = defineProps<{ character: CharacterResponse }>()
 
 const { number, date } = useFormat()
 
+const sinceKey = (releasedAt: string) => {
+  const key = isUpcoming(releasedAt) ? 'arrives' : 'since'
+  return `character.${key}${releasedAt.length > 7 ? '' : 'Month'}`
+}
+
 const lines = computed(() => titleLines(props.character.name))
 const width = computed(() =>
   Math.max(...lines.value.map(({ text }) => titleWidth(text))),
@@ -39,12 +44,9 @@ const glow = computed(() => {
       <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
         <span class="text-yolk">{{ $t('character.eyebrow') }}</span>
         <span v-if="character.firstReleasedAt">{{
-          $t(
-            isUpcoming(character.firstReleasedAt)
-              ? 'character.arrives'
-              : 'character.since',
-            { date: date(character.firstReleasedAt) },
-          )
+          $t(sinceKey(character.firstReleasedAt), {
+            date: date(character.firstReleasedAt),
+          })
         }}</span>
       </p>
       <h1

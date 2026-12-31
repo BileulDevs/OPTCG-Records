@@ -20,7 +20,7 @@ export interface CharacterItem extends CharacterLink {
 export interface CharacterResponse extends CharacterItem {
   /** Prints of its cards in each of its colors; a card of two colors counts in both. */
   colors: { color: (typeof COLORS)[number]; cardCount: number }[]
-  /** Release of its first card, "2022-12-02"; null if none is dated (promos). */
+  /** Release of its first card, a day or its month alone ("2022-12"); null if unknown. */
   firstReleasedAt: string | null
   /** Its best prints, one per card number. */
   highlights: Pick<

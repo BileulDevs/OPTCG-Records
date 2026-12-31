@@ -1,6 +1,7 @@
 import type { H3Event } from 'h3'
 import type { Prisma } from '../generated/prisma/client.ts'
 import { COLORS } from '#shared/card-values'
+import { earliest } from '#shared/release-dates'
 import type { CharacterLink, Language } from '#shared/schemas/card'
 import type {
   CharacterItem,
@@ -92,23 +93,16 @@ export async function getCharacterOr404(
   }
   const prints = await prisma.card.findMany({
     where: { code: { in: character.codes }, type: { not: 'DON' } },
-    select: {
-      ...PRINT_SELECT,
-      colors: true,
-      set: { select: { releasedAt: true } },
-    },
+    select: { ...PRINT_SELECT, colors: true, releasedAt: true },
     orderBy: { id: 'asc' },
   })
-  const releases = prints
-    .flatMap(({ set }) => set.releasedAt?.toISOString().slice(0, 10) ?? [])
-    .sort()
   return {
     ...toCharacterItem(character),
     colors: COLORS.map((color) => ({
       color,
       cardCount: prints.filter((p) => p.colors.includes(color)).length,
     })).filter(({ cardCount }) => cardCount),
-    firstReleasedAt: releases[0] ?? null,
+    firstReleasedAt: earliest(prints.map((p) => p.releasedAt)),
     highlights: bestPrints(prints)
       .slice(0, HIGHLIGHTS)
       .map(({ id, code, artVariant, name, type, language }) => ({

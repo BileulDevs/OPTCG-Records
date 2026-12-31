@@ -222,7 +222,9 @@
   "character": {
     "eyebrow": "Personnage",
     "since": "Dans le jeu depuis le {date}",
+    "sinceMonth": "Dans le jeu depuis {date}",
     "arrives": "Arrive dans le jeu le {date}",
+    "arrivesMonth": "Arrive dans le jeu en {date}",
     "otherNames": "Alias {names}",
     "highlights": "Plus belles versions",
     "stats": {
@@ -680,11 +682,10 @@
       "items": {
         "sourceImageUrl": "L'adresse d'où vient l'image d'une carte est maintenant dans le champ `sourceImageUrl` ; le champ `imageUrl` n'existe plus. Pour afficher la carte, utilisez le nouveau champ `image` : le site officiel refuse que ses images s'affichent ailleurs.",
         "image": "Nouveau champ sur toutes les cartes, celles des restrictions comprises : le chemin de leur image sur ce site, par exemple `/images/cards/en/OP01-001.webp`. Mettez l'adresse de ce site devant. Une carte demandée par son numéro donne aussi, pour chacune de ses versions, l'image dans chaque langue où elle existe (`images`).",
-        "characters": "Nouvelles routes. La première liste les personnages du jeu, chacun avec le nombre de ses cartes, versions, cartes DON!! et sleeves. La seconde, `/api/characters/zoro`, donne un seul personnage, avec ses couleurs et ses plus belles versions.",
-        "characterFilter": "Nouveau filtre : les cartes et les cartes DON!! d'un personnage, y compris celles qu'il partage avec d'autres. Les sleeves l'ont aussi : `/api/sleeves?character=zoro`.",
         "releasedAt": "Nouveau champ sur les cartes, promos comprises : leur date de sortie, la plus ancienne de leurs produits. C'est un jour (`2023-11-24`), ou un mois seul (`2023-02`) quand le jour n'est pas connu, et `null` quand la date n'est pas connue.",
         "release": "Le tri par date de sortie, utilisé quand vous n'en choisissez aucun, suit maintenant la date de chaque carte et non plus celle de son set. Les promos prennent leur place parmi les autres, une version sortie plus tard est plus loin dans la liste, et les cartes sans date sont à la fin.",
-        "releasedAt": "Nouveau champ sur les cartes, promos comprises : leur date de sortie, la plus ancienne de leurs produits. C'est un jour (`2023-11-24`), ou un mois seul (`2023-02`) quand le jour n'est pas connu, et `null` quand la date n'est pas connue.",
+        "characters": "Nouvelles routes. La première liste les personnages du jeu, chacun avec le nombre de ses cartes, versions, cartes DON!! et sleeves. La seconde, `/api/characters/zoro`, donne un seul personnage, avec ses couleurs et ses plus belles versions.",
+        "characterFilter": "Nouveau filtre : les cartes et les cartes DON!! d'un personnage, y compris celles qu'il partage avec d'autres. Les sleeves l'ont aussi : `/api/sleeves?character=zoro`.",
         "characterField": "Une carte demandée par son numéro et une sleeve ont ce nouveau champ : les personnages qu'elles montrent, avec leur nom et le `slug` qui donne leur adresse.",
         "attributes": "Les attributs d'une carte (Slash, Strike…) sont maintenant dans le champ `attributes` ; le champ `attribute` n'existe plus. Le filtre n'a pas changé : `attribute=Slash`.",
         "added": "Nouveau tri : par date d'ajout de la carte sur le site. Avec `order=desc`, les dernières cartes arrivent en premier ; sans lui, ce sont les plus anciennes.",

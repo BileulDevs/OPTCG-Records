@@ -289,7 +289,7 @@ A card with several names (`Ace & Newgate`) counts for each of its characters. T
 `GET /api/characters/:name` returns one character, by its slug or by any of its names (`luffy`); 404 if no card has that name. The response adds:
 
 - `colors`: prints of its cards in each of its colours; a card of two colours counts in both;
-- `firstReleasedAt`: release date of its first set, still to come for a character that is not out yet; `null` if none is dated (promos);
+- `firstReleasedAt`: `releasedAt` of its first card, promos included, still to come for a character that is not out yet; `null` if unknown;
 - `highlights`: its five best prints, one per card number (`id`, `code`, `artVariant`, `name`, `type`, `language`, `image`): those it is alone on, in English when there is one, then by rarity (Manga, TR, SP, SEC…).
 
 Its cards and its DON!! are in `/api/cards?character=<slug>`, its sleeves in `/api/sleeves?character=<slug>`.
