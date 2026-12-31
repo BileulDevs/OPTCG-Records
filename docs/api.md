@@ -109,13 +109,14 @@ One print by its card number: the base print by default, or a variant with `?var
 The response has the card's fields (`set` is the set code), plus:
 
 - `id`: id of the print (`OP01-001_p1`);
+- `releasedAt`: when the print came out, the earliest date of its products (`obtainedFrom`): a day (`2023-11-24`), or its month alone (`2023-02`) when the day is not known; `null` if unknown (see [card-data.md](card-data.md#when-a-print-came-out));
 - `image`: path of its image on the site, in its language (`/images/cards/en/OP01-001.webp`, `/images/don/en/OP01-DON01` for a DON!!). To show it elsewhere, put the address of the site before it. It is built from the id and the language, without looking at the disk;
 - `sourceImageUrl`: where that image comes from, `null` when unknown. Browsers refuse to show those of the official site on another one (see [card-data.md](card-data.md#images));
 - `variants`: variants of the same number, without the base print (`["p1", "p2"]`). Their numbers are our own and do not follow the release order: a `p4` can have come out before a `p2` (see [card-data.md](card-data.md));
 - `characters`: the characters it shows, each with its `slug` and `name` (two for "Ace & Newgate"), an empty list for a card that shows none (see [`GET /api/characters`](#get-apicharacters));
 - `prints`: every print of the number, base first, with `id`, `artVariant`, `rarity`, `specialRarities`, `language`, `image`, `imageLanguages` (the languages it has an image in) and `images` (the path of each: `{ "EN": "/images/cards/en/OP01-001.webp", "JP": "/images/cards/jp/OP01-001.webp" }`).
 
-`id`, `image` and `sourceImageUrl` are also on every card of the lists.
+`id`, `releasedAt`, `image` and `sourceImageUrl` are also on every card of the lists.
 
 The `CardResponse` type is in [`shared/schemas/card.ts`](../shared/schemas/card.ts).
 

@@ -18,6 +18,7 @@ const DAYS: {
         name: 'imageUrl → sourceImageUrl',
       },
       { key: 'image', kind: 'added', name: 'image' },
+      { key: 'releasedAt', kind: 'added', name: 'releasedAt' },
       { key: 'characters', kind: 'added', name: '/api/characters' },
       {
         key: 'characterFilter',

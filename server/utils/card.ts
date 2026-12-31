@@ -34,6 +34,7 @@ export function toCardItem(row: CardRow): CardItem {
     updatedAt: _u,
     searchName: _s,
     releasedIn: _r,
+    releasedAt,
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
@@ -45,6 +46,7 @@ export function toCardItem(row: CardRow): CardItem {
   return {
     id,
     ...card,
+    releasedAt,
     image: cardImage(id, card.language),
     sourceUrl,
     sourceImageUrl,

@@ -223,6 +223,11 @@ export type Timing = Effect['timing']
 export type CardItem = CardInput & {
   /** Official print id: "OP01-001", "OP01-001_p1". */
   id: string
+  /**
+   * When it came out, the earliest of its products: a day, "2022-12-02", or its month alone,
+   * "2023-02"; null if unknown.
+   */
+  releasedAt: string | null
   /** Path of its image on this site, in its language: "/images/cards/en/OP01-001.webp". */
   image: string
 }

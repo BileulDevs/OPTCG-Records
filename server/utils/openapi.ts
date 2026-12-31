@@ -305,6 +305,11 @@ export function openApiDocument(origin: string, siteName: string): Json {
         'Print id, the card number and the variant: "OP01-001", "OP01-001_p1".',
     },
     ...own,
+    releasedAt: {
+      type: ['string', 'null'],
+      description:
+        'When the print came out, the earliest date of its products (obtainedFrom): a day (2022-12-02), or its month alone (2023-02) when the day is not known; null if unknown.',
+    },
     image: {
       type: 'string',
       description:
