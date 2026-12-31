@@ -10,7 +10,7 @@ const DAYS: {
   changes: { key: string; kind: ApiChangeKind; name: string }[]
 }[] = [
   {
-    day: '2026-12-30',
+    day: '2026-12-31',
     changes: [
       {
         key: 'sourceImageUrl',
