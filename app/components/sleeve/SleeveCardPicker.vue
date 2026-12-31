@@ -18,7 +18,10 @@ const route = useRoute()
 const router = useRouter()
 const { number } = useFormat()
 
-const search = ref(queryValue(route.query, 'q'))
+const q = computed(() => queryValue(route.query, 'q'))
+const page = computed(() => Number(queryValue(route.query, 'page')) || 1)
+
+const search = ref(q.value)
 let timer: ReturnType<typeof setTimeout> | undefined
 watch(search, (value) => {
   clearTimeout(timer)
@@ -39,13 +42,9 @@ onBeforeUnmount(() => clearTimeout(timer))
 const perPage = useMediaSize(PAGE_SIZES)
 const { data: results, status } = await useFetch<CardListResponse>(
   '/api/cards',
-  {
-    query: computed(() => ({
-      q: queryValue(route.query, 'q') || undefined,
-      page: Number(queryValue(route.query, 'page')) || 1,
-      limit: perPage.value,
-    })),
-  },
+  // One ref per value: a computed object is new at each change of the address, and would read
+  // the same cards again for another sleeve.
+  { query: { q: computed(() => q.value || undefined), page, limit: perPage } },
 )
 
 function choose(id: string) {
