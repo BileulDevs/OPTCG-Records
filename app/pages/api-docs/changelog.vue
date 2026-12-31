@@ -19,6 +19,7 @@ const DAYS: {
       },
       { key: 'image', kind: 'added', name: 'image' },
       { key: 'releasedAt', kind: 'added', name: 'releasedAt' },
+      { key: 'release', kind: 'changed', name: '/api/cards?sort=release' },
       { key: 'characters', kind: 'added', name: '/api/characters' },
       {
         key: 'characterFilter',

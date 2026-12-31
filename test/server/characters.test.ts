@@ -201,9 +201,9 @@ describe('?character=', () => {
   it('takes several characters, and finds nothing for an unknown one', async () => {
     expect(await cards('character=luffy,otama')).toEqual([
       'OP01-006',
+      'P-001',
       'OP01-006_r1',
       'OP01-120',
-      'P-001',
     ])
     expect(await cards('character=nobody')).toEqual([])
     expect(await cards('character=nobody,otama')).toHaveLength(2)

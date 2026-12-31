@@ -24,7 +24,7 @@ const officialSource = computed(() => {
 
 /**
  * Cardmarket finds neither our own numbers (DON!! and trophy cards) nor a card whose set is not
- * out: no link for them. The promos have no release date and keep theirs.
+ * out: no link for them. The set of the promos has no release date: they keep theirs.
  */
 const cardmarketUrl = computed(() => {
   const { type, code, set } = props.card

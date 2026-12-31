@@ -683,6 +683,8 @@
         "characters": "New routes. The first lists the characters of the game, each with the number of its cards, versions, DON!! cards and sleeves. The second, `/api/characters/zoro`, gives one of them, with its colors and its best versions.",
         "characterFilter": "New filter: the cards and the DON!! cards of a character, those it shares with others included. The sleeves have it too: `/api/sleeves?character=zoro`.",
         "releasedAt": "New field on the cards, promos included: when each one came out, the earliest date of its products. It is a day (`2023-11-24`), or a month alone (`2023-02`) when the day is not known, and `null` when the date is not known.",
+        "release": "The sort by release date, used when you choose none, now follows the date of each card instead of the date of its set. The promos take their place among the others, a version that came out later is further in the list, and the cards without a date come last.",
+        "releasedAt": "New field on the cards, promos included: when each one came out, the earliest date of its products. It is a day (`2023-11-24`), or a month alone (`2023-02`) when the day is not known, and `null` when the date is not known.",
         "characterField": "A card asked by its number and a sleeve have this new field: the characters they show, with their name and the `slug` that gives their address.",
         "attributes": "The attributes of a card (Slash, Strike…) are now in the `attributes` field; the `attribute` field no longer exists. The filter has not changed: `attribute=Slash`.",
         "added": "New sort: by the date a card was added to the site. With `order=desc` the latest cards come first, without it the oldest do.",

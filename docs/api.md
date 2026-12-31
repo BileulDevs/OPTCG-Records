@@ -122,7 +122,7 @@ The `CardResponse` type is in [`shared/schemas/card.ts`](../shared/schemas/card.
 
 ## `GET /api/cards`
 
-Every print (bases and variants), page by page, from the oldest set to the newest (promos last): each base print is followed by its variants.
+Every print (bases and variants), page by page, from the oldest to the newest, those without a release date last. A variant that came out later than its base print is further in the list.
 
 | Parameter | Default | Values                |
 | --------- | ------: | --------------------- |
@@ -170,7 +170,7 @@ All optional, combined with each other (AND) and with pagination; `meta.total` c
 
 ### Sorting
 
-- `sort`: `release` (default), `added`, `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the set's release date (promos, without a date, last), then by number: OP-01 comes first, as in the site's catalogue. With a single `set`, `release` lists its cards by number, then the other numbers released in it (TR, reprints), then the SP. `added` sorts by the date the print was added to the site: `sort=added&order=desc&variant=none` gives the latest new cards. `id` sorts by number, alphabetically (EB01 before OP01). `firstSet=OP-05` puts the cards of that set before all the others, each part in the order asked for.
+- `sort`: `release` (default), `added`, `id`, `name`, `cost`, `power` or `set`; `order`: `asc` (default) or `desc`. `release` sorts by the `releasedAt` of each print, promos included, then by number; a month alone comes before the days of that month, and the prints without a date come last in both orders. With a single `set` other than `P`, `TR` and `WT100`, whose prints did not come out together, `release` lists its cards by number, then the other numbers released in it (TR, reprints), then the SP. `added` sorts by the date the print was added to the site: `sort=added&order=desc&variant=none` gives the latest new cards. `id` sorts by number, alphabetically (EB01 before OP01). `firstSet=OP-05` puts the cards of that set before all the others, each part in the order asked for.
 - Ties are broken by `id`, so pages stay stable.
 - With `cost` or `power`, cards without a value go to the end of the list.
 

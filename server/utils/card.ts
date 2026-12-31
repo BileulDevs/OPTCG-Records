@@ -200,9 +200,8 @@ async function canonicalGroups(
 }
 
 /**
- * Sort of the list, then by id so pages stay stable; cards without the value go last.
- * "release" orders by the release date of the set (promos, undated, last), then by id:
- * OP-01 and its starter decks of the same day come first, OP01 before ST01.
+ * Sort of the list, then by id so pages stay stable; cards without the value go last. Of the
+ * cards of a same day, OP01 comes before ST01; a month alone ("2023-02") comes before its days.
  */
 export function cardOrderBy(
   query: CardListQuery,
@@ -214,7 +213,7 @@ export function cardOrderBy(
       : sort === 'set'
         ? { set: { code: order } }
         : sort === 'release'
-          ? { set: { releasedAt: { sort: order, nulls: 'last' } } }
+          ? { releasedAt: { sort: order, nulls: 'last' } }
           : sort === 'added'
             ? { createdAt: order }
             : { [sort]: order }
@@ -260,14 +259,16 @@ export async function listCards(
 
 /**
  * The prints of one set. The default sort is close to Bandai's card list: by number, the SP
- * last. Bandai mixes the other numbers in; here they follow the set's own cards.
+ * last. Bandai mixes the other numbers in; here they follow the set's own cards. Those of P,
+ * TR and WT100, which are no product, did not come out together: they are sorted by date.
  */
 export function listSetCards(
   query: CardListQuery,
   code: string,
   extra?: Prisma.CardWhereInput,
 ): Promise<CardListResponse> {
-  if (query.sort !== DEFAULT_SORT || query.firstSet)
+  const isProduct = code.includes('-')
+  if (query.sort !== DEFAULT_SORT || query.firstSet || !isProduct)
     return listCards(query, extra)
   const own = { set: { code } }
   const sp = { specialRarities: { has: 'SP' } }

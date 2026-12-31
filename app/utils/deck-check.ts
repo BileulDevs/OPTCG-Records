@@ -196,7 +196,8 @@ function rotatedOut(cards: CardItem[], { rotation }: DeckRules): CardItem[] {
 
 /**
  * The cards released too recently, or not yet.
- * shortcut: the promos have no release date and go unchecked, give them one to include them.
+ * shortcut: by the date of the set, so the promos go unchecked; read the releasedAt of the cards
+ * to include them.
  */
 function tooRecent(
   cards: CardItem[],

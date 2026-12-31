@@ -174,7 +174,7 @@ const CARD_FILTERS = [
   query(
     'sort',
     { enum: [...SORT_FIELDS], default: DEFAULT_SORT },
-    'Sort field; ties are broken by id, cards without the value come last. added is the date the print was added to the site. With a single set, release lists its cards by number, then the other numbers released in it, then the SP.',
+    'Sort field; ties are broken by id, cards without the value come last. release is the releasedAt of the print, added the date it was added to the site. With a single set other than P, TR and WT100, release lists its cards by number, then the other numbers released in it, then the SP.',
   ),
   query('order', { enum: ['asc', 'desc'], default: 'asc' }, 'Sort order.'),
   query(
@@ -365,7 +365,7 @@ export function openApiDocument(origin: string, siteName: string): Json {
           summary: 'List prints',
           operationId: 'listCards',
           description:
-            'Every print, filtered, sorted and paginated: by default from the oldest set to the newest (promos last), each card followed by its variants.',
+            'Every print, filtered, sorted and paginated: by default by release date, the oldest first and those without a date last. A variant that came out later than its card is listed later.',
           parameters: [...PAGINATION, ...CARD_FILTERS],
           responses: {
             '200': {
