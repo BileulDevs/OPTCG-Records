@@ -174,7 +174,7 @@ const CARD_FILTERS = [
   query(
     'sort',
     { enum: [...SORT_FIELDS], default: DEFAULT_SORT },
-    'Sort field; ties are broken by id, cards without the value come last. release is the releasedAt of the print, added the date it was added to the site. With a single set other than P, TR and WT100, release lists its cards by number, then the other numbers released in it, then the SP.',
+    'Sort field; ties are broken by id, cards without the value come last. release is the releasedAt of the print, added the date it was added to the site. rarity goes from the most common to the rarest: DON!! cards, P, C, UC, R, L, SR, SEC, SP, TR, MANGA, TROPHY. With a single set other than P, TR and WT100, release lists its cards by number, then the other numbers released in it, then the SP.',
   ),
   query('order', { enum: ['asc', 'desc'], default: 'asc' }, 'Sort order.'),
   query(

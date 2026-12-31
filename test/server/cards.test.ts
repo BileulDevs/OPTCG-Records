@@ -350,6 +350,32 @@ describe('GET /api/cards filters and sort', () => {
     expect((await ids('sort=added&variant=none')).at(-1)).toBe('OP01-037')
   })
 
+  it('sorts by rarity, the special ones above the printed ones, across pages', async () => {
+    const rarest = [
+      'EB01-023_p1',
+      'OP01-001_p1',
+      'OP01-001',
+      'EB01-023_p2',
+      'EB01-023',
+      'OP02-068',
+      'OP01-006_r1',
+      'OP01-006',
+      'OP01-037',
+      'OP02-024',
+      'ST11-005',
+      'P-001',
+    ]
+    const query = 'sort=rarity&order=desc'
+    expect(await ids(`${query}&limit=5`)).toEqual(rarest.slice(0, 5))
+    expect(await ids(`${query}&limit=5&page=3`)).toEqual(rarest.slice(10))
+    expect((await ids(`${query}&firstSet=OP-02`)).slice(0, 3)).toEqual([
+      'OP02-068',
+      'OP02-024',
+      'EB01-023_p1',
+    ])
+    expect((await ids('sort=rarity'))[0]).toBe('P-001')
+  })
+
   it('puts the cards of a set first, across pages', async () => {
     const query = 'sort=release&order=desc&variant=none&firstSet=OP-01'
     const newest = await ids('sort=release&order=desc&variant=none')
@@ -411,7 +437,7 @@ describe('GET /api/cards filters and sort', () => {
     'costMin=-1',
     'costMin=5&costMax=3',
     'variant=x1',
-    'sort=rarity',
+    'sort=price',
     'order=up',
     'color=',
     'q=!!!',

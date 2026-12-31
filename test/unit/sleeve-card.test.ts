@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
+  DON_RARITIES,
+  RARITIES,
+  SPECIAL_RARITIES,
+} from '../../shared/card-values'
+import {
+  byRarity,
   characterName,
   highestPrint,
   type Print,
@@ -19,6 +25,36 @@ describe('characterName', () => {
   it('keeps the first character, without the color or the number', () => {
     expect(characterName('Red ver. Monkey.D.Luffy ②')).toBe('Monkey.D.Luffy')
     expect(characterName('Luffy & Ace')).toBe('Luffy')
+  })
+})
+
+describe('byRarity', () => {
+  it('ranks every rarity, the trophies on top and the DON!! last', () => {
+    const prints = [
+      ...[...DON_RARITIES, ...RARITIES].map((rarity) =>
+        print(rarity, { rarity }),
+      ),
+      ...SPECIAL_RARITIES.map((special) =>
+        print(special, { specialRarities: [special] }),
+      ),
+    ]
+    expect(prints.sort(byRarity).map(({ id }) => id)).toEqual([
+      'TROPHY',
+      'MANGA',
+      'TR',
+      'SP',
+      'SEC',
+      'SR',
+      'L',
+      'R',
+      'UC',
+      'C',
+      'P',
+      'GOLD',
+      'FOIL',
+      'PROMO',
+      'STANDARD',
+    ])
   })
 })
 

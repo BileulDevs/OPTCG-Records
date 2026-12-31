@@ -122,6 +122,7 @@ export const SORT_FIELDS = [
   'id',
   'release',
   'added',
+  'rarity',
   'name',
   'cost',
   'power',

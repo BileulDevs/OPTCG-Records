@@ -14,25 +14,41 @@ const TIERS = ['MANGA', 'TR', 'SP', 'SEC', 'SR', 'L', 'R', 'UC', 'C', 'P']
 export const characterName = (character: string): string =>
   namesIn(character)[0]!
 
+type Ranked = Omit<Print, 'id' | 'name'>
+
 /** The best tier, then the best rarity, then English, then the latest variant. */
-function score(print: Print): number[] {
-  const tier = TIERS.findIndex((t) =>
-    [print.rarity, ...print.specialRarities].includes(t),
+function score(print: Ranked, tiers: string[]): number[] {
+  const tier = tiers.findIndex(
+    (t) => t === print.rarity || print.specialRarities.includes(t),
   )
   return [
     -tier,
-    -TIERS.indexOf(print.rarity),
+    -tiers.indexOf(print.rarity),
     print.language === 'EN' ? 1 : 0,
     Number.parseInt(print.artVariant?.slice(1) ?? '0'),
   ]
 }
 
-/** Sorts prints, the highest first. */
-export function byRank(a: Print, b: Print): number {
-  const [x, y] = [score(a), score(b)]
-  const i = x.findIndex((value, k) => value !== y[k])
-  return i < 0 ? 0 : y[i]! - x[i]!
-}
+const sorter =
+  (tiers: string[]) =>
+  (a: Ranked, b: Ranked): number => {
+    const [x, y] = [score(a, tiers), score(b, tiers)]
+    const i = x.findIndex((value, k) => value !== y[k])
+    return i < 0 ? 0 : y[i]! - x[i]!
+  }
+
+/** Sorts prints, the highest first; a trophy counts as its printed rarity. */
+export const byRank = sorter(TIERS)
+
+/** Sorts prints of any kind, the rarest first: the trophies on top, the DON!! last. */
+export const byRarity = sorter([
+  'TROPHY',
+  ...TIERS,
+  'GOLD',
+  'FOIL',
+  'PROMO',
+  'STANDARD',
+])
 
 /** Id of the highest print of a character; null when no card has that name (a fruit, a pattern). */
 export function highestPrint(name: string, prints: Print[]): string | null {

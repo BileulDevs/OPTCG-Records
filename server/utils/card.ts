@@ -8,6 +8,7 @@ import {
   LEADER_RARITIES,
   SPECIAL_RARITIES,
 } from '#shared/schemas/card'
+import { byRarity } from './sleeve-card.ts'
 
 export const CARD_INCLUDE = {
   set: { select: { code: true } },
@@ -220,6 +221,45 @@ export function cardOrderBy(
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 
+/** The prints matching `where` in the order of the query: `take` of them from `skip`, and the total. */
+async function sliceOf(
+  tx: Prisma.TransactionClient,
+  where: Prisma.CardWhereInput,
+  query: CardListQuery,
+  skip: number,
+  take: number,
+): Promise<{ rows: CardRow[]; total: number }> {
+  const include = CARD_INCLUDE
+  if (query.sort !== 'rarity') {
+    const orderBy = cardOrderBy(query)
+    return {
+      rows: await tx.card.findMany({ where, include, orderBy, skip, take }),
+      total: await tx.card.count({ where }),
+    }
+  }
+  // The rarities have no order in the database: every match is ranked here, then the slice read.
+  const prints = await tx.card.findMany({
+    where,
+    select: {
+      id: true,
+      artVariant: true,
+      rarity: true,
+      specialRarities: true,
+      language: true,
+    },
+    orderBy: { id: 'asc' },
+  })
+  const ids = prints
+    .sort((a, b) => (query.order === 'desc' ? byRarity(a, b) : byRarity(b, a)))
+    .slice(skip, skip + take)
+    .map(({ id }) => id)
+  const rows = await tx.card.findMany({ where: { id: { in: ids } }, include })
+  return {
+    rows: ids.map((id) => rows.find((row) => row.id === id)!),
+    total: prints.length,
+  }
+}
+
 /**
  * One page of the prints matching the query, and `extra` when given. `groups` lists them in
  * several parts end to end, each sorted alike: the parts must cover every print, once.
@@ -238,16 +278,10 @@ export async function listCards(
     for (const part of parts) {
       const where = { AND: [base, extra, part] }
       const skip = Math.max((query.page - 1) * query.limit - total, 0)
-      rows.push(
-        ...(await tx.card.findMany({
-          where,
-          include: CARD_INCLUDE,
-          orderBy: cardOrderBy(query),
-          skip,
-          take: query.limit - rows.length,
-        })),
-      )
-      total += await tx.card.count({ where })
+      const take = query.limit - rows.length
+      const slice = await sliceOf(tx, where, query, skip, take)
+      rows.push(...slice.rows)
+      total += slice.total
     }
     return { rows, total }
   })
