@@ -45,7 +45,15 @@ const { data: results, status } = await useFetch<CardListResponse>(
   '/api/cards',
   // One ref per value: a computed object is new at each change of the address, and would read
   // the same cards again for another sleeve.
-  { query: { q: computed(() => q.value || undefined), page, limit: perPage } },
+  {
+    query: {
+      q: computed(() => q.value || undefined),
+      page,
+      limit: perPage,
+      sort: 'rarity',
+      order: 'desc',
+    },
+  },
 )
 
 function choose(id: string) {

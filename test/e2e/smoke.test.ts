@@ -446,6 +446,8 @@ describe('smoke journeys', () => {
     for (const sleeve of ['sleeve-otama', 'sleeve-otama-2'])
       await page.getByTitle(sleeve, { exact: true }).click()
     await inSleeve(/Otama \(OP01-006/).waitFor()
+    const listed = page.locator('[aria-labelledby=card-title] li')
+    await listed.first().getByText('OP01-006_r1').waitFor()
     expect(await page.locator('#sleeve-card-search').inputValue()).toBe('Otama')
     await page.getByTitle('sleeve-kawamatsu', { exact: true }).click()
     await inSleeve(/Kawamatsu \(OP01-037/).waitFor()
