@@ -82,7 +82,7 @@ const {
             class="absolute [backface-visibility:hidden]"
             :style="{ inset: CARD_INSET, ...atDepth(SLEEVE_Z.cardFront) }"
           >
-            <CardImage :src="src" alt="" eager />
+            <CardImage :key="src" :src="src" alt="" eager />
           </div>
           <!-- Gives the stage its size: the parts of the sleeve are all positioned. -->
           <div class="aspect-[600/838]" aria-hidden="true" />

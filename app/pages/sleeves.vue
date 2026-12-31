@@ -38,6 +38,15 @@ const { data: card } = await useFetch<CardResponse>(
 
 const showBack = ref(true)
 
+// A new key plays the opening turn again: for a card picked by hand, not for one a sleeve brings.
+const turns = ref(0)
+watch(
+  () => card.value?.id,
+  (id) => {
+    if (id === queryValue(route.query, 'card')) turns.value++
+  },
+)
+
 const { t } = useI18n()
 const { date } = useFormat()
 
@@ -77,7 +86,7 @@ usePageSeo(() => ({
         <div class="mx-auto max-w-sm lg:sticky lg:top-24">
           <CardViewer3D
             v-if="card"
-            :key="card.id"
+            :key="turns"
             :src="card.image"
             :back="cardBackUrl(card.type)"
             :sleeve="sleeve?.image ?? undefined"
