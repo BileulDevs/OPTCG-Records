@@ -40,6 +40,16 @@ beforeAll(async () => {
   await loadFixtures(prisma, {
     sleeves: [
       { slug: 'sleeve033-enel', name: 'Sleeves – Enel', obtainedFrom: [] },
+      ...[
+        ['sleeve-kawamatsu', 'Kawamatsu'],
+        ['sleeve-otama', 'Otama'],
+        ['sleeve-otama-2', 'Otama'],
+      ].map(([slug, character]) => ({
+        slug: slug!,
+        name: slug!,
+        character,
+        obtainedFrom: [],
+      })),
     ],
     banlist: [
       {
@@ -421,6 +431,27 @@ describe('smoke journeys', () => {
       .first()
       .waitFor()
     expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('searches the character of the sleeve picked, without turning the card', async () => {
+    const page = await createPage('/sleeves', english)
+    const searches: (string | null)[] = []
+    page.on('request', (request) => {
+      const { pathname, searchParams } = new URL(request.url())
+      if (pathname === '/api/cards') searches.push(searchParams.get('q'))
+    })
+    const inSleeve = (card: RegExp) => page.getByRole('img', { name: card })
+    const viewer = await inSleeve(/Kawamatsu \(OP01-037/).elementHandle()
+
+    for (const sleeve of ['sleeve-otama', 'sleeve-otama-2'])
+      await page.getByTitle(sleeve, { exact: true }).click()
+    await inSleeve(/Otama \(OP01-006/).waitFor()
+    expect(await page.locator('#sleeve-card-search').inputValue()).toBe('Otama')
+    await page.getByTitle('sleeve-kawamatsu', { exact: true }).click()
+    await inSleeve(/Kawamatsu \(OP01-037/).waitFor()
+
+    expect(searches).toEqual(['Otama', 'Kawamatsu'])
+    expect(await viewer!.evaluate((element) => element.isConnected)).toBe(true)
   })
 
   it('builds a deck on a 320 px screen, then opens its link', async () => {

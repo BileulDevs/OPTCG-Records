@@ -25,17 +25,18 @@ const search = ref(q.value)
 let timer: ReturnType<typeof setTimeout> | undefined
 watch(search, (value) => {
   clearTimeout(timer)
+  const typed = value.trim()
+  if (typed === q.value) return
   timer = setTimeout(
     () =>
       router.replace({
-        query: {
-          ...route.query,
-          q: value.trim() || undefined,
-          page: undefined,
-        },
+        query: { ...route.query, q: typed || undefined, page: undefined },
       }),
     SEARCH_DELAY_MS,
   )
+})
+watch(q, (value) => {
+  if (value !== search.value.trim()) search.value = value
 })
 onBeforeUnmount(() => clearTimeout(timer))
 
