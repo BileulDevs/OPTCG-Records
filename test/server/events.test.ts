@@ -61,9 +61,33 @@ const CS_2023: EventResponse = {
   ],
 }
 
+const PP: EventResponse = {
+  code: 'PP',
+  kind: 'PRODUCT',
+  name: 'Promotion Packs',
+  startDate: null,
+  endDate: null,
+  state: null,
+  location: null,
+  cardCount: 1,
+  image: null,
+  packs: [
+    {
+      name: '2022',
+      from: ['Included in Promotion Pack 2022'],
+      cardCount: 1,
+      image: null,
+      startDate: null,
+      endDate: null,
+      releasedAt: '2023-02-17',
+      state: null,
+    },
+  ],
+}
+
 describe('GET /api/events', () => {
   it('lists every event with its number of prints and poster', async () => {
-    expect(await $fetch<EventResponse[]>('/api/events')).toEqual([CS_2023])
+    expect(await $fetch<EventResponse[]>('/api/events')).toEqual([CS_2023, PP])
   })
 
   it('answers one event, 404 for an unknown one, 400 for a malformed code', async () => {

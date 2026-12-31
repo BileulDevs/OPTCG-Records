@@ -558,8 +558,8 @@ describe('SEO', () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
     // 13 site pages (with the two of the characters, of the restrictions and of the decklist,
-    // without Swagger UI), 5 sets, 1 event, 12 prints; no character: each has a single card here.
-    expect(xml.match(/<url>/g)).toHaveLength(13 + 5 + 1 + 12)
+    // without Swagger UI), 5 sets, 2 events, 12 prints; no character: each has a single card here.
+    expect(xml.match(/<url>/g)).toHaveLength(13 + 5 + 2 + 12)
     expect(xml).toContain('/api-docs/changelog</loc>')
     expect(xml).not.toContain('/api-docs/swagger')
     expect(xml).toMatch(/<loc>http:\/\/[^<]+\/restrictions<\/loc>/)

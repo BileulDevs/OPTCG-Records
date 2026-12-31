@@ -41,7 +41,9 @@
     "obtainedFrom": [
       "Included in Promotion Pack 2022"
     ],
-    "events": [],
+    "events": [
+      "PP"
+    ],
     "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?freewords=P-001",
     "sourceImageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/P-001.png"
   }

@@ -12,7 +12,7 @@ import { readExport, restore } from './seed-data.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 /** The dev server's API cache (nuxt dev keeps it on disk): stale once the data changes. */
-const DEV_API_CACHE = join(ROOT, '.nuxt', 'cache', 'nitro', 'routes')
+export const DEV_API_CACHE = join(ROOT, '.nuxt', 'cache', 'nitro', 'routes')
 /** The Prisma CLI, run with this Node: no shell, so it works the same on Windows. */
 const PRISMA = join(ROOT, 'node_modules', 'prisma', 'build', 'index.js')
 

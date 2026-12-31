@@ -82,6 +82,7 @@ The data format is described in [docs/card-data.md](docs/card-data.md).
 | `npm run test`                       | Unit, database, server, then e2e tests                                                                                                   |
 | `npm run seed -- <export folder>`    | Restore the database (and the images) from an export                                                                                     |
 | `npm run export-all` / `-- --images` | Database as JSON (one file per set), and a copy of the images with `--images` → `data/exported-data/<yyyy-mm-dd_hh-mm>_database-images/` |
+| `npm run release-dates`              | Work out the release date of every card again, after a change made straight in the database                                              |
 
 ## Configuration
 
@@ -114,7 +115,7 @@ The [Dockerfile](Dockerfile) builds an image that holds only the built server (`
    DATABASE_URL="postgresql://…" npm run seed -- data/exported-data/2026-12-26_14-30_database-images
    ```
 
-   Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
+   Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`, then `npm run release-dates`, which gives the cards their release dates. The migrations are not run when the container starts: several instances starting together would run them at the same time.
 
 3. **Start the container** with `DATABASE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, DON!!, sets, events, sleeves) as a persistent volume on `/app/data/images`, as [deploy/compose.yml](deploy/compose.yml) does.
 4. **Clear the API cache** if the server was already running during the seed: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).

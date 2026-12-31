@@ -9,7 +9,7 @@ import { readExport, restore, type SeedData } from '../../scripts/seed-data'
 const fixture = (path: string): string =>
   fileURLToPath(new URL(`../fixtures/${path}`, import.meta.url))
 
-/** The test dataset, an export of a dozen real prints over five sets, one in an event (see docs/card-data.md). */
+/** The test dataset, an export of a dozen real prints over five sets, two in an event (see docs/card-data.md). */
 export const FIXTURE_DIR = fixture('seed')
 
 /** TEST_DATABASE_URL, checked so a test can never wipe the development database. */

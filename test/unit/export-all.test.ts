@@ -31,6 +31,7 @@ const row = (id: string, set: string, artVariant: string | null = null) => ({
   setId: 1,
   searchName: 'nami',
   releasedIn: [],
+  releasedAt: '2022-12-02',
   createdAt: new Date(),
   updatedAt: new Date(),
   set: { code: set },

@@ -63,6 +63,31 @@ describe('seed of the test dataset', () => {
     expect(await releasedIn('OP01-006')).toEqual([])
   })
 
+  it('records when each print came out', async () => {
+    const prints = await prisma.card.findMany({
+      select: { id: true, releasedAt: true },
+    })
+    expect(
+      Object.fromEntries(prints.map((p) => [p.id, p.releasedAt])),
+    ).toMatchObject({
+      'OP01-001': '2022-12-02',
+      'OP02-024': '2023-03-10',
+      // A promo has the date of its product, here its month alone.
+      'P-001': '2023-01',
+      // From products without a date.
+      'OP01-006_r1': null,
+      'EB01-023_p2': null,
+    })
+  })
+
+  it('refuses a release date that is not a day or a month', async () => {
+    for (const releasedAt of ['2023', '2023-13', '2023-01-32', '17/02/2023'])
+      await expect(
+        prisma.card.update({ where: { id: 'P-001' }, data: { releasedAt } }),
+        releasedAt,
+      ).rejects.toThrow('Card_releasedAt_check')
+  })
+
   it('links each event to its prints', async () => {
     const event = await prisma.event.findUniqueOrThrow({
       where: { code: 'CS-2023' },
