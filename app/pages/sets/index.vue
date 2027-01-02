@@ -10,21 +10,14 @@ const { t, te } = useI18n()
 const setName = useSetName()
 const { number } = useFormat()
 
-/** Product families, by the prefix of the set code; unknown prefixes go last. */
-const FAMILIES = ['OP', 'EB', 'PRB', 'P', 'ST']
 const PROMOS = ['P', 'WT100', 'TR']
 
 const families = computed(() => {
   const byPrefix = Map.groupBy(sets.value ?? [], (s) =>
     PROMOS.includes(s.code) ? 'P' : s.code.split('-')[0]!,
   )
-  const order = FAMILIES
   const setFamilies = [...byPrefix]
-    .sort(
-      ([a], [b]) =>
-        (order.indexOf(a) + 1 || order.length + 1) -
-        (order.indexOf(b) + 1 || order.length + 1),
-    )
+    .sort(([a], [b]) => familyRank(a) - familyRank(b))
     .map(([prefix, list]) => ({
       prefix,
       label: te(`sets.families.${prefix}`)

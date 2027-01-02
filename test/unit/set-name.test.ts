@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { SetResponse } from '../../shared/schemas/card'
 import {
+  familyRank,
   latestBooster,
   productSet,
   splitSetName,
@@ -64,6 +65,15 @@ describe('productSet', () => {
       code: null,
       title: 'Pre-Release OP02',
     })
+  })
+})
+
+describe('familyRank', () => {
+  it('puts the boosters first, then a new family, the promos and the starter decks', () => {
+    const codes = 'ST-01 TR NEW-01 P PEB-01 WT100 PRB-02 EB OP-19'.split(' ')
+    expect(codes.sort((a, b) => familyRank(a) - familyRank(b)).join(' ')).toBe(
+      'OP-19 EB PRB-02 PEB-01 NEW-01 P WT100 TR ST-01',
+    )
   })
 })
 
