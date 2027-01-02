@@ -23,17 +23,16 @@ const traitName = useTraitName()
 const products = computed(() =>
   props.card.obtainedFrom.map((text) => {
     const { code, title: productTitle } = productSet(text)
-    const title = setName({ code, name: null }).title ?? productTitle
-    const label = code ? `${title} (${code})` : text
-    return code && setCodes.value.has(code)
-      ? { text, label, code, title, event: null }
-      : {
-          text,
-          label,
-          code: null,
-          title,
-          event: eventLink(text, props.card.events, events.value ?? []),
-        }
+    const event = eventLink(text, props.card.events, events.value ?? [])
+    // "Double Pack Set Vol.13 [OP-18]" holds OP-18 boosters, but has its own tab.
+    const isSet = code && setCodes.value.has(code) && !event?.query
+    const title = (isSet && setName({ code, name: null }).title) || productTitle
+    return {
+      text,
+      label: code ? `${title} (${code})` : text,
+      code: isSet ? code : null,
+      event,
+    }
   }),
 )
 </script>

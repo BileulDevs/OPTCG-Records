@@ -137,6 +137,11 @@ describe('GET /api/events', () => {
     expect(page).toMatch(/"position":2,"name":"Championship 2023"/)
   })
 
+  it('opens from the page of a card on the tab of its product, even one that names a set', async () => {
+    const page = await $fetch<string>('/cards/OP02-024')
+    expect(page).toContain('href="/events/CS-2023?pack=Paramount+War"')
+  })
+
   it('serves the event posters, and only them', async () => {
     const image = await fetch('/images/events/CS-2023.webp')
     expect(image.status).toBe(200)

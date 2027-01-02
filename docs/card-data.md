@@ -188,7 +188,7 @@ An event has a code (`CS-YYYY` or `CS-YY-YY`, capitals for the others: `TP`, `PC
 
 ### Where a print comes from
 
-`obtainedFrom` is free text, with one rule: **every entry leads to a page**. Either it ends with the code of a known set (`-ROMANCE DAWN- [OP01]`), or it is in the `from` of a pack of one of the print's events. A vague entry ("Promotion card") is not allowed: the product or the event is looked up first.
+`obtainedFrom` is free text, with one rule: **every entry leads to a page**. Either it ends with the code of a known set (`-ROMANCE DAWN- [OP01]`), or it is in the `from` of a pack of one of the print's events. A Double Pack does both: `Double Pack Set Vol.13 [OP-18]` opens its own tab, and the code of its boosters puts its DON!! in the OP-18 set too. A vague entry ("Promotion card") is not allowed: the product or the event is looked up first.
 
 An entry can be in several packs: an Event Pack was also given at the regionals. The link of the card page opens the pack with the fewest entries, which says the most ([`event-link.ts`](../app/utils/event-link.ts)).
 
