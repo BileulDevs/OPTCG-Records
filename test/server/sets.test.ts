@@ -249,6 +249,16 @@ describe('GET /api/health', () => {
   })
 })
 
+describe('set filter of the page /cards', () => {
+  it('lists the sets of a family from the latest to the first', async () => {
+    const html = await $fetch<string>('/cards')
+    const select = html.split('id="filter-set"')[1]!.split('</select>')[0]!
+    expect(
+      [...select.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]),
+    ).toEqual(['OP-02', 'OP-01', 'EB-01', 'P', 'ST-11'])
+  })
+})
+
 describe('pages /sets and /sets/:code', () => {
   const page = async (path: string) =>
     await $fetch<string>(path, { responseType: 'text' })

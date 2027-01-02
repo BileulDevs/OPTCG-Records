@@ -36,7 +36,8 @@ const setGroups = computed(() =>
       label: te(`filters.setFamilies.${family}`)
         ? t(`filters.setFamilies.${family}`)
         : family,
-      sets,
+      // The API gives them by code, from the first to the latest.
+      sets: sets.toReversed(),
     })),
 )
 
