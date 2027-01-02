@@ -96,6 +96,7 @@ usePageSeo(() => ({
       <p>{{ $t('common.retryLater') }}</p>
     </StatePanel>
 
+    <!-- Without the counts, all the families fit on one line of a laptop. -->
     <SectionNav
       v-else
       :label="$t('sets.familiesLabel')"
@@ -106,7 +107,7 @@ usePageSeo(() => ({
           count: family.sets.length,
         }))
       "
-      class="sticky top-16 z-10 -mx-5 border-b border-line bg-page/95 px-5 sm:mx-0 sm:px-0"
+      class="sticky top-16 z-10 -mx-5 border-b border-line bg-page/95 px-5 sm:mx-0 sm:px-0 xl:max-[90rem]:[&_a_span]:hidden"
     />
 
     <section
