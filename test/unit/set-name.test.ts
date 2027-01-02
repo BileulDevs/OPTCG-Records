@@ -60,6 +60,12 @@ describe('productSet', () => {
     ).toEqual({ code: 'OP-14', title: 'The Azure Sea’s Seven' })
   })
 
+  it('keeps a note that follows the title', () => {
+    expect(
+      productSet('-HEROINES EDITION vol.2- (O-Robi Misprint) [EB-05]').title,
+    ).toBe('HEROINES EDITION vol.2 (O-Robi Misprint)')
+  })
+
   it('keeps a product without a set code as plain text', () => {
     expect(productSet('Pre-Release OP02')).toEqual({
       code: null,

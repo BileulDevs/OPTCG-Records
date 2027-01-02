@@ -61,7 +61,9 @@ export function productSet(product: string): {
   const name = product.slice(0, product.lastIndexOf('[')).trim()
   return {
     code,
-    title: titleCase(name.replace(/^[^-]*-(.+)-$/, '$1').trim()) || name,
+    title:
+      titleCase(name.replace(/^[^-]*-(.+)-(\s*\(.+\))?$/, '$1$2').trim()) ||
+      name,
   }
 }
 
