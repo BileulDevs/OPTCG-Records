@@ -74,11 +74,12 @@ export function familyRank(code: string): number {
   return rank < 0 ? FAMILIES.indexOf('P') - 0.5 : rank
 }
 
-const BOOSTER_CODE = /^(OP|EB|PRB)-\d+$/
+const BOOSTER_CODE = /^(OP|EB|PRB|PEB)-\d+$/
 
 /**
  * The last booster released that has cards, the set the home page showcases. On the same day, the
- * last of the list: the API gives an OP after an EB.
+ * last of the list: the API gives an OP after an EB. The cards of a premium booster can all have
+ * the number of another set: what counts is what came out in it.
  */
 export function latestBooster(
   sets: SetResponse[],
@@ -90,7 +91,7 @@ export function latestBooster(
       .filter(
         (s) =>
           BOOSTER_CODE.test(s.code) &&
-          s.cardCount > 0 &&
+          s.releasedCount > 0 &&
           s.releasedAt &&
           !isUpcoming(s.releasedAt, today),
       )

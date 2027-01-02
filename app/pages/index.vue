@@ -9,12 +9,16 @@ const cardCount = computed(() =>
   sets.value ? sets.value.reduce((n, s) => n + s.cardCount, 0) : null,
 )
 
+// A premium booster reprints cards of other sets: what came out in it, not its own base prints.
+const printsOf = (code = '') =>
+  /^(PRB|PEB)-/.test(code) ? { includeReleased: 'true' } : { variant: 'none' }
+
 // Skipped when the sets could not be read: there is no booster to show.
 const { data: showcase } = await useFetch<CardListResponse>('/api/cards', {
   query: computed(() => ({
     set: latest.value?.code,
     rarity: ['L', 'SR', 'SEC'],
-    variant: 'none',
+    ...printsOf(latest.value?.code),
     limit: 12,
   })),
   immediate: !!latest.value,

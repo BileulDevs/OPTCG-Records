@@ -78,16 +78,18 @@ describe('familyRank', () => {
 })
 
 describe('latestBooster', () => {
-  const set = (code: string, releasedAt: string | null, cardCount = 1) => ({
+  const set = (code: string, releasedAt: string | null, releasedCount = 1) => ({
     code,
     name: null,
-    cardCount,
+    // None of its own number, as in a booster of reprints.
+    cardCount: 0,
+    releasedCount,
     releasedAt,
   })
   const latest = (...sets: ReturnType<typeof set>[]) =>
     latestBooster(sets as SetResponse[], '2027-01-29')?.code ?? null
 
-  it.each(['OP-18', 'EB-06', 'PRB-03'])(
+  it.each(['OP-18', 'EB-06', 'PRB-03', 'PEB-01'])(
     'picks the last booster released, here %s, whatever its family',
     (code) => {
       expect(
