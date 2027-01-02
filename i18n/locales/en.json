@@ -165,6 +165,7 @@
       "OP": "Boosters",
       "EB": "Extra Boosters",
       "PRB": "Premium Boosters",
+      "PEB": "Premium Extra Boosters",
       "WT100": "ONE PIECE WORLD TOP 100",
       "ST": "Starter Decks",
       "P": "Promos",
@@ -348,6 +349,7 @@
       "OP": "Boosters",
       "EB": "Extra Boosters",
       "PRB": "Premium Boosters",
+      "PEB": "Premium Extra Boosters",
       "ST": "Starter Decks",
       "P": "Promos & rewards",
       "CS": "Championships & tournaments",
@@ -355,7 +357,7 @@
     },
     "unnamed": "Unknown name",
     "seo": {
-      "description": "Every ONE PIECE Card Game set: boosters, extra boosters, premium boosters, starter decks and promo cards."
+      "description": "Every ONE PIECE Card Game set: boosters, extra boosters, premium boosters, premium extra boosters, starter decks and promo cards."
     }
   },
   "set": {

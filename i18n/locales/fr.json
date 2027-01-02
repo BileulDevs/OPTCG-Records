@@ -165,6 +165,7 @@
       "OP": "Boosters",
       "EB": "Extra boosters",
       "PRB": "Premium boosters",
+      "PEB": "Premium extra boosters",
       "WT100": "ONE PIECE WORLD TOP 100",
       "ST": "Starter decks",
       "P": "Promos",
@@ -348,6 +349,7 @@
       "OP": "Boosters",
       "EB": "Extra boosters",
       "PRB": "Premium boosters",
+      "PEB": "Premium extra boosters",
       "ST": "Starter decks",
       "P": "Promos & récompenses",
       "CS": "Championnats & tournois",
@@ -355,7 +357,7 @@
     },
     "unnamed": "Nom inconnu",
     "seo": {
-      "description": "Tous les sets du ONE PIECE Card Game : boosters, extra boosters, premium boosters, starter decks et cartes promo."
+      "description": "Tous les sets du ONE PIECE Card Game : boosters, extra boosters, premium boosters, premium extra boosters, starter decks et cartes promo."
     }
   },
   "set": {
@@ -788,6 +790,7 @@
     "Booster pack": "Booster",
     "Extra booster": "Extra booster",
     "Premium booster": "Premium booster",
+    "Premium extra booster": "Premium extra booster",
     "Starter deck": "Deck de démarrage",
     "Starter deck ex": "Deck de démarrage EX",
     "Ultra deck": "Ultra deck"
@@ -805,6 +808,7 @@
     "OP-17": "Les Guerriers les plus puissants au monde",
     "OP-18": "La Domination de Dieu",
     "OP-19": "Allô le monde, vous m’entendez ?",
+    "PEB-01": "Le Dessin de vos rêves",
     "ST-15": "ROUGE Edward Newgate",
     "ST-16": "VERT Uta",
     "ST-17": "BLEU Don Quijote Doflamingo",

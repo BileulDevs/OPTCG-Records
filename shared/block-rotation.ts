@@ -16,7 +16,7 @@ const YEAR_BEFORE_BLOCK_1_LEFT = 2025
  * number (the 1st Anniversary Set prints 2 on block 1 cards) are not on its list.
  */
 const FIRST_UPDATED_BLOCK = 4
-/** Sets listed under their block: not the reprint sets (PRB), which mix several. */
+/** Sets listed under their block: not the reprint sets (PRB, PEB), which mix several. */
 const SET_OF_CODE = /^(OP|EB|ST)(\d{2})-/
 
 /** Last day a block is allowed in Standard: 2 → "2027-03-31". */

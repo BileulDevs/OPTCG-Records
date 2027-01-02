@@ -10,7 +10,7 @@ The **ONE PIECE Card Game** card archive: every card, every effect, every set, o
 
 - **Catalog**: every print (base, alternate art, reprints, DON!!), with name search and filters by set, color, type, rarity, attribute, effect, keyword, trait, illustrator, cost and power.
 - **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
-- **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, each with the cards that came out in it. A switch adds the versions of its cards released elsewhere.
+- **Sets**: boosters, extra boosters, premium boosters, premium extra boosters, starter decks and promos, each with the cards that came out in it. A switch adds the versions of its cards released elsewhere.
 - **Events and collections**: the prizes and packs of each championship season or tournament series, and the promo cards sold in boxes and collections.
 - **Characters**: every card, DON!! and sleeve of a character on one page. A card with several names, such as "Ace & Newgate", is on the page of each.
 - **Decklist**: a deck builder whose link carries the whole deck. Your decks are kept in your browser, with no account, and can be shared as a picture. A deck check shows the cards that are not legal in Standard or in Extra.
