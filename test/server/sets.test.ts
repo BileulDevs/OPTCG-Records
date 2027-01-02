@@ -265,6 +265,10 @@ describe('pages /sets and /sets/:code', () => {
     expect(positions.every((p) => p > 0)).toBe(true)
     expect(positions).toEqual([...positions].sort((a, b) => a - b))
     expect(html).toContain('href="/sets/OP-01"')
+    // What came out in OP-01 (4) and OP-02 (2), as on their tiles: not OP01-006_r1, a PRB-01 card.
+    expect(html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')).toContain(
+      'Boosters 2 sets · 6 cards',
+    )
   })
 
   it('pages the prints of a set', async () => {

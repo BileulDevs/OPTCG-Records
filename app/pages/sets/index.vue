@@ -23,7 +23,7 @@ const families = computed(() => {
       label: te(`sets.families.${prefix}`)
         ? t(`sets.families.${prefix}`)
         : prefix,
-      cards: list.reduce((n, s) => n + s.cardCount, 0),
+      cards: list.reduce((n, s) => n + s.releasedCount, 0),
       sets: (prefix === 'P'
         ? list.toSorted(
             (a, b) => PROMOS.indexOf(a.code) - PROMOS.indexOf(b.code),
