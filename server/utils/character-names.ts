@@ -42,6 +42,7 @@ export const OTHER_NAMES: Record<string, string[]> = {
   Kyros: ['One-Legged Toy Soldier'],
   'Rob Lucci': ['Lucci'],
   'Hody Jones': ['Hody'],
+  'Saint Gunko': ['Gunko'],
   'Vinsmoke Reiju': ['Reiju'],
   'Charlotte Linlin': ['Linlin', 'Big Mom', 'Olin'],
   'Charlotte Katakuri': ['Katakuri'],
