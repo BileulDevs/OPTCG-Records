@@ -2,6 +2,7 @@ import type { Prisma } from '../generated/prisma/client.ts'
 import type { CardListQuery, CardListResponse } from '#shared/schemas/card-list'
 import { DEFAULT_SORT } from '#shared/card-values'
 import { idPrefix } from '#shared/search'
+import { familyRank } from '#shared/set-families'
 import {
   type CardItem,
   CardInputSchema,
@@ -221,6 +222,14 @@ export function cardOrderBy(
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 
+type Release = Pick<CardRow, 'releasedAt' | 'set'>
+
+/** Sorts prints, the latest first; of a same day, OP comes before ST, then ST-38 before ST-37. */
+const byLatest = (a: Release, b: Release): number =>
+  (b.releasedAt ?? '').localeCompare(a.releasedAt ?? '') ||
+  familyRank(a.set.code) - familyRank(b.set.code) ||
+  b.set.code.localeCompare(a.set.code)
+
 /** The prints matching `where` in the order of the query: `take` of them from `skip`, and the total. */
 async function sliceOf(
   tx: Prisma.TransactionClient,
@@ -230,14 +239,17 @@ async function sliceOf(
   take: number,
 ): Promise<{ rows: CardRow[]; total: number }> {
   const include = CARD_INCLUDE
-  if (query.sort !== 'rarity') {
+  const { sort, order } = query
+  const isLatestFirst = sort === 'release' && order === 'desc'
+  if (sort !== 'rarity' && !isLatestFirst) {
     const orderBy = cardOrderBy(query)
     return {
       rows: await tx.card.findMany({ where, include, orderBy, skip, take }),
       total: await tx.card.count({ where }),
     }
   }
-  // The rarities have no order in the database: every match is ranked here, then the slice read.
+  // The database cannot order the rarities, nor the sets of a same day: every match is ranked
+  // here, then the slice read.
   const prints = await tx.card.findMany({
     where,
     select: {
@@ -246,11 +258,16 @@ async function sliceOf(
       rarity: true,
       specialRarities: true,
       language: true,
+      releasedAt: true,
+      set: include.set,
     },
     orderBy: { id: 'asc' },
   })
   const ids = prints
-    .sort((a, b) => (query.order === 'desc' ? byRarity(a, b) : byRarity(b, a)))
+    .sort((a, b) => {
+      if (isLatestFirst) return byLatest(a, b)
+      return order === 'desc' ? byRarity(a, b) : byRarity(b, a)
+    })
     .slice(skip, skip + take)
     .map(({ id }) => id)
   const rows = await tx.card.findMany({ where: { id: { in: ids } }, include })

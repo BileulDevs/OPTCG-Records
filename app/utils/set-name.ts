@@ -2,6 +2,8 @@ import type { SetResponse } from '#shared/schemas/card'
 import { productSetCodes } from '#shared/released-in'
 import { isUpcoming } from './release-key'
 
+export { familyRank } from '#shared/set-families'
+
 const SMALL_WORDS = new Set([
   'a',
   'an',
@@ -65,15 +67,6 @@ export function productSet(product: string): {
       titleCase(name.replace(/^[^-]*-(.+)-(\s*\(.+\))?$/, '$1$2').trim()) ||
       name,
   }
-}
-
-/** Families of sets in the order the lists show them, by the prefix of their codes. */
-const FAMILIES = ['OP', 'EB', 'PRB', 'PEB', 'P', 'WT100', 'TR', 'ST']
-
-/** Place of a set or of a family in the lists; a new family comes before the promos. */
-export function familyRank(code: string): number {
-  const rank = FAMILIES.indexOf(code.split('-')[0]!)
-  return rank < 0 ? FAMILIES.indexOf('P') - 0.5 : rank
 }
 
 const BOOSTER_CODE = /^(OP|EB|PRB|PEB)-\d+$/

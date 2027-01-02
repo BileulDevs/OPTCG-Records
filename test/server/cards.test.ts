@@ -325,10 +325,31 @@ describe('GET /api/cards filters and sort', () => {
       'OP01-001_p1',
       'OP01-006',
       'OP01-037',
+      'OP01-006_r1',
       'EB01-023_p1',
       'EB01-023_p2',
-      'OP01-006_r1',
     ])
+  })
+
+  it('lists the sets of a same day in the order of the site, the latest of a family first', async () => {
+    await prisma.card.updateMany({ data: { releasedAt: '2026-12-18' } })
+    const query = 'sort=release&order=desc&variant=none&limit=8'
+    const expected = [
+      'OP02-024',
+      'OP02-068',
+      'OP01-001',
+      'OP01-006',
+      'OP01-037',
+      'EB01-023',
+      'P-001',
+      'ST11-005',
+    ]
+    expect(await ids(query)).toEqual(expected)
+    const page = await ids(
+      'sort=release&order=desc&variant=none&limit=3&page=2',
+    )
+    expect(page).toEqual(expected.slice(3, 6))
+    await loadFixtures(prisma)
   })
 
   it('sorts the promos by date too when only their set is asked', async () => {
