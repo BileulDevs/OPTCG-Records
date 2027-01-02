@@ -143,7 +143,10 @@ usePageSeo(() => ({
 
       <div class="min-w-0 space-y-12">
         <SleevePicker :sleeves="dressable" :selected="sleeve?.slug" />
-        <SleeveCardPicker :selected="card?.id" />
+        <SleeveCardPicker
+          :selected="card?.id"
+          :character="sleeve?.characters[0]?.name"
+        />
       </div>
     </div>
   </div>

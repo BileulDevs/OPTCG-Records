@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CardListResponse } from '#shared/schemas/card-list'
 
-defineProps<{ selected?: string }>()
+const props = defineProps<{ selected?: string; character?: string }>()
 
 /**
  * Versions per page, by the columns of the grid (3, 4 then 6, see its classes), so a page
@@ -18,7 +18,13 @@ const route = useRoute()
 const router = useRouter()
 const { number } = useFormat()
 
-const q = computed(() => queryValue(route.query, 'q'))
+// With no search in the URL, the character of the sleeve shown. Fruits and patterns have none:
+// the search stays as it was.
+const q = computed<string>((previous) =>
+  route.query.q === undefined
+    ? props.character || previous || ''
+    : queryValue(route.query, 'q'),
+)
 const page = computed(() => Number(queryValue(route.query, 'page')) || 1)
 
 const search = ref(q.value)
@@ -29,8 +35,9 @@ watch(search, (value) => {
   if (typed === q.value) return
   timer = setTimeout(
     () =>
+      // An erased search stays in the URL, or the character would come back.
       router.replace({
-        query: { ...route.query, q: typed || undefined, page: undefined },
+        query: { ...route.query, q: typed, page: undefined },
       }),
     SEARCH_DELAY_MS,
   )

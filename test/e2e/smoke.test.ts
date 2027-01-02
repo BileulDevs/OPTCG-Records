@@ -427,10 +427,24 @@ describe('smoke journeys', () => {
   it('names the cards of the sleeve simulator', async () => {
     const page = await createPage('/sleeves', english)
     await page
-      .getByRole('button', { name: /Roronoa Zoro.*OP01-001/ })
+      .getByRole('button', { name: /Kawamatsu.*OP01-037/ })
       .first()
       .waitFor()
     expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('searches the character of the sleeve shown on arrival, until it is erased', async () => {
+    const page = await createPage('/sleeves', english)
+    const search = page.locator('#sleeve-card-search')
+    const zoro = page.getByRole('button', { name: /Roronoa Zoro.*OP01-001/ })
+    expect(await search.inputValue()).toBe('Kawamatsu')
+    expect(await zoro.count()).toBe(0)
+
+    await search.fill('')
+    await zoro.first().waitFor()
+    expect(await search.inputValue()).toBe('')
+    await page.reload()
+    expect(await search.inputValue()).toBe('')
   })
 
   it('searches the character of the sleeve picked, without turning the card', async () => {
