@@ -19,10 +19,12 @@ const stats = computed(() => [
 
 const setName = useSetName()
 const tickerSets = computed(() =>
-  (props.sets ?? []).map((s) => ({
-    code: s.code,
-    title: setName(s).title ?? '',
-  })),
+  (props.sets ?? [])
+    .toSorted((a, b) => familyRank(a.code) - familyRank(b.code))
+    .map((s) => ({
+      code: s.code,
+      title: setName(s).title ?? '',
+    })),
 )
 
 const examples = computed(() => [
