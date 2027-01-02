@@ -27,16 +27,10 @@ const { t, te } = useI18n()
 const setName = useSetName()
 const setTitle = (set: SetResponse) => setName(set).title
 
-/** Order of the set families in the set select; P (promos) and TR (trophies) last. */
-const SET_FAMILIES = ['OP', 'EB', 'PRB', 'WT100', 'ST', 'P', 'TR']
 const familyOf = (code: string) => code.split('-')[0]!
 const setGroups = computed(() =>
   [...Map.groupBy(props.sets ?? [], (s) => familyOf(s.code))]
-    .sort(
-      ([a], [b]) =>
-        (SET_FAMILIES.indexOf(a) + 1 || SET_FAMILIES.length + 1) -
-        (SET_FAMILIES.indexOf(b) + 1 || SET_FAMILIES.length + 1),
-    )
+    .sort(([a], [b]) => familyRank(a) - familyRank(b))
     .map(([family, sets]) => ({
       family,
       label: te(`filters.setFamilies.${family}`)
